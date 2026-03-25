@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "node",
+      "args": ["mcp/github/server.mjs"],
+      "cwd": "."
+    },
+    "jira": {
+      "command": "node",
+      "args": ["mcp/jira/server.mjs"],
+      "cwd": "."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "create_ok": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"ok\": true,\n  \"key\": \"KAN-456\",\n  \"id\": \"10001\",\n  \"self\": \"https://casarosacg.atlassian.net/rest/api/3/issue/10001\"\n}\n"
+      }
+    ]
+  },
+  "not_task_error": {
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Erro: Issue KAN-123 is not a Task. Expected issuetype.name=\"Task\", got \"Bug\"."
+      }
+    ]
+  },
+  "auth_error": {
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Erro: Jira API error (401): Client must be authenticated to access this resource."
+      }
+    ]
+  }
+}
+

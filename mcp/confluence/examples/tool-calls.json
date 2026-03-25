@@ -1,0 +1,41 @@
+[
+  {
+    "tool": "confluence.page.create",
+    "arguments": {
+      "title": "Workflow - Entrega Semanal",
+      "spaceKey": "KAN",
+      "bodyStorage": "<p>Resumo da entrega da semana.</p>"
+    }
+  },
+  {
+    "tool": "confluence.page.get",
+    "arguments": {
+      "pageId": "123456",
+      "expand": ["version", "body.storage"]
+    }
+  },
+  {
+    "tool": "confluence.page.search",
+    "arguments": {
+      "cql": "type=page AND space=KAN AND title ~ \"Workflow\" ORDER BY created DESC",
+      "limit": 10,
+      "start": 0
+    }
+  },
+  {
+    "tool": "confluence.page.update",
+    "arguments": {
+      "pageId": "123456",
+      "title": "Workflow - Entrega Semanal (Atualizado)",
+      "bodyStorage": "<p>Resumo atualizado da entrega.</p>",
+      "versionMessage": "Ajuste de escopo"
+    }
+  },
+  {
+    "tool": "confluence.page.addComment",
+    "arguments": {
+      "pageId": "123456",
+      "bodyStorage": "<p>Validado com o time de operacoes.</p>"
+    }
+  }
+]
