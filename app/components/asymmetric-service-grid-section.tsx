@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { siteContent } from "../content/site-content";
 
 export default function AsymmetricServiceGridSection() {
@@ -6,7 +7,7 @@ export default function AsymmetricServiceGridSection() {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <div className="grid gap-3 lg:grid-cols-[40%_60%]">
+        <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
           <article className="min-h-[274px] border border-[rgba(36,68,62,0.08)] bg-[#eff8fb] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8">
             <div className="flex h-full max-w-[290px] flex-col justify-end">
               <h2 className="font-serif text-[36px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
@@ -39,17 +40,41 @@ export default function AsymmetricServiceGridSection() {
               key={card.title}
               className="min-h-[242px] border border-[rgba(36,68,62,0.08)] bg-[#eff8fb] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8"
             >
-              <div className="flex h-full max-w-[290px] flex-col justify-end">
+              <div className="flex h-full flex-col pt-6">
                 <h3 className="font-serif text-[35px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
                   {card.title}
                 </h3>
 
-                <p className="mt-4 text-[15px] leading-[1.28] text-[rgba(36,68,62,0.74)]">
+                <p className="mt-4 flex-1 text-[15px] leading-[1.28] text-[rgba(36,68,62,0.74)]">
                   {card.description}
                 </p>
+
+                <a
+                  href="#"
+                  className="group mt-6 inline-flex items-center gap-2 self-end text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+                >
+                  Saiba mais
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                    strokeWidth={1.8}
+                  />
+                </a>
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-8 flex justify-end">
+          <a
+            href="#"
+            className="group inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+          >
+            Ver todos os serviços
+            <ArrowRight
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+              strokeWidth={1.8}
+            />
+          </a>
         </div>
       </div>
     </section>

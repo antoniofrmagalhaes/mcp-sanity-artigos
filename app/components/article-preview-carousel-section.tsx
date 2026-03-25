@@ -67,10 +67,13 @@ export default function ArticlePreviewCarouselSection() {
 
                     <Link
                       href={`/artigos/${article.slug}`}
-                      className="mt-8 inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+                      className="group mt-6 inline-flex items-center gap-2 self-end text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
                     >
                       {content.readMoreLabel}
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                        strokeWidth={1.8}
+                      />
                     </Link>
                   </div>
                 </article>

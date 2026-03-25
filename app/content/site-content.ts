@@ -206,7 +206,7 @@ export const siteContent = {
         description:
           "Condução jurídica estratégica para momentos sensíveis da vida familiar e da organização patrimonial.",
         cta: {
-          label: "Entre em contato",
+          label: "Agendar Consulta",
           href: "#",
         },
         highlights: [
@@ -243,7 +243,7 @@ export const siteContent = {
       },
       profileSplit: {
         name: "Nathália Valadares",
-        role: "Advogada | Família e Sucessões",
+        role: "Advogada | Consultora Jurídica",
         summary:
           "Advogada com atuação focada em Direito de Família e Sucessões, dedicada a conduzir situações delicadas com estratégia, acolhimento e rigor técnico.",
         paragraphs: [
@@ -396,7 +396,7 @@ export const siteContent = {
         description:
           "Atuação estratégica para conduzir conflitos familiares e questões sucessórias com firmeza e sensibilidade.",
         cta: {
-          label: "Marcar Consulta",
+          label: "Agendar Consulta",
           href: "#",
         },
       },
