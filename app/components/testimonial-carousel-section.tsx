@@ -1,64 +1,27 @@
 'use client';
 
 import { Quote, Star } from "lucide-react";
+import { siteContent } from "../content/site-content";
 import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 
-const testimonials = [
-  {
-    name: "Mariana T.",
-    role: "Empresária",
-    content:
-      "Recebi um atendimento extremamente cuidadoso e estratégico. O processo foi conduzido com clareza do início ao fim, e isso trouxe tranquilidade para tomar decisões importantes.",
-  },
-  {
-    name: "Renato A.",
-    role: "Investidor",
-    content:
-      "A assessoria foi objetiva, sofisticada e muito bem estruturada. Minha demanda exigia precisão técnica e senti segurança em cada etapa do trabalho.",
-  },
-  {
-    name: "Patrícia S.",
-    role: "Executiva",
-    content:
-      "O diferencial está na disponibilidade e na forma como tudo é explicado. Não foi apenas um serviço jurídico, foi uma condução estratégica de confiança.",
-  },
-  {
-    name: "Fernando M.",
-    role: "Empresário",
-    content:
-      "A equipe conseguiu organizar um cenário complexo de forma simples para mim. O atendimento foi ágil, elegante e sempre muito atento aos detalhes.",
-  },
-  {
-    name: "Camila R.",
-    role: "Médica",
-    content:
-      "Fiquei impressionada com o padrão de comunicação e com a sensação de acompanhamento próximo. Tudo foi tratado com seriedade e muita sensibilidade.",
-  },
-  {
-    name: "Gustavo L.",
-    role: "Diretor financeiro",
-    content:
-      "Precisávamos de uma condução jurídica que unisse técnica e agilidade. O resultado foi excelente, com organização impecável e respostas muito rápidas.",
-  },
-];
-
 export default function TestimonialCarouselSection() {
+  const content = siteContent.pages.home.testimonials;
+
   return (
     <section className="bg-white py-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="mx-auto max-w-[760px] text-center">
           <p className="text-[14px] font-medium uppercase tracking-[0.32em] text-[var(--color-humanity)]">
-            Depoimentos
+            {content.eyebrow}
           </p>
           <h2 className="mt-4 font-serif text-[62px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
-            Confiança construída em cada atendimento
+            {content.title}
           </h2>
           <p className="mx-auto mt-5 max-w-[680px] text-[18px] leading-[1.65] text-[rgba(36,68,62,0.72)]">
-            Experiências reais de clientes que buscaram condução jurídica com
-            clareza, estratégia e atenção aos detalhes.
+            {content.description}
           </p>
         </div>
 
@@ -75,7 +38,7 @@ export default function TestimonialCarouselSection() {
             }}
             className="testimonial-swiper !pb-14"
           >
-            {testimonials.map((testimonial) => (
+            {content.items.map((testimonial) => (
               <SwiperSlide key={testimonial.name}>
                 <article className="flex h-full min-h-[360px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-7 shadow-[0_16px_36px_rgba(15,23,42,0.06)]">
                   <div className="flex items-start justify-between gap-4">

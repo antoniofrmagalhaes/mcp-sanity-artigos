@@ -1,39 +1,26 @@
 import Image from "next/image";
 import { Clock3, Mail, Phone } from "lucide-react";
-
-const serviceLinks = [
-  "Direito Civil",
-  "Direito do Trabalho",
-  "Direito do Consumidor",
-  "Regularização de Imóveis",
-  "Direito de Família",
-  "Direito Empresarial",
-];
-
-const exploreLinks = ["Sobre nós", "Por que nos escolher?", "Blog", "Contato"];
-
-const socialItems = ["ig", "wa", "✉"];
+import { siteContent } from "../content/site-content";
 
 export default function SiteFooter() {
+  const content = siteContent.layout.footer;
+
   return (
     <footer className="bg-[var(--color-trust)] text-[#f2ebe2]">
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[1.2fr_1fr_1fr_1.1fr] lg:px-10">
         <div className="max-w-[250px]">
           <Image
             src="/logo.png"
-            alt="Nathalia Advocacia"
+            alt={content.logoAlt}
             width={324}
             height={183}
             className="mb-6 h-[183px] w-[324px] object-contain"
           />
 
-          <p className="mb-6 text-[15px] leading-[1.75] text-[#efe3d3]">
-            Soluções jurídicas de excelência, focadas em proteger seus
-            interesses e garantir um futuro seguro e tranquilo.
-          </p>
+          <p className="mb-6 text-[15px] leading-[1.75] text-[#efe3d3]">{content.description}</p>
 
           <div className="flex items-center gap-3">
-            {socialItems.map((item) => (
+            {content.socialItems.map((item) => (
               <a
                 key={item}
                 href="#"
@@ -46,7 +33,7 @@ export default function SiteFooter() {
         </div>
 
         <FooterColumn title="Serviços">
-          {serviceLinks.map((item) => (
+          {content.columns.services.map((item) => (
             <a
               key={item}
               href="#"
@@ -58,7 +45,7 @@ export default function SiteFooter() {
         </FooterColumn>
 
         <FooterColumn title="Explore">
-          {exploreLinks.map((item) => (
+          {content.columns.explore.map((item) => (
             <a
               key={item}
               href="#"
@@ -71,21 +58,22 @@ export default function SiteFooter() {
 
         <FooterColumn title="Contato">
           <div className="space-y-5">
-            <ContactItem
-              icon={<Clock3 className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-              label="Horário"
-              value="Seg-Sex 08:00-18:00"
-            />
-            <ContactItem
-              icon={<Phone className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-              label="Telefone"
-              value="+55 12 98829-7625"
-            />
-            <ContactItem
-              icon={<Mail className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-              label="Email"
-              value="Bruna-larissa2@hotmail.com"
-            />
+            {content.contactItems.map((item) => (
+              <ContactItem
+                key={item.label}
+                icon={
+                  item.label === "Horário" ? (
+                    <Clock3 className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                  ) : item.label === "Telefone" ? (
+                    <Phone className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                  ) : (
+                    <Mail className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                  )
+                }
+                label={item.label}
+                value={item.value}
+              />
+            ))}
           </div>
         </FooterColumn>
       </div>

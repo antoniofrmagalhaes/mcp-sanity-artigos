@@ -1,4 +1,8 @@
+import { siteContent } from "../content/site-content";
+
 export default function Hero() {
+  const content = siteContent.pages.home.hero;
+
   return (
     <section className="relative">
       <div
@@ -13,19 +17,19 @@ export default function Hero() {
         <div className="mx-auto flex min-h-[720px] w-full max-w-[1280px] items-center px-6 py-20 lg:px-10">
           <div className="max-w-[550px]">
           <h1 className="max-w-[550px] text-[56px] font-semibold leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
-            Soluções jurídicas sem fronteiras.
+            {content.title}
           </h1>
 
           <p className="mt-5 max-w-[420px] text-[18px] leading-[1.6] text-[rgba(36,68,62,0.72)]">
-            Atendimento jurídico claro, humano e eficiente.
+            {content.description}
           </p>
 
           <div className="mt-10 flex gap-4">
             <a
-              href="#"
+              href={content.cta.href}
               className="inline-flex min-w-[220px] items-center justify-center bg-[var(--color-humanity)] px-8 py-4 text-[14px] font-semibold text-[var(--color-trust)] transition-opacity duration-200 hover:opacity-90"
             >
-              Entre em contato
+              {content.cta.label}
             </a>
           </div>
         </div>
@@ -34,15 +38,15 @@ export default function Hero() {
 
       <div className="absolute bottom-[-30px] left-1/2 flex h-[120px] w-[min(100%,780px)] -translate-x-1/2 items-center justify-between border border-[rgba(36,68,62,0.08)] bg-[#f9f9f9] shadow-[0_18px_40px_rgba(36,68,62,0.08)]">
         <div className="flex flex-1 items-center justify-center px-6 text-center font-serif text-[17px] leading-none whitespace-nowrap text-[var(--color-trust)]">
-          Soluções Personalizadas
+          {content.highlights[0]}
         </div>
         <div className="h-[54px] w-px bg-[rgba(36,68,62,0.12)]" />
         <div className="flex flex-1 items-center justify-center px-6 text-center font-serif text-[17px] leading-none whitespace-nowrap text-[var(--color-trust)]">
-          Compromisso com a Ética
+          {content.highlights[1]}
         </div>
         <div className="h-[54px] w-px bg-[rgba(36,68,62,0.12)]" />
         <div className="flex flex-1 items-center justify-center px-6 text-center font-serif text-[17px] leading-none whitespace-nowrap text-[var(--color-trust)]">
-          Experiência Comprovada
+          {content.highlights[2]}
         </div>
       </div>
     </section>

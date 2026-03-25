@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 // import AnnouncementBar from "./components/announcement-bar";
 import SiteFooter from "./components/site-footer";
 import SiteHeader from "./components/site-header";
+import { siteContent } from "./content/site-content";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nathalia | Registro de Marca",
-  description: "Landing page para atendimento jurídico em registro de marcas.",
+  title: siteContent.layout.metadata.title,
+  description: siteContent.layout.metadata.description,
 };
 
 export default function RootLayout({
