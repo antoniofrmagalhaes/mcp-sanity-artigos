@@ -33,7 +33,7 @@ export default function SiteHeader() {
 
         <a
           href={content.cta.href}
-          className="inline-flex min-w-[220px] items-center justify-center gap-2 rounded-[6px] border-2 border-[var(--color-elegance)] bg-[linear-gradient(180deg,rgba(203,170,139,0.14)_0%,rgba(160,128,93,0.08)_100%)] px-7 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#d8b27d] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_24px_rgba(0,0,0,0.16)] transition-all duration-200 hover:border-[var(--color-humanity)] hover:bg-[linear-gradient(180deg,rgba(203,170,139,0.24)_0%,rgba(160,128,93,0.14)_100%)] hover:text-[#e7c798]"
+          className="inline-flex min-w-[220px] items-center justify-center gap-2 border-2 border-[var(--color-elegance)] bg-[linear-gradient(180deg,rgba(203,170,139,0.14)_0%,rgba(160,128,93,0.08)_100%)] px-7 py-3 text-[13px] font-medium uppercase tracking-[0.08em] text-[#d8b27d] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_24px_rgba(0,0,0,0.16)] transition-all duration-200 hover:border-[var(--color-humanity)] hover:bg-[linear-gradient(180deg,rgba(203,170,139,0.24)_0%,rgba(160,128,93,0.14)_100%)] hover:text-[#e7c798]"
           style={{
             borderColor: "#a0805d",
             color: "#d8b27d",

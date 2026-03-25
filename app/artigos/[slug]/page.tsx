@@ -24,7 +24,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </p>
         <Link
           href={content.backHref}
-          className="mt-10 inline-flex items-center border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
+          className="mt-10 inline-flex items-center border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
         >
           {content.backLabel}
         </Link>

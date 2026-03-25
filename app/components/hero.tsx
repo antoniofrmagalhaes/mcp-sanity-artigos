@@ -27,7 +27,7 @@ export default function Hero() {
           <div className="mt-10 flex gap-4">
             <a
               href={content.cta.href}
-              className="inline-flex min-w-[220px] items-center justify-center bg-[var(--color-humanity)] px-8 py-4 text-[14px] font-semibold text-[var(--color-trust)] transition-opacity duration-200 hover:opacity-90"
+              className="inline-flex min-w-[220px] items-center justify-center bg-[var(--color-humanity)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[var(--color-trust)] transition-opacity duration-200 hover:opacity-90"
             >
               {content.cta.label}
             </a>

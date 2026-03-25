@@ -73,7 +73,7 @@ export default function ContactSection() {
             <div className="flex gap-4">
               <button
                 type="submit"
-                className="inline-flex min-w-[220px] items-center justify-center bg-[var(--color-trust)] px-8 py-4 text-[14px] font-semibold uppercase tracking-[0.08em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90"
+                className="inline-flex min-w-[220px] items-center justify-center bg-[var(--color-trust)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90"
               >
                 {content.form.submitLabel}
               </button>
