@@ -155,19 +155,20 @@ export type SiteContent = {
 export const siteContent = {
   layout: {
     metadata: {
-      title: "Nathalia | Registro de Marca",
-      description: "Landing page para atendimento jurídico em registro de marcas.",
+      title: "Nathália Valadares | Família e Sucessões",
+      description:
+        "Atuação jurídica em Direito de Família e Sucessões com condução clara, humana e estratégica.",
     },
     announcementBar: {
       phone: "+55 11 99411-6666",
-      email: "carloseduardo@carlosgonzalez.com.br",
+      email: "contato@nathaliavaladares.adv.br",
     },
     header: {
-      logoAlt: "Nathalia Advocacia",
+      logoAlt: "Nathália Valadares Advocacia",
       navItems: [
         { href: "#", label: "Início" },
         { href: "#", label: "Serviços" },
-        { href: "#", label: "Sobre Nós" },
+        { href: "#", label: "Sobre" },
         { href: "#", label: "Contato" },
       ],
       cta: {
@@ -176,164 +177,166 @@ export const siteContent = {
       },
     },
     footer: {
-      logoAlt: "Nathalia Advocacia",
+      logoAlt: "Nathália Valadares Advocacia",
       description:
-        "Soluções jurídicas de excelência, focadas em proteger seus interesses e garantir um futuro seguro e tranquilo.",
+        "Atuação jurídica dedicada à proteção das relações familiares, do patrimônio e da organização sucessória com sensibilidade e firmeza técnica.",
       socialItems: ["ig", "wa", "✉"],
       columns: {
         services: [
-          "Direito Civil",
-          "Direito do Trabalho",
-          "Direito do Consumidor",
-          "Regularização de Imóveis",
-          "Direito de Família",
-          "Direito Empresarial",
+          "Divórcio",
+          "Guarda e convivência",
+          "Pensão alimentícia",
+          "Inventário",
+          "Planejamento sucessório",
+          "Testamentos e partilha",
         ],
-        explore: ["Sobre nós", "Por que nos escolher?", "Blog", "Contato"],
+        explore: ["Sobre", "Como atuamos", "Artigos", "Contato"],
       },
       contactItems: [
         { label: "Horário", value: "Seg-Sex 08:00-18:00" },
-        { label: "Telefone", value: "+55 12 98829-7625" },
-        { label: "Email", value: "Bruna-larissa2@hotmail.com" },
+        { label: "Telefone", value: "+55 11 99411-6666" },
+        { label: "Email", value: "contato@nathaliavaladares.adv.br" },
       ],
     },
   },
   pages: {
     home: {
       hero: {
-        title: "Soluções jurídicas sem fronteiras.",
-        description: "Atendimento jurídico claro, humano e eficiente.",
+        title: "Família e sucessões tratadas com firmeza, cuidado e clareza.",
+        description:
+          "Condução jurídica estratégica para momentos sensíveis da vida familiar e da organização patrimonial.",
         cta: {
           label: "Entre em contato",
           href: "#",
         },
         highlights: [
-          "Soluções Personalizadas",
-          "Compromisso com a Ética",
-          "Experiência Comprovada",
+          "Atendimento Humanizado",
+          "Estratégia Patrimonial",
+          "Segurança Jurídica",
         ],
       },
       featureCards: {
-        eyebrow: "Afaste-se dos riscos do Brasil",
-        title: "Vantagens de ter estruturas internacionais",
+        eyebrow: "Como podemos ajudar",
+        title: "Atuação jurídica em família e sucessões com visão integral",
         items: [
           {
-            title: "Afaste-se dos riscos do Brasil",
-            description: "Esteja exposto a uma economia forte.",
+            title: "Proteção nas relações familiares",
+            description:
+              "Atuação cuidadosa em divórcio, guarda, convivência e alimentos.",
           },
           {
-            title: "Liberdade para organizar a sucessão",
+            title: "Organização sucessória com previsibilidade",
             description:
-              "Não precisa seguir a regra da legítima e disponível do Brasil.",
+              "Estratégias para reduzir conflitos e dar clareza à sucessão patrimonial.",
           },
           {
-            title: "Esteja exposto à economia e moeda forte",
+            title: "Inventários e partilhas com condução segura",
             description:
-              "Estabilidade econômica e investimentos em moeda forte aumentam a rentabilidade e seu patrimônio",
+              "Acompanhamento técnico para preservar direitos e acelerar decisões relevantes.",
           },
           {
-            title: "Proteja seu núcleo familiar",
+            title: "Planejamento para o futuro da família",
             description:
-              "De novos casamentos ou divórcios de qualquer membros da família",
+              "Instrumentos jurídicos para proteger patrimônio, vontade e continuidade familiar.",
           },
         ],
       },
       profileSplit: {
-        name: "Carlos Gonzalez",
-        role: "Trusted Advisor | Advogado",
+        name: "Nathália Valadares",
+        role: "Advogada | Família e Sucessões",
         summary:
-          "Advogado especialista em Planejamento Patrimonial e Sucessório. Graduado em Direito e Pósgraduado em Direito Tributário. Membro efetivo da Comissão Internacional Planejamento Patrimonial da ABA - Associação Brasileira de Advogados.",
+          "Advogada com atuação focada em Direito de Família e Sucessões, dedicada a conduzir situações delicadas com estratégia, acolhimento e rigor técnico.",
         paragraphs: [
-          "Criação estratégica de estruturas offshore (Trusts, Foundation Companies e Offshores) para proteção e sucessão patrimonial envolvendo alto valor em diversas jurisdições.",
-          "Experiência com planejamento e estruturação jurídica patrimonial nacional e internacional, bem como assessoramento de operações no mercado financeiro e de investimentos, incluindo renda fixa, ações, derivativos câmbio, Cessão de Uso (royalties)",
-          "Elaboração de contratos empresariais, bem como contratos societários para constituição, alteração e extinção de empresas, reorganização societária, acordo de sócios/acionistas, governança e sucessão familiar.",
+          "Atuação em divórcio, dissolução de união estável, guarda, regulamentação de convivência e pensão alimentícia, sempre buscando soluções consistentes e juridicamente seguras.",
+          "Condução de inventários, partilhas e organização sucessória com olhar estratégico para reduzir conflitos, proteger patrimônio e preservar relações familiares quando possível.",
+          "Atendimento próximo e individualizado para auxiliar famílias em decisões sensíveis, com comunicação clara, planejamento cuidadoso e defesa firme dos interesses envolvidos.",
         ],
-        imageAlt: "Retrato profissional",
+        imageAlt: "Retrato profissional de Nathália Valadares",
       },
       asymmetricServiceGrid: {
         topLeft: {
-          title: "Disponibilidade para contato",
+          title: "Disponibilidade e escuta atenta",
           description:
-            "Atendimento personalizado, adaptado às suas demandas específicas. Atendimento flexível para casos de urgências e imprevistos.",
+            "Atendimento personalizado, com análise cuidadosa do contexto familiar e orientação jurídica compatível com a urgência e a sensibilidade do caso.",
         },
         topRight: {
           eyebrow: "O que oferecemos?",
           title:
-            "Conveniência e disponibilidade: Serviços jurídicos sob medida para você",
+            "Serviços jurídicos em família e sucessões pensados para decisões seguras",
         },
         bottomCards: [
           {
-            title: "Prioridade na Resolução de Demandas",
+            title: "Condução de conflitos familiares",
             description:
-              "Entendemos a sua necessidade e temos o compromisso de atender à sua solicitação, prezando a qualidade e eficiência",
+              "Atuação técnica e sensível para enfrentar disputas familiares com firmeza e responsabilidade.",
           },
           {
-            title: "Centralização de Serviços",
+            title: "Planejamento sucessório",
             description:
-              "Elaboramos o plano estratégico e conduzimos todas as etapas de execução para entregar resultado",
+              "Estruturamos medidas preventivas para organizar patrimônio e sucessão com mais clareza.",
           },
           {
-            title: "Economia de Tempo",
+            title: "Acompanhamento integral",
             description:
-              "Equipe cuida de todas as etapas jurídicas, desde o planejamento até a execução. Você não gasta seu tempo, fazemos por você.",
+              "Do diagnóstico inicial à execução das medidas necessárias, o atendimento acompanha cada etapa com consistência.",
           },
         ],
       },
       texturedMessageBand: {
-        eyebrow: "Lembre-se",
-        title: "Seu tempo é importante.",
+        eyebrow: "Em momentos sensíveis",
+        title: "Clareza e segurança fazem diferença.",
         description:
-          "Preparamos e executamos todas as etapas para que você não precise se preocupar.",
+          "Cada decisão bem conduzida reduz desgaste emocional e protege o futuro da sua família.",
       },
       testimonials: {
         eyebrow: "Depoimentos",
-        title: "Confiança construída em cada atendimento",
+        title: "Confiança construída em casos familiares complexos",
         description:
-          "Experiências reais de clientes que buscaram condução jurídica com clareza, estratégia e atenção aos detalhes.",
+          "Relatos de clientes que buscaram orientação em família e sucessões com atendimento humano e atuação técnica.",
         items: [
           {
             name: "Mariana T.",
-            role: "Empresária",
+            role: "Inventário familiar",
             content:
-              "Recebi um atendimento extremamente cuidadoso e estratégico. O processo foi conduzido com clareza do início ao fim, e isso trouxe tranquilidade para tomar decisões importantes.",
+              "Recebi orientação muito clara durante o inventário da minha família. O atendimento trouxe organização e serenidade num momento que já era emocionalmente difícil.",
           },
           {
             name: "Renato A.",
-            role: "Investidor",
+            role: "Planejamento sucessório",
             content:
-              "A assessoria foi objetiva, sofisticada e muito bem estruturada. Minha demanda exigia precisão técnica e senti segurança em cada etapa do trabalho.",
+              "O planejamento sucessório foi conduzido com muita objetividade e profundidade técnica. Sentimos segurança em cada decisão tomada.",
           },
           {
             name: "Patrícia S.",
-            role: "Executiva",
+            role: "Guarda e convivência",
             content:
-              "O diferencial está na disponibilidade e na forma como tudo é explicado. Não foi apenas um serviço jurídico, foi uma condução estratégica de confiança.",
+              "O diferencial esteve na escuta e na forma respeitosa com que meu caso foi tratado. Houve firmeza jurídica sem perder a humanidade.",
           },
           {
             name: "Fernando M.",
-            role: "Empresário",
+            role: "Divórcio",
             content:
-              "A equipe conseguiu organizar um cenário complexo de forma simples para mim. O atendimento foi ágil, elegante e sempre muito atento aos detalhes.",
+              "Meu divórcio envolvia questões delicadas e patrimoniais importantes. A condução foi organizada, estratégica e sempre muito transparente.",
           },
           {
             name: "Camila R.",
-            role: "Médica",
+            role: "Partilha de bens",
             content:
-              "Fiquei impressionada com o padrão de comunicação e com a sensação de acompanhamento próximo. Tudo foi tratado com seriedade e muita sensibilidade.",
+              "Fiquei impressionada com o cuidado na condução da partilha. Tudo foi explicado de forma acessível, sem perder a segurança técnica.",
           },
           {
             name: "Gustavo L.",
-            role: "Diretor financeiro",
+            role: "Acordo familiar",
             content:
-              "Precisávamos de uma condução jurídica que unisse técnica e agilidade. O resultado foi excelente, com organização impecável e respostas muito rápidas.",
+              "Precisávamos resolver um conflito familiar com rapidez e equilíbrio. O trabalho foi preciso, bem organizado e essencial para alcançarmos um acordo.",
           },
         ],
       },
       articlePreviewCarousel: {
         eyebrow: "Artigos",
-        title: "Conteúdos para orientar decisões com mais clareza",
+        title: "Conteúdos para orientar decisões em família e sucessões",
         description:
-          "Uma seleção de leituras objetivas sobre patrimônio, sucessão, estrutura jurídica e prevenção de riscos.",
+          "Leituras objetivas sobre divórcio, guarda, inventário, partilha e planejamento sucessório.",
         viewAll: {
           label: "Ver todos",
           href: "/artigos/artigo-exemplo",
@@ -341,59 +344,57 @@ export const siteContent = {
         readMoreLabel: "Leia mais",
         items: [
           {
-            slug: "planejamento-patrimonial-internacional",
-            category: "Planejamento patrimonial",
+            slug: "inventario-judicial-ou-extrajudicial",
+            category: "Inventário",
             title:
-              "Como estruturar a proteção patrimonial com visão internacional",
+              "Inventário judicial ou extrajudicial: quando cada caminho é indicado",
             excerpt:
-              "Entenda os principais critérios para organizar patrimônio com segurança jurídica, previsibilidade e estratégia de longo prazo.",
+              "Entenda os fatores que influenciam a escolha do procedimento e como reduzir desgaste na regularização da sucessão.",
           },
           {
-            slug: "sucessao-familiar-sem-conflitos",
-            category: "Sucessão familiar",
+            slug: "como-funciona-a-guarda-dos-filhos",
+            category: "Guarda e convivência",
             title:
-              "Caminhos para uma sucessão familiar mais clara e menos conflituosa",
+              "Como funciona a guarda dos filhos e o que o Judiciário observa",
             excerpt:
-              "Uma boa estrutura sucessória reduz atritos, preserva patrimônio e dá clareza para decisões relevantes da família.",
+              "Aspectos práticos sobre guarda, convivência e os critérios usados para proteger o melhor interesse da criança.",
           },
           {
-            slug: "holdings-e-governanca",
-            category: "Estrutura societária",
+            slug: "planejamento-sucessorio-para-familias",
+            category: "Planejamento sucessório",
             title:
-              "Holdings, governança e organização jurídica para decisões mais seguras",
+              "Planejamento sucessório para famílias que desejam mais previsibilidade",
             excerpt:
-              "Veja como alinhar governança, contratos e estratégia patrimonial em uma estrutura mais eficiente e controlada.",
+              "Estratégias jurídicas que ajudam a organizar patrimônio, reduzir conflitos e dar segurança às próximas gerações.",
           },
           {
-            slug: "protecao-patrimonial-empresarial",
-            category: "Empresarial",
-            title:
-              "Proteção patrimonial empresarial: o que revisar antes de crescer",
+            slug: "partilha-de-bens-no-divorcio",
+            category: "Divórcio",
+            title: "Partilha de bens no divórcio: o que precisa ser analisado",
             excerpt:
-              "Expandir com segurança exige olhar para riscos societários, instrumentos contratuais e desenho patrimonial adequado.",
+              "Regime de bens, patrimônio comum e particular e os principais pontos que influenciam a divisão patrimonial.",
           },
           {
-            slug: "contratos-que-previnem-litigos",
-            category: "Contratos",
-            title:
-              "Contratos bem estruturados como ferramenta real de prevenção de litígios",
+            slug: "pensao-alimenticia-como-e-definida",
+            category: "Alimentos",
+            title: "Pensão alimentícia: como é definida e o que pode ser revisto",
             excerpt:
-              "Mais do que formalidade, contratos consistentes reduzem ruído operacional e fortalecem relações negociais.",
+              "Entenda os critérios para fixação, revisão e execução de alimentos em diferentes contextos familiares.",
           },
           {
-            slug: "atendimento-juridico-estrategico",
-            category: "Estratégia jurídica",
+            slug: "testamento-e-organizacao-da-sucessao",
+            category: "Sucessões",
             title:
-              "O valor de um atendimento jurídico estratégico desde o primeiro contato",
+              "Testamento e organização da sucessão: quando vale a pena planejar",
             excerpt:
-              "Clareza, disponibilidade e visão de negócio mudam a qualidade da condução jurídica e o resultado para o cliente.",
+              "Planejar com antecedência pode evitar disputas, preservar vontade e facilitar a transição patrimonial.",
           },
         ],
       },
       backgroundCta: {
-        title: "Você merece uma defesa que entende o valor do seu tempo",
+        title: "Você merece orientação segura em decisões que afetam sua família",
         description:
-          "Atendimento humanizado focado em encerrar conflitos de forma definitiva e equilibrada.",
+          "Atuação estratégica para conduzir conflitos familiares e questões sucessórias com firmeza e sensibilidade.",
         cta: {
           label: "Marcar Consulta",
           href: "#",
@@ -401,12 +402,13 @@ export const siteContent = {
       },
       contact: {
         eyebrow: "Entre em contato",
-        title: "Fale com nossa equipe e receba orientação jurídica sob medida",
+        title:
+          "Fale com Nathália Valadares e receba orientação em família e sucessões",
         description:
-          "Estruturamos seu atendimento com clareza, agilidade e atenção aos detalhes para que você tenha segurança desde o primeiro contato.",
+          "Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato.",
         infoItems: [
           { label: "Telefone", value: "+55 11 99411-6666" },
-          { label: "E-mail", value: "carloseduardo@carlosgonzalez.com.br" },
+          { label: "E-mail", value: "contato@nathaliavaladares.adv.br" },
           { label: "Atendimento", value: "Segunda a sexta, 08h às 18h" },
           { label: "Resposta", value: "Retorno inicial em até 1 dia útil" },
         ],
