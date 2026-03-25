@@ -1,6 +1,5 @@
 'use client';
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Autoplay, Pagination } from "swiper/modules";
@@ -95,20 +94,8 @@ export default function ArticlePreviewCarouselSection() {
           >
             {articles.map((article) => (
               <SwiperSlide key={article.slug}>
-                <article className="flex h-full min-h-[468px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] shadow-[0_16px_36px_rgba(15,23,42,0.06)]">
-                  <div className="aspect-square w-full border-b border-[rgba(36,68,62,0.08)] bg-[linear-gradient(180deg,rgba(203,170,139,0.14),rgba(203,170,139,0.04))] p-6">
-                    <div className="flex h-full items-center justify-center border border-[rgba(160,128,93,0.24)] bg-[rgba(255,255,255,0.56)]">
-                      <Image
-                        src="/placeholder-square.svg"
-                        alt=""
-                        width={1200}
-                        height={1200}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-1 flex-col p-7">
+                <article className="flex h-full min-h-[368px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-7 shadow-[0_16px_36px_rgba(15,23,42,0.06)]">
+                  <div className="flex flex-1 flex-col">
                     <p className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-humanity)]">
                       {article.category}
                     </p>
