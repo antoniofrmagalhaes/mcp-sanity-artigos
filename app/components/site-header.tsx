@@ -33,11 +33,7 @@ export default function SiteHeader() {
 
         <a
           href={content.cta.href}
-          className="inline-flex min-w-[220px] items-center justify-center gap-2 border-2 border-[var(--color-elegance)] bg-[linear-gradient(180deg,rgba(203,170,139,0.14)_0%,rgba(160,128,93,0.08)_100%)] px-7 py-3 text-[13px] font-medium uppercase tracking-[0.08em] text-[#d8b27d] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_24px_rgba(0,0,0,0.16)] transition-all duration-200 hover:border-[var(--color-humanity)] hover:bg-[linear-gradient(180deg,rgba(203,170,139,0.24)_0%,rgba(160,128,93,0.14)_100%)] hover:text-[#e7c798]"
-          style={{
-            borderColor: "#a0805d",
-            color: "#d8b27d",
-          }}
+          className="inline-flex min-w-[258px] items-center justify-center gap-2 bg-[linear-gradient(180deg,#f0c688_0%,#dfac66_100%)] px-8 py-4 text-[15px] font-medium uppercase tracking-[0.05em] text-[var(--color-trust)] shadow-[0_18px_36px_rgba(223,172,102,0.3)] transition-transform duration-200 hover:translate-y-[-1px]"
         >
           {content.cta.label}
           <ExternalLink

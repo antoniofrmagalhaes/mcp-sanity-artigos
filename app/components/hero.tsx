@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { siteContent } from "../content/site-content";
 
 export default function Hero() {
@@ -27,9 +28,14 @@ export default function Hero() {
           <div className="mt-10 flex gap-4">
             <a
               href={content.cta.href}
-              className="inline-flex min-w-[220px] items-center justify-center bg-[var(--color-humanity)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[var(--color-trust)] transition-opacity duration-200 hover:opacity-90"
+              className="inline-flex min-w-[258px] items-center justify-center gap-2 bg-[linear-gradient(180deg,#f0c688_0%,#dfac66_100%)] px-8 py-4 text-[15px] font-medium uppercase tracking-[0.05em] text-[var(--color-trust)] shadow-[0_18px_36px_rgba(223,172,102,0.18)] transition-transform duration-200 hover:translate-y-[-1px]"
             >
               {content.cta.label}
+              <ExternalLink
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0"
+                strokeWidth={1.8}
+              />
             </a>
           </div>
         </div>
