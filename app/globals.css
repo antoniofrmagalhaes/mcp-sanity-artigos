@@ -58,3 +58,18 @@ summary::-webkit-details-marker {
 .testimonial-swiper .swiper-pagination-bullet-active {
   background: var(--color-elegance);
 }
+
+.article-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
+.article-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: rgba(160, 128, 93, 0.28);
+  opacity: 1;
+}
+
+.article-swiper .swiper-pagination-bullet-active {
+  background: var(--color-elegance);
+}

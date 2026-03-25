@@ -1,4 +1,5 @@
 import BackgroundCtaSection from "./components/background-cta-section";
+import ArticlePreviewCarouselSection from "./components/article-preview-carousel-section";
 import AsymmetricServiceGridSection from "./components/asymmetric-service-grid-section";
 import ContactSection from "./components/contact-section";
 import ProfileSplitSection from "./components/profile-split-section";
@@ -19,6 +20,7 @@ export default function Home() {
       <AsymmetricServiceGridSection />
       <TexturedMessageBand />
       <TestimonialCarouselSection />
+      <ArticlePreviewCarouselSection />
       <BackgroundCtaSection />
       <ContactSection />
     </>
