@@ -1,11 +1,11 @@
-import { siteContent } from "../content/site-content";
-import MediaAppearancesList from "../components/media-appearances-list";
+import { siteContent } from '../content/site-content';
+import MediaAppearancesList from '../components/media-appearances-list';
 
 export default function MediaAppearancesPage() {
   const content = siteContent.pages.mediaAppearances;
 
   return (
-    <div className="bg-[#fcfaf6] pb-24">
+    <div className="bg-[#fcfaf6]">
       <section className="bg-[var(--color-trust)]">
         <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:px-10">
           <div className="max-w-[760px]">
