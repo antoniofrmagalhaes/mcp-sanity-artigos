@@ -57,19 +57,21 @@ export default function MediaAppearancesList({
                   {item.description}
                 </p>
 
-                <Link
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-8 inline-flex items-center gap-2.5 self-start text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-trust)] transition-opacity duration-200 hover:opacity-72"
-                >
-                  {item.ctaLabel}
-                  <ExternalLink
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0"
-                    strokeWidth={1.8}
-                  />
-                </Link>
+                <div className="mt-8 flex justify-end">
+                  <Link
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-trust)] transition-opacity duration-200 hover:opacity-72"
+                  >
+                    {item.ctaLabel}
+                    <ExternalLink
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.8}
+                    />
+                  </Link>
+                </div>
               </div>
             </article>
           );
