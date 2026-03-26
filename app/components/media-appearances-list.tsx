@@ -62,8 +62,6 @@ export default function MediaAppearancesList({
                   <span>{item.category}</span>
                   <span className="h-1 w-1 rounded-full bg-[var(--color-humanity)]" />
                   <span>{item.source}</span>
-                  <span className="h-1 w-1 rounded-full bg-[var(--color-humanity)]" />
-                  <span>{String(index + 1).padStart(2, "0")}</span>
                 </div>
 
                 <h3 className="mt-5 font-serif text-[36px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[44px]">
