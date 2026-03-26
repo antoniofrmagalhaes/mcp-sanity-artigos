@@ -45,6 +45,7 @@ export type MediaAppearanceItem = {
   title: string;
   description: string;
   source: string;
+  thumbnail: string;
   href: string;
   ctaLabel: string;
 };
@@ -565,6 +566,7 @@ export const siteContent = {
           description:
             "Comentário sobre os cuidados prévios que ajudam a reduzir conflitos familiares e dar mais previsibilidade à condução sucessória.",
           source: "Jornal Online Exemplo",
+          thumbnail: "/hero_bg_3.png",
           href: "https://exemplo.com/reportagem/inventario-e-organizacao-patrimonial",
           ctaLabel: "Acessar publicação",
         },
@@ -575,6 +577,7 @@ export const siteContent = {
           description:
             "Participação em vídeo sobre os critérios mais relevantes para estruturar convivência e guarda com foco em estabilidade para a família.",
           source: "Canal Jurídico Exemplo",
+          thumbnail: "/image_12.png",
           href: "https://www.youtube.com/watch?v=entrevista-guarda-convivencia",
           ctaLabel: "Assistir",
         },
@@ -585,6 +588,7 @@ export const siteContent = {
           description:
             "Análise sobre organização patrimonial, prevenção de litígios e decisões estratégicas voltadas à continuidade familiar.",
           source: "Portal de Negócios Exemplo",
+          thumbnail: "/hero_bg_4.png",
           href: "https://exemplo.com/entrevista/planejamento-sucessorio-familias-empresarias",
           ctaLabel: "Acessar publicação",
         },
@@ -595,6 +599,7 @@ export const siteContent = {
           description:
             "Explicação objetiva sobre requisitos, documentos e pontos que exigem atenção para evitar atrasos desnecessários.",
           source: "Canal Atualidades do Direito",
+          thumbnail: "/Gemini_Generated_Image_d81n74d81n74d81n.png",
           href: "https://www.youtube.com/watch?v=inventario-extrajudicial-viabilidade",
           ctaLabel: "Assistir",
         },
@@ -605,6 +610,7 @@ export const siteContent = {
           description:
             "Contribuição editorial sobre regime de bens, ativos ocultos e pontos que merecem leitura jurídica estratégica desde o início.",
           source: "Revista Jurídica Exemplo",
+          thumbnail: "/hero_bg_5.png",
           href: "https://exemplo.com/reportagem/partilha-de-bens-conflitos-comuns",
           ctaLabel: "Acessar publicação",
         },
@@ -615,6 +621,7 @@ export const siteContent = {
           description:
             "Conteúdo em vídeo com foco em revisão de alimentos, capacidade contributiva e leitura técnica dos casos mais frequentes.",
           source: "Canal Família em Debate",
+          thumbnail: "/image_13.png",
           href: "https://www.youtube.com/watch?v=pensao-alimenticia-revisao-criterios",
           ctaLabel: "Assistir",
         },
