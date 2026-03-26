@@ -50,16 +50,15 @@ export default function MediaAppearancesList() {
 
   if (isEmpty) {
     return (
-      <div className="mt-10 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] px-8 py-14 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
-        <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-          Acervo vazio
-        </p>
-        <h3 className="mt-4 font-serif text-[34px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)]">
+      <div className="mt-10 flex min-h-[340px] items-center justify-center px-6 py-12 text-center sm:min-h-[380px] sm:px-8 lg:min-h-[408px] lg:px-12">
+        <div className="mx-auto max-w-[760px]">
+          <h3 className="font-serif text-[34px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] sm:text-[42px] lg:text-[48px]">
           Nenhuma publicação foi encontrada.
-        </h3>
-        <p className="mx-auto mt-4 max-w-[620px] text-[16px] leading-[1.75] text-[rgba(36,68,62,0.72)]">
-          Cadastre entrevistas, reportagens ou vídeos no Sanity para preencher esta seção.
-        </p>
+          </h3>
+          <p className="mx-auto mt-5 max-w-[620px] text-[16px] leading-[1.75] text-[rgba(36,68,62,0.72)] sm:text-[17px] lg:text-[18px]">
+            Cadastre entrevistas, reportagens ou vídeos no Sanity para preencher esta seção.
+          </p>
+        </div>
       </div>
     );
   }
