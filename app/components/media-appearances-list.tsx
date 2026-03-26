@@ -1,0 +1,102 @@
+'use client';
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Play } from "lucide-react";
+import { useState } from "react";
+import type { MediaAppearanceItem } from "../content/site-content";
+
+type MediaAppearancesListProps = Readonly<{
+  items: MediaAppearanceItem[];
+}>;
+
+const ITEMS_PER_PAGE = 6;
+
+export default function MediaAppearancesList({
+  items,
+}: MediaAppearancesListProps) {
+  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
+  const visibleItems = items.slice(0, visibleCount);
+  const hasMore = visibleCount < items.length;
+
+  return (
+    <div className="mt-10">
+      <div className="border-t border-[rgba(36,68,62,0.08)]">
+        {visibleItems.map((item, index) => {
+          const isVideo = item.type === "video";
+
+          return (
+            <article
+              key={`${item.type}-${item.title}`}
+              className="grid gap-8 border-b border-[rgba(36,68,62,0.08)] py-10 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-center lg:gap-10"
+            >
+              <div className="relative overflow-hidden bg-[var(--color-surface)]">
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(36,68,62,0.02),rgba(36,68,62,0.12))]" />
+                <Image
+                  src={item.thumbnail}
+                  alt={item.title}
+                  width={920}
+                  height={640}
+                  sizes="(max-width: 1024px) 100vw, 380px"
+                  className="h-[240px] w-full object-cover sm:h-[300px] lg:h-[320px]"
+                />
+              </div>
+
+              <div className="max-w-[720px]">
+                <div className="flex flex-wrap items-center gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                  <span>{item.category}</span>
+                  <span className="h-1 w-1 rounded-full bg-[var(--color-humanity)]" />
+                  <span>{item.source}</span>
+                  <span className="h-1 w-1 rounded-full bg-[var(--color-humanity)]" />
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                </div>
+
+                <h3 className="mt-5 font-serif text-[36px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[44px]">
+                  {item.title}
+                </h3>
+
+                <p className="mt-5 max-w-[620px] text-[17px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
+                  {item.description}
+                </p>
+
+                <Link
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-8 inline-flex items-center gap-2 self-start border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
+                >
+                  {isVideo ? (
+                    <Play
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.8}
+                    />
+                  ) : (
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.8}
+                    />
+                  )}
+                  {item.ctaLabel}
+                </Link>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {hasMore ? (
+        <div className="mt-12 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((current) => current + ITEMS_PER_PAGE)}
+            className="inline-flex min-w-64.5 cursor-pointer items-center justify-center gap-2 bg-[linear-gradient(180deg,#f0c688_0%,#dfac66_100%)] px-8 py-4 text-[15px] font-medium uppercase tracking-[0.05em] text-[var(--color-trust)] shadow-[0_4px_10px_rgba(223,172,102,0.22)] transition-[transform,box-shadow] duration-200 hover:translate-y-[-1px] hover:shadow-[0_10px_22px_rgba(223,172,102,0.34)]"
+          >
+            Mostrar mais
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
