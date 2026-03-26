@@ -91,13 +91,28 @@ function getSanityConfig() {
   const repoRoot = getRepoRoot()
   const dotenv = readDotEnv({repoRoot})
 
-  const projectId = readEnv('NEXT_PUBLIC_SANITY_PROJECT_ID', dotenv)
-  const dataset = readEnv('NEXT_PUBLIC_SANITY_DATASET', dotenv) || 'production'
-  const apiVersion = readEnv('NEXT_PUBLIC_SANITY_API_VERSION', dotenv) || '2025-03-01'
-  const token = readEnv('SANITY_API_TOKEN', dotenv) || readEnv('SANITY_TOKEN', dotenv)
+  const projectId =
+    readEnv('NEXT_PUBLIC_SANITY_PROJECT_ID', dotenv) ||
+    readEnv('SANITY_PROJECT_ID', dotenv) ||
+    readEnv('SANITY_STUDIO_PROJECT_ID', dotenv)
+  const dataset =
+    readEnv('NEXT_PUBLIC_SANITY_DATASET', dotenv) ||
+    readEnv('SANITY_DATASET', dotenv) ||
+    readEnv('SANITY_STUDIO_DATASET', dotenv) ||
+    'production'
+  const apiVersion =
+    readEnv('NEXT_PUBLIC_SANITY_API_VERSION', dotenv) ||
+    readEnv('SANITY_API_VERSION', dotenv) ||
+    '2025-03-01'
+  const token =
+    readEnv('SANITY_API_TOKEN', dotenv) ||
+    readEnv('SANITY_TOKEN', dotenv) ||
+    readEnv('SANITY_API_READ_TOKEN', dotenv)
 
   if (!projectId) {
-    throw new Error('Missing env var: NEXT_PUBLIC_SANITY_PROJECT_ID')
+    throw new Error(
+      'Missing env var: NEXT_PUBLIC_SANITY_PROJECT_ID or SANITY_PROJECT_ID',
+    )
   }
 
   return {
@@ -179,7 +194,9 @@ function safeJsonParse(text) {
 
 function requireSanityToken(token) {
   if (!token) {
-    throw new Error('Missing env var: SANITY_API_TOKEN')
+    throw new Error(
+      'Missing env var: SANITY_API_TOKEN, SANITY_TOKEN or SANITY_API_READ_TOKEN',
+    )
   }
 
   return token

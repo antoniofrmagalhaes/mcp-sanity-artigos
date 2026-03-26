@@ -6,6 +6,7 @@ export const sanityClient = sanityEnv.hasRequiredConfig
       projectId: sanityEnv.projectId,
       dataset: sanityEnv.dataset,
       apiVersion: sanityEnv.apiVersion,
+      token: sanityEnv.token,
       useCdn: false,
     })
   : null;
