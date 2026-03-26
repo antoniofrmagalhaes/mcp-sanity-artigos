@@ -34,7 +34,7 @@ export default function MediaAppearancesPage() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="pb-0 pt-20">
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           <div className="flex items-end justify-between gap-6">
             <div>
