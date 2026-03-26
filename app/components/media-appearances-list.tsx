@@ -37,7 +37,7 @@ export default function MediaAppearancesList({
                     <div className="absolute inset-0 z-20 bg-black/26" />
                     <div className="absolute inset-0 z-30 flex items-center justify-center">
                       <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.24)]">
-                        <div className="absolute h-11 w-11 rounded-full bg-white/22 animate-[ping_1.85s_ease-out_infinite]" />
+                        <div className="absolute h-11 w-11 rounded-full bg-white/34 animate-[ping_1.85s_ease-out_infinite]" />
                         <Play
                           aria-hidden="true"
                           className="relative z-10 ml-0.5 h-5 w-5 fill-[var(--color-trust)] text-[var(--color-trust)]"
