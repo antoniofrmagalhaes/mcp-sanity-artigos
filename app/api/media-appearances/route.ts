@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { siteContent } from "@/app/content/site-content";
 import type { MediaAppearanceItem } from "@/app/content/site-content";
 import { sanityClient } from "@/sanity/lib/client";
 import { mediaAppearancesQuery } from "@/sanity/lib/queries";
@@ -32,14 +31,16 @@ function normalizeMediaAppearance(
 }
 
 export async function GET() {
-  const fallbackItems = siteContent.pages.mediaAppearances.items;
-
   if (!sanityClient) {
-    return NextResponse.json({
-      items: fallbackItems,
-      source: "fallback",
-      configured: false,
-    });
+    return NextResponse.json(
+      {
+        items: [],
+        source: "sanity",
+        configured: false,
+        error: "Sanity não configurado.",
+      },
+      { status: 503 },
+    );
   }
 
   try {
@@ -51,15 +52,20 @@ export async function GET() {
       .filter((item): item is MediaAppearanceItem => item !== null);
 
     return NextResponse.json({
-      items: normalizedItems.length > 0 ? normalizedItems : fallbackItems,
-      source: normalizedItems.length > 0 ? "sanity" : "fallback",
+      items: normalizedItems,
+      empty: normalizedItems.length === 0,
+      source: "sanity",
       configured: true,
     });
   } catch {
-    return NextResponse.json({
-      items: fallbackItems,
-      source: "fallback",
-      configured: true,
-    });
+    return NextResponse.json(
+      {
+        items: [],
+        source: "sanity",
+        configured: true,
+        error: "Não foi possível carregar as publicações no Sanity.",
+      },
+      { status: 500 },
+    );
   }
 }

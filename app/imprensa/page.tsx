@@ -1,5 +1,5 @@
-import MediaAppearancesList from "../components/media-appearances-list";
 import { siteContent } from "../content/site-content";
+import MediaAppearancesList from "../components/media-appearances-list";
 
 export default function MediaAppearancesPage() {
   const content = siteContent.pages.mediaAppearances;
@@ -47,7 +47,7 @@ export default function MediaAppearancesPage() {
             </div>
           </div>
 
-          <MediaAppearancesList fallbackItems={content.items} />
+          <MediaAppearancesList />
         </div>
       </section>
     </div>

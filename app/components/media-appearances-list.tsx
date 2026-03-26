@@ -7,19 +7,62 @@ import { useState } from "react";
 import { useMediaAppearances } from "../hooks/use-media-appearances";
 import type { MediaAppearanceItem } from "../content/site-content";
 
-type MediaAppearancesListProps = Readonly<{
-  fallbackItems: MediaAppearanceItem[];
-}>;
-
 const ITEMS_PER_PAGE = 6;
 
-export default function MediaAppearancesList({
-  fallbackItems,
-}: MediaAppearancesListProps) {
-  const { items } = useMediaAppearances(fallbackItems);
+export default function MediaAppearancesList() {
+  const { items, isLoading, isEmpty, error, configured } = useMediaAppearances();
   const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
   const visibleItems = items.slice(0, visibleCount);
   const hasMore = visibleCount < items.length;
+
+  if (isLoading) {
+    return (
+      <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
+        <div className="grid gap-8 border-b border-[rgba(36,68,62,0.08)] py-10 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-center lg:gap-10">
+          <div className="h-[240px] animate-pulse bg-[rgba(36,68,62,0.08)] sm:h-[300px] lg:h-[320px]" />
+          <div>
+            <div className="h-3 w-40 animate-pulse bg-[rgba(36,68,62,0.08)]" />
+            <div className="mt-5 h-16 w-full max-w-[620px] animate-pulse bg-[rgba(36,68,62,0.08)]" />
+            <div className="mt-5 h-24 w-full max-w-[560px] animate-pulse bg-[rgba(36,68,62,0.06)]" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="mt-10 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] px-8 py-14 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
+        <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+          Erro ao carregar
+        </p>
+        <h3 className="mt-4 font-serif text-[34px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)]">
+          Não foi possível carregar as publicações.
+        </h3>
+        <p className="mx-auto mt-4 max-w-[620px] text-[16px] leading-[1.75] text-[rgba(36,68,62,0.72)]">
+          {configured
+            ? error
+            : "Sanity ainda não está configurado corretamente para esta página."}
+        </p>
+      </div>
+    );
+  }
+
+  if (isEmpty) {
+    return (
+      <div className="mt-10 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] px-8 py-14 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
+        <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+          Acervo vazio
+        </p>
+        <h3 className="mt-4 font-serif text-[34px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)]">
+          Nenhuma publicação foi encontrada.
+        </h3>
+        <p className="mx-auto mt-4 max-w-[620px] text-[16px] leading-[1.75] text-[rgba(36,68,62,0.72)]">
+          Cadastre entrevistas, reportagens ou vídeos no Sanity para preencher esta seção.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="mt-10">

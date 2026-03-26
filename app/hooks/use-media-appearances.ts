@@ -5,24 +5,28 @@ import type { MediaAppearanceItem } from "../content/site-content";
 
 type MediaAppearancesResponse = {
   items: MediaAppearanceItem[];
-  source: "sanity" | "fallback";
+  source: "sanity";
   configured: boolean;
+  empty?: boolean;
+  error?: string;
 };
 
 type UseMediaAppearancesResult = {
   items: MediaAppearanceItem[];
   isLoading: boolean;
-  source: "sanity" | "fallback";
+  source: "sanity";
   configured: boolean;
+  isEmpty: boolean;
+  error: string | null;
 };
 
-export function useMediaAppearances(
-  fallbackItems: MediaAppearanceItem[],
-): UseMediaAppearancesResult {
-  const [items, setItems] = useState<MediaAppearanceItem[]>(fallbackItems);
+export function useMediaAppearances(): UseMediaAppearancesResult {
+  const [items, setItems] = useState<MediaAppearanceItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [source, setSource] = useState<"sanity" | "fallback">("fallback");
+  const [source, setSource] = useState<"sanity">("sanity");
   const [configured, setConfigured] = useState(false);
+  const [isEmpty, setIsEmpty] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let isActive = true;
@@ -32,12 +36,11 @@ export function useMediaAppearances(
         const response = await fetch("/api/media-appearances", {
           cache: "no-store",
         });
+        const data = (await response.json()) as MediaAppearancesResponse;
 
         if (!response.ok) {
-          throw new Error("Failed to fetch media appearances");
+          throw new Error(data.error || "Failed to fetch media appearances");
         }
-
-        const data = (await response.json()) as MediaAppearancesResponse;
 
         if (!isActive) {
           return;
@@ -46,13 +49,20 @@ export function useMediaAppearances(
         setItems(data.items);
         setSource(data.source);
         setConfigured(data.configured);
-      } catch {
+        setIsEmpty(Boolean(data.empty || data.items.length === 0));
+        setError(null);
+      } catch (caughtError) {
         if (!isActive) {
           return;
         }
 
-        setItems(fallbackItems);
-        setSource("fallback");
+        setItems([]);
+        setIsEmpty(false);
+        setError(
+          caughtError instanceof Error
+            ? caughtError.message
+            : "Não foi possível carregar a lista de publicações.",
+        );
       } finally {
         if (isActive) {
           setIsLoading(false);
@@ -65,12 +75,14 @@ export function useMediaAppearances(
     return () => {
       isActive = false;
     };
-  }, [fallbackItems]);
+  }, []);
 
   return {
     items,
     isLoading,
     source,
     configured,
+    isEmpty,
+    error,
   };
 }
