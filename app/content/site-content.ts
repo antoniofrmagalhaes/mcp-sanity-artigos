@@ -566,7 +566,7 @@ export const siteContent = {
           description:
             "Comentário sobre os cuidados prévios que ajudam a reduzir conflitos familiares e dar mais previsibilidade à condução sucessória.",
           source: "Jornal Online Exemplo",
-          thumbnail: "/hero_bg_3.png",
+          thumbnail: "/imp1.png",
           href: "https://exemplo.com/reportagem/inventario-e-organizacao-patrimonial",
           ctaLabel: "Acessar publicação",
         },
@@ -577,7 +577,7 @@ export const siteContent = {
           description:
             "Participação em vídeo sobre os critérios mais relevantes para estruturar convivência e guarda com foco em estabilidade para a família.",
           source: "Canal Jurídico Exemplo",
-          thumbnail: "/image_12.png",
+          thumbnail: "/imp2.png",
           href: "https://www.youtube.com/watch?v=entrevista-guarda-convivencia",
           ctaLabel: "Assistir",
         },
@@ -588,7 +588,7 @@ export const siteContent = {
           description:
             "Análise sobre organização patrimonial, prevenção de litígios e decisões estratégicas voltadas à continuidade familiar.",
           source: "Portal de Negócios Exemplo",
-          thumbnail: "/hero_bg_4.png",
+          thumbnail: "/imp3.png",
           href: "https://exemplo.com/entrevista/planejamento-sucessorio-familias-empresarias",
           ctaLabel: "Acessar publicação",
         },
@@ -599,7 +599,7 @@ export const siteContent = {
           description:
             "Explicação objetiva sobre requisitos, documentos e pontos que exigem atenção para evitar atrasos desnecessários.",
           source: "Canal Atualidades do Direito",
-          thumbnail: "/Gemini_Generated_Image_d81n74d81n74d81n.png",
+          thumbnail: "/imp4.png",
           href: "https://www.youtube.com/watch?v=inventario-extrajudicial-viabilidade",
           ctaLabel: "Assistir",
         },
@@ -610,7 +610,7 @@ export const siteContent = {
           description:
             "Contribuição editorial sobre regime de bens, ativos ocultos e pontos que merecem leitura jurídica estratégica desde o início.",
           source: "Revista Jurídica Exemplo",
-          thumbnail: "/hero_bg_5.png",
+          thumbnail: "/imp5.png",
           href: "https://exemplo.com/reportagem/partilha-de-bens-conflitos-comuns",
           ctaLabel: "Acessar publicação",
         },
@@ -621,7 +621,7 @@ export const siteContent = {
           description:
             "Conteúdo em vídeo com foco em revisão de alimentos, capacidade contributiva e leitura técnica dos casos mais frequentes.",
           source: "Canal Família em Debate",
-          thumbnail: "/image_13.png",
+          thumbnail: "/imp6.png",
           href: "https://www.youtube.com/watch?v=pensao-alimenticia-revisao-criterios",
           ctaLabel: "Assistir",
         },
@@ -632,7 +632,7 @@ export const siteContent = {
           description:
             "Publicação sobre o papel da negociação jurídica estruturada em disputas familiares que exigem firmeza, previsibilidade e comunicação clara.",
           source: "Portal Atual Exemplo",
-          thumbnail: "/hero_bg_2.png",
+          thumbnail: "/imp7.png",
           href: "https://exemplo.com/entrevista/acordos-familiares-e-prevencao-de-litigio",
           ctaLabel: "Acessar publicação",
         },
@@ -643,7 +643,7 @@ export const siteContent = {
           description:
             "Participação em vídeo sobre etapas críticas do divórcio com discussão patrimonial, definição de estratégia e redução de ruído decisório.",
           source: "Canal Estratégia na Prática",
-          thumbnail: "/image_10.png",
+          thumbnail: "/imp8.png",
           href: "https://www.youtube.com/watch?v=divorcio-patrimonio-prioridades",
           ctaLabel: "Assistir",
         },
@@ -654,7 +654,7 @@ export const siteContent = {
           description:
             "Comentário sobre os pontos de atenção que costumam gerar disputa entre herdeiros e como antecipar decisões de forma juridicamente segura.",
           source: "Caderno Patrimonial Exemplo",
-          thumbnail: "/hero_bg_6.png",
+          thumbnail: "/imp9.png",
           href: "https://exemplo.com/reportagem/testamento-doacoes-e-sucessao",
           ctaLabel: "Acessar publicação",
         },
@@ -665,7 +665,7 @@ export const siteContent = {
           description:
             "Vídeo com explicação sobre impasses frequentes, documentação estratégica e medidas úteis quando o consenso não acontece no tempo esperado.",
           source: "Canal Panorama Jurídico",
-          thumbnail: "/image_8.png",
+          thumbnail: "/imp10.png",
           href: "https://www.youtube.com/watch?v=inventario-herdeiros-em-desacordo",
           ctaLabel: "Assistir",
         },
