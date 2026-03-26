@@ -36,16 +36,13 @@ export default function MediaAppearancesList({
                   <>
                     <div className="absolute inset-0 z-20 bg-black/26" />
                     <div className="absolute inset-0 z-30 flex items-center justify-center">
-                      <div className="relative flex h-18 w-18 items-center justify-center rounded-full bg-white/16">
-                        <div className="absolute inset-[-10px] rounded-full bg-white/20 animate-ping" />
-                        <div className="absolute inset-0 rounded-full border border-white/42" />
-                        <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.24)]">
-                          <Play
-                            aria-hidden="true"
-                            className="ml-0.5 h-5 w-5 fill-[var(--color-trust)] text-[var(--color-trust)]"
-                            strokeWidth={1.8}
-                          />
-                        </div>
+                      <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.24)]">
+                        <div className="absolute inset-[-5px] rounded-full bg-white/22 animate-[ping_2.4s_ease-out_infinite]" />
+                        <Play
+                          aria-hidden="true"
+                          className="relative z-10 ml-0.5 h-5 w-5 fill-[var(--color-trust)] text-[var(--color-trust)]"
+                          strokeWidth={1.8}
+                        />
                       </div>
                     </div>
                   </>
