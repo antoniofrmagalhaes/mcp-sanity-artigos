@@ -57,7 +57,7 @@ export default function MediaAppearancesList({
                   {item.description}
                 </p>
 
-                <div className="mt-8 flex justify-end">
+                <div className="mt-8 flex justify-start">
                   <Link
                     href={item.href}
                     target="_blank"
