@@ -39,6 +39,16 @@ export type ArticlePreviewItem = {
   excerpt: string;
 };
 
+export type MediaAppearanceItem = {
+  type: "publication" | "video";
+  category: string;
+  title: string;
+  description: string;
+  source: string;
+  href: string;
+  ctaLabel: string;
+};
+
 export type SiteContent = {
   layout: {
     metadata: {
@@ -173,6 +183,18 @@ export type SiteContent = {
         backHref: string;
       };
     };
+    mediaAppearances: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      featured: {
+        label: string;
+        title: string;
+        description: string;
+      };
+      listTitle: string;
+      items: MediaAppearanceItem[];
+    };
   };
 };
 
@@ -249,6 +271,11 @@ export const siteContent = {
       navItems: [
         { href: "/", label: "Início" },
         { href: "/servicos", label: "Serviços" },
+        { href: "/artigos", label: "Artigos" },
+        {
+          href: "/entrevistas-e-reportagens",
+          label: "Entrevistas e Reportagens",
+        },
         { href: "/#sobre", label: "Sobre" },
         { href: "/#contato", label: "Contato" },
       ],
@@ -517,6 +544,81 @@ export const siteContent = {
         backLabel: "Voltar para a home",
         backHref: "/",
       },
+    },
+    mediaAppearances: {
+      eyebrow: "Imprensa e vídeo",
+      title: "Entrevistas e reportagens que ampliam a conversa com o público.",
+      description:
+        "Uma página dedicada a publicações externas e participações em vídeo, reunindo conteúdos em que Nathália Valadares comenta temas de família e sucessões com clareza técnica e linguagem acessível.",
+      featured: {
+        label: "Presença editorial",
+        title: "Conteúdos para quem busca orientação jurídica além do atendimento individual.",
+        description:
+          "A proposta desta página é concentrar aparições em portais, jornais online e vídeos para reforçar autoridade, facilitar acesso ao conteúdo e dar continuidade à estratégia editorial do site.",
+      },
+      listTitle: "Publicações e participações",
+      items: [
+        {
+          type: "publication",
+          category: "Reportagem",
+          title: "Como organizar decisões patrimoniais antes de um inventário",
+          description:
+            "Comentário sobre os cuidados prévios que ajudam a reduzir conflitos familiares e dar mais previsibilidade à condução sucessória.",
+          source: "Jornal Online Exemplo",
+          href: "https://exemplo.com/reportagem/inventario-e-organizacao-patrimonial",
+          ctaLabel: "Acessar publicação",
+        },
+        {
+          type: "video",
+          category: "YouTube",
+          title: "Guarda, convivência e acordos possíveis após a separação",
+          description:
+            "Participação em vídeo sobre os critérios mais relevantes para estruturar convivência e guarda com foco em estabilidade para a família.",
+          source: "Canal Jurídico Exemplo",
+          href: "https://www.youtube.com/watch?v=entrevista-guarda-convivencia",
+          ctaLabel: "Assistir",
+        },
+        {
+          type: "publication",
+          category: "Entrevista",
+          title: "Planejamento sucessório para famílias empresárias e patrimônio sensível",
+          description:
+            "Análise sobre organização patrimonial, prevenção de litígios e decisões estratégicas voltadas à continuidade familiar.",
+          source: "Portal de Negócios Exemplo",
+          href: "https://exemplo.com/entrevista/planejamento-sucessorio-familias-empresarias",
+          ctaLabel: "Acessar publicação",
+        },
+        {
+          type: "video",
+          category: "YouTube",
+          title: "Quando o inventário extrajudicial é viável e o que costuma travar o processo",
+          description:
+            "Explicação objetiva sobre requisitos, documentos e pontos que exigem atenção para evitar atrasos desnecessários.",
+          source: "Canal Atualidades do Direito",
+          href: "https://www.youtube.com/watch?v=inventario-extrajudicial-viabilidade",
+          ctaLabel: "Assistir",
+        },
+        {
+          type: "publication",
+          category: "Reportagem",
+          title: "Partilha de bens no divórcio: o que costuma gerar mais conflito",
+          description:
+            "Contribuição editorial sobre regime de bens, ativos ocultos e pontos que merecem leitura jurídica estratégica desde o início.",
+          source: "Revista Jurídica Exemplo",
+          href: "https://exemplo.com/reportagem/partilha-de-bens-conflitos-comuns",
+          ctaLabel: "Acessar publicação",
+        },
+        {
+          type: "video",
+          category: "YouTube",
+          title: "Pensão alimentícia: revisão, provas e critérios que realmente importam",
+          description:
+            "Conteúdo em vídeo com foco em revisão de alimentos, capacidade contributiva e leitura técnica dos casos mais frequentes.",
+          source: "Canal Família em Debate",
+          href: "https://www.youtube.com/watch?v=pensao-alimenticia-revisao-criterios",
+          ctaLabel: "Assistir",
+        },
+      ],
     },
   },
 } satisfies SiteContent;
