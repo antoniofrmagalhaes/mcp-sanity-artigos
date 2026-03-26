@@ -62,7 +62,7 @@ export default function MediaAppearancesList({
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
+                    className="inline-flex items-center gap-2 border border-[var(--color-trust)] px-5 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(36,68,62,0.06)]"
                   >
                     {item.ctaLabel}
                     <ExternalLink
