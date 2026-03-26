@@ -56,7 +56,7 @@ export default function MediaAppearancesList() {
           Nenhuma publicação foi encontrada.
           </h3>
           <p className="mx-auto mt-5 max-w-[620px] text-[16px] leading-[1.75] text-[rgba(36,68,62,0.72)] sm:text-[17px] lg:text-[18px]">
-            Em breve, esta seção reunirá entrevistas, reportagens e participações em vídeo.
+            Novas entrevistas, reportagens e participações em vídeo serão publicadas em breve.
           </p>
         </div>
       </div>
