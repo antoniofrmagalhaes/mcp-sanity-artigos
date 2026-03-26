@@ -57,12 +57,12 @@ export default function MediaAppearancesList({
                   {item.description}
                 </p>
 
-                <div className="mt-8 flex justify-start">
+                <div className="mt-8 flex justify-end">
                   <Link
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-trust)] transition-opacity duration-200 hover:opacity-72"
+                    className="inline-flex items-center gap-2 border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
                   >
                     {item.ctaLabel}
                     <ExternalLink
