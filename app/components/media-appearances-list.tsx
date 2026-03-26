@@ -59,8 +59,6 @@ export default function MediaAppearancesList({
 
               <div className="max-w-[720px]">
                 <div className="flex flex-wrap items-center gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                  <span>{item.category}</span>
-                  <span className="h-1 w-1 rounded-full bg-[var(--color-humanity)]" />
                   <span>{item.source}</span>
                 </div>
 
