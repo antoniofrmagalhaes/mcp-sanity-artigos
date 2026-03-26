@@ -88,7 +88,13 @@ export default function MediaAppearancesList({
             Mostrar mais
           </button>
         </div>
-      ) : null}
+      ) : (
+        <div className="mt-12 flex justify-center border-t border-[rgba(36,68,62,0.08)] pt-8">
+          <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[rgba(36,68,62,0.48)]">
+            Fim das publicações
+          </p>
+        </div>
+      )}
     </div>
   );
 }
