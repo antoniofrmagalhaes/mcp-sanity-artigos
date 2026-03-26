@@ -567,7 +567,7 @@ export const siteContent = {
             "Comentário sobre os cuidados prévios que ajudam a reduzir conflitos familiares e dar mais previsibilidade à condução sucessória.",
           source: "Jornal Online Exemplo",
           thumbnail: "/imp1.png",
-          href: "https://exemplo.com/reportagem/inventario-e-organizacao-patrimonial",
+          href: "https://g1.com.br",
           ctaLabel: "Acessar publicação",
         },
         {
@@ -611,7 +611,7 @@ export const siteContent = {
             "Contribuição editorial sobre regime de bens, ativos ocultos e pontos que merecem leitura jurídica estratégica desde o início.",
           source: "Revista Jurídica Exemplo",
           thumbnail: "/imp5.png",
-          href: "https://exemplo.com/reportagem/partilha-de-bens-conflitos-comuns",
+          href: "https://g1.com.br",
           ctaLabel: "Acessar publicação",
         },
         {
@@ -655,7 +655,7 @@ export const siteContent = {
             "Comentário sobre os pontos de atenção que costumam gerar disputa entre herdeiros e como antecipar decisões de forma juridicamente segura.",
           source: "Caderno Patrimonial Exemplo",
           thumbnail: "/imp9.png",
-          href: "https://exemplo.com/reportagem/testamento-doacoes-e-sucessao",
+          href: "https://g1.com.br",
           ctaLabel: "Acessar publicação",
         },
         {
