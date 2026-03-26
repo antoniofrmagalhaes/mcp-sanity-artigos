@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 import type { MediaAppearanceItem } from "../content/site-content";
 
@@ -23,8 +23,6 @@ export default function MediaAppearancesList({
     <div className="mt-10">
       <div className="border-t border-[rgba(36,68,62,0.08)]">
         {visibleItems.map((item, index) => {
-          const isVideo = item.type === "video";
-
           return (
             <article
               key={`${item.type}-${item.title}`}
@@ -63,22 +61,14 @@ export default function MediaAppearancesList({
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 self-start border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
+                  className="mt-8 inline-flex items-center gap-2.5 self-start text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-trust)] transition-opacity duration-200 hover:opacity-72"
                 >
-                  {isVideo ? (
-                    <Play
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0"
-                      strokeWidth={1.8}
-                    />
-                  ) : (
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0"
-                      strokeWidth={1.8}
-                    />
-                  )}
                   {item.ctaLabel}
+                  <ExternalLink
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0"
+                    strokeWidth={1.8}
+                  />
                 </Link>
               </div>
             </article>
