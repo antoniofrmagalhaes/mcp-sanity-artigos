@@ -4,17 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, Play } from "lucide-react";
 import { useState } from "react";
+import { useMediaAppearances } from "../hooks/use-media-appearances";
 import type { MediaAppearanceItem } from "../content/site-content";
 
 type MediaAppearancesListProps = Readonly<{
-  items: MediaAppearanceItem[];
+  fallbackItems: MediaAppearanceItem[];
 }>;
 
 const ITEMS_PER_PAGE = 6;
 
 export default function MediaAppearancesList({
-  items,
+  fallbackItems,
 }: MediaAppearancesListProps) {
+  const { items } = useMediaAppearances(fallbackItems);
   const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
   const visibleItems = items.slice(0, visibleCount);
   const hasMore = visibleCount < items.length;
@@ -22,12 +24,12 @@ export default function MediaAppearancesList({
   return (
     <div className="mt-10">
       <div className="border-t border-[rgba(36,68,62,0.08)]">
-        {visibleItems.map((item, index) => {
-          const isVideo = item.type === "video";
+        {visibleItems.map((item) => {
+          const isVideo = item.category === "video";
 
           return (
             <article
-              key={`${item.type}-${item.title}`}
+              key={`${item.category}-${item.href}`}
               className="grid gap-8 border-b border-[rgba(36,68,62,0.08)] py-10 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-center lg:gap-10"
             >
               <div className="relative overflow-hidden bg-[var(--color-surface)]">

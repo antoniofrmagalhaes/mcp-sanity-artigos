@@ -47,7 +47,7 @@ export default function MediaAppearancesPage() {
             </div>
           </div>
 
-          <MediaAppearancesList items={content.items} />
+          <MediaAppearancesList fallbackItems={content.items} />
         </div>
       </section>
     </div>

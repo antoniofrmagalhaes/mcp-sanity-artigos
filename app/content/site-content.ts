@@ -40,8 +40,7 @@ export type ArticlePreviewItem = {
 };
 
 export type MediaAppearanceItem = {
-  type: "publication" | "video";
-  category: string;
+  category: "news" | "video";
   title: string;
   description: string;
   source: string;
@@ -560,8 +559,7 @@ export const siteContent = {
       listTitle: "Publicações e participações",
       items: [
         {
-          type: "publication",
-          category: "Reportagem",
+          category: "news",
           title: "Como organizar decisões patrimoniais antes de um inventário",
           description:
             "Comentário sobre os cuidados prévios que ajudam a reduzir conflitos familiares e dar mais previsibilidade à condução sucessória.",
@@ -571,8 +569,7 @@ export const siteContent = {
           ctaLabel: "Acessar publicação",
         },
         {
-          type: "video",
-          category: "YouTube",
+          category: "video",
           title: "Guarda, convivência e acordos possíveis após a separação",
           description:
             "Participação em vídeo sobre os critérios mais relevantes para estruturar convivência e guarda com foco em estabilidade para a família.",
@@ -582,8 +579,7 @@ export const siteContent = {
           ctaLabel: "Assistir",
         },
         {
-          type: "publication",
-          category: "Entrevista",
+          category: "news",
           title: "Planejamento sucessório para famílias empresárias e patrimônio sensível",
           description:
             "Análise sobre organização patrimonial, prevenção de litígios e decisões estratégicas voltadas à continuidade familiar.",
@@ -593,8 +589,7 @@ export const siteContent = {
           ctaLabel: "Acessar publicação",
         },
         {
-          type: "video",
-          category: "YouTube",
+          category: "video",
           title: "Quando o inventário extrajudicial é viável e o que costuma travar o processo",
           description:
             "Explicação objetiva sobre requisitos, documentos e pontos que exigem atenção para evitar atrasos desnecessários.",
@@ -604,8 +599,7 @@ export const siteContent = {
           ctaLabel: "Assistir",
         },
         {
-          type: "publication",
-          category: "Reportagem",
+          category: "news",
           title: "Partilha de bens no divórcio: o que costuma gerar mais conflito",
           description:
             "Contribuição editorial sobre regime de bens, ativos ocultos e pontos que merecem leitura jurídica estratégica desde o início.",
@@ -615,8 +609,7 @@ export const siteContent = {
           ctaLabel: "Acessar publicação",
         },
         {
-          type: "video",
-          category: "YouTube",
+          category: "video",
           title: "Pensão alimentícia: revisão, provas e critérios que realmente importam",
           description:
             "Conteúdo em vídeo com foco em revisão de alimentos, capacidade contributiva e leitura técnica dos casos mais frequentes.",
@@ -626,8 +619,7 @@ export const siteContent = {
           ctaLabel: "Assistir",
         },
         {
-          type: "publication",
-          category: "Entrevista",
+          category: "news",
           title: "Acordos familiares bem conduzidos evitam desgaste e litígio prolongado",
           description:
             "Publicação sobre o papel da negociação jurídica estruturada em disputas familiares que exigem firmeza, previsibilidade e comunicação clara.",
@@ -637,8 +629,7 @@ export const siteContent = {
           ctaLabel: "Acessar publicação",
         },
         {
-          type: "video",
-          category: "YouTube",
+          category: "video",
           title: "Divórcio com patrimônio relevante: como organizar prioridades jurídicas",
           description:
             "Participação em vídeo sobre etapas críticas do divórcio com discussão patrimonial, definição de estratégia e redução de ruído decisório.",
@@ -648,8 +639,7 @@ export const siteContent = {
           ctaLabel: "Assistir",
         },
         {
-          type: "publication",
-          category: "Reportagem",
+          category: "news",
           title: "Testamento, doações e sucessão: onde começam os conflitos evitáveis",
           description:
             "Comentário sobre os pontos de atenção que costumam gerar disputa entre herdeiros e como antecipar decisões de forma juridicamente segura.",
@@ -659,8 +649,7 @@ export const siteContent = {
           ctaLabel: "Acessar publicação",
         },
         {
-          type: "video",
-          category: "YouTube",
+          category: "video",
           title: "Inventário com herdeiros em desacordo: quais caminhos destravam o caso",
           description:
             "Vídeo com explicação sobre impasses frequentes, documentação estratégica e medidas úteis quando o consenso não acontece no tempo esperado.",
