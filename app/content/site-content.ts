@@ -13,6 +13,19 @@ export type FeatureItem = {
   description: string;
 };
 
+export type ServiceItem = {
+  slug: string;
+  title: string;
+  description: string;
+  detailTitle: string;
+  detailDescription: string;
+  highlights: string[];
+  cta: {
+    label: string;
+    href: string;
+  };
+};
+
 export type TestimonialItem = {
   name: string;
   role: string;
@@ -84,7 +97,18 @@ export type SiteContent = {
           eyebrow: string;
           title: string;
         };
-        bottomCards: FeatureItem[];
+        bottomCards: ServiceItem[];
+        viewAllLabel: string;
+      };
+      services: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        detailEyebrow: string;
+        detailTitlePrefix: string;
+        detailFallbackLabel: string;
+        ctaTitle: string;
+        ctaDescription: string;
       };
       texturedMessageBand: {
         eyebrow: string;
@@ -152,6 +176,63 @@ export type SiteContent = {
   };
 };
 
+const serviceItems: ServiceItem[] = [
+  {
+    slug: "conducao-de-conflitos-familiares",
+    title: "Condução de conflitos familiares",
+    description:
+      "Atuação técnica e sensível para enfrentar disputas familiares com firmeza e responsabilidade.",
+    detailTitle: "Estratégia jurídica para conflitos que exigem direção segura",
+    detailDescription:
+      "Atuação voltada à organização do caso, definição da melhor via de solução e condução firme de disputas familiares sem perder a clareza na comunicação. O foco está em reduzir desgaste desnecessário, preservar direitos e sustentar decisões juridicamente consistentes.",
+    highlights: [
+      "Análise inicial do conflito e do contexto familiar para definir a estratégia adequada.",
+      "Condução de negociações, acordos ou medidas judiciais com comunicação objetiva.",
+      "Atuação em situações delicadas envolvendo dissolução, guarda, convivência e alimentos.",
+    ],
+    cta: {
+      label: "Solicitar orientação sobre este serviço",
+      href: "/#contato",
+    },
+  },
+  {
+    slug: "planejamento-sucessorio",
+    title: "Planejamento sucessório",
+    description:
+      "Estruturamos medidas preventivas para organizar patrimônio e sucessão com mais clareza.",
+    detailTitle: "Organização patrimonial para proteger vontades e reduzir conflitos",
+    detailDescription:
+      "Planejamento sucessório pensado para famílias que desejam previsibilidade, proteção patrimonial e decisões alinhadas ao futuro. O trabalho envolve avaliação do cenário atual, escolha dos instrumentos jurídicos adequados e construção de uma estratégia compreensível para todos os envolvidos.",
+    highlights: [
+      "Mapeamento de riscos e oportunidades na sucessão patrimonial da família.",
+      "Definição de instrumentos compatíveis com os objetivos, bens e dinâmica familiar.",
+      "Estruturação preventiva para evitar litígios e facilitar a transição patrimonial.",
+    ],
+    cta: {
+      label: "Conversar sobre planejamento sucessório",
+      href: "/#contato",
+    },
+  },
+  {
+    slug: "acompanhamento-integral",
+    title: "Acompanhamento integral",
+    description:
+      "Do diagnóstico inicial à execução das medidas necessárias, o atendimento acompanha cada etapa com consistência.",
+    detailTitle: "Presença contínua do início ao desdobramento das medidas necessárias",
+    detailDescription:
+      "Atendimento próximo para quem precisa de acompanhamento consistente ao longo de todo o caso. A proposta é oferecer continuidade: diagnóstico, priorização de medidas, esclarecimento das etapas e condução coordenada das decisões que surgem durante o processo.",
+    highlights: [
+      "Leitura completa do cenário para definir prioridades jurídicas e práticas.",
+      "Acompanhamento das etapas com alinhamento constante sobre riscos e próximos passos.",
+      "Atuação integrada para dar continuidade ao caso com previsibilidade e organização.",
+    ],
+    cta: {
+      label: "Falar sobre acompanhamento integral",
+      href: "/#contato",
+    },
+  },
+];
+
 export const siteContent = {
   layout: {
     metadata: {
@@ -166,14 +247,14 @@ export const siteContent = {
     header: {
       logoAlt: "Nathália Valadares Advocacia",
       navItems: [
-        { href: "#", label: "Início" },
-        { href: "#", label: "Serviços" },
-        { href: "#", label: "Sobre" },
-        { href: "#", label: "Contato" },
+        { href: "/", label: "Início" },
+        { href: "/servicos", label: "Serviços" },
+        { href: "/#sobre", label: "Sobre" },
+        { href: "/#contato", label: "Contato" },
       ],
       cta: {
         label: "Agendar Consulta",
-        href: "#",
+        href: "/#contato",
       },
     },
     footer: {
@@ -207,7 +288,7 @@ export const siteContent = {
           "Condução jurídica estratégica para momentos sensíveis da vida familiar e da organização patrimonial.",
         cta: {
           label: "Agendar Consulta",
-          href: "#",
+          href: "/#contato",
         },
         highlights: [
           "Atendimento Humanizado",
@@ -264,23 +345,20 @@ export const siteContent = {
           title:
             "Serviços jurídicos em família e sucessões pensados para decisões seguras",
         },
-        bottomCards: [
-          {
-            title: "Condução de conflitos familiares",
-            description:
-              "Atuação técnica e sensível para enfrentar disputas familiares com firmeza e responsabilidade.",
-          },
-          {
-            title: "Planejamento sucessório",
-            description:
-              "Estruturamos medidas preventivas para organizar patrimônio e sucessão com mais clareza.",
-          },
-          {
-            title: "Acompanhamento integral",
-            description:
-              "Do diagnóstico inicial à execução das medidas necessárias, o atendimento acompanha cada etapa com consistência.",
-          },
-        ],
+        bottomCards: serviceItems,
+        viewAllLabel: "Ver todos os serviços",
+      },
+      services: {
+        eyebrow: "Atuação",
+        title: "Serviços jurídicos organizados em uma única jornada de decisão",
+        description:
+          "Nesta página, cada serviço apresenta seu foco principal e um detalhamento claro do que é conduzido em cada frente. A ideia é facilitar a leitura e concentrar a explicação em um só lugar.",
+        detailEyebrow: "Detalhamento do serviço",
+        detailTitlePrefix: "Serviço selecionado",
+        detailFallbackLabel: "Selecione um serviço",
+        ctaTitle: "Precisa entender qual serviço faz mais sentido para o seu caso?",
+        ctaDescription:
+          "A avaliação inicial ajuda a identificar a frente adequada, definir prioridades e orientar os próximos passos com clareza.",
       },
       texturedMessageBand: {
         eyebrow: "Em momentos sensíveis",
@@ -397,7 +475,7 @@ export const siteContent = {
           "Atuação estratégica para conduzir conflitos familiares e questões sucessórias com firmeza e sensibilidade.",
         cta: {
           label: "Agendar Consulta",
-          href: "#",
+          href: "/#contato",
         },
       },
       contact: {

@@ -4,7 +4,7 @@ export default function ContactSection() {
   const content = siteContent.pages.home.contact;
 
   return (
-    <section className="bg-white py-24">
+    <section id="contato" className="bg-white py-24">
       <div className="mx-auto grid w-full max-w-[1280px] gap-10 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10">
         <div className="max-w-[520px]">
           <p className="text-[14px] font-medium uppercase tracking-[0.3em] text-[var(--color-humanity)]">

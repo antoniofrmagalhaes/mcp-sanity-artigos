@@ -5,7 +5,7 @@ export default function ProfileSplitSection() {
   const content = siteContent.pages.home.profileSplit;
 
   return (
-    <section className="bg-white py-20">
+    <section id="sobre" className="bg-white py-20">
       <div className="mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-10">
         <div className="max-w-[560px]">
           <h2 className="font-serif text-[64px] leading-[0.92] tracking-[-0.05em] text-black">

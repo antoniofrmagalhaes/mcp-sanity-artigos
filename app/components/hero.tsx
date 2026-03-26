@@ -26,7 +26,10 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex gap-4">
-            <CtaButton className="shadow-[0_18px_36px_rgba(223,172,102,0.18)]">
+            <CtaButton
+              href={content.cta.href}
+              className="shadow-[0_18px_36px_rgba(223,172,102,0.18)]"
+            >
               {content.cta.label}
             </CtaButton>
           </div>

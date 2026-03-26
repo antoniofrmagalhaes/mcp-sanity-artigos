@@ -26,7 +26,7 @@ export default function BackgroundCtaSection() {
             </p>
 
             <div className="mt-10 flex justify-center">
-              <CtaButton>
+              <CtaButton href={content.cta.href}>
                 {content.cta.label}
               </CtaButton>
             </div>

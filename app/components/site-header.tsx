@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import CtaButton from "./cta-button";
 import { siteContent } from "../content/site-content";
 
@@ -8,7 +9,7 @@ export default function SiteHeader() {
   return (
     <header className="border-b border-white/5 bg-[var(--color-trust)]">
       <div className="mx-auto flex h-[82px] w-full max-w-[1280px] items-center justify-between px-6 lg:px-10">
-        <a href="#" className="flex items-center text-[var(--color-elegance)]">
+        <Link href="/" className="flex items-center text-[var(--color-elegance)]">
           <Image
             src="/logo.png"
             alt={content.logoAlt}
@@ -17,21 +18,21 @@ export default function SiteHeader() {
             className="h-[81px] w-[144px] object-contain"
             priority
           />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-10 text-[12px] text-[var(--color-transparency)] md:flex">
           {content.navItems.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               className="transition-opacity duration-200 hover:opacity-80"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <CtaButton>
+        <CtaButton href={content.cta.href}>
           {content.cta.label}
         </CtaButton>
       </div>
