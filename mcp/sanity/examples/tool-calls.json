@@ -1,0 +1,21 @@
+[
+  {
+    "tool": "sanity.media.seed",
+    "arguments": {
+      "replaceExisting": true,
+      "uploadImages": true
+    }
+  },
+  {
+    "tool": "sanity.document.query",
+    "arguments": {
+      "query": "*[_type == \"mediaAppearance\"] | order(publishedAt desc)[0...5]{_id,title,source,category}"
+    }
+  },
+  {
+    "tool": "sanity.document.get",
+    "arguments": {
+      "id": "media-appearance-1"
+    }
+  }
+]

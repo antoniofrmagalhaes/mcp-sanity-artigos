@@ -1,0 +1,112 @@
+[
+  {
+    "id": "media-appearance-1",
+    "category": "news",
+    "title": "Como organizar decisões patrimoniais antes de um inventário",
+    "description": "Comentário sobre os cuidados prévios que ajudam a reduzir conflitos familiares e dar mais previsibilidade à condução sucessória.",
+    "source": "Jornal Online Exemplo",
+    "href": "https://g1.com.br",
+    "ctaLabel": "Acessar publicação",
+    "thumbnailPath": "public/imp1.png",
+    "publishedAt": "2026-03-18T09:00:00.000Z"
+  },
+  {
+    "id": "media-appearance-2",
+    "category": "video",
+    "title": "Guarda, convivência e acordos possíveis após a separação",
+    "description": "Participação em vídeo sobre os critérios mais relevantes para estruturar convivência e guarda com foco em estabilidade para a família.",
+    "source": "Canal Jurídico Exemplo",
+    "href": "https://www.youtube.com/watch?v=entrevista-guarda-convivencia",
+    "ctaLabel": "Assistir",
+    "thumbnailPath": "public/imp2.png",
+    "publishedAt": "2026-03-17T09:00:00.000Z"
+  },
+  {
+    "id": "media-appearance-3",
+    "category": "news",
+    "title": "Planejamento sucessório para famílias empresárias e patrimônio sensível",
+    "description": "Análise sobre organização patrimonial, prevenção de litígios e decisões estratégicas voltadas à continuidade familiar.",
+    "source": "Portal de Negócios Exemplo",
+    "href": "https://exemplo.com/entrevista/planejamento-sucessorio-familias-empresarias",
+    "ctaLabel": "Acessar publicação",
+    "thumbnailPath": "public/imp3.png",
+    "publishedAt": "2026-03-16T09:00:00.000Z"
+  },
+  {
+    "id": "media-appearance-4",
+    "category": "video",
+    "title": "Quando o inventário extrajudicial é viável e o que costuma travar o processo",
+    "description": "Explicação objetiva sobre requisitos, documentos e pontos que exigem atenção para evitar atrasos desnecessários.",
+    "source": "Canal Atualidades do Direito",
+    "href": "https://www.youtube.com/watch?v=inventario-extrajudicial-viabilidade",
+    "ctaLabel": "Assistir",
+    "thumbnailPath": "public/imp4.png",
+    "publishedAt": "2026-03-15T09:00:00.000Z"
+  },
+  {
+    "id": "media-appearance-5",
+    "category": "news",
+    "title": "Partilha de bens no divórcio: o que costuma gerar mais conflito",
+    "description": "Contribuição editorial sobre regime de bens, ativos ocultos e pontos que merecem leitura jurídica estratégica desde o início.",
+    "source": "Revista Jurídica Exemplo",
+    "href": "https://g1.com.br",
+    "ctaLabel": "Acessar publicação",
+    "thumbnailPath": "public/imp5.png",
+    "publishedAt": "2026-03-14T09:00:00.000Z"
+  },
+  {
+    "id": "media-appearance-6",
+    "category": "video",
+    "title": "Pensão alimentícia: revisão, provas e critérios que realmente importam",
+    "description": "Conteúdo em vídeo com foco em revisão de alimentos, capacidade contributiva e leitura técnica dos casos mais frequentes.",
+    "source": "Canal Família em Debate",
+    "href": "https://www.youtube.com/watch?v=pensao-alimenticia-revisao-criterios",
+    "ctaLabel": "Assistir",
+    "thumbnailPath": "public/imp6.png",
+    "publishedAt": "2026-03-13T09:00:00.000Z"
+  },
+  {
+    "id": "media-appearance-7",
+    "category": "news",
+    "title": "Acordos familiares bem conduzidos evitam desgaste e litígio prolongado",
+    "description": "Publicação sobre o papel da negociação jurídica estruturada em disputas familiares que exigem firmeza, previsibilidade e comunicação clara.",
+    "source": "Portal Atual Exemplo",
+    "href": "https://exemplo.com/entrevista/acordos-familiares-e-prevencao-de-litigio",
+    "ctaLabel": "Acessar publicação",
+    "thumbnailPath": "public/imp7.png",
+    "publishedAt": "2026-03-12T09:00:00.000Z"
+  },
+  {
+    "id": "media-appearance-8",
+    "category": "video",
+    "title": "Divórcio com patrimônio relevante: como organizar prioridades jurídicas",
+    "description": "Participação em vídeo sobre etapas críticas do divórcio com discussão patrimonial, definição de estratégia e redução de ruído decisório.",
+    "source": "Canal Estratégia na Prática",
+    "href": "https://www.youtube.com/watch?v=divorcio-patrimonio-prioridades",
+    "ctaLabel": "Assistir",
+    "thumbnailPath": "public/imp8.png",
+    "publishedAt": "2026-03-11T09:00:00.000Z"
+  },
+  {
+    "id": "media-appearance-9",
+    "category": "news",
+    "title": "Testamento, doações e sucessão: onde começam os conflitos evitáveis",
+    "description": "Comentário sobre os pontos de atenção que costumam gerar disputa entre herdeiros e como antecipar decisões de forma juridicamente segura.",
+    "source": "Caderno Patrimonial Exemplo",
+    "href": "https://g1.com.br",
+    "ctaLabel": "Acessar publicação",
+    "thumbnailPath": "public/imp9.png",
+    "publishedAt": "2026-03-10T09:00:00.000Z"
+  },
+  {
+    "id": "media-appearance-10",
+    "category": "video",
+    "title": "Inventário com herdeiros em desacordo: quais caminhos destravam o caso",
+    "description": "Vídeo com explicação sobre impasses frequentes, documentação estratégica e medidas úteis quando o consenso não acontece no tempo esperado.",
+    "source": "Canal Panorama Jurídico",
+    "href": "https://www.youtube.com/watch?v=inventario-herdeiros-em-desacordo",
+    "ctaLabel": "Assistir",
+    "thumbnailPath": "public/imp10.png",
+    "publishedAt": "2026-03-09T09:00:00.000Z"
+  }
+]

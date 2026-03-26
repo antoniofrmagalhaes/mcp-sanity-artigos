@@ -14,6 +14,7 @@ mcp/
   confluence/
   jira/
   github/
+  sanity/
 ```
 
 ## MCPs disponíveis
@@ -68,6 +69,14 @@ mcp/
   - `github.pr.merge`
   - `github.tag.create`
 
+### `sanity`
+
+- Arquivos principais: `mcp/sanity/index.mjs`, `mcp/sanity/server.mjs`, `mcp/sanity/tools.mjs`, `mcp/sanity/README.md`
+- Tools:
+  - `sanity.media.seed`
+  - `sanity.document.query`
+  - `sanity.document.get`
+
 ## Variáveis de ambiente
 
 As variáveis abaixo estão em `mcp/.env.example` e cobrem Confluence, Jira e GitHub.
@@ -96,6 +105,12 @@ GITHUB_REPO=
 GITHUB_API_URL="https://api.github.com"
 GITHUB_DEFAULT_BASE_BRANCH=
 
+# SANITY
+NEXT_PUBLIC_SANITY_PROJECT_ID=
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2025-03-01
+SANITY_API_TOKEN=
+
 ```
 
 ## Configuração no Codex
@@ -108,6 +123,7 @@ Config base por MCP:
   - Confluence: `[/caminho/absoluto/para/mcp/confluence/server.mjs]`
   - Jira: `[/caminho/absoluto/para/mcp/jira/server.mjs]`
   - GitHub: `[/caminho/absoluto/para/mcp/github/server.mjs]`
+  - Sanity: `[/caminho/absoluto/para/mcp/sanity/server.mjs]`
 
 ## Convenções
 
