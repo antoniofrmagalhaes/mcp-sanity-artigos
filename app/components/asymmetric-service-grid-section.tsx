@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteContent } from "../content/site-content";
 
@@ -49,8 +50,8 @@ export default function AsymmetricServiceGridSection() {
                   {card.description}
                 </p>
 
-                <a
-                  href="#"
+                <Link
+                  href={`/servicos#${card.slug}`}
                   className="group mt-6 inline-flex items-center gap-2 self-end text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
                 >
                   Saiba mais
@@ -58,23 +59,23 @@ export default function AsymmetricServiceGridSection() {
                     className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                     strokeWidth={1.8}
                   />
-                </a>
+                </Link>
               </div>
             </article>
           ))}
         </div>
 
         <div className="mt-8 flex justify-end">
-          <a
-            href="#"
+          <Link
+            href="/servicos"
             className="group inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
           >
-            Ver todos os serviços
+            {content.viewAllLabel}
             <ArrowRight
               className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
               strokeWidth={1.8}
             />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
