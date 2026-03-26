@@ -273,8 +273,8 @@ export const siteContent = {
         { href: "/servicos", label: "Serviços" },
         { href: "/artigos", label: "Artigos" },
         {
-          href: "/entrevistas-e-reportagens",
-          label: "Entrevistas e Reportagens",
+          href: "/imprensa",
+          label: "Imprensa",
         },
         { href: "/#sobre", label: "Sobre" },
         { href: "/#contato", label: "Contato" },
@@ -546,8 +546,8 @@ export const siteContent = {
       },
     },
     mediaAppearances: {
-      eyebrow: "Imprensa e vídeo",
-      title: "Entrevistas e reportagens que ampliam a conversa com o público.",
+      eyebrow: "Imprensa",
+      title: "Imprensa, entrevistas e reportagens que ampliam a conversa com o público.",
       description:
         "Uma página dedicada a publicações externas e participações em vídeo, reunindo conteúdos em que Nathália Valadares comenta temas de família e sucessões com clareza técnica e linguagem acessível.",
       featured: {
