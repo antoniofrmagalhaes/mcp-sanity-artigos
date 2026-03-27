@@ -238,7 +238,7 @@ export default function ConsultationBookingPageContent() {
 
             <BookingField label="Observações" error={errors.notes?.message}>
               <textarea
-                rows={5}
+                rows={7}
                 placeholder="Se desejar, informe brevemente o contexto do atendimento."
                 aria-invalid={Boolean(errors.notes)}
                 {...register("notes")}
