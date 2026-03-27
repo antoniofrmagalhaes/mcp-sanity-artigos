@@ -9,7 +9,7 @@ export default function AsymmetricServiceGridSection() {
     <section className="bg-[#f7f1e8] py-20">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
-          <article className="min-h-[274px] border border-[rgba(36,68,62,0.08)] bg-[#f3ede4] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8">
+          <article className="min-h-[274px] border border-[rgba(36,68,62,0.08)] bg-[#e8dccb] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8">
             <div className="flex h-full max-w-[290px] flex-col justify-end">
               <h2 className="font-serif text-[36px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
                 {content.topLeft.title}
@@ -40,7 +40,7 @@ export default function AsymmetricServiceGridSection() {
             <Link
               key={card.title}
               href={`/servicos#${card.slug}`}
-              className="group min-h-[242px] border border-[rgba(36,68,62,0.08)] bg-[#f3ede4] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8"
+              className="group min-h-[242px] border border-[rgba(36,68,62,0.08)] bg-[#e8dccb] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8"
             >
               <div className="flex h-full flex-col pt-6">
                 <h3 className="font-serif text-[35px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
