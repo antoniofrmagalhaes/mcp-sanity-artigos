@@ -283,7 +283,7 @@ function ContactFeedbackView({
 
   return (
     <div className="mx-auto flex w-full max-w-[980px] justify-center px-6 lg:px-10">
-      <div className="animate-fade-up relative w-full overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[linear-gradient(180deg,#ffffff_0%,#f8f4ed_50%,#ffffff_100%)] px-8 py-16 text-center shadow-[0_18px_40px_rgba(15,23,42,0.06)] sm:px-12 lg:px-18 lg:py-20">
+      <div className="animate-fade-up relative w-full overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[#f8f4ed] px-8 py-16 text-center shadow-[0_18px_40px_rgba(15,23,42,0.06)] sm:px-12 lg:px-18 lg:py-20">
         <div className="relative mx-auto max-w-[640px]">
           <div className="mx-auto flex w-fit items-center gap-4">
             <span
