@@ -10,7 +10,7 @@ import type { MediaAppearanceItem } from "../content/site-content";
 const ITEMS_PER_PAGE = 6;
 
 export default function MediaAppearancesList() {
-  const { items, isLoading, isEmpty, error, configured } = useMediaAppearances();
+  const { items, isLoading, isEmpty, error } = useMediaAppearances();
   const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
   const visibleItems = items.slice(0, visibleCount);
   const hasMore = visibleCount < items.length;
@@ -30,30 +30,12 @@ export default function MediaAppearancesList() {
     );
   }
 
-  if (error) {
-    return (
-      <div className="mt-10 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] px-8 py-14 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
-        <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-          Erro ao carregar
-        </p>
-        <h3 className="mt-4 font-serif text-[34px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)]">
-          Não foi possível carregar as publicações.
-        </h3>
-        <p className="mx-auto mt-4 max-w-[620px] text-[16px] leading-[1.75] text-[rgba(36,68,62,0.72)]">
-          {configured
-            ? error
-            : "Sanity ainda não está configurado corretamente para esta página."}
-        </p>
-      </div>
-    );
-  }
-
-  if (isEmpty) {
+  if (isEmpty || error) {
     return (
       <div className="mt-10 flex min-h-[340px] items-center justify-center px-6 py-12 text-center sm:min-h-[380px] sm:px-8 lg:min-h-[408px] lg:px-12">
         <div className="mx-auto max-w-[760px]">
           <h3 className="font-serif text-[34px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] sm:text-[42px] lg:text-[48px]">
-          Nenhuma publicação foi encontrada.
+            Nenhuma publicação foi encontrada.
           </h3>
           <p className="mx-auto mt-5 max-w-[620px] text-[16px] leading-[1.75] text-[rgba(36,68,62,0.72)] sm:text-[17px] lg:text-[18px]">
             Novas entrevistas, reportagens e participações em vídeo serão publicadas em breve.
