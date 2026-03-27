@@ -61,6 +61,10 @@ export default function TestimonialCarouselSection() {
                     </div>
                   </div>
 
+                  <p className="mt-8 flex-1 text-[18px] leading-[1.85] text-[rgba(36,68,62,0.74)]">
+                    “{testimonial.content}”
+                  </p>
+
                   <div className="mt-8 flex items-center gap-3 border-t border-[rgba(36,68,62,0.08)] pt-5">
                     <div className="flex items-center gap-1.5 text-[#d6b287]">
                       {Array.from({ length: 5 }).map((_, index) => (
@@ -76,10 +80,6 @@ export default function TestimonialCarouselSection() {
                       5/5
                     </span>
                   </div>
-
-                  <p className="mt-8 flex-1 text-[18px] leading-[1.85] text-[rgba(36,68,62,0.74)]">
-                    “{testimonial.content}”
-                  </p>
                 </article>
               </SwiperSlide>
             ))}
