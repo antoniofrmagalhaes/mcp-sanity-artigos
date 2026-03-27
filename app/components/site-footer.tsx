@@ -83,6 +83,12 @@ export default function SiteFooter() {
           </div>
         </FooterColumn>
       </div>
+
+      <div className="border-t border-white/10 px-6 py-5 lg:px-10">
+        <p className="mx-auto w-full max-w-[1280px] text-center text-[13px] leading-relaxed text-[#efe3d3]">
+          Nathália de Campos Valadares todos os direitos reservados
+        </p>
+      </div>
     </footer>
   );
 }
