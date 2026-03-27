@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Clock3, Mail, Phone } from "lucide-react";
 import { IoLogoInstagram, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
 import { siteContent } from "../content/site-content";
@@ -10,13 +9,12 @@ export default function SiteFooter() {
     <footer className="bg-[var(--color-trust)] text-[#f2ebe2]">
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[1.2fr_1fr_1fr_1.1fr] lg:px-10">
         <div className="max-w-[250px]">
-          <Image
-            src="/logo-lateral.svg"
-            alt={content.logoAlt}
-            width={260}
-            height={76}
-            className="mb-6 h-auto w-full max-w-[260px] object-contain"
-          />
+          <div
+            aria-label={content.logoAlt}
+            className="mb-6 flex h-24 w-24 items-center justify-center rounded-sm border border-[var(--color-elegance)] text-[14px] font-semibold uppercase tracking-[0.28em] text-[var(--color-elegance)]"
+          >
+            LOGO
+          </div>
 
           <p className="mb-6 text-[15px] leading-[1.75] text-[#efe3d3]">{content.description}</p>
 
