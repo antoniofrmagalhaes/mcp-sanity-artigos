@@ -14,7 +14,7 @@ export default function FeatureCardsSection() {
             {content.eyebrow}
           </p>
 
-          <h2 className="mt-4 font-serif text-[62px] leading-[0.95] tracking-[-0.04em] text-black">
+          <h2 className="mt-4 font-serif text-[62px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
             {content.title}
           </h2>
         </div>
@@ -33,11 +33,11 @@ export default function FeatureCardsSection() {
                   strokeWidth={1.5}
                 />
 
-                <h3 className="mt-9 max-w-[210px] font-serif text-[23px] leading-[0.98] tracking-[-0.03em] text-black">
+                <h3 className="mt-9 max-w-[210px] font-serif text-[23px] leading-[0.98] tracking-[-0.03em] text-[var(--color-trust)]">
                   {title}
                 </h3>
 
-                <p className="mt-3 max-w-[220px] text-[14px] leading-[1.35] text-[rgba(0,0,0,0.58)]">
+                <p className="mt-3 max-w-[220px] text-[14px] leading-[1.35] text-[var(--color-lightness)]">
                   {description}
                 </p>
               </article>
