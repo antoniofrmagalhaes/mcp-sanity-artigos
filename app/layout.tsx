@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 // import AnnouncementBar from "./components/announcement-bar";
 import SiteFooter from "./components/site-footer";
 import SiteHeader from "./components/site-header";
+import WhatsAppFloatingButton from "./components/whatsapp-floating-button";
 import { siteContent } from "./content/site-content";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ export default function RootLayout({
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
+          <WhatsAppFloatingButton />
         </div>
       </body>
     </html>
