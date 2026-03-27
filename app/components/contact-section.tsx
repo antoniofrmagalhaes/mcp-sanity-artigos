@@ -329,7 +329,7 @@ function ContactFeedbackView({
             <button
               type="button"
               onClick={onAction}
-              className="inline-flex min-w-[240px] cursor-pointer items-center justify-center border border-[rgba(36,68,62,0.16)] bg-white px-8 py-4 text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--color-trust)] transition-colors duration-200 hover:bg-[rgba(36,68,62,0.04)]"
+              className="inline-flex min-w-[220px] cursor-pointer items-center justify-center bg-[var(--color-trust)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90"
             >
               {actionLabel}
             </button>
