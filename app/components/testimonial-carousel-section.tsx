@@ -30,8 +30,12 @@ export default function TestimonialCarouselSection() {
             modules={[Autoplay, Pagination]}
             spaceBetween={20}
             slidesPerView={1.1}
+            allowTouchMove
             autoplay={{ delay: 4500, disableOnInteraction: false }}
+            grabCursor
             pagination={{ clickable: true }}
+            simulateTouch
+            touchStartPreventDefault={false}
             breakpoints={{
               768: { slidesPerView: 2.1, spaceBetween: 24 },
               1200: { slidesPerView: 2, spaceBetween: 24 },
