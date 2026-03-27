@@ -28,7 +28,7 @@ const fieldBaseClassName =
 export default function ContactSection() {
   const content = siteContent.pages.home.contact;
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-  const [viewIndex, setViewIndex] = useState<ViewIndex>(2);
+  const [viewIndex, setViewIndex] = useState<ViewIndex>(0);
   const [feedbackMessage, setFeedbackMessage] = useState("");
   const {
     register,
@@ -111,18 +111,23 @@ export default function ContactSection() {
     <section id="contato" className="bg-white py-24">
       {viewIndex === 0 ? (
         <div className="mx-auto grid w-full max-w-[1280px] gap-10 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10">
-          <div className="max-w-[520px]">
-            <p className="text-[14px] font-medium uppercase tracking-[0.3em] text-[var(--color-humanity)]">
-              {content.eyebrow}
-            </p>
+          <div className="relative max-w-[560px]">
+            <div className="mb-8 flex items-center gap-4">
+              <span className="h-px w-14 bg-[linear-gradient(90deg,var(--color-elegance),rgba(160,128,93,0))]" />
+              <p className="text-[12px] font-medium uppercase tracking-[0.32em] text-[var(--color-elegance)]">
+                {content.eyebrow}
+              </p>
+            </div>
 
-            <h2 className="mt-4 font-serif text-[62px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
+            <h2 className="max-w-[560px] font-serif text-[52px] leading-[0.9] tracking-[-0.05em] text-[var(--color-trust)] sm:text-[60px] lg:text-[68px]">
               {content.title}
             </h2>
 
-            <p className="mt-6 text-[18px] leading-[1.65] text-[rgba(36,68,62,0.72)]">
-              {content.description}
-            </p>
+            <div className="mt-8 max-w-[520px] border-l border-[rgba(160,128,93,0.28)] pl-5">
+              <p className="text-[21px] leading-[1.5] text-[rgba(36,68,62,0.82)]">
+                {content.description}
+              </p>
+            </div>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {content.infoItems.map((item) => (
@@ -376,7 +381,7 @@ function InfoItem({
   value: string;
 }>) {
   return (
-    <div>
+    <div className="border-t border-[rgba(36,68,62,0.08)] pt-4">
       <p className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-humanity)]">
         {label}
       </p>
