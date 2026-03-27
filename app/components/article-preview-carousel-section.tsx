@@ -41,12 +41,8 @@ export default function ArticlePreviewCarouselSection() {
             modules={[Autoplay, Pagination]}
             spaceBetween={20}
             slidesPerView={1.1}
-            allowTouchMove
             autoplay={{ delay: 5000, disableOnInteraction: false }}
-            grabCursor
             pagination={{ clickable: true }}
-            simulateTouch
-            touchStartPreventDefault={false}
             breakpoints={{
               768: { slidesPerView: 2.1, spaceBetween: 24 },
               1200: { slidesPerView: 3, spaceBetween: 24 },
@@ -55,7 +51,10 @@ export default function ArticlePreviewCarouselSection() {
           >
             {content.items.map((article) => (
               <SwiperSlide key={article.slug}>
-                <article className="flex h-full min-h-[368px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-7 shadow-[0_16px_36px_rgba(15,23,42,0.06)]">
+                <Link
+                  href={`/artigos/${article.slug}`}
+                  className="group flex h-full min-h-[368px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-7 shadow-[0_16px_36px_rgba(15,23,42,0.06)] transition-colors duration-200 hover:bg-[#f8f4ee]"
+                >
                   <div className="flex flex-1 flex-col">
                     <p className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-humanity)]">
                       {article.category}
@@ -69,18 +68,15 @@ export default function ArticlePreviewCarouselSection() {
                       {article.excerpt}
                     </p>
 
-                    <Link
-                      href={`/artigos/${article.slug}`}
-                      className="group mt-6 inline-flex items-center gap-2 self-end text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
-                    >
+                    <span className="mt-6 inline-flex items-center gap-2 self-end text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 group-hover:opacity-80">
                       {content.readMoreLabel}
                       <ArrowUpRight
                         className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
                         strokeWidth={1.8}
                       />
-                    </Link>
+                    </span>
                   </div>
-                </article>
+                </Link>
               </SwiperSlide>
             ))}
           </Swiper>
