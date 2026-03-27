@@ -1,12 +1,13 @@
 'use client';
 
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { LayoutGrid, List, Search } from "lucide-react";
 import { useDeferredValue, useState } from "react";
 import { useArticles } from "../hooks/use-articles";
 
 export default function ArticlesIndexClient() {
   const [query, setQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
   const deferredQuery = useDeferredValue(query);
   const normalizedQuery = deferredQuery.trim().toLowerCase();
   const {
@@ -119,7 +120,7 @@ export default function ArticlesIndexClient() {
             </article>
           ) : null}
 
-          <div className="mt-16 flex items-end justify-between gap-6">
+          <div className="mt-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-[14px] font-medium uppercase tracking-[0.3em] text-[var(--color-humanity)]">
                 Todos os artigos
@@ -127,6 +128,33 @@ export default function ArticlesIndexClient() {
               <h2 className="mt-3 font-serif text-[52px] leading-[0.96] tracking-[-0.04em] text-[var(--color-trust)]">
                 Listagem completa
               </h2>
+            </div>
+
+            <div className="inline-flex w-full border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-1 lg:w-auto">
+              <button
+                type="button"
+                onClick={() => setViewMode("cards")}
+                className={`inline-flex flex-1 items-center justify-center gap-2 px-4 py-3 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 lg:min-w-36 ${
+                  viewMode === "cards"
+                    ? "bg-[var(--color-trust)] text-white"
+                    : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
+                }`}
+              >
+                <LayoutGrid aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                Cards
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("list")}
+                className={`inline-flex flex-1 items-center justify-center gap-2 px-4 py-3 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 lg:min-w-36 ${
+                  viewMode === "list"
+                    ? "bg-[var(--color-trust)] text-white"
+                    : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
+                }`}
+              >
+                <List aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                Lista
+              </button>
             </div>
           </div>
 
@@ -154,39 +182,77 @@ export default function ArticlesIndexClient() {
             </div>
           ) : (
             <>
-              <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {articles.map((article) => (
-                  <article
-                    key={article.slug}
-                    className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
-                  >
-                    <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                      <span>{article.category}</span>
-                      <span>{article.publishedAt}</span>
-                    </div>
+              {viewMode === "cards" ? (
+                <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                  {articles.map((article) => (
+                    <article
+                      key={article.slug}
+                      className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
+                    >
+                      <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                        <span>{article.category}</span>
+                        <span>{article.publishedAt}</span>
+                      </div>
 
-                    <h3 className="mt-5 font-serif text-[34px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
-                      {article.title}
-                    </h3>
+                      <h3 className="mt-5 font-serif text-[34px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+                        {article.title}
+                      </h3>
 
-                    <p className="mt-5 flex-1 text-[16px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
-                      {article.excerpt}
-                    </p>
+                      <p className="mt-5 flex-1 text-[16px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
+                        {article.excerpt}
+                      </p>
 
-                    <div className="mt-6 flex items-center justify-between gap-4">
-                      <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                        {article.readTime}
-                      </span>
-                      <Link
-                        href={`/artigos/${article.slug}`}
-                        className="inline-flex items-center text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
-                      >
-                        Ler artigo
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                      <div className="mt-6 flex items-center justify-between gap-4">
+                        <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                          {article.readTime}
+                        </span>
+                        <Link
+                          href={`/artigos/${article.slug}`}
+                          className="inline-flex items-center text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+                        >
+                          Ler artigo
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
+                  {articles.map((article) => (
+                    <article
+                      key={article.slug}
+                      className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_180px] lg:items-end"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                          <span>{article.category}</span>
+                          <span>{article.publishedAt}</span>
+                        </div>
+
+                        <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+                          {article.title}
+                        </h3>
+
+                        <p className="mt-4 max-w-[760px] text-[17px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
+                          {article.excerpt}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:justify-end">
+                        <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                          {article.readTime}
+                        </span>
+                        <Link
+                          href={`/artigos/${article.slug}`}
+                          className="inline-flex items-center text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+                        >
+                          Ler artigo
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
 
               {hasMore ? (
                 <div className="mt-12 flex justify-center">
