@@ -18,7 +18,7 @@ export default function SiteHeader() {
           </div>
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-end gap-6 text-[11px] uppercase tracking-[0.16em] text-[var(--color-transparency)] lg:flex lg:gap-8 lg:text-[12px]">
+        <nav className="hidden flex-1 items-center justify-end gap-6 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-transparency)] lg:flex lg:gap-8 lg:text-[12px]">
           {content.navItems.map((item) => (
             <Link
               key={item.label}
@@ -70,7 +70,7 @@ export default function SiteHeader() {
               </button>
             </div>
 
-            <nav className="flex flex-col gap-3 text-[12px] uppercase tracking-[0.16em] text-[var(--color-transparency)]">
+            <nav className="flex flex-col gap-3 text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--color-transparency)]">
               {content.navItems.map((item) => (
                 <Link
                   key={item.label}
