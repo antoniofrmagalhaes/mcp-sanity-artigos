@@ -15,6 +15,7 @@ const contactFormSchema = z.object({
   email: z.email("Informe um e-mail valido."),
   subject: z.string().trim().min(3, "Informe o assunto."),
   message: z.string().trim().min(20, "Descreva sua mensagem com mais detalhes."),
+  company: z.string().trim().max(0).optional(),
 });
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
@@ -36,6 +37,7 @@ export default function ContactSection() {
       email: "",
       subject: "",
       message: "",
+      company: "",
     },
     mode: "onBlur",
   });
@@ -70,7 +72,11 @@ export default function ContactSection() {
         <div className="border border-[rgba(36,68,62,0.08)] bg-[#f9f9f6] p-6 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:p-8">
           <form className="grid gap-5" noValidate onSubmit={handleSubmit(onSubmit)}>
             <div className="grid gap-5 md:grid-cols-2">
-              <Field label={content.form.fields.fullName} error={errors.fullName?.message}>
+              <Field
+                label={content.form.fields.fullName}
+                error={errors.fullName?.message}
+                required
+              >
                 <input
                   type="text"
                   placeholder={content.form.placeholders.fullName}
@@ -84,7 +90,11 @@ export default function ContactSection() {
                 />
               </Field>
 
-              <Field label={content.form.fields.phone} error={errors.phone?.message}>
+              <Field
+                label={content.form.fields.phone}
+                error={errors.phone?.message}
+                required
+              >
                 <input
                   type="tel"
                   placeholder={content.form.placeholders.phone}
@@ -99,7 +109,11 @@ export default function ContactSection() {
               </Field>
             </div>
 
-            <Field label={content.form.fields.email} error={errors.email?.message}>
+            <Field
+              label={content.form.fields.email}
+              error={errors.email?.message}
+              required
+            >
               <input
                 type="email"
                 placeholder={content.form.placeholders.email}
@@ -113,7 +127,11 @@ export default function ContactSection() {
               />
             </Field>
 
-            <Field label={content.form.fields.subject} error={errors.subject?.message}>
+            <Field
+              label={content.form.fields.subject}
+              error={errors.subject?.message}
+              required
+            >
               <input
                 type="text"
                 placeholder={content.form.placeholders.subject}
@@ -127,7 +145,11 @@ export default function ContactSection() {
               />
             </Field>
 
-            <Field label={content.form.fields.message} error={errors.message?.message}>
+            <Field
+              label={content.form.fields.message}
+              error={errors.message?.message}
+              required
+            >
               <textarea
                 placeholder={content.form.placeholders.message}
                 rows={6}
@@ -140,6 +162,15 @@ export default function ContactSection() {
                 }`}
               />
             </Field>
+
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              {...register("company")}
+              className="hidden"
+            />
 
             <div className="flex gap-4">
               <button
@@ -160,15 +191,18 @@ function Field({
   children,
   error,
   label,
+  required = false,
 }: Readonly<{
   children: React.ReactNode;
   error?: string;
   label: string;
+  required?: boolean;
 }>) {
   return (
     <label className="grid gap-2">
       <span className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-lightness)]">
         {label}
+        {required ? <span className="ml-1 text-[#b85c4b]">*</span> : null}
       </span>
       {children}
       {error ? (
