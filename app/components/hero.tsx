@@ -17,7 +17,7 @@ export default function Hero() {
           backgroundSize: "cover",
         }}
       >
-        <div className="mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-28 pt-18 lg:px-10 lg:pb-28 lg:pt-24">
+        <div className="mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-32 pt-18 lg:px-10 lg:pb-32 lg:pt-24">
           <div className="relative z-10 max-w-[640px]">
             <p className="text-[12px] font-medium uppercase tracking-[0.32em] text-[var(--color-elegance)]">
               Advocacia em fami&#769;lia e sucess&#245;es
@@ -45,14 +45,13 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative z-20 mx-auto -mt-16 grid w-[calc(100%-32px)] max-w-[920px] overflow-hidden border border-[rgba(36,68,62,0.1)] bg-[#fcfbf8] shadow-[0_18px_40px_rgba(36,68,62,0.08)] sm:w-[min(100%-48px,920px)] md:grid-cols-3">
+      <div className="relative z-20 mx-auto -mt-16 mb-10 grid w-[calc(100%-32px)] max-w-[920px] overflow-hidden border border-[rgba(36,68,62,0.1)] bg-[#fcfbf8] shadow-[0_18px_40px_rgba(36,68,62,0.08)] sm:mb-12 sm:w-[min(100%-48px,920px)] md:grid-cols-3">
         {content.highlights.map((highlight) => (
           <div
             key={highlight}
             className="relative flex min-h-[108px] flex-col justify-center border-b border-[rgba(36,68,62,0.08)] px-7 py-6 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
           >
-            <span className="mx-auto h-px w-10 bg-[linear-gradient(90deg,rgba(203,170,139,0),var(--color-humanity),rgba(203,170,139,0))]" />
-            <p className="mt-6 font-serif text-[18px] leading-[1.15] text-[var(--color-trust)]">
+            <p className="font-serif text-[18px] leading-[1.15] text-[var(--color-trust)]">
               {highlight}
             </p>
           </div>
