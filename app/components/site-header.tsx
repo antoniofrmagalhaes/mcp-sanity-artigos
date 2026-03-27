@@ -20,7 +20,7 @@ export default function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-6 text-[11px] text-[var(--color-transparency)] lg:gap-8 lg:text-[12px] md:flex">
+        <nav className="hidden items-center gap-6 text-[11px] uppercase tracking-[0.16em] text-[var(--color-transparency)] md:flex lg:gap-8 lg:text-[12px]">
           {content.navItems.map((item) => (
             <Link
               key={item.label}
