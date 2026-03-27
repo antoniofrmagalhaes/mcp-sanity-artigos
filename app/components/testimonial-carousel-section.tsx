@@ -44,7 +44,7 @@ export default function TestimonialCarouselSection() {
           >
             {content.items.map((testimonial) => (
               <SwiperSlide key={testimonial.name}>
-                <article className="flex h-full min-h-[360px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#fffdfa] p-8 shadow-[0_12px_28px_rgba(15,23,42,0.04)]">
+                <article className="flex h-full min-h-[360px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#f3ede4] p-8 shadow-[0_12px_28px_rgba(15,23,42,0.04)]">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-[24px] font-semibold leading-none tracking-[-0.03em] text-[var(--color-trust)]">
