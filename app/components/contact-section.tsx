@@ -28,7 +28,7 @@ const fieldBaseClassName =
 export default function ContactSection() {
   const content = siteContent.pages.home.contact;
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-  const [viewIndex, setViewIndex] = useState<ViewIndex>(0);
+  const [viewIndex, setViewIndex] = useState<ViewIndex>(1);
   const [feedbackMessage, setFeedbackMessage] = useState("");
   const {
     register,
@@ -283,9 +283,7 @@ function ContactFeedbackView({
 
   return (
     <div className="mx-auto flex w-full max-w-[980px] justify-center px-6 lg:px-10">
-      <div className="animate-fade-up relative w-full overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[linear-gradient(180deg,#ffffff_0%,#faf6ef_58%,#ffffff_100%)] px-8 py-16 text-center shadow-[0_18px_40px_rgba(15,23,42,0.06)] sm:px-12 lg:px-18 lg:py-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(203,170,139,0.14),rgba(203,170,139,0)_42%)]" />
-
+      <div className="animate-fade-up relative w-full overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[linear-gradient(180deg,#ffffff_0%,#f8f4ed_50%,#ffffff_100%)] px-8 py-16 text-center shadow-[0_18px_40px_rgba(15,23,42,0.06)] sm:px-12 lg:px-18 lg:py-20">
         <div className="relative mx-auto max-w-[640px]">
           <div className="mx-auto flex w-fit items-center gap-4">
             <span
