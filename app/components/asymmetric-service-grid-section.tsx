@@ -11,7 +11,7 @@ export default function AsymmetricServiceGridSection() {
         <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
           <article className="min-h-[274px] border border-[rgba(36,68,62,0.08)] bg-[#e8dccb] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8">
             <div className="flex h-full max-w-[290px] flex-col justify-end">
-              <h2 className="font-serif text-[36px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
+              <h2 className="text-[36px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
                 {content.topLeft.title}
               </h2>
 
@@ -28,7 +28,7 @@ export default function AsymmetricServiceGridSection() {
                 {content.topRight.eyebrow}
               </p>
 
-              <h2 className="mt-3 max-w-[560px] font-serif text-[62px] leading-[0.9] tracking-[-0.05em] text-[#f7f4ef]">
+              <h2 className="mt-3 max-w-[560px] text-[62px] leading-[0.9] tracking-[-0.05em] text-[#f7f4ef]">
                 {content.topRight.title}
               </h2>
             </div>
@@ -43,7 +43,7 @@ export default function AsymmetricServiceGridSection() {
               className="group min-h-[242px] border border-[rgba(36,68,62,0.08)] bg-[#e8dccb] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8"
             >
               <div className="flex h-full flex-col pt-6">
-                <h3 className="font-serif text-[35px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
+                <h3 className="text-[35px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
                   {card.title}
                 </h3>
 
