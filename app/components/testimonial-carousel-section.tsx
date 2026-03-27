@@ -44,38 +44,40 @@ export default function TestimonialCarouselSection() {
           >
             {content.items.map((testimonial) => (
               <SwiperSlide key={testimonial.name}>
-                <article className="flex h-full min-h-[360px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-8 shadow-[0_14px_32px_rgba(15,23,42,0.05)]">
+                <article className="flex h-full min-h-[360px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#fffdfa] p-8 shadow-[0_12px_28px_rgba(15,23,42,0.04)]">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-[23px] font-semibold leading-none tracking-[-0.02em] text-[var(--color-trust)]">
+                      <p className="text-[24px] font-semibold leading-none tracking-[-0.03em] text-[var(--color-trust)]">
                         {testimonial.name}
                       </p>
 
-                      <p className="mt-3 text-[13px] uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                      <p className="mt-3 text-[12px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
                         {testimonial.role}
                       </p>
                     </div>
 
-                    <div className="flex h-11 w-11 items-center justify-center border border-[rgba(160,128,93,0.24)] bg-[rgba(203,170,139,0.08)] text-[var(--color-elegance)]">
+                    <div className="flex h-11 w-11 items-center justify-center border border-[rgba(160,128,93,0.18)] bg-[rgba(203,170,139,0.06)] text-[var(--color-elegance)]">
                       <Quote className="h-5 w-5" strokeWidth={1.7} />
                     </div>
                   </div>
 
-                  <div className="mt-8 flex items-center gap-1.5 text-[#d6b287]">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <Star
-                        key={index}
-                        className="h-4.5 w-4.5 fill-current"
-                        strokeWidth={1.7}
-                      />
-                    ))}
+                  <div className="mt-8 flex items-center gap-3 border-t border-[rgba(36,68,62,0.08)] pt-5">
+                    <div className="flex items-center gap-1.5 text-[#d6b287]">
+                      {Array.from({ length: 5 }).map((_, index) => (
+                        <Star
+                          key={index}
+                          className="h-4.5 w-4.5 fill-current"
+                          strokeWidth={1.7}
+                        />
+                      ))}
+                    </div>
 
-                    <span className="ml-2 text-[13px] font-medium tracking-[0.08em] text-[var(--color-lightness)]">
+                    <span className="text-[13px] font-medium tracking-[0.08em] text-[var(--color-lightness)]">
                       5/5
                     </span>
                   </div>
 
-                  <p className="mt-8 flex-1 text-[18px] leading-[1.8] text-[rgba(36,68,62,0.76)]">
+                  <p className="mt-8 flex-1 text-[18px] leading-[1.85] text-[rgba(36,68,62,0.74)]">
                     “{testimonial.content}”
                   </p>
                 </article>
