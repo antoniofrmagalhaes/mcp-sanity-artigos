@@ -1,9 +1,16 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import type { MediaAppearanceItem } from "@/app/content/site-content";
 import { sanityClient } from "@/sanity/lib/client";
-import { mediaAppearancesQuery } from "@/sanity/lib/queries";
+import { mediaAppearancesPageQuery } from "@/sanity/lib/queries";
 
 export const dynamic = "force-dynamic";
+const DEFAULT_PAGE_SIZE = 6;
+const MAX_PAGE_SIZE = 24;
+
+type MediaAppearancesQueryResult = {
+  items: Partial<MediaAppearanceItem>[];
+  total: number;
+};
 
 function normalizeMediaAppearance(
   item: Partial<MediaAppearanceItem>,
@@ -30,32 +37,62 @@ function normalizeMediaAppearance(
   };
 }
 
-export async function GET() {
+function parsePositiveInteger(value: string | null, fallback: number) {
+  const parsed = Number.parseInt(value ?? "", 10);
+
+  if (!Number.isFinite(parsed) || parsed < 1) {
+    return fallback;
+  }
+
+  return parsed;
+}
+
+export async function GET(request: NextRequest) {
   if (!sanityClient) {
     return NextResponse.json(
       {
         items: [],
         source: "sanity",
         configured: false,
+        page: 1,
+        pageSize: DEFAULT_PAGE_SIZE,
+        hasMore: false,
         error: "Sanity não configurado.",
       },
       { status: 503 },
     );
   }
 
+  const page = parsePositiveInteger(request.nextUrl.searchParams.get("page"), 1);
+  const requestedPageSize = parsePositiveInteger(
+    request.nextUrl.searchParams.get("pageSize"),
+    DEFAULT_PAGE_SIZE,
+  );
+  const pageSize = Math.min(requestedPageSize, MAX_PAGE_SIZE);
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
+
   try {
-    const items = await sanityClient.fetch<Partial<MediaAppearanceItem>[]>(
-      mediaAppearancesQuery,
+    const result = await sanityClient.fetch<MediaAppearancesQueryResult>(
+      mediaAppearancesPageQuery,
+      { start, end },
     );
+    const items = Array.isArray(result?.items) ? result.items : [];
+    const total = typeof result?.total === "number" ? result.total : 0;
     const normalizedItems = items
       .map((item) => normalizeMediaAppearance(item))
       .filter((item): item is MediaAppearanceItem => item !== null);
+    const loadedItemsCount = start + normalizedItems.length;
 
     return NextResponse.json({
       items: normalizedItems,
-      empty: normalizedItems.length === 0,
+      empty: total === 0,
       source: "sanity",
       configured: true,
+      page,
+      pageSize,
+      hasMore: loadedItemsCount < total,
+      total,
     });
   } catch {
     return NextResponse.json(
@@ -63,6 +100,9 @@ export async function GET() {
         items: [],
         source: "sanity",
         configured: true,
+        page,
+        pageSize,
+        hasMore: false,
         error: "Não foi possível carregar as publicações no Sanity.",
       },
       { status: 500 },

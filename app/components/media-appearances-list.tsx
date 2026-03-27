@@ -3,17 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, Play } from "lucide-react";
-import { useState } from "react";
 import { useMediaAppearances } from "../hooks/use-media-appearances";
-import type { MediaAppearanceItem } from "../content/site-content";
-
-const ITEMS_PER_PAGE = 6;
 
 export default function MediaAppearancesList() {
-  const { items, isLoading, isEmpty, error } = useMediaAppearances();
-  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
-  const visibleItems = items.slice(0, visibleCount);
-  const hasMore = visibleCount < items.length;
+  const { items, isLoading, isLoadingMore, isEmpty, error, hasMore, loadMore } =
+    useMediaAppearances();
 
   if (isLoading) {
     return (
@@ -48,7 +42,7 @@ export default function MediaAppearancesList() {
   return (
     <div className="mt-10">
       <div className="border-t border-[rgba(36,68,62,0.08)]">
-        {visibleItems.map((item) => {
+        {items.map((item) => {
           const isVideo = item.category === "video";
 
           return (
@@ -121,10 +115,13 @@ export default function MediaAppearancesList() {
         <div className="mt-12 flex justify-center">
           <button
             type="button"
-            onClick={() => setVisibleCount((current) => current + ITEMS_PER_PAGE)}
-            className="inline-flex min-w-64.5 cursor-pointer items-center justify-center gap-2 bg-[linear-gradient(180deg,#f0c688_0%,#dfac66_100%)] px-8 py-4 text-[15px] font-medium uppercase tracking-[0.05em] text-[var(--color-trust)] shadow-[0_4px_10px_rgba(223,172,102,0.22)] transition-[transform,box-shadow] duration-200 hover:translate-y-[-1px] hover:shadow-[0_10px_22px_rgba(223,172,102,0.34)]"
+            onClick={() => {
+              void loadMore();
+            }}
+            disabled={isLoadingMore}
+            className="inline-flex min-w-64.5 cursor-pointer items-center justify-center gap-2 bg-[linear-gradient(180deg,#f0c688_0%,#dfac66_100%)] px-8 py-4 text-[15px] font-medium uppercase tracking-[0.05em] text-[var(--color-trust)] shadow-[0_4px_10px_rgba(223,172,102,0.22)] transition-[transform,box-shadow,opacity] duration-200 hover:translate-y-[-1px] hover:shadow-[0_10px_22px_rgba(223,172,102,0.34)] disabled:cursor-default disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:shadow-[0_4px_10px_rgba(223,172,102,0.22)]"
           >
-            Mostrar mais
+            {isLoadingMore ? "Carregando..." : "Mostrar mais"}
           </button>
         </div>
       ) : (
