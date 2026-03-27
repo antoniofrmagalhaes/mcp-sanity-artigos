@@ -23,7 +23,7 @@ export default function Hero() {
               Advocacia em fami&#769;lia e sucess&#245;es
             </p>
 
-            <h1 className="mt-5 max-w-[620px] text-[46px] font-semibold leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)] sm:text-[56px] lg:text-[72px]">
+            <h1 className="mt-5 max-w-[720px] text-[46px] font-semibold leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)] sm:text-[56px] lg:text-[72px]">
               {content.title}
             </h1>
 
