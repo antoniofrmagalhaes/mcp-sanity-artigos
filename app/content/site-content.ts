@@ -350,7 +350,7 @@ export const siteContent = {
         ],
       },
       profileSplit: {
-        name: "Nathália Valadares",
+        name: "Nathália de Campos Valadares",
         role: "Advogada | Consultora Jurídica",
         summary:
           "Advogada com atuação focada em Direito de Família e Sucessões, dedicada a conduzir situações delicadas com estratégia, acolhimento e rigor técnico.",
