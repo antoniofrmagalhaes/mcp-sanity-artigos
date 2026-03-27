@@ -41,8 +41,12 @@ export default function ArticlePreviewCarouselSection() {
             modules={[Autoplay, Pagination]}
             spaceBetween={20}
             slidesPerView={1.1}
+            allowTouchMove
             autoplay={{ delay: 5000, disableOnInteraction: false }}
+            grabCursor
             pagination={{ clickable: true }}
+            simulateTouch
+            touchStartPreventDefault={false}
             breakpoints={{
               768: { slidesPerView: 2.1, spaceBetween: 24 },
               1200: { slidesPerView: 3, spaceBetween: 24 },

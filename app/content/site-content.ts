@@ -444,7 +444,7 @@ export const siteContent = {
           "Leituras objetivas sobre divórcio, guarda, inventário, partilha e planejamento sucessório.",
         viewAll: {
           label: "Ver todos",
-          href: "/artigos/artigo-exemplo",
+          href: "/artigos",
         },
         readMoreLabel: "Leia mais",
         items: [
