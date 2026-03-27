@@ -254,8 +254,8 @@ export default function ContactSection() {
           onAction={resetToForm}
           title={
             viewIndex === 1
-              ? "Recebemos sua mensagem com clareza."
-              : "Nao foi possivel concluir o envio."
+              ? "Sua mensagem foi recebida."
+              : "Nao conseguimos concluir o envio."
           }
           tone={viewIndex === 1 ? "success" : "error"}
         />
@@ -283,9 +283,8 @@ function ContactFeedbackView({
 
   return (
     <div className="mx-auto flex w-full max-w-[980px] justify-center px-6 lg:px-10">
-      <div className="relative w-full overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[linear-gradient(180deg,#fffdfa_0%,#f8f4ed_100%)] px-8 py-16 text-center shadow-[0_18px_40px_rgba(15,23,42,0.06)] sm:px-12 lg:px-18 lg:py-20">
-        <div className="pointer-events-none absolute left-0 top-0 h-36 w-36 bg-[radial-gradient(circle_at_top_left,rgba(203,170,139,0.18),rgba(203,170,139,0))]" />
-        <div className="pointer-events-none absolute bottom-0 right-0 h-40 w-40 bg-[radial-gradient(circle_at_bottom_right,rgba(36,68,62,0.08),rgba(36,68,62,0))]" />
+      <div className="animate-fade-up relative w-full overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[linear-gradient(180deg,#ffffff_0%,#faf6ef_58%,#ffffff_100%)] px-8 py-16 text-center shadow-[0_18px_40px_rgba(15,23,42,0.06)] sm:px-12 lg:px-18 lg:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(203,170,139,0.14),rgba(203,170,139,0)_42%)]" />
 
         <div className="relative mx-auto max-w-[640px]">
           <div className="mx-auto flex w-fit items-center gap-4">
@@ -318,6 +317,12 @@ function ContactFeedbackView({
 
           <p className="mx-auto mt-6 max-w-[560px] text-[18px] leading-[1.75] text-[rgba(36,68,62,0.72)]">
             {message}
+          </p>
+
+          <p className="mx-auto mt-4 max-w-[520px] text-[15px] leading-[1.7] text-[rgba(36,68,62,0.56)]">
+            {isSuccess
+              ? "Se preferir, voce tambem pode retornar ao formulario e enviar outra solicitacao."
+              : "Voce pode voltar ao formulario agora e tentar novamente em poucos segundos."}
           </p>
 
           <div className="mt-10 flex justify-center">

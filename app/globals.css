@@ -41,6 +41,22 @@ button {
   font: inherit;
 }
 
+@keyframes fade-up-soft {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up-soft 420ms ease-out both;
+}
+
 summary::-webkit-details-marker {
   display: none;
 }
