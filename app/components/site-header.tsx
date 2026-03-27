@@ -18,7 +18,11 @@ export default function SiteHeader() {
             <Link
               key={item.label}
               href={item.href}
-              className="transition-opacity duration-200 hover:opacity-80"
+              className={
+                item.label === "Contato"
+                  ? "border border-[var(--color-transparency)] bg-transparent px-5 py-3 font-medium text-[var(--color-transparency)] transition-opacity duration-200 hover:opacity-80"
+                  : "transition-opacity duration-200 hover:opacity-80"
+              }
             >
               {item.label}
             </Link>
