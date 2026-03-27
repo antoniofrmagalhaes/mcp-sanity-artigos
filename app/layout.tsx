@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Sora } from "next/font/google";
 // import AnnouncementBar from "./components/announcement-bar";
 import SiteFooter from "./components/site-footer";
@@ -12,6 +13,18 @@ const sora = Sora({
   variable: "--font-sora",
 });
 
+const royalCastle = localFont({
+  src: [
+    { path: "./fonts/Royal-Castle-Regular.otf", weight: "400", style: "normal" },
+    { path: "./fonts/Royal-Castle-Medium.otf", weight: "500", style: "normal" },
+    { path: "./fonts/Royal-Castle-SemiBold.otf", weight: "600", style: "normal" },
+    { path: "./fonts/Royal-Castle-Bold.otf", weight: "700", style: "normal" },
+    { path: "./fonts/Royal-Castle-ExtraBold.otf", weight: "800", style: "normal" },
+    { path: "./fonts/Royal-Castle-Black.otf", weight: "900", style: "normal" },
+  ],
+  variable: "--font-royal-castle",
+});
+
 export const metadata: Metadata = {
   title: siteContent.layout.metadata.title,
   description: siteContent.layout.metadata.description,
@@ -23,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={sora.variable}>
+    <html lang="pt-BR" className={`${sora.variable} ${royalCastle.variable}`}>
       <body className="min-h-screen">
         <div className="flex min-h-screen flex-col">
           {/* <AnnouncementBar /> */}
