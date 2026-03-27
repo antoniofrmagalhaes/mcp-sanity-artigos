@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,7 +16,7 @@ const contactFormSchema = z.object({
   email: z.email("Informe um e-mail valido."),
   subject: z.string().trim().min(3, "Informe o assunto."),
   message: z.string().trim().min(20, "Descreva sua mensagem com mais detalhes."),
-  company: z.string().trim().max(0).optional(),
+  botcheck: z.string().trim().max(0).optional(),
 });
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
@@ -25,25 +26,75 @@ const fieldBaseClassName =
 
 export default function ContactSection() {
   const content = siteContent.pages.home.contact;
+  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+  const [submitMessage, setSubmitMessage] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState(false);
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
-      fullName: "",
-      phone: "",
-      email: "",
-      subject: "",
-      message: "",
-      company: "",
+      fullName: "Nathália Teste",
+      phone: "(67) 99999-1234",
+      email: "teste@nathaliavaladares.adv.br",
+      subject: "Agendamento de consulta",
+      message:
+        "Gostaria de agendar uma conversa inicial para entender a melhor estratégia para o meu caso.",
+      botcheck: "",
     },
     mode: "onBlur",
   });
 
-  const onSubmit = () => {
-    // Placeholder until the project defines the submission endpoint.
+  const onSubmit = async (values: ContactFormValues) => {
+    if (!accessKey) {
+      setSubmitError(true);
+      setSubmitMessage("A chave de envio do formulario nao esta configurada.");
+      return;
+    }
+
+    setSubmitError(false);
+    setSubmitMessage("Enviando mensagem...");
+
+    const formData = new FormData();
+    formData.append("access_key", accessKey);
+    formData.append("from_name", "Site Nathalia Valadares");
+    formData.append("subject", values.subject);
+    formData.append("name", values.fullName);
+    formData.append("email", values.email);
+    formData.append("phone", values.phone);
+    formData.append("message", values.message);
+    formData.append("replyto", values.email);
+    formData.append("botcheck", values.botcheck ?? "");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+
+      if (!response.ok || !data.success) {
+        setSubmitError(true);
+        setSubmitMessage(
+          data.message ?? "Nao foi possivel enviar sua mensagem. Tente novamente."
+        );
+        return;
+      }
+
+      setSubmitError(false);
+      setSubmitMessage("Mensagem enviada com sucesso.");
+      reset();
+    } catch {
+      setSubmitError(true);
+      setSubmitMessage("Nao foi possivel enviar sua mensagem. Tente novamente.");
+    }
   };
 
   return (
@@ -168,18 +219,28 @@ export default function ContactSection() {
               tabIndex={-1}
               autoComplete="off"
               aria-hidden="true"
-              {...register("company")}
+              {...register("botcheck")}
               className="hidden"
             />
 
             <div className="flex gap-4">
               <button
                 type="submit"
-                className="inline-flex min-w-[220px] items-center justify-center bg-[var(--color-trust)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90"
+                className="inline-flex min-w-[220px] cursor-pointer items-center justify-center bg-[var(--color-trust)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90"
               >
                 {content.form.submitLabel}
               </button>
             </div>
+
+            {submitMessage ? (
+              <p
+                className={`text-[14px] leading-[1.5] ${
+                  submitError ? "text-[#b85c4b]" : "text-[var(--color-lightness)]"
+                }`}
+              >
+                {submitMessage}
+              </p>
+            ) : null}
           </form>
         </div>
       </div>
