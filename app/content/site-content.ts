@@ -263,7 +263,7 @@ export const siteContent = {
         "Atuação jurídica em Direito de Família e Sucessões com condução clara, humana e estratégica.",
     },
     announcementBar: {
-      phone: "+55 11 99411-6666",
+      phone: "+55 67 99127-8331",
       email: "contato@nathaliavaladares.adv.br",
     },
     header: {
@@ -302,7 +302,7 @@ export const siteContent = {
       },
       contactItems: [
         { label: "Horário", value: "Seg-Sex 08:00-18:00" },
-        { label: "Telefone", value: "+55 11 99411-6666" },
+        { label: "Telefone", value: "+55 67 99127-8331" },
         { label: "Email", value: "contato@nathaliavaladares.adv.br" },
       ],
     },
@@ -512,7 +512,7 @@ export const siteContent = {
         description:
           "Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato.",
         infoItems: [
-          { label: "Telefone", value: "+55 11 99411-6666" },
+          { label: "Telefone", value: "+55 67 99127-8331" },
           { label: "E-mail", value: "contato@nathaliavaladares.adv.br" },
           { label: "Atendimento", value: "Segunda a sexta, 08h às 18h" },
           { label: "Resposta", value: "Retorno inicial em até 1 dia útil" },
