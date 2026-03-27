@@ -7,7 +7,7 @@ export default function ProfileSplitSection() {
   return (
     <section
       id="sobre"
-      className="overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fbf7f2_100%)] py-20 lg:py-24"
+      className="overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fbf7f2_52%,#ffffff_100%)] py-20 lg:py-24"
     >
       <div className="mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1.18fr)_minmax(320px,0.72fr)] lg:gap-14 lg:px-10">
         <div className="relative max-w-[680px]">
