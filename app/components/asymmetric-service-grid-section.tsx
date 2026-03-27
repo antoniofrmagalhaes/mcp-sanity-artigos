@@ -6,7 +6,7 @@ export default function AsymmetricServiceGridSection() {
   const content = siteContent.pages.home.asymmetricServiceGrid;
 
   return (
-    <section className="bg-white py-20">
+    <section className="bg-[#f7f1e8] py-20">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
           <article className="min-h-[274px] border border-[rgba(36,68,62,0.08)] bg-[#f3ede4] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8">
