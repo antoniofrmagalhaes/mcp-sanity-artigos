@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Clock3, Mail, Phone } from "lucide-react";
+import { IoLogoInstagram, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
 import { siteContent } from "../content/site-content";
 
 export default function SiteFooter() {
@@ -20,15 +21,22 @@ export default function SiteFooter() {
           <p className="mb-6 text-[15px] leading-[1.75] text-[#efe3d3]">{content.description}</p>
 
           <div className="flex items-center gap-3">
-            {content.socialItems.map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-elegance)] text-[12px] uppercase text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
-              >
-                {item}
-              </a>
-            ))}
+            <SocialIconLink
+              ariaLabel="Instagram"
+              href="#"
+              icon={<IoLogoInstagram className="h-4 w-4" />}
+            />
+            <SocialIconLink
+              ariaLabel="WhatsApp"
+              href={toWhatsAppHref(content.contactItems.find((item) => item.label === "Telefone")?.value)}
+              icon={<IoLogoWhatsapp className="h-4 w-4" />}
+              newTab
+            />
+            <SocialIconLink
+              ariaLabel="E-mail"
+              href={`mailto:${content.contactItems.find((item) => item.label === "Email")?.value ?? siteContent.layout.announcementBar.email}`}
+              icon={<IoMailOutline className="h-4 w-4" />}
+            />
           </div>
         </div>
 
@@ -81,6 +89,15 @@ export default function SiteFooter() {
   );
 }
 
+function toWhatsAppHref(phone?: string) {
+  if (!phone) {
+    return "#";
+  }
+
+  const sanitizedPhone = phone.replace(/\D/g, "");
+  return `https://wa.me/${sanitizedPhone}`;
+}
+
 function FooterColumn({
   children,
   title,
@@ -96,6 +113,30 @@ function FooterColumn({
       <div className="mb-6 h-[3px] w-8 bg-[var(--color-elegance)]" />
       <div className="space-y-3">{children}</div>
     </div>
+  );
+}
+
+function SocialIconLink({
+  ariaLabel,
+  href,
+  icon,
+  newTab = false,
+}: Readonly<{
+  ariaLabel: string;
+  href: string;
+  icon: React.ReactNode;
+  newTab?: boolean;
+}>) {
+  return (
+    <a
+      href={href}
+      aria-label={ariaLabel}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noreferrer" : undefined}
+      className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-elegance)] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+    >
+      {icon}
+    </a>
   );
 }
 
