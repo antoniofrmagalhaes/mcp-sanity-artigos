@@ -28,7 +28,7 @@ const fieldBaseClassName =
 export default function ContactSection() {
   const content = siteContent.pages.home.contact;
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-  const [viewIndex, setViewIndex] = useState<ViewIndex>(1);
+  const [viewIndex, setViewIndex] = useState<ViewIndex>(2);
   const [feedbackMessage, setFeedbackMessage] = useState("");
   const {
     register,
@@ -248,12 +248,12 @@ export default function ContactSection() {
         </div>
       ) : (
         <ContactFeedbackView
-          actionLabel={viewIndex === 1 ? "Enviar nova mensagem" : "Tentar novamente"}
-          eyebrow={viewIndex === 1 ? "Contato recebido" : "Tente novamente"}
+          actionLabel={viewIndex === 1 ? "Enviar nova mensagem" : "Voltar ao formulario"}
+          eyebrow={viewIndex === 1 ? "Contato recebido" : "Envio indisponivel"}
           helperText={
             viewIndex === 1
               ? "Se desejar, voce pode retornar ao formulario e enviar uma nova solicitacao."
-              : "Voce pode tentar novamente agora ou em alguns instantes."
+              : "Voce pode voltar ao formulario e tentar o envio novamente em alguns instantes."
           }
           message={feedbackMessage}
           onAction={resetToForm}
