@@ -15,7 +15,7 @@ export default function SiteHeader() {
             alt={content.logoAlt}
             width={144}
             height={81}
-            className="h-[81px] w-[144px] object-contain"
+            className="h-[81px] w-auto object-contain"
             priority
           />
         </Link>

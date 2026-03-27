@@ -547,14 +547,14 @@ export const siteContent = {
     },
     mediaAppearances: {
       eyebrow: "Imprensa",
-      title: "Imprensa, entrevistas e reportagens que ampliam a conversa com o público.",
+      title: "Participações na imprensa sobre questões jurídicas.",
       description:
-        "Uma página dedicada a publicações externas e participações em vídeo, reunindo conteúdos em que Nathália Valadares comenta temas de família e sucessões com clareza técnica e linguagem acessível.",
+        "Entrevistas, reportagens e participações em vídeo sobre temas jurídicos.",
       featured: {
         label: "Presença editorial",
-        title: "Conteúdos para quem busca orientação jurídica além do atendimento individual.",
+        title: "Conteúdos publicados para ampliar o acesso à informação jurídica.",
         description:
-          "A proposta desta página é concentrar aparições em portais, jornais online e vídeos para reforçar autoridade, facilitar acesso ao conteúdo e dar continuidade à estratégia editorial do site.",
+          "Uma seleção de entrevistas, reportagens e participações em vídeo publicadas em veículos e canais de comunicação.",
       },
       listTitle: "Publicações e participações",
       items: [
