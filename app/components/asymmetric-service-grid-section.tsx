@@ -66,7 +66,7 @@ export default function AsymmetricServiceGridSection() {
         <div className="mt-8 flex justify-end">
           <Link
             href="/servicos"
-            className="group inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+            className="group inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-[#b78d62] transition-opacity duration-200 hover:opacity-80"
           >
             {content.viewAllLabel}
             <ArrowRight
