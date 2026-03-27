@@ -61,25 +61,27 @@ export default function TestimonialCarouselSection() {
                     </div>
                   </div>
 
-                  <div className="mt-8 flex items-center gap-3 border-t border-[rgba(36,68,62,0.08)] pt-5">
-                    <div className="flex items-center gap-1.5 text-[#d6b287]">
-                      {Array.from({ length: 5 }).map((_, index) => (
-                        <Star
-                          key={index}
-                          className="h-4.5 w-4.5 fill-current"
-                          strokeWidth={1.7}
-                        />
-                      ))}
+                  <div className="mt-8 border-t border-[rgba(36,68,62,0.08)] pt-8">
+                    <p className="flex-1 text-[18px] leading-[1.85] text-[rgba(36,68,62,0.74)]">
+                      “{testimonial.content}”
+                    </p>
+
+                    <div className="mt-8 flex items-center justify-end gap-3">
+                      <div className="flex items-center gap-1.5 text-[#d6b287]">
+                        {Array.from({ length: 5 }).map((_, index) => (
+                          <Star
+                            key={index}
+                            className="h-4.5 w-4.5 fill-current"
+                            strokeWidth={1.7}
+                          />
+                        ))}
+                      </div>
+
+                      <span className="text-[13px] font-medium tracking-[0.08em] text-[var(--color-lightness)]">
+                        5/5
+                      </span>
                     </div>
-
-                    <span className="text-[13px] font-medium tracking-[0.08em] text-[var(--color-lightness)]">
-                      5/5
-                    </span>
                   </div>
-
-                  <p className="mt-8 flex-1 text-[18px] leading-[1.85] text-[rgba(36,68,62,0.74)]">
-                    “{testimonial.content}”
-                  </p>
                 </article>
               </SwiperSlide>
             ))}
