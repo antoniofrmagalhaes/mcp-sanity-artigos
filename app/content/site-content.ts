@@ -508,7 +508,7 @@ export const siteContent = {
       contact: {
         eyebrow: "Entre em contato",
         title:
-          "Fale com Nathália Valadares e receba orientação em família e sucessões",
+          "Receba orientação jurídica em família e sucessões com clareza e estratégia",
         description:
           "Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato.",
         infoItems: [
