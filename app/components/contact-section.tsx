@@ -89,20 +89,20 @@ export default function ContactSection() {
       if (!response.ok || !data.success) {
         setViewIndex(2);
         setFeedbackMessage(
-          "Nao conseguimos enviar sua mensagem agora. Revise os dados e tente novamente."
+          "Houve uma instabilidade momentanea no envio. Voce pode tentar novamente agora ou em alguns instantes."
         );
         return;
       }
 
       setViewIndex(1);
       setFeedbackMessage(
-        "Mensagem enviada com sucesso. Em breve entraremos em contato."
+        "Obrigada pelo contato. Em breve retornaremos para dar continuidade ao seu atendimento."
       );
       reset();
     } catch {
       setViewIndex(2);
       setFeedbackMessage(
-        "O envio nao foi concluido por uma instabilidade momentanea. Tente novamente."
+        "Houve uma instabilidade momentanea no envio. Voce pode tentar novamente agora ou em alguns instantes."
       );
     }
   };
@@ -249,13 +249,13 @@ export default function ContactSection() {
       ) : (
         <ContactFeedbackView
           actionLabel={viewIndex === 1 ? "Enviar nova mensagem" : "Tentar novamente"}
-          eyebrow={viewIndex === 1 ? "Mensagem enviada" : "Falha no envio"}
+          eyebrow={viewIndex === 1 ? "Contato recebido" : "Tente novamente"}
           message={feedbackMessage}
           onAction={resetToForm}
           title={
             viewIndex === 1
               ? "Sua mensagem foi recebida."
-              : "Nao conseguimos concluir o envio."
+              : "Nao conseguimos enviar sua mensagem."
           }
           tone={viewIndex === 1 ? "success" : "error"}
         />
@@ -315,12 +315,6 @@ function ContactFeedbackView({
 
           <p className="mx-auto mt-6 max-w-[560px] text-[18px] leading-[1.75] text-[rgba(36,68,62,0.72)]">
             {message}
-          </p>
-
-          <p className="mx-auto mt-4 max-w-[520px] text-[15px] leading-[1.7] text-[rgba(36,68,62,0.56)]">
-            {isSuccess
-              ? "Se preferir, voce tambem pode retornar ao formulario e enviar outra solicitacao."
-              : "Voce pode voltar ao formulario agora e tentar novamente em poucos segundos."}
           </p>
 
           <div className="mt-10 flex justify-center">
