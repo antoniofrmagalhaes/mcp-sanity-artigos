@@ -11,11 +11,11 @@ export default function SiteFooter() {
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[1.2fr_1fr_1fr_1.1fr] lg:px-10">
         <div className="max-w-[250px]">
           <Image
-            src="/logo.png"
+            src="/logo-lateral.svg"
             alt={content.logoAlt}
-            width={324}
-            height={183}
-            className="mb-6 h-[183px] w-[324px] object-contain"
+            width={260}
+            height={76}
+            className="mb-6 h-auto w-full max-w-[260px] object-contain"
           />
 
           <p className="mb-6 text-[15px] leading-[1.75] text-[#efe3d3]">{content.description}</p>

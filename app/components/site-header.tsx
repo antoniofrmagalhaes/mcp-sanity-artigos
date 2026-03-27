@@ -11,11 +11,11 @@ export default function SiteHeader() {
       <div className="mx-auto flex h-[82px] w-full max-w-[1280px] items-center justify-between px-6 lg:px-10">
         <Link href="/" className="flex items-center text-[var(--color-elegance)]">
           <Image
-            src="/logo.png"
+            src="/logo-lateral.svg"
             alt={content.logoAlt}
-            width={144}
-            height={81}
-            className="h-[81px] w-auto object-contain"
+            width={220}
+            height={64}
+            className="h-[56px] w-auto object-contain lg:h-[64px]"
             priority
           />
         </Link>
