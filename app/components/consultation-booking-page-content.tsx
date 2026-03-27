@@ -70,12 +70,13 @@ export default function ConsultationBookingPageContent() {
       )
     ),
     defaultValues: {
-      fullName: "",
-      email: "",
-      phone: "",
-      preferredDate: "",
-      preferredTime: "",
-      notes: "",
+      fullName: "Cliente Teste",
+      email: "cliente.teste@exemplo.com",
+      phone: "(11) 99999-1234",
+      preferredDate: today,
+      preferredTime: "10:00",
+      notes:
+        "Gostaria de uma conversa inicial para entender a melhor orientação jurídica para o meu caso.",
     },
     mode: "onBlur",
   });
