@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {createClient} from 'next-sanity'
 
 import {errorResult, jsonResult} from '../_shared/result.mjs'
 import {findRepoRoot, readDotEnv, readEnv} from '../_shared/dotenv.mjs'
@@ -84,7 +85,13 @@ export async function callTool(name, args) {
 
 function getRepoRoot() {
   const moduleDir = path.dirname(fileURLToPath(import.meta.url))
-  return findRepoRoot(moduleDir) || path.resolve(moduleDir, '..', '..')
+  const detectedRoot = findRepoRoot(moduleDir)
+
+  if (detectedRoot && path.basename(detectedRoot) === 'mcp') {
+    return path.dirname(detectedRoot)
+  }
+
+  return detectedRoot || path.resolve(moduleDir, '..', '..')
 }
 
 function getSanityConfig() {
@@ -125,6 +132,16 @@ function getSanityConfig() {
   }
 }
 
+function getSanityClient({projectId, dataset, apiVersion, token}) {
+  return createClient({
+    projectId,
+    dataset,
+    apiVersion,
+    token,
+    useCdn: false,
+  })
+}
+
 async function sanityRequest({
   method = 'GET',
   apiBaseUrl,
@@ -135,7 +152,9 @@ async function sanityRequest({
   body,
   contentType,
 }) {
-  const url = new URL(apiPath, apiBaseUrl)
+  const normalizedBase = apiBaseUrl.endsWith('/') ? apiBaseUrl : `${apiBaseUrl}/`
+  const normalizedPath = String(apiPath ?? '').replace(/^\/+/, '')
+  const url = new URL(normalizedPath, normalizedBase)
 
   if (query && typeof query === 'object') {
     for (const [key, value] of Object.entries(query)) {
@@ -155,7 +174,11 @@ async function sanityRequest({
         accept: 'application/json',
         'user-agent': USER_AGENT,
         ...(token ? {authorization: `Bearer ${token}`} : {}),
-        ...(contentType ? {'content-type': contentType} : {}),
+        ...(contentType
+          ? {'content-type': contentType}
+          : json !== undefined
+            ? {'content-type': 'application/json'}
+            : {}),
       },
       body:
         body !== undefined
@@ -219,14 +242,14 @@ async function findExistingImageAsset({apiBaseUrl, dataset, token, filename}) {
     token,
     query: {
       query,
-      '$filename': filename,
+      '$filename': JSON.stringify(filename),
     },
   })
 
   return result?.result ?? null
 }
 
-async function uploadImageAsset({apiBaseUrl, dataset, token, absolutePath}) {
+async function uploadImageAsset({apiBaseUrl, dataset, token, absolutePath, client}) {
   const filename = toFilename(absolutePath)
   const existing = await findExistingImageAsset({apiBaseUrl, dataset, token, filename})
 
@@ -234,22 +257,14 @@ async function uploadImageAsset({apiBaseUrl, dataset, token, absolutePath}) {
     return {assetId: existing._id, reused: true, filename}
   }
 
-  const fileBuffer = fs.readFileSync(absolutePath)
-  const uploaded = await sanityRequest({
-    method: 'POST',
-    apiBaseUrl,
-    apiPath: `/assets/images/${dataset}`,
-    token,
-    query: {filename},
-    body: fileBuffer,
-    contentType: 'image/png',
-  })
+  const fileStream = fs.createReadStream(absolutePath)
+  const uploaded = await client.assets.upload('image', fileStream, {filename})
 
-  if (!uploaded?.document?._id) {
+  if (!uploaded?._id) {
     throw new Error(`Failed to upload image asset: ${filename}`)
   }
 
-  return {assetId: uploaded?.document?._id, reused: false, filename}
+  return {assetId: uploaded._id, reused: false, filename}
 }
 
 function normalizeSeedItem(raw, index) {
@@ -270,8 +285,9 @@ function normalizeSeedItem(raw, index) {
 }
 
 async function seedMediaAppearances(args) {
-  const {repoRoot, apiBaseUrl, dataset, token} = getSanityConfig()
+  const {repoRoot, projectId, apiVersion, apiBaseUrl, dataset, token} = getSanityConfig()
   const writeToken = requireSanityToken(token)
+  const client = getSanityClient({projectId, dataset, apiVersion, token: writeToken})
   const replaceExisting = args?.replaceExisting !== false
   const uploadImages = args?.uploadImages !== false
   const seedFileRelative =
@@ -308,6 +324,7 @@ async function seedMediaAppearances(args) {
         dataset,
         token: writeToken,
         absolutePath,
+        client,
       })
 
       uploadedAssets.push({
@@ -374,7 +391,7 @@ async function queryDocuments(args) {
   const queryParams = {query}
   for (const [key, value] of Object.entries(params)) {
     queryParams[`$${key}`] =
-      typeof value === 'string' ? value : JSON.stringify(value)
+      JSON.stringify(value)
   }
 
   const result = await sanityRequest({
