@@ -17,7 +17,7 @@ export default function Hero() {
           backgroundSize: "cover",
         }}
       >
-        <div className="mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-40 pt-18 lg:px-10 lg:pb-36 lg:pt-24">
+        <div className="mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-28 pt-18 lg:px-10 lg:pb-28 lg:pt-24">
           <div className="relative z-10 max-w-[640px]">
             <p className="text-[12px] font-medium uppercase tracking-[0.32em] text-[var(--color-elegance)]">
               Advocacia em fami&#769;lia e sucess&#245;es
@@ -45,14 +45,14 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-1/2 z-20 grid w-[calc(100%-32px)] max-w-[860px] -translate-x-1/2 translate-y-1/2 gap-px overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[rgba(36,68,62,0.08)] shadow-[0_18px_40px_rgba(36,68,62,0.08)] sm:w-[min(100%-48px,860px)] md:grid-cols-3">
-        <div className="flex min-h-[88px] items-center justify-center bg-[#f9f9f9] px-6 text-center font-serif text-[17px] leading-none whitespace-nowrap text-[var(--color-trust)]">
+      <div className="relative z-20 mx-auto -mt-14 grid w-[calc(100%-32px)] max-w-[860px] gap-px overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[rgba(36,68,62,0.08)] shadow-[0_18px_40px_rgba(36,68,62,0.08)] sm:w-[min(100%-48px,860px)] md:grid-cols-3">
+        <div className="flex min-h-[88px] items-center justify-center bg-[#f9f9f9] px-6 py-5 text-center font-serif text-[17px] leading-[1.15] text-[var(--color-trust)]">
           {content.highlights[0]}
         </div>
-        <div className="flex min-h-[88px] items-center justify-center bg-[#f9f9f9] px-6 text-center font-serif text-[17px] leading-none whitespace-nowrap text-[var(--color-trust)]">
+        <div className="flex min-h-[88px] items-center justify-center bg-[#f9f9f9] px-6 py-5 text-center font-serif text-[17px] leading-[1.15] text-[var(--color-trust)]">
           {content.highlights[1]}
         </div>
-        <div className="flex min-h-[88px] items-center justify-center bg-[#f9f9f9] px-6 text-center font-serif text-[17px] leading-none whitespace-nowrap text-[var(--color-trust)]">
+        <div className="flex min-h-[88px] items-center justify-center bg-[#f9f9f9] px-6 py-5 text-center font-serif text-[17px] leading-[1.15] text-[var(--color-trust)]">
           {content.highlights[2]}
         </div>
       </div>
