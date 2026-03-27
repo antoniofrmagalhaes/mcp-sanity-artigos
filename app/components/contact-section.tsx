@@ -1,7 +1,48 @@
+'use client';
+
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { siteContent } from "../content/site-content";
+
+const contactFormSchema = z.object({
+  fullName: z.string().trim().min(3, "Informe seu nome completo."),
+  phone: z
+    .string()
+    .trim()
+    .min(10, "Informe um telefone valido com DDD.")
+    .regex(/^[0-9+\-()\s]+$/, "Use apenas numeros e caracteres comuns de telefone."),
+  email: z.email("Informe um e-mail valido."),
+  subject: z.string().trim().min(3, "Informe o assunto."),
+  message: z.string().trim().min(20, "Descreva sua mensagem com mais detalhes."),
+});
+
+type ContactFormValues = z.infer<typeof contactFormSchema>;
+
+const fieldBaseClassName =
+  "w-full border bg-white text-[15px] text-[var(--color-trust)] outline-none transition-colors duration-200 placeholder:text-[rgba(36,68,62,0.38)]";
 
 export default function ContactSection() {
   const content = siteContent.pages.home.contact;
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ContactFormValues>({
+    resolver: zodResolver(contactFormSchema),
+    defaultValues: {
+      fullName: "",
+      phone: "",
+      email: "",
+      subject: "",
+      message: "",
+    },
+    mode: "onBlur",
+  });
+
+  const onSubmit = () => {
+    // Placeholder until the project defines the submission endpoint.
+  };
 
   return (
     <section id="contato" className="bg-white py-24">
@@ -27,46 +68,76 @@ export default function ContactSection() {
         </div>
 
         <div className="border border-[rgba(36,68,62,0.08)] bg-[#f9f9f6] p-6 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:p-8">
-          <form className="grid gap-5">
+          <form className="grid gap-5" noValidate onSubmit={handleSubmit(onSubmit)}>
             <div className="grid gap-5 md:grid-cols-2">
-              <Field label={content.form.fields.fullName}>
+              <Field label={content.form.fields.fullName} error={errors.fullName?.message}>
                 <input
                   type="text"
                   placeholder={content.form.placeholders.fullName}
-                  className="h-14 w-full border border-[rgba(36,68,62,0.12)] bg-white px-4 text-[15px] text-[var(--color-trust)] outline-none transition-colors duration-200 placeholder:text-[rgba(36,68,62,0.38)] focus:border-[var(--color-humanity)]"
+                  aria-invalid={Boolean(errors.fullName)}
+                  {...register("fullName")}
+                  className={`${fieldBaseClassName} h-14 px-4 ${
+                    errors.fullName
+                      ? "border-[#b85c4b]"
+                      : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+                  }`}
                 />
               </Field>
 
-              <Field label={content.form.fields.phone}>
+              <Field label={content.form.fields.phone} error={errors.phone?.message}>
                 <input
                   type="tel"
                   placeholder={content.form.placeholders.phone}
-                  className="h-14 w-full border border-[rgba(36,68,62,0.12)] bg-white px-4 text-[15px] text-[var(--color-trust)] outline-none transition-colors duration-200 placeholder:text-[rgba(36,68,62,0.38)] focus:border-[var(--color-humanity)]"
+                  aria-invalid={Boolean(errors.phone)}
+                  {...register("phone")}
+                  className={`${fieldBaseClassName} h-14 px-4 ${
+                    errors.phone
+                      ? "border-[#b85c4b]"
+                      : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+                  }`}
                 />
               </Field>
             </div>
 
-            <Field label={content.form.fields.email}>
+            <Field label={content.form.fields.email} error={errors.email?.message}>
               <input
                 type="email"
                 placeholder={content.form.placeholders.email}
-                className="h-14 w-full border border-[rgba(36,68,62,0.12)] bg-white px-4 text-[15px] text-[var(--color-trust)] outline-none transition-colors duration-200 placeholder:text-[rgba(36,68,62,0.38)] focus:border-[var(--color-humanity)]"
+                aria-invalid={Boolean(errors.email)}
+                {...register("email")}
+                className={`${fieldBaseClassName} h-14 px-4 ${
+                  errors.email
+                    ? "border-[#b85c4b]"
+                    : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+                }`}
               />
             </Field>
 
-            <Field label={content.form.fields.subject}>
+            <Field label={content.form.fields.subject} error={errors.subject?.message}>
               <input
                 type="text"
                 placeholder={content.form.placeholders.subject}
-                className="h-14 w-full border border-[rgba(36,68,62,0.12)] bg-white px-4 text-[15px] text-[var(--color-trust)] outline-none transition-colors duration-200 placeholder:text-[rgba(36,68,62,0.38)] focus:border-[var(--color-humanity)]"
+                aria-invalid={Boolean(errors.subject)}
+                {...register("subject")}
+                className={`${fieldBaseClassName} h-14 px-4 ${
+                  errors.subject
+                    ? "border-[#b85c4b]"
+                    : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+                }`}
               />
             </Field>
 
-            <Field label={content.form.fields.message}>
+            <Field label={content.form.fields.message} error={errors.message?.message}>
               <textarea
                 placeholder={content.form.placeholders.message}
                 rows={6}
-                className="w-full resize-none border border-[rgba(36,68,62,0.12)] bg-white px-4 py-4 text-[15px] text-[var(--color-trust)] outline-none transition-colors duration-200 placeholder:text-[rgba(36,68,62,0.38)] focus:border-[var(--color-humanity)]"
+                aria-invalid={Boolean(errors.message)}
+                {...register("message")}
+                className={`${fieldBaseClassName} resize-none px-4 py-4 ${
+                  errors.message
+                    ? "border-[#b85c4b]"
+                    : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+                }`}
               />
             </Field>
 
@@ -87,9 +158,11 @@ export default function ContactSection() {
 
 function Field({
   children,
+  error,
   label,
 }: Readonly<{
   children: React.ReactNode;
+  error?: string;
   label: string;
 }>) {
   return (
@@ -98,6 +171,9 @@ function Field({
         {label}
       </span>
       {children}
+      {error ? (
+        <span className="text-[13px] leading-[1.4] text-[#b85c4b]">{error}</span>
+      ) : null}
     </label>
   );
 }
