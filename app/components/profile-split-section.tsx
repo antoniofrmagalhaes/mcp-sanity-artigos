@@ -46,13 +46,13 @@ export default function ProfileSplitSection() {
           <div className="pointer-events-none absolute bottom-[8%] left-0 hidden h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.2),rgba(203,170,139,0))] blur-2xl lg:block" />
 
           <div className="relative w-full max-w-[500px]">
-            <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[28px] bg-[rgba(36,68,62,0.08)]" />
+            <div className="absolute inset-0 translate-x-4 translate-y-4 bg-[rgba(36,68,62,0.08)]" />
             <div className="absolute -left-5 top-8 hidden h-[72%] w-px bg-[linear-gradient(180deg,rgba(160,128,93,0),rgba(160,128,93,0.5),rgba(160,128,93,0))] lg:block" />
 
-            <div className="relative overflow-hidden rounded-[28px] border border-[rgba(36,68,62,0.08)] bg-[linear-gradient(180deg,#efe4d8_0%,#f7f4ef_100%)] p-4 shadow-[0_22px_50px_rgba(36,68,62,0.14)] sm:p-5">
+            <div className="relative overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[linear-gradient(180deg,#efe4d8_0%,#f7f4ef_100%)] p-4 shadow-[0_22px_50px_rgba(36,68,62,0.14)] sm:p-5">
               <div className="absolute inset-x-10 top-0 h-28 bg-[radial-gradient(circle,rgba(255,255,255,0.55),rgba(255,255,255,0))] blur-2xl" />
 
-              <div className="relative overflow-hidden rounded-[22px] bg-[#d7dde1]">
+              <div className="relative overflow-hidden bg-[#d7dde1]">
                 <div className="absolute inset-x-0 top-0 z-10 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0.22),rgba(255,255,255,0))]" />
                 <div className="absolute bottom-0 left-1/2 z-10 h-24 w-3/4 -translate-x-1/2 bg-[radial-gradient(circle,rgba(36,68,62,0.14),rgba(36,68,62,0))]" />
 
