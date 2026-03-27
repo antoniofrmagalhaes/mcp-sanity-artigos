@@ -32,20 +32,11 @@ export default function ProfileSplitSection() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {content.paragraphs.map((paragraph, index) => (
-              <article
-                key={paragraph}
-                className="min-h-[180px] border border-[rgba(36,68,62,0.08)] bg-white/88 px-5 py-5 shadow-[0_12px_30px_rgba(36,68,62,0.06)] backdrop-blur-sm"
-              >
-                <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-elegance)]">
-                  0{index + 1}
-                </p>
-
-                <p className="mt-6 text-[15px] leading-[1.55] text-[rgba(36,68,62,0.72)]">
-                  {paragraph}
-                </p>
-              </article>
+          <div className="mt-10 space-y-5 text-[15px] leading-[1.48] text-[rgba(36,68,62,0.7)]">
+            {content.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="max-w-[620px]">
+                {paragraph}
+              </p>
             ))}
           </div>
         </div>
@@ -54,7 +45,7 @@ export default function ProfileSplitSection() {
           <div className="pointer-events-none absolute left-[6%] top-[4%] hidden h-32 w-32 rounded-full border border-[rgba(160,128,93,0.2)] lg:block" />
           <div className="pointer-events-none absolute bottom-[8%] left-0 hidden h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.2),rgba(203,170,139,0))] blur-2xl lg:block" />
 
-          <div className="relative w-full max-w-[520px]">
+          <div className="relative w-full max-w-[500px]">
             <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[28px] bg-[rgba(36,68,62,0.08)]" />
             <div className="absolute -left-5 top-8 hidden h-[72%] w-px bg-[linear-gradient(180deg,rgba(160,128,93,0),rgba(160,128,93,0.5),rgba(160,128,93,0))] lg:block" />
 
@@ -66,11 +57,11 @@ export default function ProfileSplitSection() {
                 <div className="absolute bottom-0 left-1/2 z-10 h-24 w-3/4 -translate-x-1/2 bg-[radial-gradient(circle,rgba(36,68,62,0.14),rgba(36,68,62,0))]" />
 
                 <Image
-                  src="/image_13.png"
+                  src="/profile_image.jpeg"
                   alt={content.imageAlt}
-                  width={920}
-                  height={1108}
-                  sizes="(max-width: 768px) 92vw, (max-width: 1280px) 40vw, 520px"
+                  width={1042}
+                  height={1600}
+                  sizes="(max-width: 768px) 92vw, (max-width: 1280px) 38vw, 500px"
                   className="relative z-0 h-auto w-full object-cover"
                 />
               </div>
