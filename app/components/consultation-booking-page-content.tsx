@@ -242,7 +242,7 @@ export default function ConsultationBookingPageContent() {
                 placeholder="Se desejar, informe brevemente o contexto do atendimento."
                 aria-invalid={Boolean(errors.notes)}
                 {...register("notes")}
-                className={`${inputClassName(Boolean(errors.notes))} resize-none py-4`}
+                className={`${textareaClassName(Boolean(errors.notes))} resize-y`}
               />
             </BookingField>
 
@@ -281,6 +281,14 @@ export default function ConsultationBookingPageContent() {
 
 function inputClassName(hasError: boolean) {
   return `${fieldBaseClassName} h-14 px-4 ${
+    hasError
+      ? "border-[#b85c4b]"
+      : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+  }`;
+}
+
+function textareaClassName(hasError: boolean) {
+  return `${fieldBaseClassName} min-h-[180px] px-4 py-4 ${
     hasError
       ? "border-[#b85c4b]"
       : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
