@@ -357,7 +357,7 @@ export const siteContent = {
         paragraphs: [
           "Atuação em divórcio, dissolução de união estável, guarda, regulamentação de convivência e pensão alimentícia, sempre buscando soluções consistentes e juridicamente seguras.",
           "Condução de inventários, partilhas e organização sucessória com olhar estratégico para reduzir conflitos, proteger patrimônio e preservar relações familiares quando possível.",
-          "Atendimento próximo e individualizado para auxiliar famílias em decisões sensíveis, com comunicação clara, planejamento cuidadoso e defesa firme dos interesses envolvidos.",
+          "Atendimento próximo e individualizado para auxiliar famílias em decisões sensíveis, com comunicação clara, planejamento cuidadoso e defesa firme dos interesses envolvidos. Autora do livro Famílias Coparentais, publicado pela Juruá em 10 de maio de 2022.",
         ],
         imageAlt: "Retrato profissional de Nathália Valadares",
       },
