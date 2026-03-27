@@ -40,7 +40,7 @@ export default function AsymmetricServiceGridSection() {
             <Link
               key={card.title}
               href={`/servicos#${card.slug}`}
-              className="group min-h-[242px] border border-[rgba(36,68,62,0.08)] bg-[#eff8fb] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] transition-colors duration-200 hover:bg-[#e8f3f8] lg:px-6 lg:py-8"
+              className="group min-h-[242px] border border-[rgba(36,68,62,0.08)] bg-[#eff8fb] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8"
             >
               <div className="flex h-full flex-col pt-6">
                 <h3 className="font-serif text-[35px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
