@@ -13,6 +13,20 @@ const sora = Sora({
   variable: "--font-sora",
 });
 
+const arponaSans = localFont({
+  src: [
+    { path: "./fonts/Fontspring-DEMO-arponasans-thin.otf", weight: "100", style: "normal" },
+    { path: "./fonts/Fontspring-DEMO-arponasans-extralight.otf", weight: "200", style: "normal" },
+    { path: "./fonts/Fontspring-DEMO-arponasans-light.otf", weight: "300", style: "normal" },
+    { path: "./fonts/Fontspring-DEMO-arponasans-regular.otf", weight: "400", style: "normal" },
+    { path: "./fonts/Fontspring-DEMO-arponasans-medium.otf", weight: "500", style: "normal" },
+    { path: "./fonts/Fontspring-DEMO-arponasans-semibold.otf", weight: "600", style: "normal" },
+    { path: "./fonts/Fontspring-DEMO-arponasans-bold.otf", weight: "700", style: "normal" },
+    { path: "./fonts/Fontspring-DEMO-arponasans-extrabold.otf", weight: "800", style: "normal" },
+  ],
+  variable: "--font-arpona-sans",
+});
+
 const royalCastle = localFont({
   src: [
     { path: "./fonts/Royal-Castle-Regular.otf", weight: "400", style: "normal" },
@@ -36,7 +50,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${sora.variable} ${royalCastle.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${sora.variable} ${arponaSans.variable} ${royalCastle.variable}`}
+    >
       <body className="min-h-screen">
         <div className="flex min-h-screen flex-col">
           {/* <AnnouncementBar /> */}

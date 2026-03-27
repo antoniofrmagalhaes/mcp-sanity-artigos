@@ -29,7 +29,11 @@ body {
   margin: 0;
   background-color: white;
   color: var(--color-foreground);
-  font-family: var(--font-sora), Arial, Helvetica, sans-serif;
+  font-family: var(--font-arpona-sans), var(--font-sora), Arial, Helvetica, sans-serif;
+}
+
+.font-sans {
+  font-family: var(--font-arpona-sans), var(--font-sora), Arial, Helvetica, sans-serif;
 }
 
 .font-serif {
