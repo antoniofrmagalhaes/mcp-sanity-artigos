@@ -250,6 +250,11 @@ export default function ContactSection() {
         <ContactFeedbackView
           actionLabel={viewIndex === 1 ? "Enviar nova mensagem" : "Tentar novamente"}
           eyebrow={viewIndex === 1 ? "Contato recebido" : "Tente novamente"}
+          helperText={
+            viewIndex === 1
+              ? "Se desejar, voce pode retornar ao formulario e enviar uma nova solicitacao."
+              : "Voce pode tentar novamente agora ou em alguns instantes."
+          }
           message={feedbackMessage}
           onAction={resetToForm}
           title={
@@ -267,6 +272,7 @@ export default function ContactSection() {
 function ContactFeedbackView({
   actionLabel,
   eyebrow,
+  helperText,
   message,
   onAction,
   title,
@@ -274,6 +280,7 @@ function ContactFeedbackView({
 }: Readonly<{
   actionLabel: string;
   eyebrow: string;
+  helperText: string;
   message: string;
   onAction: () => void;
   title: string;
@@ -315,6 +322,10 @@ function ContactFeedbackView({
 
           <p className="mx-auto mt-6 max-w-[560px] text-[18px] leading-[1.75] text-[rgba(36,68,62,0.72)]">
             {message}
+          </p>
+
+          <p className="mx-auto mt-4 max-w-[520px] text-[15px] leading-[1.7] text-[rgba(36,68,62,0.62)]">
+            {helperText}
           </p>
 
           <div className="mt-10 flex justify-center">
