@@ -9,7 +9,7 @@ export default function ProfileSplitSection() {
       id="sobre"
       className="overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fbf7f2_100%)] py-20 lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(420px,0.92fr)] lg:gap-14 lg:px-10">
+      <div className="mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1.18fr)_minmax(320px,0.72fr)] lg:gap-14 lg:px-10">
         <div className="relative max-w-[680px]">
           <div className="mb-8 flex items-center gap-4">
             <span className="h-px w-14 bg-[linear-gradient(90deg,var(--color-elegance),rgba(160,128,93,0))]" />
@@ -45,7 +45,7 @@ export default function ProfileSplitSection() {
           <div className="pointer-events-none absolute left-[6%] top-[4%] hidden h-32 w-32 rounded-full border border-[rgba(160,128,93,0.2)] lg:block" />
           <div className="pointer-events-none absolute bottom-[8%] left-0 hidden h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.2),rgba(203,170,139,0))] blur-2xl lg:block" />
 
-          <div className="relative w-full max-w-[500px]">
+          <div className="relative w-full max-w-[350px]">
             <div className="absolute inset-0 translate-x-4 translate-y-4 bg-[rgba(36,68,62,0.08)]" />
             <div className="absolute -left-5 top-8 hidden h-[72%] w-px bg-[linear-gradient(180deg,rgba(160,128,93,0),rgba(160,128,93,0.5),rgba(160,128,93,0))] lg:block" />
 
@@ -61,7 +61,7 @@ export default function ProfileSplitSection() {
                   alt={content.imageAlt}
                   width={1042}
                   height={1600}
-                  sizes="(max-width: 768px) 92vw, (max-width: 1280px) 38vw, 500px"
+                  sizes="(max-width: 768px) 92vw, (max-width: 1280px) 28vw, 350px"
                   className="relative z-0 h-auto w-full object-cover"
                 />
               </div>
