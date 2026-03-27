@@ -17,7 +17,7 @@ export default function WhatsAppFloatingButton() {
       aria-label="Falar no WhatsApp"
       className="fixed right-5 bottom-5 z-50 flex h-15 w-15 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_rgba(37,211,102,0.35)] transition-transform duration-200 hover:scale-105"
     >
-      <IoLogoWhatsapp className="h-7 w-7" />
+      <IoLogoWhatsapp className="h-7 w-7 text-white" />
     </a>
   );
 }
