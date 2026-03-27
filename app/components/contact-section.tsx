@@ -20,7 +20,7 @@ const contactFormSchema = z.object({
 });
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
-type SubmitState = "idle" | "success" | "error";
+type ViewIndex = 0 | 1 | 2;
 
 const fieldBaseClassName =
   "w-full border bg-white text-[15px] text-[var(--color-trust)] outline-none transition-colors duration-200 placeholder:text-[rgba(36,68,62,0.38)]";
@@ -28,8 +28,8 @@ const fieldBaseClassName =
 export default function ContactSection() {
   const content = siteContent.pages.home.contact;
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-  const [submitState, setSubmitState] = useState<SubmitState>("idle");
-  const [submitMessage, setSubmitMessage] = useState("");
+  const [viewIndex, setViewIndex] = useState<ViewIndex>(0);
+  const [feedbackMessage, setFeedbackMessage] = useState("");
   const {
     register,
     handleSubmit,
@@ -49,17 +49,20 @@ export default function ContactSection() {
     mode: "onBlur",
   });
 
+  const resetToForm = () => {
+    setViewIndex(0);
+    setFeedbackMessage("");
+    reset();
+  };
+
   const onSubmit = async (values: ContactFormValues) => {
     if (!accessKey) {
-      setSubmitState("error");
-      setSubmitMessage(
+      setViewIndex(2);
+      setFeedbackMessage(
         "Nao foi possivel ativar o envio agora. Tente novamente em alguns instantes."
       );
       return;
     }
-
-    setSubmitState("idle");
-    setSubmitMessage("");
 
     const formData = new FormData();
     formData.append("access_key", accessKey);
@@ -84,21 +87,21 @@ export default function ContactSection() {
       };
 
       if (!response.ok || !data.success) {
-        setSubmitState("error");
-        setSubmitMessage(
+        setViewIndex(2);
+        setFeedbackMessage(
           "Nao conseguimos enviar sua mensagem agora. Revise os dados e tente novamente."
         );
         return;
       }
 
-      setSubmitState("success");
-      setSubmitMessage(
+      setViewIndex(1);
+      setFeedbackMessage(
         "Mensagem enviada com sucesso. Em breve entraremos em contato."
       );
       reset();
     } catch {
-      setSubmitState("error");
-      setSubmitMessage(
+      setViewIndex(2);
+      setFeedbackMessage(
         "O envio nao foi concluido por uma instabilidade momentanea. Tente novamente."
       );
     }
@@ -106,42 +109,98 @@ export default function ContactSection() {
 
   return (
     <section id="contato" className="bg-white py-24">
-      <div className="mx-auto grid w-full max-w-[1280px] gap-10 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10">
-        <div className="max-w-[520px]">
-          <p className="text-[14px] font-medium uppercase tracking-[0.3em] text-[var(--color-humanity)]">
-            {content.eyebrow}
-          </p>
+      {viewIndex === 0 ? (
+        <div className="mx-auto grid w-full max-w-[1280px] gap-10 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10">
+          <div className="max-w-[520px]">
+            <p className="text-[14px] font-medium uppercase tracking-[0.3em] text-[var(--color-humanity)]">
+              {content.eyebrow}
+            </p>
 
-          <h2 className="mt-4 font-serif text-[62px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
-            {content.title}
-          </h2>
+            <h2 className="mt-4 font-serif text-[62px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
+              {content.title}
+            </h2>
 
-          <p className="mt-6 text-[18px] leading-[1.65] text-[rgba(36,68,62,0.72)]">
-            {content.description}
-          </p>
+            <p className="mt-6 text-[18px] leading-[1.65] text-[rgba(36,68,62,0.72)]">
+              {content.description}
+            </p>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {content.infoItems.map((item) => (
-              <InfoItem key={item.label} label={item.label} value={item.value} />
-            ))}
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              {content.infoItems.map((item) => (
+                <InfoItem key={item.label} label={item.label} value={item.value} />
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="border border-[rgba(36,68,62,0.08)] bg-[#f9f9f6] p-6 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:p-8">
-          <form className="grid gap-5" noValidate onSubmit={handleSubmit(onSubmit)}>
-            <div className="grid gap-5 md:grid-cols-2">
+          <div className="border border-[rgba(36,68,62,0.08)] bg-[#f9f9f6] p-6 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:p-8">
+            <form className="grid gap-5" noValidate onSubmit={handleSubmit(onSubmit)}>
+              <div className="grid gap-5 md:grid-cols-2">
+                <Field
+                  label={content.form.fields.fullName}
+                  error={errors.fullName?.message}
+                  required
+                >
+                  <input
+                    type="text"
+                    placeholder={content.form.placeholders.fullName}
+                    aria-invalid={Boolean(errors.fullName)}
+                    {...register("fullName")}
+                    className={`${fieldBaseClassName} h-14 px-4 ${
+                      errors.fullName
+                        ? "border-[#b85c4b]"
+                        : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+                    }`}
+                  />
+                </Field>
+
+                <Field
+                  label={content.form.fields.phone}
+                  error={errors.phone?.message}
+                  required
+                >
+                  <input
+                    type="tel"
+                    placeholder={content.form.placeholders.phone}
+                    aria-invalid={Boolean(errors.phone)}
+                    {...register("phone")}
+                    className={`${fieldBaseClassName} h-14 px-4 ${
+                      errors.phone
+                        ? "border-[#b85c4b]"
+                        : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+                    }`}
+                  />
+                </Field>
+              </div>
+
               <Field
-                label={content.form.fields.fullName}
-                error={errors.fullName?.message}
+                label={content.form.fields.email}
+                error={errors.email?.message}
+                required
+              >
+                <input
+                  type="email"
+                  placeholder={content.form.placeholders.email}
+                  aria-invalid={Boolean(errors.email)}
+                  {...register("email")}
+                  className={`${fieldBaseClassName} h-14 px-4 ${
+                    errors.email
+                      ? "border-[#b85c4b]"
+                      : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+                  }`}
+                />
+              </Field>
+
+              <Field
+                label={content.form.fields.subject}
+                error={errors.subject?.message}
                 required
               >
                 <input
                   type="text"
-                  placeholder={content.form.placeholders.fullName}
-                  aria-invalid={Boolean(errors.fullName)}
-                  {...register("fullName")}
+                  placeholder={content.form.placeholders.subject}
+                  aria-invalid={Boolean(errors.subject)}
+                  {...register("subject")}
                   className={`${fieldBaseClassName} h-14 px-4 ${
-                    errors.fullName
+                    errors.subject
                       ? "border-[#b85c4b]"
                       : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
                   }`}
@@ -149,138 +208,129 @@ export default function ContactSection() {
               </Field>
 
               <Field
-                label={content.form.fields.phone}
-                error={errors.phone?.message}
+                label={content.form.fields.message}
+                error={errors.message?.message}
                 required
               >
-                <input
-                  type="tel"
-                  placeholder={content.form.placeholders.phone}
-                  aria-invalid={Boolean(errors.phone)}
-                  {...register("phone")}
-                  className={`${fieldBaseClassName} h-14 px-4 ${
-                    errors.phone
+                <textarea
+                  placeholder={content.form.placeholders.message}
+                  rows={6}
+                  aria-invalid={Boolean(errors.message)}
+                  {...register("message")}
+                  className={`${fieldBaseClassName} resize-none px-4 py-4 ${
+                    errors.message
                       ? "border-[#b85c4b]"
                       : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
                   }`}
                 />
               </Field>
-            </div>
 
-            <Field
-              label={content.form.fields.email}
-              error={errors.email?.message}
-              required
-            >
-              <input
-                type="email"
-                placeholder={content.form.placeholders.email}
-                aria-invalid={Boolean(errors.email)}
-                {...register("email")}
-                className={`${fieldBaseClassName} h-14 px-4 ${
-                  errors.email
-                    ? "border-[#b85c4b]"
-                    : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
-                }`}
-              />
-            </Field>
-
-            <Field
-              label={content.form.fields.subject}
-              error={errors.subject?.message}
-              required
-            >
               <input
                 type="text"
-                placeholder={content.form.placeholders.subject}
-                aria-invalid={Boolean(errors.subject)}
-                {...register("subject")}
-                className={`${fieldBaseClassName} h-14 px-4 ${
-                  errors.subject
-                    ? "border-[#b85c4b]"
-                    : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
-                }`}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                {...register("botcheck")}
+                className="hidden"
               />
-            </Field>
 
-            <Field
-              label={content.form.fields.message}
-              error={errors.message?.message}
-              required
-            >
-              <textarea
-                placeholder={content.form.placeholders.message}
-                rows={6}
-                aria-invalid={Boolean(errors.message)}
-                {...register("message")}
-                className={`${fieldBaseClassName} resize-none px-4 py-4 ${
-                  errors.message
-                    ? "border-[#b85c4b]"
-                    : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
-                }`}
-              />
-            </Field>
-
-            <input
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              {...register("botcheck")}
-              className="hidden"
-            />
-
-            <div className="flex gap-4">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="inline-flex min-w-[220px] cursor-pointer items-center justify-center bg-[var(--color-trust)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90 disabled:cursor-default disabled:opacity-70"
-              >
-                {isSubmitting ? "Enviando..." : content.form.submitLabel}
-              </button>
-            </div>
-
-            {submitState !== "idle" ? (
-              <StatusMessage message={submitMessage} state={submitState} />
-            ) : null}
-          </form>
+              <div className="flex gap-4">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="inline-flex min-w-[220px] cursor-pointer items-center justify-center bg-[var(--color-trust)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90 disabled:cursor-default disabled:opacity-70"
+                >
+                  {isSubmitting ? "Enviando..." : content.form.submitLabel}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-      </div>
+      ) : (
+        <ContactFeedbackView
+          actionLabel={viewIndex === 1 ? "Enviar nova mensagem" : "Tentar novamente"}
+          eyebrow={viewIndex === 1 ? "Mensagem enviada" : "Falha no envio"}
+          message={feedbackMessage}
+          onAction={resetToForm}
+          title={
+            viewIndex === 1
+              ? "Recebemos sua mensagem com clareza."
+              : "Nao foi possivel concluir o envio."
+          }
+          tone={viewIndex === 1 ? "success" : "error"}
+        />
+      )}
     </section>
   );
 }
 
-function StatusMessage({
+function ContactFeedbackView({
+  actionLabel,
+  eyebrow,
   message,
-  state,
+  onAction,
+  title,
+  tone,
 }: Readonly<{
+  actionLabel: string;
+  eyebrow: string;
   message: string;
-  state: Exclude<SubmitState, "idle">;
+  onAction: () => void;
+  title: string;
+  tone: "success" | "error";
 }>) {
-  const isSuccess = state === "success";
+  const isSuccess = tone === "success";
 
   return (
-    <div
-      className={`border px-4 py-4 ${
-        isSuccess
-          ? "border-[rgba(36,68,62,0.12)] bg-[rgba(36,68,62,0.04)]"
-          : "border-[rgba(184,92,75,0.18)] bg-[rgba(184,92,75,0.06)]"
-      }`}
-    >
-      <p
-        className={`text-[12px] font-medium uppercase tracking-[0.18em] ${
-          isSuccess ? "text-[var(--color-lightness)]" : "text-[#b85c4b]"
-        }`}
-      >
-        {isSuccess ? "Mensagem enviada" : "Falha no envio"}
-      </p>
-      <p
-        className={`mt-2 text-[14px] leading-[1.6] ${
-          isSuccess ? "text-[rgba(36,68,62,0.82)]" : "text-[rgba(122,48,37,0.9)]"
-        }`}
-      >
-        {message}
-      </p>
+    <div className="mx-auto flex w-full max-w-[980px] justify-center px-6 lg:px-10">
+      <div className="relative w-full overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[linear-gradient(180deg,#fffdfa_0%,#f8f4ed_100%)] px-8 py-16 text-center shadow-[0_18px_40px_rgba(15,23,42,0.06)] sm:px-12 lg:px-18 lg:py-20">
+        <div className="pointer-events-none absolute left-0 top-0 h-36 w-36 bg-[radial-gradient(circle_at_top_left,rgba(203,170,139,0.18),rgba(203,170,139,0))]" />
+        <div className="pointer-events-none absolute bottom-0 right-0 h-40 w-40 bg-[radial-gradient(circle_at_bottom_right,rgba(36,68,62,0.08),rgba(36,68,62,0))]" />
+
+        <div className="relative mx-auto max-w-[640px]">
+          <div className="mx-auto flex w-fit items-center gap-4">
+            <span
+              className={`h-px w-12 ${
+                isSuccess
+                  ? "bg-[linear-gradient(90deg,rgba(36,68,62,0),var(--color-humanity))]"
+                  : "bg-[linear-gradient(90deg,rgba(184,92,75,0),rgba(184,92,75,0.72))]"
+              }`}
+            />
+            <p
+              className={`text-[12px] font-medium uppercase tracking-[0.32em] ${
+                isSuccess ? "text-[var(--color-humanity)]" : "text-[#b85c4b]"
+              }`}
+            >
+              {eyebrow}
+            </p>
+            <span
+              className={`h-px w-12 ${
+                isSuccess
+                  ? "bg-[linear-gradient(90deg,var(--color-humanity),rgba(36,68,62,0))]"
+                  : "bg-[linear-gradient(90deg,rgba(184,92,75,0.72),rgba(184,92,75,0))]"
+              }`}
+            />
+          </div>
+
+          <h3 className="mt-8 font-serif text-[44px] leading-[0.96] tracking-[-0.05em] text-[var(--color-trust)] sm:text-[54px]">
+            {title}
+          </h3>
+
+          <p className="mx-auto mt-6 max-w-[560px] text-[18px] leading-[1.75] text-[rgba(36,68,62,0.72)]">
+            {message}
+          </p>
+
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={onAction}
+              className="inline-flex min-w-[240px] cursor-pointer items-center justify-center border border-[rgba(36,68,62,0.16)] bg-white px-8 py-4 text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--color-trust)] transition-colors duration-200 hover:bg-[rgba(36,68,62,0.04)]"
+            >
+              {actionLabel}
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
