@@ -1,0 +1,658 @@
+[
+  {
+    "id": "article-inventario-judicial-ou-extrajudicial",
+    "slug": "inventario-judicial-ou-extrajudicial",
+    "category": "Inventário",
+    "title": "Inventário judicial ou extrajudicial: quando cada caminho é indicado",
+    "excerpt": "Entenda os fatores que influenciam a escolha do procedimento e como reduzir desgaste na regularização da sucessão.",
+    "readTime": "8 min de leitura",
+    "publishedAt": "2026-03-24T09:00:00.000Z",
+    "featured": true,
+    "coverImagePath": "public/hero_bg.png",
+    "coverImageAlt": "Sala elegante com elementos clássicos em composição editorial",
+    "author": {
+      "name": "Nathália Valadares",
+      "role": "Advogada"
+    },
+    "body": [
+      {
+        "_key": "inv-1",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "inv-1a",
+            "_type": "span",
+            "marks": [],
+            "text": "Quando uma família precisa iniciar um inventário, a dúvida raramente é apenas burocrática. A escolha entre a via judicial e a extrajudicial impacta prazo, custo emocional, previsibilidade e a forma como os herdeiros vão atravessar esse processo."
+          }
+        ]
+      },
+      {
+        "_key": "inv-2",
+        "_type": "block",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "inv-2a",
+            "_type": "span",
+            "marks": [],
+            "text": "Quando o extrajudicial costuma fazer sentido"
+          }
+        ]
+      },
+      {
+        "_key": "inv-3",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "inv-3a",
+            "_type": "span",
+            "marks": [],
+            "text": "O inventário em cartório tende a ser mais eficiente quando há consenso mínimo, documentação organizada e um cenário patrimonial suficientemente claro. A agilidade, no entanto, depende da preparação técnica do caso."
+          }
+        ]
+      },
+      {
+        "_key": "inv-4",
+        "_type": "block",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "inv-4a",
+            "_type": "span",
+            "marks": [],
+            "text": "Quando a via judicial se impõe"
+          }
+        ]
+      },
+      {
+        "_key": "inv-5",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "inv-5a",
+            "_type": "span",
+            "marks": [],
+            "text": "Conflitos entre herdeiros, dúvidas sobre bens, testamento ou necessidade de produzir prova costumam deslocar a discussão para o Judiciário. Nesses casos, insistir em uma via inadequada só aumenta ruído e retrabalho."
+          }
+        ]
+      },
+      {
+        "_key": "inv-6",
+        "_type": "block",
+        "style": "blockquote",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "inv-6a",
+            "_type": "span",
+            "marks": [],
+            "text": "A melhor via não é a aparentemente mais rápida, e sim a que protege direitos com mais segurança no contexto concreto."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-como-funciona-a-guarda-dos-filhos",
+    "slug": "como-funciona-a-guarda-dos-filhos",
+    "category": "Guarda e convivência",
+    "title": "Como funciona a guarda dos filhos e o que o Judiciário observa",
+    "excerpt": "Aspectos práticos sobre guarda, convivência e os critérios usados para proteger o melhor interesse da criança.",
+    "readTime": "7 min de leitura",
+    "publishedAt": "2026-03-19T09:00:00.000Z",
+    "featured": false,
+    "coverImagePath": "public/image_1.png",
+    "coverImageAlt": "Ambiente claro com composição editorial delicada",
+    "author": {
+      "name": "Nathália Valadares",
+      "role": "Advogada"
+    },
+    "body": [
+      {
+        "_key": "gua-1",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "gua-1a",
+            "_type": "span",
+            "marks": [],
+            "text": "Discutir guarda não significa escolher um vencedor entre os pais. O foco jurídico está em estruturar um arranjo de convivência que preserve rotina, vínculo e estabilidade para a criança."
+          }
+        ]
+      },
+      {
+        "_key": "gua-2",
+        "_type": "block",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "gua-2a",
+            "_type": "span",
+            "marks": [],
+            "text": "O que costuma ser analisado"
+          }
+        ]
+      },
+      {
+        "_key": "gua-3",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "gua-3a",
+            "_type": "span",
+            "marks": [],
+            "text": "Rotina escolar, disponibilidade, histórico de cuidados, comunicação entre os responsáveis e capacidade de sustentar um ambiente emocionalmente seguro costumam pesar mais do que narrativas abstratas."
+          }
+        ]
+      },
+      {
+        "_key": "gua-4",
+        "_type": "block",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "gua-4a",
+            "_type": "span",
+            "marks": [],
+            "text": "Como evitar mais desgaste"
+          }
+        ]
+      },
+      {
+        "_key": "gua-5",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "gua-5a",
+            "_type": "span",
+            "marks": [],
+            "text": "Quanto antes a família organiza fatos, documentos e expectativas reais, maior a chance de construir uma solução consistente e menos reativa."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-planejamento-sucessorio-para-familias",
+    "slug": "planejamento-sucessorio-para-familias",
+    "category": "Planejamento sucessório",
+    "title": "Planejamento sucessório para famílias que desejam mais previsibilidade",
+    "excerpt": "Estratégias jurídicas que ajudam a organizar patrimônio, reduzir conflitos e dar segurança às próximas gerações.",
+    "readTime": "9 min de leitura",
+    "publishedAt": "2026-03-13T09:00:00.000Z",
+    "featured": false,
+    "coverImagePath": "public/image_2.png",
+    "coverImageAlt": "Composição editorial com atmosfera sóbria e elegante",
+    "author": {
+      "name": "Nathália Valadares",
+      "role": "Advogada"
+    },
+    "body": [
+      {
+        "_key": "pla-1",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "pla-1a",
+            "_type": "span",
+            "marks": [],
+            "text": "Planejar a sucessão é organizar decisões antes que um contexto de urgência transforme dúvidas em conflito. A lógica preventiva costuma ser mais econômica do que a correção tardia de impasses."
+          }
+        ]
+      },
+      {
+        "_key": "pla-2",
+        "_type": "block",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "pla-2a",
+            "_type": "span",
+            "marks": [],
+            "text": "Por onde começar"
+          }
+        ]
+      },
+      {
+        "_key": "pla-3",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "pla-3a",
+            "_type": "span",
+            "marks": [],
+            "text": "O primeiro passo é compreender o patrimônio, os objetivos da família e os riscos reais da estrutura atual. Sem esse diagnóstico, qualquer instrumento jurídico vira apenas uma solução aparente."
+          }
+        ]
+      },
+      {
+        "_key": "pla-4",
+        "_type": "block",
+        "style": "blockquote",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "pla-4a",
+            "_type": "span",
+            "marks": [],
+            "text": "Boa estratégia sucessória nasce menos do produto jurídico e mais da leitura correta do contexto familiar."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-partilha-de-bens-no-divorcio",
+    "slug": "partilha-de-bens-no-divorcio",
+    "category": "Divórcio",
+    "title": "Partilha de bens no divórcio: o que precisa ser analisado",
+    "excerpt": "Regime de bens, patrimônio comum e particular e os principais pontos que influenciam a divisão patrimonial.",
+    "readTime": "6 min de leitura",
+    "publishedAt": "2026-03-07T09:00:00.000Z",
+    "featured": false,
+    "coverImagePath": "public/image_3.png",
+    "coverImageAlt": "Ambiente profissional com tonalidade quente e composição editorial",
+    "author": {
+      "name": "Nathália Valadares",
+      "role": "Advogada"
+    },
+    "body": [
+      {
+        "_key": "par-1",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "par-1a",
+            "_type": "span",
+            "marks": [],
+            "text": "A partilha não se resume a dividir o que existe no momento da separação. O ponto central é identificar a origem dos bens, o regime adotado e a forma como o patrimônio foi construído ao longo da relação."
+          }
+        ]
+      },
+      {
+        "_key": "par-2",
+        "_type": "block",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "par-2a",
+            "_type": "span",
+            "marks": [],
+            "text": "Onde costumam surgir os conflitos"
+          }
+        ]
+      },
+      {
+        "_key": "par-3",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "par-3a",
+            "_type": "span",
+            "marks": [],
+            "text": "Empresas, imóveis registrados em nome de terceiros, valores movimentados informalmente e percepções diferentes sobre esforço comum tendem a elevar a disputa e exigem documentação cuidadosa."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-pensao-alimenticia-como-e-definida",
+    "slug": "pensao-alimenticia-como-e-definida",
+    "category": "Alimentos",
+    "title": "Pensão alimentícia: como é definida e o que pode ser revisto",
+    "excerpt": "Entenda os critérios para fixação, revisão e execução de alimentos em diferentes contextos familiares.",
+    "readTime": "7 min de leitura",
+    "publishedAt": "2026-02-28T09:00:00.000Z",
+    "featured": false,
+    "coverImagePath": "public/image_4.png",
+    "coverImageAlt": "Composição editorial clara com atmosfera profissional",
+    "author": {
+      "name": "Nathália Valadares",
+      "role": "Advogada"
+    },
+    "body": [
+      {
+        "_key": "ali-1",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "ali-1a",
+            "_type": "span",
+            "marks": [],
+            "text": "A definição dos alimentos depende de uma equação prática entre necessidade e capacidade contributiva. O debate costuma ser menos matemático do que parece, porque envolve contexto, prova e coerência."
+          }
+        ]
+      },
+      {
+        "_key": "ali-2",
+        "_type": "block",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "ali-2a",
+            "_type": "span",
+            "marks": [],
+            "text": "Quando cabe revisão"
+          }
+        ]
+      },
+      {
+        "_key": "ali-3",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "ali-3a",
+            "_type": "span",
+            "marks": [],
+            "text": "Mudanças reais de renda, alteração relevante das despesas e fatos supervenientes comprováveis podem justificar revisão. O que não costuma funcionar é um pedido genérico, sem demonstração concreta."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-testamento-e-organizacao-da-sucessao",
+    "slug": "testamento-e-organizacao-da-sucessao",
+    "category": "Sucessões",
+    "title": "Testamento e organização da sucessão: quando vale a pena planejar",
+    "excerpt": "Planejar com antecedência pode evitar disputas, preservar vontade e facilitar a transição patrimonial.",
+    "readTime": "8 min de leitura",
+    "publishedAt": "2026-02-20T09:00:00.000Z",
+    "featured": false,
+    "coverImagePath": "public/image_5.png",
+    "coverImageAlt": "Cenário sofisticado com elementos editoriais em luz quente",
+    "author": {
+      "name": "Nathália Valadares",
+      "role": "Advogada"
+    },
+    "body": [
+      {
+        "_key": "tes-1",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "tes-1a",
+            "_type": "span",
+            "marks": [],
+            "text": "Testamento não é apenas um documento de última hora. Ele pode funcionar como parte de uma arquitetura sucessória mais ampla, capaz de reduzir ambiguidades e alinhar expectativas."
+          }
+        ]
+      },
+      {
+        "_key": "tes-2",
+        "_type": "block",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "tes-2a",
+            "_type": "span",
+            "marks": [],
+            "text": "Quando a ferramenta faz sentido"
+          }
+        ]
+      },
+      {
+        "_key": "tes-3",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "tes-3a",
+            "_type": "span",
+            "marks": [],
+            "text": "Ele tende a ser especialmente útil quando há patrimônio relevante, famílias reconstituídas, preocupação com equilíbrio entre herdeiros ou intenção de deixar diretrizes mais claras para o futuro."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-acordos-familiares-e-prevencao-de-litigion",
+    "slug": "acordos-familiares-e-prevencao-de-litigio",
+    "category": "Negociação estratégica",
+    "title": "Acordos familiares e prevenção de litígio: o que faz diferença na prática",
+    "excerpt": "Negociação bem conduzida não é concessão excessiva: é estratégia para reduzir ruído e preservar margem de decisão.",
+    "readTime": "6 min de leitura",
+    "publishedAt": "2026-02-12T09:00:00.000Z",
+    "featured": false,
+    "coverImagePath": "public/image_7.png",
+    "coverImageAlt": "Composição sóbria com atmosfera institucional",
+    "author": {
+      "name": "Nathália Valadares",
+      "role": "Advogada"
+    },
+    "body": [
+      {
+        "_key": "aco-1",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "aco-1a",
+            "_type": "span",
+            "marks": [],
+            "text": "Acordos familiares sustentáveis costumam nascer de leitura técnica, mapeamento de risco e clareza sobre o que realmente é negociável. Sem isso, o consenso aparente costuma ruir rápido."
+          }
+        ]
+      },
+      {
+        "_key": "aco-2",
+        "_type": "block",
+        "style": "blockquote",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "aco-2a",
+            "_type": "span",
+            "marks": [],
+            "text": "Negociar bem não é ceder sem critério; é estruturar uma saída juridicamente segura e emocionalmente menos custosa."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-divorcio-com-patrimonio-relevante",
+    "slug": "divorcio-com-patrimonio-relevante",
+    "category": "Divórcio",
+    "title": "Divórcio com patrimônio relevante: prioridades para estruturar o caso",
+    "excerpt": "Quando há patrimônio sensível, a organização inicial do caso influencia diretamente a segurança da estratégia.",
+    "readTime": "7 min de leitura",
+    "publishedAt": "2026-02-05T09:00:00.000Z",
+    "featured": false,
+    "coverImagePath": "public/image_8.png",
+    "coverImageAlt": "Ambiente editorial sofisticado com luz natural",
+    "author": {
+      "name": "Nathália Valadares",
+      "role": "Advogada"
+    },
+    "body": [
+      {
+        "_key": "div-1",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "div-1a",
+            "_type": "span",
+            "marks": [],
+            "text": "Em divórcios com patrimônio relevante, a ordem das providências importa. Levantamento documental, preservação de informações e definição de objetivos costumam determinar a qualidade da condução."
+          }
+        ]
+      },
+      {
+        "_key": "div-2",
+        "_type": "block",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "div-2a",
+            "_type": "span",
+            "marks": [],
+            "text": "Prioridades dos primeiros dias"
+          }
+        ]
+      },
+      {
+        "_key": "div-3",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "div-3a",
+            "_type": "span",
+            "marks": [],
+            "text": "É o momento de entender ativos, passivos, estruturas societárias e riscos de movimentação patrimonial. A precipitação nessa fase costuma custar caro depois."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-convivencia-parental-apos-separacao",
+    "slug": "convivencia-parental-apos-separacao",
+    "category": "Guarda e convivência",
+    "title": "Convivência parental após a separação: como construir uma rotina viável",
+    "excerpt": "Boas rotinas de convivência dependem menos de fórmulas prontas e mais de arranjos coerentes com a realidade da família.",
+    "readTime": "6 min de leitura",
+    "publishedAt": "2026-01-29T09:00:00.000Z",
+    "featured": false,
+    "coverImagePath": "public/image_9.png",
+    "coverImageAlt": "Cena clara e editorial com atmosfera acolhedora",
+    "author": {
+      "name": "Nathália Valadares",
+      "role": "Advogada"
+    },
+    "body": [
+      {
+        "_key": "con-1",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "con-1a",
+            "_type": "span",
+            "marks": [],
+            "text": "Rotina de convivência não deve ser pensada como calendário abstrato. O que sustenta o arranjo é a aderência à vida real da criança e a capacidade de execução dos responsáveis."
+          }
+        ]
+      },
+      {
+        "_key": "con-2",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "con-2a",
+            "_type": "span",
+            "marks": [],
+            "text": "Agenda escolar, deslocamentos, rede de apoio e comunicação entre os adultos precisam entrar na equação desde o início."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-patrimonio-familiar-e-medidas-preventivas",
+    "slug": "patrimonio-familiar-e-medidas-preventivas",
+    "category": "Patrimônio",
+    "title": "Patrimônio familiar e medidas preventivas para reduzir conflito futuro",
+    "excerpt": "Estruturas preventivas bem desenhadas ajudam a reduzir ruído, organizar expectativas e proteger decisões sensíveis.",
+    "readTime": "8 min de leitura",
+    "publishedAt": "2026-01-21T09:00:00.000Z",
+    "featured": false,
+    "coverImagePath": "public/image_12.png",
+    "coverImageAlt": "Retrato editorial em ambiente profissional",
+    "author": {
+      "name": "Nathália Valadares",
+      "role": "Advogada"
+    },
+    "body": [
+      {
+        "_key": "pat-1",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "pat-1a",
+            "_type": "span",
+            "marks": [],
+            "text": "Medidas preventivas não eliminam toda tensão futura, mas reduzem áreas de ambiguidade e criam um caminho decisório mais estável para a família."
+          }
+        ]
+      },
+      {
+        "_key": "pat-2",
+        "_type": "block",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "pat-2a",
+            "_type": "span",
+            "marks": [],
+            "text": "Como pensar a prevenção de forma útil"
+          }
+        ]
+      },
+      {
+        "_key": "pat-3",
+        "_type": "block",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "pat-3a",
+            "_type": "span",
+            "marks": [],
+            "text": "O ponto não é acumular instrumentos. O ponto é construir coerência entre patrimônio, objetivos familiares e riscos concretos de disputa."
+          }
+        ]
+      }
+    ]
+  }
+]

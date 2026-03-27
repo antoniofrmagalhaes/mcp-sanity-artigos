@@ -7,6 +7,7 @@ Servidor MCP do Sanity para operacoes de seed e consulta via stdio.
 - `mcp/sanity/index.mjs`
 - `mcp/sanity/server.mjs`
 - `mcp/sanity/tools.mjs`
+- `mcp/sanity/seeds/articles.json`
 - `mcp/sanity/seeds/media-appearances.json`
 - `mcp/sanity/examples/tool-calls.json`
 - `mcp/sanity/examples/tool-results.json`
@@ -28,13 +29,15 @@ SANITY_API_TOKEN=
 
 Notas:
 
-- `SANITY_API_TOKEN` e obrigatorio para `sanity.media.seed`.
+- `SANITY_API_TOKEN` e obrigatorio para `sanity.media.seed` e `sanity.articles.seed`.
 - `sanity.document.query` e `sanity.document.get` podem funcionar sem token se o dataset permitir leitura.
 - o seed atual popula a colecao `mediaAppearance` usada pela pagina `/imprensa`.
+- o seed de artigos popula a colecao `article` usada por `/artigos` e `/artigos/[slug]`.
 
 ## Tools
 
 - `sanity.media.seed`
+- `sanity.articles.seed`
 - `sanity.document.query`
 - `sanity.document.get`
 

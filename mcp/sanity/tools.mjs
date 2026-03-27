@@ -36,6 +36,29 @@ export const tools = [
     },
   },
   {
+    name: 'sanity.articles.seed',
+    description:
+      'Faz seed da colecao de artigos no Sanity usando o arquivo local mcp/sanity/seeds/articles.json.',
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        replaceExisting: {
+          type: 'boolean',
+          description: 'Se true, usa IDs estaveis com createOrReplace (default: true).',
+        },
+        uploadImages: {
+          type: 'boolean',
+          description: 'Se true, faz upload/reuso das capas locais (default: true).',
+        },
+        seedFile: {
+          type: 'string',
+          description: 'Caminho alternativo para o arquivo de seed JSON, relativo ao repo root.',
+        },
+      },
+    },
+  },
+  {
     name: 'sanity.document.query',
     description: 'Consulta documentos no Sanity via GROQ.',
     inputSchema: {
@@ -74,6 +97,7 @@ export const tools = [
 export async function callTool(name, args) {
   try {
     if (name === 'sanity.media.seed') return await seedMediaAppearances(args)
+    if (name === 'sanity.articles.seed') return await seedArticles(args)
     if (name === 'sanity.document.query') return await queryDocuments(args)
     if (name === 'sanity.document.get') return await getDocument(args)
 
@@ -284,6 +308,38 @@ function normalizeSeedItem(raw, index) {
   }
 }
 
+function normalizeArticleSeedItem(raw, index) {
+  const slug = requireString(raw?.slug, `items[${index}].slug`)
+  const authorName = requireString(raw?.author?.name, `items[${index}].author.name`)
+  const authorRole = requireString(raw?.author?.role, `items[${index}].author.role`)
+  const coverImagePath = requireString(
+    raw?.coverImagePath,
+    `items[${index}].coverImagePath`,
+  )
+
+  if (!Array.isArray(raw?.body) || raw.body.length === 0) {
+    throw new Error(`items[${index}].body must be a non-empty array`)
+  }
+
+  return {
+    id: typeof raw?.id === 'string' ? raw.id : `article-${slug}`,
+    slug,
+    category: requireString(raw?.category, `items[${index}].category`),
+    title: requireString(raw?.title, `items[${index}].title`),
+    excerpt: requireString(raw?.excerpt, `items[${index}].excerpt`),
+    readTime: requireString(raw?.readTime, `items[${index}].readTime`),
+    publishedAt: requireString(raw?.publishedAt, `items[${index}].publishedAt`),
+    coverImagePath,
+    coverImageAlt: requireString(raw?.coverImageAlt, `items[${index}].coverImageAlt`),
+    featured: raw?.featured === true,
+    author: {
+      name: authorName,
+      role: authorRole,
+    },
+    body: raw.body,
+  }
+}
+
 async function seedMediaAppearances(args) {
   const {repoRoot, projectId, apiVersion, apiBaseUrl, dataset, token} = getSanityConfig()
   const writeToken = requireSanityToken(token)
@@ -353,6 +409,108 @@ async function seedMediaAppearances(args) {
       ctaLabel: item.ctaLabel,
       publishedAt: item.publishedAt,
       ...(thumbnail ? {thumbnail} : {}),
+    }
+
+    mutations.push(
+      replaceExisting ? {createOrReplace: document} : {createIfNotExists: document},
+    )
+  }
+
+  const result = await sanityRequest({
+    method: 'POST',
+    apiBaseUrl,
+    apiPath: `/data/mutate/${dataset}`,
+    token: writeToken,
+    json: {mutations},
+  })
+
+  return jsonResult({
+    ok: true,
+    seeded: items.length,
+    replaceExisting,
+    uploadImages,
+    seedFile: seedFileRelative,
+    transactionId: result?.transactionId,
+    documentIds: items.map((item) => item.id),
+    assets: uploadedAssets,
+  })
+}
+
+async function seedArticles(args) {
+  const {repoRoot, projectId, apiVersion, apiBaseUrl, dataset, token} = getSanityConfig()
+  const writeToken = requireSanityToken(token)
+  const client = getSanityClient({projectId, dataset, apiVersion, token: writeToken})
+  const replaceExisting = args?.replaceExisting !== false
+  const uploadImages = args?.uploadImages !== false
+  const seedFileRelative =
+    typeof args?.seedFile === 'string' && args.seedFile.trim()
+      ? args.seedFile.trim()
+      : 'mcp/sanity/seeds/articles.json'
+  const seedFile = path.resolve(repoRoot, seedFileRelative)
+
+  if (!fs.existsSync(seedFile)) {
+    throw new Error(`Seed file not found: ${seedFileRelative}`)
+  }
+
+  const rawItems = readJsonFile(seedFile)
+  if (!Array.isArray(rawItems) || rawItems.length === 0) {
+    throw new Error('Seed file must contain a non-empty array')
+  }
+
+  const items = rawItems.map((item, index) => normalizeArticleSeedItem(item, index))
+
+  const uploadedAssets = []
+  const mutations = []
+
+  for (const item of items) {
+    let coverImage
+
+    if (uploadImages) {
+      const absolutePath = path.resolve(repoRoot, item.coverImagePath)
+      if (!fs.existsSync(absolutePath)) {
+        throw new Error(`Cover image not found: ${item.coverImagePath}`)
+      }
+
+      const uploaded = await uploadImageAsset({
+        apiBaseUrl,
+        dataset,
+        token: writeToken,
+        absolutePath,
+        client,
+      })
+
+      uploadedAssets.push({
+        filename: uploaded.filename,
+        assetId: uploaded.assetId,
+        reused: uploaded.reused,
+      })
+
+      coverImage = {
+        _type: 'image',
+        alt: item.coverImageAlt,
+        asset: {
+          _type: 'reference',
+          _ref: uploaded.assetId,
+        },
+      }
+    }
+
+    const document = {
+      _id: item.id,
+      _type: 'article',
+      title: item.title,
+      slug: {
+        _type: 'slug',
+        current: item.slug,
+      },
+      category: item.category,
+      excerpt: item.excerpt,
+      readTime: item.readTime,
+      publishedAt: item.publishedAt,
+      featured: item.featured,
+      author: item.author,
+      body: item.body,
+      ...(coverImage ? {coverImage} : {}),
     }
 
     mutations.push(
