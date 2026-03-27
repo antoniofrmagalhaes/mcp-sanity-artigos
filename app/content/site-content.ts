@@ -277,7 +277,7 @@ export const siteContent = {
           label: "Imprensa",
         },
         { href: "/artigos", label: "Artigos" },
-        { href: "/#contato", label: "Contato" },
+        { href: "/contato", label: "Contato" },
       ],
       cta: {
         label: "Agendar Consulta",
