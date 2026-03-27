@@ -281,7 +281,7 @@ export const siteContent = {
       ],
       cta: {
         label: "Agendar Consulta",
-        href: "/#contato",
+        href: "/agendar-consulta",
       },
     },
     footer: {
@@ -315,7 +315,7 @@ export const siteContent = {
           "Condução jurídica estratégica para momentos sensíveis da vida familiar e da organização patrimonial.",
         cta: {
           label: "Agendar Consulta",
-          href: "/#contato",
+          href: "/agendar-consulta",
         },
         highlights: [
           "Atendimento Humanizado",
@@ -502,7 +502,7 @@ export const siteContent = {
           "Atuação estratégica para conduzir conflitos familiares e questões sucessórias com firmeza e sensibilidade.",
         cta: {
           label: "Agendar Consulta",
-          href: "/#contato",
+          href: "/agendar-consulta",
         },
       },
       contact: {
