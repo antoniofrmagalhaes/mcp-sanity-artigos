@@ -46,16 +46,13 @@ export default function Hero() {
       </div>
 
       <div className="relative z-20 mx-auto -mt-16 grid w-[calc(100%-32px)] max-w-[920px] overflow-hidden border border-[rgba(36,68,62,0.1)] bg-[#fcfbf8] shadow-[0_18px_40px_rgba(36,68,62,0.08)] sm:w-[min(100%-48px,920px)] md:grid-cols-3">
-        {content.highlights.map((highlight, index) => (
+        {content.highlights.map((highlight) => (
           <div
             key={highlight}
             className="relative flex min-h-[108px] flex-col justify-center border-b border-[rgba(36,68,62,0.08)] px-7 py-6 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
           >
             <span className="mx-auto h-px w-10 bg-[linear-gradient(90deg,rgba(203,170,139,0),var(--color-humanity),rgba(203,170,139,0))]" />
-            <p className="mt-4 text-[11px] uppercase tracking-[0.24em] text-[var(--color-elegance)]">
-              0{index + 1}
-            </p>
-            <p className="mt-2 font-serif text-[18px] leading-[1.15] text-[var(--color-trust)]">
+            <p className="mt-6 font-serif text-[18px] leading-[1.15] text-[var(--color-trust)]">
               {highlight}
             </p>
           </div>
