@@ -20,6 +20,7 @@ const contactFormSchema = z.object({
 });
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
+type SubmitState = "idle" | "success" | "error";
 
 const fieldBaseClassName =
   "w-full border bg-white text-[15px] text-[var(--color-trust)] outline-none transition-colors duration-200 placeholder:text-[rgba(36,68,62,0.38)]";
@@ -27,13 +28,13 @@ const fieldBaseClassName =
 export default function ContactSection() {
   const content = siteContent.pages.home.contact;
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-  const [submitMessage, setSubmitMessage] = useState<string | null>(null);
-  const [submitError, setSubmitError] = useState(false);
+  const [submitState, setSubmitState] = useState<SubmitState>("idle");
+  const [submitMessage, setSubmitMessage] = useState("");
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -50,13 +51,15 @@ export default function ContactSection() {
 
   const onSubmit = async (values: ContactFormValues) => {
     if (!accessKey) {
-      setSubmitError(true);
-      setSubmitMessage("A chave de envio do formulario nao esta configurada.");
+      setSubmitState("error");
+      setSubmitMessage(
+        "Nao foi possivel ativar o envio agora. Tente novamente em alguns instantes."
+      );
       return;
     }
 
-    setSubmitError(false);
-    setSubmitMessage("Enviando mensagem...");
+    setSubmitState("idle");
+    setSubmitMessage("");
 
     const formData = new FormData();
     formData.append("access_key", accessKey);
@@ -81,19 +84,23 @@ export default function ContactSection() {
       };
 
       if (!response.ok || !data.success) {
-        setSubmitError(true);
+        setSubmitState("error");
         setSubmitMessage(
-          data.message ?? "Nao foi possivel enviar sua mensagem. Tente novamente."
+          "Nao conseguimos enviar sua mensagem agora. Revise os dados e tente novamente."
         );
         return;
       }
 
-      setSubmitError(false);
-      setSubmitMessage("Mensagem enviada com sucesso.");
+      setSubmitState("success");
+      setSubmitMessage(
+        "Mensagem enviada com sucesso. Em breve entraremos em contato."
+      );
       reset();
     } catch {
-      setSubmitError(true);
-      setSubmitMessage("Nao foi possivel enviar sua mensagem. Tente novamente.");
+      setSubmitState("error");
+      setSubmitMessage(
+        "O envio nao foi concluido por uma instabilidade momentanea. Tente novamente."
+      );
     }
   };
 
@@ -226,25 +233,55 @@ export default function ContactSection() {
             <div className="flex gap-4">
               <button
                 type="submit"
-                className="inline-flex min-w-[220px] cursor-pointer items-center justify-center bg-[var(--color-trust)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90"
+                disabled={isSubmitting}
+                className="inline-flex min-w-[220px] cursor-pointer items-center justify-center bg-[var(--color-trust)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90 disabled:cursor-default disabled:opacity-70"
               >
-                {content.form.submitLabel}
+                {isSubmitting ? "Enviando..." : content.form.submitLabel}
               </button>
             </div>
 
-            {submitMessage ? (
-              <p
-                className={`text-[14px] leading-[1.5] ${
-                  submitError ? "text-[#b85c4b]" : "text-[var(--color-lightness)]"
-                }`}
-              >
-                {submitMessage}
-              </p>
+            {submitState !== "idle" ? (
+              <StatusMessage message={submitMessage} state={submitState} />
             ) : null}
           </form>
         </div>
       </div>
     </section>
+  );
+}
+
+function StatusMessage({
+  message,
+  state,
+}: Readonly<{
+  message: string;
+  state: Exclude<SubmitState, "idle">;
+}>) {
+  const isSuccess = state === "success";
+
+  return (
+    <div
+      className={`border px-4 py-4 ${
+        isSuccess
+          ? "border-[rgba(36,68,62,0.12)] bg-[rgba(36,68,62,0.04)]"
+          : "border-[rgba(184,92,75,0.18)] bg-[rgba(184,92,75,0.06)]"
+      }`}
+    >
+      <p
+        className={`text-[12px] font-medium uppercase tracking-[0.18em] ${
+          isSuccess ? "text-[var(--color-lightness)]" : "text-[#b85c4b]"
+        }`}
+      >
+        {isSuccess ? "Mensagem enviada" : "Falha no envio"}
+      </p>
+      <p
+        className={`mt-2 text-[14px] leading-[1.6] ${
+          isSuccess ? "text-[rgba(36,68,62,0.82)]" : "text-[rgba(122,48,37,0.9)]"
+        }`}
+      >
+        {message}
+      </p>
+    </div>
   );
 }
 
