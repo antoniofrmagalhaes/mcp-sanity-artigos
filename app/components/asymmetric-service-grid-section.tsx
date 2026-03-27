@@ -37,9 +37,10 @@ export default function AsymmetricServiceGridSection() {
 
         <div className="mt-3 grid gap-3 lg:grid-cols-3">
           {content.bottomCards.map((card) => (
-            <article
+            <Link
               key={card.title}
-              className="min-h-[242px] border border-[rgba(36,68,62,0.08)] bg-[#eff8fb] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:px-6 lg:py-8"
+              href={`/servicos#${card.slug}`}
+              className="group min-h-[242px] border border-[rgba(36,68,62,0.08)] bg-[#eff8fb] px-5 py-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] transition-colors duration-200 hover:bg-[#e8f3f8] lg:px-6 lg:py-8"
             >
               <div className="flex h-full flex-col pt-6">
                 <h3 className="font-serif text-[35px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
@@ -50,18 +51,15 @@ export default function AsymmetricServiceGridSection() {
                   {card.description}
                 </p>
 
-                <Link
-                  href={`/servicos#${card.slug}`}
-                  className="group mt-6 inline-flex items-center gap-2 self-end text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
-                >
+                <span className="mt-6 inline-flex items-center gap-2 self-end text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 group-hover:opacity-80">
                   Saiba mais
                   <ArrowRight
                     className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                     strokeWidth={1.8}
                   />
-                </Link>
+                </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
 
