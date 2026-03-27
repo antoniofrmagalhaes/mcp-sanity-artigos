@@ -84,8 +84,8 @@ export default function SiteFooter() {
         </FooterColumn>
       </div>
 
-      <div className="border-t border-white/10 px-6 py-5 lg:px-10">
-        <div className="mx-auto w-full max-w-[1280px]">
+      <div className="border-t border-white/10">
+        <div className="mx-auto w-full max-w-[1280px] px-6 py-5 lg:px-10">
           <p className="text-left text-[13px] leading-relaxed text-[#d7c7b4]">
             © 2026 Nathália de Campos Valadares — Todos os direitos reservados
           </p>
