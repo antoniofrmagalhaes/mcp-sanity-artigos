@@ -86,6 +86,13 @@ Rules:
 - Keep one primary action per section when possible.
 - Avoid competing CTA treatments inside the same block.
 
+| Family | Preview | Typical use |
+| --- | --- | --- |
+| Primary Gold CTA | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:linear-gradient(180deg,#f0c688 0%,#dfac66 100%);color:#24443e;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 4px 10px rgba(223,172,102,0.22);">Agendar ↗</span> | Primary conversion |
+| Solid Dark CTA | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#24443e;color:#f7f4ef;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;">Enviar</span> | Submit and confirm actions |
+| Light Outline CTA | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(160,128,93,0.44);color:#a0805d;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;background:transparent;">Ver todos ↗</span> | Secondary actions on light surfaces |
+| Dark-Surface Outline CTA | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #f7f4ef;color:#f7f4ef;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;background:transparent;">Contato</span> | Secondary actions on dark surfaces |
+
 ### 7.1 Action Families
 
 #### Primary Gold CTA
