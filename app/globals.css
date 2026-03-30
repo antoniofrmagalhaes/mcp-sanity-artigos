@@ -12,6 +12,13 @@
   --color-surface: #efe6dc;
   --color-surface-strong: var(--color-humanity);
   --color-border: rgba(36, 68, 62, 0.12);
+
+  --card-bg-warm: #e8dccb;
+  --card-border-soft: rgba(36, 68, 62, 0.08);
+  --card-shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.04);
+  --card-hover-opacity: 0.95;
+  --card-icon-border-soft: rgba(160, 128, 93, 0.24);
+  --card-icon-bg-soft: rgba(160, 128, 93, 0.08);
 }
 
 * {
@@ -47,6 +54,30 @@ a {
 
 button {
   font: inherit;
+}
+
+.card-surface-warm {
+  border: 1px solid var(--card-border-soft);
+  background: var(--card-bg-warm);
+  box-shadow: var(--card-shadow-soft);
+}
+
+.card-surface-warm-interactive {
+  border: 1px solid var(--card-border-soft);
+  background: var(--card-bg-warm);
+  box-shadow: var(--card-shadow-soft);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.card-surface-warm-interactive:hover {
+  opacity: var(--card-hover-opacity);
+}
+
+.card-accent-frame {
+  border: 1px solid var(--card-icon-border-soft);
+  background: var(--card-icon-bg-soft);
 }
 
 @keyframes fade-up-soft {

@@ -53,7 +53,7 @@ export default function ArticlePreviewCarouselSection() {
               <SwiperSlide key={article.slug}>
                 <Link
                   href={`/artigos/${article.slug}`}
-                  className="group flex h-full min-h-[368px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#e8dccb] p-7 shadow-[0_8px_24px_rgba(15,23,42,0.04)] transition-[opacity,transform] duration-200 hover:opacity-95"
+                  className="card-surface-warm-interactive group flex h-full min-h-[368px] flex-col p-7"
                 >
                   <div className="flex flex-1 flex-col">
                     <p className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-elegance)]">

@@ -21,6 +21,8 @@ Repeated content is usually presented in one of four recurring shapes:
 - stacked list rows with separators
 - carousels that still preserve card-like framing
 
+The default implementation for the light card family should be treated as a project-level utility, not reinvented per section. Use the warm card surface tokens and semantic classes defined in `app/globals.css` as the baseline for services, testimonials, article previews, and similar framed content.
+
 Sections rarely feel open-ended. They usually conclude with a single next step, a compact action row, or a clear terminal content block such as a form, CTA, article link, or footer handoff. Decorative separators, accent lines, and subtle section dividers are recurrent rhythm devices and should be preserved where a transition needs visual punctuation.
 
 ## 4. Content Presentation Style
@@ -56,6 +58,26 @@ Nothing in the current product suggests an expressive or motion-led experience. 
 - Use shadows and borders softly; surfaces are separated, not dramatized.
 - Keep CTAs visually hierarchical: one primary action, then quieter secondary actions.
 - Use motion as low-intensity feedback only.
+- Treat the standard warm card surface as a reusable system. Prefer `.card-surface-warm` for static cards and `.card-surface-warm-interactive` for clickable cards instead of repeating custom beige, border, and shadow values inline.
+
+## 7.1 Card Surface Recipe
+The standard light card family used across services, testimonials, and article previews should inherit from shared semantic utilities in `app/globals.css`.
+
+- `.card-surface-warm`: use for static cards or framed panels on warm neutral surfaces.
+- `.card-surface-warm-interactive`: use for links and hoverable cards that follow the same visual shell.
+- `.card-accent-frame`: use for compact accent containers such as icon or quote holders inside those cards.
+
+Current baseline tokens:
+- `--card-bg-warm: #e8dccb`
+- `--card-border-soft: rgba(36, 68, 62, 0.08)`
+- `--card-shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.04)`
+- `--card-hover-opacity: 0.95`
+
+Rules for this family:
+- Do not introduce new beige background values for standard cards unless the section is intentionally outside this family.
+- Do not create one-off shadow recipes for standard cards when the shared surface classes already fit.
+- Keep accents inside these cards in the gold/sand family, usually via `var(--color-elegance)` or related soft accent frames.
+- Let the internal layout vary by context, but keep the outer surface consistent unless the design is intentionally a dark emphasis panel.
 
 ## 8. Do
 - Start major sections with a concise uppercase cue when that section needs framing or categorization.

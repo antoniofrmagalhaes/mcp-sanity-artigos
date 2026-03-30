@@ -44,7 +44,7 @@ export default function TestimonialCarouselSection() {
           >
             {content.items.map((testimonial) => (
               <SwiperSlide key={testimonial.name}>
-                <article className="flex h-full min-h-[360px] flex-col border border-[rgba(36,68,62,0.08)] bg-[#e8dccb] p-8 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+                <article className="card-surface-warm flex h-full min-h-[360px] flex-col p-8">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-[24px] font-semibold leading-none tracking-[-0.03em] text-[var(--color-trust)]">
@@ -56,7 +56,7 @@ export default function TestimonialCarouselSection() {
                       </p>
                     </div>
 
-                    <div className="flex h-11 w-11 items-center justify-center border border-[rgba(160,128,93,0.24)] bg-[rgba(160,128,93,0.08)] text-[var(--color-elegance)]">
+                    <div className="card-accent-frame flex h-11 w-11 items-center justify-center text-[var(--color-elegance)]">
                       <Quote className="h-5 w-5" strokeWidth={1.7} />
                     </div>
                   </div>
