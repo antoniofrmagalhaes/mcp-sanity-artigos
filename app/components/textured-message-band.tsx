@@ -28,7 +28,7 @@ export default function TexturedMessageBand() {
           {content.title}
         </h2>
 
-        <p className="mx-auto mt-5 max-w-[760px] text-[18px] leading-[1.55] text-[#f1ebe2]">
+        <p className="type-section-body mx-auto mt-5 max-w-[760px] text-[#f1ebe2]">
           {content.description}
         </p>
       </div>

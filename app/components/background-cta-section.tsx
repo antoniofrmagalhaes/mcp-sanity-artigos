@@ -21,7 +21,7 @@ export default function BackgroundCtaSection() {
               {content.title}
             </h2>
 
-            <p className="mx-auto mt-6 max-w-[720px] text-[18px] leading-[1.6] text-[#f1ebe2]">
+            <p className="type-section-body mx-auto mt-6 max-w-[720px] text-[#f1ebe2]">
               {content.description}
             </p>
 

@@ -31,7 +31,7 @@ export default function MediaAppearancesList() {
           <h3 className="font-serif text-[34px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] sm:text-[42px] lg:text-[48px]">
             Nenhuma publicação foi encontrada.
           </h3>
-          <p className="mx-auto mt-5 max-w-[620px] text-[16px] leading-[1.75] text-[rgba(36,68,62,0.72)] sm:text-[17px] lg:text-[18px]">
+          <p className="type-section-body mx-auto mt-5 max-w-[620px] text-[rgba(36,68,62,0.72)] sm:text-[17px] lg:text-[18px]">
             Novas entrevistas, reportagens e participações em vídeo serão publicadas em breve.
           </p>
         </div>

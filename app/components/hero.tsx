@@ -19,7 +19,7 @@ export default function Hero() {
               {content.title}
             </h1>
 
-            <p className="mt-6 max-w-[580px] text-[18px] leading-[1.7] text-[rgba(36,68,62,0.74)] sm:text-[19px]">
+            <p className="type-section-body mt-6 max-w-[580px] text-[rgba(36,68,62,0.74)] sm:text-[19px]">
               {content.description}
             </p>
 
