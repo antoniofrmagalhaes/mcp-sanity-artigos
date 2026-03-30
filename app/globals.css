@@ -80,6 +80,27 @@ button {
   background: var(--card-icon-bg-soft);
 }
 
+.section-kicker-inline {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-kicker-inline::before {
+  content: "";
+  height: 1px;
+  width: 3.5rem;
+  background: linear-gradient(90deg, var(--color-elegance), rgba(160, 128, 93, 0));
+}
+
+.section-kicker-inline-label {
+  color: var(--color-elegance);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
 @keyframes fade-up-soft {
   from {
     opacity: 0;

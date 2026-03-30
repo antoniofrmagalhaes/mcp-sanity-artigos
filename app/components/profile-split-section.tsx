@@ -11,9 +11,8 @@ export default function ProfileSplitSection() {
     >
       <div className="mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1.18fr)_minmax(320px,0.72fr)] lg:gap-14 lg:px-10">
         <div className="relative max-w-[680px]">
-          <div className="mb-8 flex items-center gap-4">
-            <span className="h-px w-14 bg-[linear-gradient(90deg,var(--color-elegance),rgba(160,128,93,0))]" />
-            <p className="text-[12px] font-medium uppercase tracking-[0.32em] text-[var(--color-elegance)]">
+          <div className="section-kicker-inline mb-8">
+            <p className="section-kicker-inline-label">
               Sobre
             </p>
           </div>

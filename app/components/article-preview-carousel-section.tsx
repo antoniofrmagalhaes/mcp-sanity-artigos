@@ -16,9 +16,9 @@ export default function ArticlePreviewCarouselSection() {
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[760px]">
-            <p className="text-[14px] font-medium uppercase tracking-[0.32em] text-[var(--color-humanity)]">
-              {content.eyebrow}
-            </p>
+            <div className="section-kicker-inline">
+              <p className="section-kicker-inline-label">{content.eyebrow}</p>
+            </div>
             <h2 className="mt-4 font-serif text-[62px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
               {content.title}
             </h2>

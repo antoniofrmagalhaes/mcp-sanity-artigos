@@ -58,9 +58,9 @@ export default function ServicesPageContent() {
       <section className="bg-[linear-gradient(180deg,#f7f4ef_0%,#ffffff_100%)] py-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           <div className="max-w-[860px]">
-            <p className="text-[14px] font-medium uppercase tracking-[0.3em] text-[var(--color-humanity)]">
-              {content.eyebrow}
-            </p>
+            <div className="section-kicker-inline">
+              <p className="section-kicker-inline-label">{content.eyebrow}</p>
+            </div>
 
             <h1 className="mt-4 font-serif text-[52px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)] lg:text-[72px]">
               {content.title}

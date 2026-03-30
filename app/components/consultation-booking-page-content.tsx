@@ -110,9 +110,8 @@ export default function ConsultationBookingPageContent() {
     <section className="bg-[linear-gradient(180deg,#f7f4ef_0%,#ffffff_100%)] py-20 lg:py-24">
       <div className="mx-auto grid w-full max-w-[1280px] gap-10 px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:px-10">
         <div className="max-w-[560px]">
-          <div className="mb-8 flex items-center gap-4">
-            <span className="h-px w-14 bg-[linear-gradient(90deg,var(--color-elegance),rgba(160,128,93,0))]" />
-            <p className="text-[12px] font-medium uppercase tracking-[0.32em] text-[var(--color-elegance)]">
+          <div className="section-kicker-inline mb-8">
+            <p className="section-kicker-inline-label">
               Agendamento
             </p>
           </div>

@@ -28,6 +28,35 @@ Notes:
 - Major sections usually follow: eyebrow, headline, supporting copy.
 - Headings should carry most of the visual weight. Supporting text should stay quieter.
 
+## 3.1 Kicker Families
+
+### Inline Section Kicker
+- Use for left-aligned section intros.
+- Structure: horizontal line plus uppercase label.
+- Color: `var(--color-elegance)`.
+- Size: `12px`.
+- Tracking: `0.32em`.
+- Base utilities: `.section-kicker-inline` and `.section-kicker-inline-label`.
+
+Use this family for:
+- hero
+- about / profile split
+- contact
+- article preview intro
+- service page intro
+- booking page intro
+
+### Centered Editorial Kicker
+- Use for centered section headers and carousel-led editorial blocks.
+- No leading line.
+- Usually `14px`.
+- Usually uses `var(--color-humanity)` or a nearby warm accent.
+
+Use this family for:
+- testimonials
+- feature cards section
+- centered editorial sections in general
+
 ## 4. Layout and Composition
 - Use wide centered containers with generous side padding.
 - Favor spacious vertical rhythm over dense stacking.
