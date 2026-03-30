@@ -216,7 +216,7 @@ button {
 
 @media (min-width: 1024px) {
   :root {
-    --type-section-title-size: 68px;
+    --type-section-title-size: 62px;
   }
 }
 
