@@ -60,7 +60,7 @@ export default function ArticlePreviewCarouselSection() {
                       {article.category}
                     </p>
 
-                    <h3 className="mt-4 font-serif text-[34px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+                    <h3 className="mt-4 font-sans text-[34px] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)]">
                       {article.title}
                     </h3>
 
