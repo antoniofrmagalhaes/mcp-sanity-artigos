@@ -118,12 +118,12 @@ export default function ContactSection() {
               </p>
             </div>
 
-            <h2 className="type-display-xl max-w-[560px] text-[var(--color-trust)]">
+            <h2 className="type-section-title max-w-[560px] text-[var(--color-trust)]">
               {content.title}
             </h2>
 
             <div className="mt-8 max-w-[520px] border-l border-[rgba(160,128,93,0.28)] pl-5">
-              <p className="type-body-lg text-[rgba(36,68,62,0.82)]">
+              <p className="type-section-body text-[rgba(36,68,62,0.82)]">
                 {content.description}
               </p>
             </div>

@@ -62,11 +62,11 @@ export default function ServicesPageContent() {
               <p className="section-kicker-inline-label">{content.eyebrow}</p>
             </div>
 
-            <h1 className="mt-4 font-serif text-[52px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)] lg:text-[72px]">
+            <h1 className="type-section-title mt-4 text-[var(--color-trust)]">
               {content.title}
             </h1>
 
-            <p className="mt-6 max-w-[760px] text-[18px] leading-[1.68] text-[rgba(36,68,62,0.72)]">
+            <p className="type-section-body mt-6 max-w-[760px] text-[rgba(36,68,62,0.72)]">
               {content.description}
             </p>
           </div>

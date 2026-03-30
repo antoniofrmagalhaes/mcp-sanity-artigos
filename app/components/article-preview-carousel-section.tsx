@@ -19,10 +19,10 @@ export default function ArticlePreviewCarouselSection() {
             <div className="section-kicker-inline">
               <p className="section-kicker-inline-label">{content.eyebrow}</p>
             </div>
-            <h2 className="mt-4 font-serif text-[62px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
+            <h2 className="type-section-title mt-4 text-[var(--color-trust)]">
               {content.title}
             </h2>
-            <p className="type-body-lg mt-5 max-w-[640px] text-[rgba(36,68,62,0.72)]">
+            <p className="type-section-body mt-5 max-w-[640px] text-[rgba(36,68,62,0.72)]">
               {content.description}
             </p>
           </div>
@@ -60,15 +60,15 @@ export default function ArticlePreviewCarouselSection() {
                       {article.category}
                     </p>
 
-                    <h3 className="mt-4 font-sans text-[34px] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)]">
+                    <h3 className="type-card-title mt-4 text-[var(--color-trust)]">
                       {article.title}
                     </h3>
 
-                    <p className="mt-5 flex-1 text-[16px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
+                    <p className="type-card-body mt-5 flex-1 text-[rgba(36,68,62,0.72)]">
                       {article.excerpt}
                     </p>
 
-                    <span className="mt-6 inline-flex items-center gap-2 self-end text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 group-hover:opacity-80">
+                    <span className="type-action-label mt-6 inline-flex items-center gap-2 self-end text-[var(--color-elegance)] transition-opacity duration-200 group-hover:opacity-80">
                       {content.readMoreLabel}
                       <ArrowUpRight
                         className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"

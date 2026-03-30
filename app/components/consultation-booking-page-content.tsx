@@ -116,12 +116,12 @@ export default function ConsultationBookingPageContent() {
             </p>
           </div>
 
-          <h1 className="type-display-xl max-w-[560px] text-[var(--color-trust)]">
+          <h1 className="type-section-title max-w-[560px] text-[var(--color-trust)]">
             Solicite seu agendamento com data e horario preferenciais.
           </h1>
 
           <div className="mt-8 max-w-[520px] border-l border-[rgba(160,128,93,0.28)] pl-5">
-            <p className="type-body-lg text-[rgba(36,68,62,0.82)]">
+            <p className="type-section-body text-[rgba(36,68,62,0.82)]">
               Preencha seus dados, escolha a melhor data e o horario desejado. Ao
               continuar, o WhatsApp será aberto com a mensagem pronta para envio.
             </p>

@@ -10,11 +10,11 @@ export default function FeatureCardsSection() {
     <section className="py-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="mx-auto max-w-[620px] text-center">
-          <p className="text-[14px] font-medium uppercase tracking-[0.28em] text-[var(--color-humanity)]">
+          <p className="type-kicker-centered text-[var(--color-humanity)]">
             {content.eyebrow}
           </p>
 
-          <h2 className="mt-4 font-serif text-[62px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
+          <h2 className="type-section-title mt-4 text-[var(--color-trust)]">
             {content.title}
           </h2>
         </div>
@@ -33,7 +33,7 @@ export default function FeatureCardsSection() {
                   strokeWidth={1.5}
                 />
 
-                <h3 className="mt-9 max-w-[210px] font-sans text-[23px] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)]">
+                <h3 className="mt-9 max-w-[210px] text-[var(--color-trust)] [font-family:var(--type-card-title-family)] text-[23px] font-medium leading-[1.02] tracking-[-0.03em]">
                   {title}
                 </h3>
 

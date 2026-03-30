@@ -14,13 +14,13 @@ export default function TestimonialCarouselSection() {
     <section className="py-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="mx-auto max-w-[760px] text-center">
-          <p className="text-[14px] font-medium uppercase tracking-[0.32em] text-[var(--color-humanity)]">
+          <p className="type-kicker-centered text-[var(--color-humanity)]">
             {content.eyebrow}
           </p>
-          <h2 className="mt-4 font-serif text-[62px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
+          <h2 className="type-section-title mt-4 text-[var(--color-trust)]">
             {content.title}
           </h2>
-          <p className="mx-auto mt-5 max-w-[680px] text-[18px] leading-[1.65] text-[rgba(36,68,62,0.72)]">
+          <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(36,68,62,0.72)]">
             {content.description}
           </p>
         </div>
