@@ -35,7 +35,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative z-20 mx-auto -mt-16 mb-10 grid w-[calc(100%-32px)] max-w-[920px] overflow-hidden border border-[rgba(36,68,62,0.1)] bg-[#fcfbf8] shadow-[0_18px_40px_rgba(36,68,62,0.08)] sm:mb-12 sm:w-[min(100%-48px,920px)] md:grid-cols-3">
+      <div className="relative z-20 mx-auto -mt-16 mb-10 grid w-[calc(100%-32px)] max-w-[920px] overflow-hidden border border-[rgba(36,68,62,0.1)] bg-[#f1e7da] shadow-[0_18px_40px_rgba(36,68,62,0.08)] sm:mb-12 sm:w-[min(100%-48px,920px)] md:grid-cols-3">
         {content.highlights.map((highlight) => (
           <div
             key={highlight}

@@ -136,7 +136,7 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <div className="border border-[rgba(36,68,62,0.08)] bg-[#f9f9f6] p-6 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:p-8">
+          <div className="border border-[rgba(36,68,62,0.08)] bg-[#efe4d8] p-6 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:p-8">
             <form className="grid gap-5" noValidate onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-5 md:grid-cols-2">
                 <Field

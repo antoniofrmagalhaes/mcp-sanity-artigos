@@ -7,7 +7,7 @@
   --color-humanity: #cbaa8b;
   --color-transparency: #f7f4ef;
 
-  --color-background: var(--color-transparency);
+  --color-background: #f7f1e8;
   --color-foreground: var(--color-trust);
   --color-surface: #efe6dc;
   --color-surface-strong: var(--color-humanity);
@@ -27,7 +27,7 @@ body {
 
 body {
   margin: 0;
-  background-color: white;
+  background-color: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sora), Helvetica, Arial, var(--font-arpona-sans), sans-serif;
 }

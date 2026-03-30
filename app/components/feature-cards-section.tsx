@@ -26,7 +26,7 @@ export default function FeatureCardsSection() {
             return (
               <article
                 key={title}
-                className="min-h-[250px] border border-[rgba(36,68,62,0.08)] bg-white px-5 py-6 shadow-[0_10px_26px_rgba(15,23,42,0.08)]"
+                className="min-h-[250px] border border-[rgba(36,68,62,0.08)] bg-[#ece0d1] px-5 py-6 shadow-[0_10px_26px_rgba(15,23,42,0.08)]"
               >
                 <Icon
                   className="h-11 w-11 text-[var(--color-humanity)]"
