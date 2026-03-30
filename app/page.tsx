@@ -20,6 +20,7 @@ export default function Home() {
       <AsymmetricServiceGridSection />
       <TexturedMessageBand />
       <TestimonialCarouselSection />
+      <SectionDivider />
       <ArticlePreviewCarouselSection />
       <BackgroundCtaSection />
       <ContactSection />

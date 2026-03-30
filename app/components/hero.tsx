@@ -18,16 +18,16 @@ export default function Hero() {
         }}
       >
         <div className="mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-32 pt-18 lg:px-10 lg:pb-32 lg:pt-24">
-          <div className="relative z-10 max-w-[640px]">
+          <div className="relative z-10 max-w-[840px]">
             <p className="text-[12px] font-medium uppercase tracking-[0.32em] text-[var(--color-elegance)]">
               Advocacia em fami&#769;lia e sucess&#245;es
             </p>
 
-            <h1 className="mt-5 max-w-[760px] text-[46px] font-semibold leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)] sm:text-[56px] lg:text-[72px]">
+            <h1 className="mt-5 max-w-[880px] text-[46px] font-semibold leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)] sm:text-[56px] lg:text-[72px]">
               {content.title}
             </h1>
 
-            <p className="mt-6 max-w-[520px] text-[18px] leading-[1.7] text-[rgba(36,68,62,0.74)] sm:text-[19px]">
+            <p className="mt-6 max-w-[580px] text-[18px] leading-[1.7] text-[rgba(36,68,62,0.74)] sm:text-[19px]">
               {content.description}
             </p>
 
