@@ -51,7 +51,7 @@ export default function AsymmetricServiceGridSection() {
                   {card.description}
                 </p>
 
-                <span className="type-action-label mt-6 inline-flex items-center gap-2 self-end text-[var(--color-elegance)] transition-opacity duration-200 group-hover:opacity-80">
+                <span className="action-base type-action-label action-text-warm mt-6 self-end">
                   Saiba mais
                   <ArrowRight
                     className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
@@ -66,7 +66,7 @@ export default function AsymmetricServiceGridSection() {
         <div className="mt-8 flex justify-end">
           <Link
             href="/servicos"
-            className="type-action-label group inline-flex items-center gap-2 text-[#b78d62] transition-opacity duration-200 hover:opacity-80"
+            className="action-base type-action-label action-text-warm group"
           >
             {content.viewAllLabel}
             <ArrowRight

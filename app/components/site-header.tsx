@@ -91,7 +91,7 @@ export default function SiteHeader() {
 
 function getNavItemClassName(label: string) {
   if (label === "Contato") {
-    return "border border-[var(--color-transparency)] bg-transparent px-5 py-3 font-medium text-[var(--color-transparency)] transition-opacity duration-200 hover:opacity-80";
+    return "action-base type-action-label cta-outline-dark-surface";
   }
 
   return "transition-opacity duration-200 hover:opacity-80";
@@ -99,7 +99,7 @@ function getNavItemClassName(label: string) {
 
 function getMobileNavItemClassName(label: string) {
   if (label === "Contato") {
-    return "mt-3 border border-[var(--color-transparency)] bg-transparent px-5 py-4 text-center font-medium text-[var(--color-transparency)]";
+    return "action-base type-action-label cta-outline-dark-surface mt-3 px-5 py-4 text-center";
   }
 
   return "border-b border-white/10 py-3 transition-opacity duration-200 hover:opacity-80";

@@ -160,6 +160,95 @@ button {
   text-transform: uppercase;
 }
 
+.action-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.cta-primary-gold {
+  min-width: 16.125rem;
+  padding: 1rem 2rem;
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, #f0c688 0%, #dfac66 100%);
+  box-shadow: 0 4px 10px rgba(223, 172, 102, 0.22);
+  color: var(--color-trust);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+.cta-primary-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(223, 172, 102, 0.34);
+}
+
+.cta-primary-gold:disabled,
+.cta-primary-gold[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: 0 4px 10px rgba(223, 172, 102, 0.22);
+}
+
+.cta-solid-dark {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--color-trust);
+  background: var(--color-trust);
+  color: var(--color-transparency);
+  transition: opacity 200ms ease;
+}
+
+.cta-solid-dark:hover {
+  opacity: 0.88;
+}
+
+.cta-outline-light {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid rgba(160, 128, 93, 0.44);
+  background: transparent;
+  color: var(--color-elegance);
+  transition:
+    background-color 200ms ease,
+    opacity 200ms ease;
+}
+
+.cta-outline-light:hover {
+  background: rgba(203, 170, 139, 0.12);
+}
+
+.cta-outline-dark-surface {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--color-transparency);
+  background: transparent;
+  color: var(--color-transparency);
+  transition: opacity 200ms ease;
+}
+
+.cta-outline-dark-surface:hover {
+  opacity: 0.8;
+}
+
+.action-text-warm {
+  color: var(--color-elegance);
+  transition: opacity 200ms ease;
+}
+
+.action-text-warm:hover {
+  opacity: 0.8;
+}
+
+.action-text-dark {
+  color: var(--color-trust);
+  transition: opacity 200ms ease;
+}
+
+.action-text-dark:hover {
+  opacity: 0.8;
+}
+
 .card-surface-warm {
   border: 1px solid var(--card-border-soft);
   background: var(--card-bg-warm);

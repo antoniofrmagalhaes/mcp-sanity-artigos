@@ -98,7 +98,7 @@ export default function ArticlesIndexClient() {
 
                 <Link
                   href={`/artigos/${featuredArticle.slug}`}
-                  className="type-action-label mt-10 inline-flex items-center border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
+                  className="action-base type-action-label cta-outline-light mt-10"
                 >
                   Ler artigo completo
                 </Link>
@@ -208,7 +208,7 @@ export default function ArticlesIndexClient() {
                         </span>
                         <Link
                           href={`/artigos/${article.slug}`}
-                          className="type-action-label inline-flex items-center text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+                          className="action-base type-action-label action-text-warm"
                         >
                           Ler artigo
                         </Link>
@@ -244,7 +244,7 @@ export default function ArticlesIndexClient() {
                         </span>
                         <Link
                           href={`/artigos/${article.slug}`}
-                          className="inline-flex items-center text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+                          className="action-base type-action-label action-text-warm"
                         >
                           Ler artigo
                         </Link>
@@ -262,7 +262,7 @@ export default function ArticlesIndexClient() {
                       void loadMore();
                     }}
                     disabled={isLoadingMore}
-                    className="inline-flex min-w-64.5 cursor-pointer items-center justify-center gap-2 bg-[linear-gradient(180deg,#f0c688_0%,#dfac66_100%)] px-8 py-4 text-[15px] font-medium uppercase tracking-[0.05em] text-[var(--color-trust)] shadow-[0_4px_10px_rgba(223,172,102,0.22)] transition-[transform,box-shadow,opacity] duration-200 hover:translate-y-[-1px] hover:shadow-[0_10px_22px_rgba(223,172,102,0.34)] disabled:cursor-default disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:shadow-[0_4px_10px_rgba(223,172,102,0.22)]"
+                    className="action-base type-action-label cta-primary-gold cursor-pointer"
                   >
                     {isLoadingMore ? "Carregando..." : "Mostrar mais"}
                   </button>

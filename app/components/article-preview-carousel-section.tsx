@@ -29,7 +29,7 @@ export default function ArticlePreviewCarouselSection() {
 
           <Link
             href={content.viewAll.href}
-            className="type-action-label inline-flex items-center gap-2 self-start border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
+            className="action-base type-action-label cta-outline-light self-start"
           >
             {content.viewAll.label}
             <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
@@ -68,7 +68,7 @@ export default function ArticlePreviewCarouselSection() {
                       {article.excerpt}
                     </p>
 
-                    <span className="type-action-label mt-6 inline-flex items-center gap-2 self-end text-[var(--color-elegance)] transition-opacity duration-200 group-hover:opacity-80">
+                    <span className="action-base type-action-label action-text-warm mt-6 self-end">
                       {content.readMoreLabel}
                       <ArrowUpRight
                         className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
