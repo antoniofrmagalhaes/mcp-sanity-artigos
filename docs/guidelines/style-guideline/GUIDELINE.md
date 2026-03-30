@@ -86,6 +86,81 @@ Rules:
 - Keep one primary action per section when possible.
 - Avoid competing CTA treatments inside the same block.
 
+### 7.1 Action Families
+
+#### Primary Gold CTA
+- Gold gradient fill
+- Dark text
+- Soft gold shadow
+- Hover with slight lift or shadow increase
+- Use for primary conversion actions
+
+Examples:
+- hero CTA
+- background CTA section
+- load more / show more primary actions
+
+#### Solid Dark CTA
+- `var(--color-trust)` background
+- light text
+- no promotional gradient
+- hover by opacity, not by dramatic motion
+- Use for functional actions such as submit, confirm, or service-flow continuation
+
+Examples:
+- contact form submit
+- booking form submit
+- service page contact CTA
+
+#### Light Outline CTA
+- Transparent background
+- warm gold/sand border
+- gold accent text
+- soft warm hover wash
+- Use for secondary actions on light surfaces
+
+Examples:
+- `Ver todos`
+- editorial section secondary links
+
+#### Dark-Surface Outline CTA
+- Transparent background
+- light border
+- light text
+- hover remains restrained
+- Use on dark backgrounds only
+
+Examples:
+- header `Contato`
+- mobile drawer `Contato`
+
+#### Warm Text Action
+- No border
+- no background
+- gold accent text
+- uppercase
+- usually paired with a small arrow
+- Use inside cards and lighter editorial contexts
+
+Examples:
+- `Saiba mais`
+- secondary card-level read actions
+
+#### Dark Text Action
+- No border
+- no background
+- dark green text
+- uppercase
+- usually paired with a small arrow
+- Use for section-closing navigation or quieter directional actions
+
+Examples:
+- `Ver todos os serviços`
+
+#### Observed Variant
+- There is also a light-surface outline action with dark border and gold text.
+- Treat it as an observed variant, not a core family, until it is intentionally standardized.
+
 ## 8. Interaction
 - Motion should be low-intensity and service-oriented.
 - Prefer opacity, subtle translation, icon drift, or small shadow changes.
