@@ -24,7 +24,7 @@ export default function AsymmetricServiceGridSection() {
           <article className="relative min-h-[274px] overflow-hidden bg-[var(--color-trust)] px-5 py-6 lg:px-9 lg:py-7">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_36%),linear-gradient(180deg,rgba(5,33,38,0.1),rgba(5,33,38,0.1))]" />
             <div className="relative max-w-[560px]">
-              <p className="text-[14px] font-medium uppercase tracking-[0.28em] text-[#d6b287]">
+              <p className="type-kicker-centered text-[#d6b287]">
                 {content.topRight.eyebrow}
               </p>
 
@@ -43,15 +43,15 @@ export default function AsymmetricServiceGridSection() {
               className="card-surface-warm-interactive group min-h-[242px] px-5 py-6 lg:px-6 lg:py-8"
             >
               <div className="flex h-full flex-col pt-6">
-                <h3 className="text-[35px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
+                <h3 className="type-card-title text-[35px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
                   {card.title}
                 </h3>
 
-                <p className="mt-4 flex-1 text-[15px] leading-[1.28] text-[rgba(36,68,62,0.74)]">
+                <p className="mt-4 flex-1 type-card-body text-[15px] leading-[1.28] text-[rgba(36,68,62,0.74)]">
                   {card.description}
                 </p>
 
-                <span className="mt-6 inline-flex items-center gap-2 self-end text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 group-hover:opacity-80">
+                <span className="type-action-label mt-6 inline-flex items-center gap-2 self-end text-[var(--color-elegance)] transition-opacity duration-200 group-hover:opacity-80">
                   Saiba mais
                   <ArrowRight
                     className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
@@ -66,7 +66,7 @@ export default function AsymmetricServiceGridSection() {
         <div className="mt-8 flex justify-end">
           <Link
             href="/servicos"
-            className="group inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-[#b78d62] transition-opacity duration-200 hover:opacity-80"
+            className="type-action-label group inline-flex items-center gap-2 text-[#b78d62] transition-opacity duration-200 hover:opacity-80"
           >
             {content.viewAllLabel}
             <ArrowRight

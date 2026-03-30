@@ -29,7 +29,7 @@ export default function ArticlePreviewCarouselSection() {
 
           <Link
             href={content.viewAll.href}
-            className="inline-flex items-center gap-2 self-start border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
+            className="type-action-label inline-flex items-center gap-2 self-start border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
           >
             {content.viewAll.label}
             <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
@@ -56,7 +56,7 @@ export default function ArticlePreviewCarouselSection() {
                   className="card-surface-warm-interactive group flex h-full min-h-[368px] flex-col p-7"
                 >
                   <div className="flex flex-1 flex-col">
-                    <p className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-elegance)]">
+                    <p className="type-action-label text-[var(--color-elegance)]">
                       {article.category}
                     </p>
 

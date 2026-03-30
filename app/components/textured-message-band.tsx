@@ -20,7 +20,7 @@ export default function TexturedMessageBand() {
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,40,45,0.18)_0%,rgba(3,40,45,0.1)_100%)]" />
 
       <div className="relative mx-auto w-full max-w-[1280px] px-6 text-center lg:px-10">
-        <p className="text-[14px] font-medium uppercase tracking-[0.34em] text-[#d8b68a]">
+        <p className="type-kicker-centered text-[#d8b68a]">
           {content.eyebrow}
         </p>
 

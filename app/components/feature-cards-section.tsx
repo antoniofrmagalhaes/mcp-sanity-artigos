@@ -33,11 +33,11 @@ export default function FeatureCardsSection() {
                   strokeWidth={1.5}
                 />
 
-                <h3 className="mt-9 max-w-[210px] text-[var(--color-trust)] [font-family:var(--type-card-title-family)] text-[23px] font-medium leading-[1.02] tracking-[-0.03em]">
+                <h3 className="mt-9 max-w-[210px] type-card-title text-[23px] text-[var(--color-trust)]">
                   {title}
                 </h3>
 
-                <p className="mt-3 max-w-[220px] text-[14px] leading-[1.35] text-[var(--color-lightness)]">
+                <p className="mt-3 max-w-[220px] type-card-body text-[14px] leading-[1.35] text-[var(--color-lightness)]">
                   {description}
                 </p>
               </article>

@@ -27,7 +27,7 @@ export default function ArticlesIndexClient() {
       <section className="bg-[var(--color-trust)]">
         <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:px-10">
           <div className="max-w-[760px]">
-            <p className="text-[14px] font-medium uppercase tracking-[0.32em] text-[#d8b68a]">
+            <p className="type-kicker-centered text-[#d8b68a]">
               Conteúdo editorial
             </p>
             <h1 className="mt-4 font-serif text-[58px] leading-[0.92] tracking-[-0.05em] text-[#f7f4ef]">
@@ -98,7 +98,7 @@ export default function ArticlesIndexClient() {
 
                 <Link
                   href={`/artigos/${featuredArticle.slug}`}
-                  className="mt-10 inline-flex items-center border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
+                  className="type-action-label mt-10 inline-flex items-center border border-[rgba(160,128,93,0.44)] px-5 py-3 text-[var(--color-elegance)] transition-colors duration-200 hover:bg-[rgba(203,170,139,0.12)]"
                 >
                   Ler artigo completo
                 </Link>
@@ -122,7 +122,7 @@ export default function ArticlesIndexClient() {
 
           <div className="mt-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-[14px] font-medium uppercase tracking-[0.3em] text-[var(--color-humanity)]">
+              <p className="type-kicker-centered text-[var(--color-humanity)]">
                 Todos os artigos
               </p>
               <h2 className="mt-3 font-serif text-[52px] leading-[0.96] tracking-[-0.04em] text-[var(--color-trust)]">
@@ -194,21 +194,21 @@ export default function ArticlesIndexClient() {
                         <span>{article.publishedAt}</span>
                       </div>
 
-                      <h3 className="mt-5 font-serif text-[34px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+                      <h3 className="type-card-title mt-5 text-[var(--color-trust)]">
                         {article.title}
                       </h3>
 
-                      <p className="mt-5 flex-1 text-[16px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
+                      <p className="type-card-body mt-5 flex-1 text-[rgba(36,68,62,0.72)]">
                         {article.excerpt}
                       </p>
 
                       <div className="mt-6 flex items-center justify-between gap-4">
-                        <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                        <span className="type-action-label text-[var(--color-lightness)]">
                           {article.readTime}
                         </span>
                         <Link
                           href={`/artigos/${article.slug}`}
-                          className="inline-flex items-center text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+                          className="type-action-label inline-flex items-center text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
                         >
                           Ler artigo
                         </Link>
