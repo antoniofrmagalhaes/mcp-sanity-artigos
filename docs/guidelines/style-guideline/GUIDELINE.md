@@ -46,6 +46,46 @@ Notes:
 - `title-lg` is the most mixed tier. Some uses are serif and some are sans.
 - Body text is consistent in tone even where exact sizes still vary.
 
+### 3.0.1 Typography Token Naming
+
+Use these naming rules when typography is converted into design tokens:
+
+- `--font-family-*` for font families
+- `--font-weight-*` for reusable weight tokens
+- `--type-{role}-{attribute}` for semantic type tokens
+
+Recommended roles:
+- `display-xl`
+- `display-lg`
+- `title-lg`
+- `title-md`
+- `body-lg`
+- `body-md`
+- `label`
+- `kicker`
+
+Recommended attributes:
+- `family`
+- `size`
+- `line-height`
+- `tracking`
+- `weight`
+
+Examples:
+- `--font-family-serif`
+- `--font-family-sans`
+- `--font-weight-medium`
+- `--type-display-xl-size`
+- `--type-display-xl-line-height`
+- `--type-display-xl-tracking`
+- `--type-kicker-size`
+- `--type-kicker-tracking`
+
+Avoid ambiguous names such as:
+- `--display-xl-font`
+- `--xl-font`
+- `--font-display-xl`
+
 ## 3.1 Kicker Families
 
 ### Inline Section Kicker
