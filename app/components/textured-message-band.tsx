@@ -24,7 +24,7 @@ export default function TexturedMessageBand() {
           {content.eyebrow}
         </p>
 
-        <h2 className="mt-4 font-serif text-[64px] leading-[0.95] tracking-[-0.05em] text-[#f7f4ef]">
+        <h2 className="mt-4 font-serif text-[58px] leading-[0.95] tracking-[-0.05em] text-[#f7f4ef]">
           {content.title}
         </h2>
 

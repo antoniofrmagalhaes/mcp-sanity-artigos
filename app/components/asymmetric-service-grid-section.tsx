@@ -28,7 +28,7 @@ export default function AsymmetricServiceGridSection() {
                 {content.topRight.eyebrow}
               </p>
 
-              <h2 className="mt-3 max-w-[560px] text-[62px] leading-[0.9] tracking-[-0.05em] text-[#f7f4ef]">
+              <h2 className="mt-3 max-w-[560px] text-[58px] leading-[0.9] tracking-[-0.05em] text-[#f7f4ef]">
                 {content.topRight.title}
               </h2>
             </div>

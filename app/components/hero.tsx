@@ -15,7 +15,7 @@ export default function Hero() {
               </p>
             </div>
 
-            <h1 className="mt-5 max-w-[880px] text-[46px] font-semibold leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)] sm:text-[56px] lg:text-[72px]">
+            <h1 className="mt-5 max-w-[880px] text-[46px] font-semibold leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)] sm:text-[56px] lg:text-[58px]">
               {content.title}
             </h1>
 
