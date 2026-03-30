@@ -28,6 +28,24 @@ Notes:
 - Major sections usually follow: eyebrow, headline, supporting copy.
 - Headings should carry most of the visual weight. Supporting text should stay quieter.
 
+### 3.0 Type Scale Map
+
+| Role | Typical size | Line height | Tracking | Family | Use |
+| --- | --- | --- | --- | --- | --- |
+| `display-xl` | `52px` to `72px` | `0.9` to `0.96` | `-0.04em` to `-0.05em` | serif | Page titles and major section intros |
+| `display-lg` | `42px` to `48px` | `0.96` to `1.02` | `-0.04em` to `-0.05em` | serif | Secondary emphasis blocks and large CTA titles |
+| `title-lg` | `34px` to `38px` | `0.98` to `1.05` | `-0.03em` to `-0.04em` | serif or controlled sans | Card titles and featured content titles |
+| `title-md` | `23px` to `25px` | `0.98` to `1.15` | `-0.03em` | serif or sans by context | Small feature titles and support titles |
+| `body-lg` | `18px` to `19px` | `1.6` to `1.75` | neutral | sans | Section descriptions and editorial support copy |
+| `body-md` | `15px` to `17px` | `1.45` to `1.8` | neutral | sans | Cards, forms, metadata support, and long paragraphs |
+| `label` | `13px` to `15px` | `1.4` to `1.65` | `0.08em` to `0.16em` | sans | Buttons, support labels, utility text |
+| `kicker` | `12px` to `14px` | default | `0.28em` to `0.34em` | sans | Eyebrows, metadata, and section kickers |
+
+Notes:
+- `display-xl` is the strongest stable pattern in the site today.
+- `title-lg` is the most mixed tier. Some uses are serif and some are sans.
+- Body text is consistent in tone even where exact sizes still vary.
+
 ## 3.1 Kicker Families
 
 ### Inline Section Kicker
