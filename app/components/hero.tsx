@@ -5,18 +5,8 @@ export default function Hero() {
   const content = siteContent.pages.home.hero;
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f9f4ed_0%,#fffdf9_58%,#ffffff_100%)]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(circle_at_top_right,rgba(203,170,139,0.24),transparent_40%),radial-gradient(circle_at_top_left,rgba(160,128,93,0.12),transparent_34%)]" />
-
-      <div
-        className="relative overflow-hidden"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle_at_top_right, rgba(203,170,139,0.12), rgba(203,170,139,0) 32%), linear-gradient(180deg, rgba(255,253,249,1) 0%, rgba(255,253,249,0.96) 100%)",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-        }}
-      >
+    <section className="relative overflow-hidden">
+      <div className="relative overflow-hidden">
         <div className="mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-32 pt-18 lg:px-10 lg:pb-32 lg:pt-24">
           <div className="relative z-10 max-w-[840px]">
             <p className="text-[12px] font-medium uppercase tracking-[0.32em] text-[var(--color-elegance)]">

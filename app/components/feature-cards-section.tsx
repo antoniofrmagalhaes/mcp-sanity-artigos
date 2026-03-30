@@ -7,7 +7,7 @@ export default function FeatureCardsSection() {
   const content = siteContent.pages.home.featureCards;
 
   return (
-    <section className="bg-white py-24">
+    <section className="py-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="mx-auto max-w-[620px] text-center">
           <p className="text-[14px] font-medium uppercase tracking-[0.28em] text-[var(--color-humanity)]">

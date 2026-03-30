@@ -108,7 +108,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contato" className="bg-white py-24">
+    <section id="contato" className="py-24">
       {viewIndex === 0 ? (
         <div className="mx-auto grid w-full max-w-[1280px] gap-10 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10">
           <div className="relative max-w-[560px]">
