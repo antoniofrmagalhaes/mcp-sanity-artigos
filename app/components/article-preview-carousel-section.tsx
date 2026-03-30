@@ -22,7 +22,7 @@ export default function ArticlePreviewCarouselSection() {
             <h2 className="mt-4 font-serif text-[62px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
               {content.title}
             </h2>
-            <p className="mt-5 max-w-[640px] text-[18px] leading-[1.65] text-[rgba(36,68,62,0.72)]">
+            <p className="type-body-lg mt-5 max-w-[640px] text-[rgba(36,68,62,0.72)]">
               {content.description}
             </p>
           </div>

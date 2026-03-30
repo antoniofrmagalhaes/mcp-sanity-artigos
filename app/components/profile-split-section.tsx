@@ -17,7 +17,7 @@ export default function ProfileSplitSection() {
             </p>
           </div>
 
-          <h2 className="max-w-[560px] font-serif text-[52px] leading-[0.9] tracking-[-0.05em] text-[var(--color-trust)] sm:text-[60px] lg:text-[68px]">
+          <h2 className="type-display-xl max-w-[560px] text-[var(--color-trust)]">
             {content.name}
           </h2>
 
@@ -31,7 +31,7 @@ export default function ProfileSplitSection() {
             </p>
           </div>
 
-          <div className="mt-10 space-y-5 text-[15px] leading-[1.48] text-[rgba(36,68,62,0.7)]">
+          <div className="type-body-md mt-10 space-y-5 text-[rgba(36,68,62,0.7)]">
             {content.paragraphs.map((paragraph) => (
               <p key={paragraph} className="max-w-[620px]">
                 {paragraph}

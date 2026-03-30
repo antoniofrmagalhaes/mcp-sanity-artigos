@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
 :root {
+  --font-family-sans: var(--font-sora), Helvetica, Arial, var(--font-arpona-sans), sans-serif;
+  --font-family-serif: var(--font-royal-castle), Georgia, serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
   --color-trust: #24443e;
   --color-lightness: #365650;
   --color-elegance: #a0805d;
@@ -19,6 +26,33 @@
   --card-hover-opacity: 0.95;
   --card-icon-border-soft: rgba(160, 128, 93, 0.24);
   --card-icon-bg-soft: rgba(160, 128, 93, 0.08);
+
+  --type-display-xl-family: var(--font-family-serif);
+  --type-display-xl-weight: var(--font-weight-regular);
+  --type-display-xl-size: 52px;
+  --type-display-xl-line-height: 0.9;
+  --type-display-xl-tracking: -0.05em;
+
+  --type-body-lg-family: var(--font-family-sans);
+  --type-body-lg-weight: var(--font-weight-regular);
+  --type-body-lg-size: 18px;
+  --type-body-lg-line-height: 1.65;
+
+  --type-body-md-family: var(--font-family-sans);
+  --type-body-md-weight: var(--font-weight-regular);
+  --type-body-md-size: 15px;
+  --type-body-md-line-height: 1.48;
+
+  --type-label-family: var(--font-family-sans);
+  --type-label-weight: var(--font-weight-medium);
+  --type-label-size: 13px;
+  --type-label-line-height: 1.4;
+  --type-label-tracking: 0.16em;
+
+  --type-kicker-centered-family: var(--font-family-sans);
+  --type-kicker-centered-weight: var(--font-weight-medium);
+  --type-kicker-centered-size: 14px;
+  --type-kicker-centered-tracking: 0.32em;
 }
 
 * {
@@ -36,15 +70,15 @@ body {
   margin: 0;
   background-color: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-sora), Helvetica, Arial, var(--font-arpona-sans), sans-serif;
+  font-family: var(--font-family-sans);
 }
 
 .font-sans {
-  font-family: var(--font-sora), Helvetica, Arial, var(--font-arpona-sans), sans-serif;
+  font-family: var(--font-family-sans);
 }
 
 .font-serif {
-  font-family: var(--font-royal-castle), Georgia, serif;
+  font-family: var(--font-family-serif);
 }
 
 a {
@@ -54,6 +88,44 @@ a {
 
 button {
   font: inherit;
+}
+
+.type-display-xl {
+  font-family: var(--type-display-xl-family);
+  font-size: var(--type-display-xl-size);
+  font-weight: var(--type-display-xl-weight);
+  line-height: var(--type-display-xl-line-height);
+  letter-spacing: var(--type-display-xl-tracking);
+}
+
+.type-body-lg {
+  font-family: var(--type-body-lg-family);
+  font-size: var(--type-body-lg-size);
+  font-weight: var(--type-body-lg-weight);
+  line-height: var(--type-body-lg-line-height);
+}
+
+.type-body-md {
+  font-family: var(--type-body-md-family);
+  font-size: var(--type-body-md-size);
+  font-weight: var(--type-body-md-weight);
+  line-height: var(--type-body-md-line-height);
+}
+
+.type-label {
+  font-family: var(--type-label-family);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line-height);
+  letter-spacing: var(--type-label-tracking);
+}
+
+.type-kicker-centered {
+  font-family: var(--type-kicker-centered-family);
+  font-size: var(--type-kicker-centered-size);
+  font-weight: var(--type-kicker-centered-weight);
+  letter-spacing: var(--type-kicker-centered-tracking);
+  text-transform: uppercase;
 }
 
 .card-surface-warm {
@@ -98,9 +170,21 @@ button {
 .section-kicker-inline-label {
   color: var(--color-elegance);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   letter-spacing: 0.32em;
   text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --type-display-xl-size: 60px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --type-display-xl-size: 68px;
+  }
 }
 
 @keyframes fade-up-soft {
