@@ -149,7 +149,7 @@ export default function PatternPreviewControl() {
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 py-4">
-        <section className="rounded-[20px] border border-[rgba(36,68,62,0.08)] bg-[rgba(255,255,255,0.38)] p-4">
+        <section className="pb-4">
           <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
             Padroes
           </h2>
@@ -184,7 +184,7 @@ export default function PatternPreviewControl() {
           </label>
         </section>
 
-        <section className="mt-4 rounded-[20px] border border-[rgba(36,68,62,0.08)] bg-[rgba(255,255,255,0.3)] p-4">
+        <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
           <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
             Secoes
           </h2>
@@ -193,7 +193,7 @@ export default function PatternPreviewControl() {
             {sections.map((section) => (
               <label
                 key={section.key}
-                className="grid gap-2 rounded-[16px] border border-[rgba(36,68,62,0.08)] bg-[rgba(255,255,255,0.52)] p-3"
+                className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
               >
                 <span className="text-[13px] font-medium text-[var(--color-trust)]">
                   {section.label}
