@@ -371,11 +371,10 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
       rgb(var(--hero-background-fill-rgb, 36 68 62) / 0.26) calc(100% - var(--hero-fill-image-width) + 16px),
       rgb(var(--hero-background-fill-rgb, 36 68 62) / 0) calc(100% - var(--hero-fill-image-width) + 20px),
       rgb(var(--hero-background-fill-rgb, 36 68 62) / 0) 100%
-    ),
-    url("/hero_bg.jpg");
+    );
   background-repeat: no-repeat;
-  background-position: left top, left top, right top;
-  background-size: 100% 100%, 100% 100%, var(--hero-fill-image-width) 100%;
+  background-position: left top, left top;
+  background-size: 100% 100%, 100% 100%;
 }
 
 [data-config-hero][data-hero-background-style="fill"] .hero-kicker::before {
