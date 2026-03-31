@@ -338,11 +338,14 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
     linear-gradient(
       90deg,
       rgba(36, 68, 62, 1) 0,
-      rgba(36, 68, 62, 1) calc(100% - var(--hero-style-1-image-width) - 120px),
-      rgba(36, 68, 62, 0.96) calc(100% - var(--hero-style-1-image-width) - 32px),
-      rgba(36, 68, 62, 0.58) calc(100% - var(--hero-style-1-image-width) + 42px),
-      rgba(36, 68, 62, 0.18) calc(100% - var(--hero-style-1-image-width) + 112px),
-      rgba(36, 68, 62, 0) calc(100% - 24px)
+      rgba(36, 68, 62, 1) calc(100% - var(--hero-style-1-image-width) - 220px),
+      rgba(36, 68, 62, 0.985) calc(100% - var(--hero-style-1-image-width) - 140px),
+      rgba(36, 68, 62, 0.94) calc(100% - var(--hero-style-1-image-width) - 56px),
+      rgba(36, 68, 62, 0.82) calc(100% - var(--hero-style-1-image-width) + 28px),
+      rgba(36, 68, 62, 0.62) calc(100% - var(--hero-style-1-image-width) + 112px),
+      rgba(36, 68, 62, 0.36) calc(100% - var(--hero-style-1-image-width) + 212px),
+      rgba(36, 68, 62, 0.12) calc(100% - var(--hero-style-1-image-width) + 320px),
+      rgba(36, 68, 62, 0) calc(100% - 8px)
     ),
     url("/hero_bg.jpg");
   background-repeat: no-repeat;
