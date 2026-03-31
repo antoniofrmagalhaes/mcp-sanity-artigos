@@ -709,7 +709,7 @@ export default function PatternPreviewControl() {
       ) : null}
 
       {isOpen ? (
-        <div className="fixed right-5 top-5 z-50 flex h-[min(calc(100dvh-40px),calc(720px+380px))] w-[min(88vw,280px)] flex-col overflow-hidden border border-[rgba(36,68,62,0.14)] bg-[rgba(247,241,232,0.96)] shadow-[0_24px_54px_rgba(15,23,42,0.16)] backdrop-blur-md">
+        <div className="fixed right-5 top-5 z-50 flex h-[min(calc(100dvh-40px),calc(720px+380px))] w-[min(88vw,400px)] flex-col overflow-hidden border border-[rgba(36,68,62,0.14)] bg-[rgba(247,241,232,0.96)] shadow-[0_24px_54px_rgba(15,23,42,0.16)] backdrop-blur-md">
           <div className="flex items-start justify-between gap-4 border-b border-[rgba(36,68,62,0.1)] px-4 py-4">
             <div>
               <p className="type-action-label text-[11px] text-[var(--color-lightness)]">
