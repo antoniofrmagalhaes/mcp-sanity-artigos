@@ -389,11 +389,12 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 }
 
 [data-config-hero][data-hero-style="estilo_2"] {
-  background:
-    linear-gradient(180deg, #f7f4ef 0%, #efe6dc 100%);
+  background-color: #f7f4ef;
 }
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-stage {
+  background-image: none;
+  background-color: transparent;
   overflow: visible;
 }
 
