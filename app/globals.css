@@ -417,7 +417,7 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-visual-frame {
   position: relative;
-  transform: translateX(-50%);
+  transform: translateX(-25%);
 }
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-visual-frame::after {
