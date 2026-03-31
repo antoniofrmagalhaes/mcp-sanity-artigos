@@ -324,14 +324,19 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   display: none;
 }
 
-[data-config-hero][data-hero-style="estilo_1"] {
-  --hero-style-1-image-width: clamp(320px, 36vw, 540px);
-  --hero-style-1-stage-height: calc(var(--hero-style-1-image-width) * 1669 / 1245);
+.hero-root {
+  --hero-fill-image-width: clamp(320px, 36vw, 540px);
+}
+
+[data-config-hero][data-hero-background-style="foco"] {
+  background-color: #f7f1e8;
+}
+
+[data-config-hero][data-hero-background-style="fill"] {
   background-color: var(--color-trust);
 }
 
-[data-config-hero][data-hero-style="estilo_1"] .hero-stage {
-  height: var(--hero-style-1-stage-height);
+[data-config-hero][data-hero-background-style="fill"] .hero-stage {
   background:
     linear-gradient(
       180deg,
@@ -341,16 +346,42 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
     linear-gradient(
       90deg,
       rgba(36, 68, 62, 1) 0,
-      rgba(36, 68, 62, 1) calc(100% - var(--hero-style-1-image-width)),
-      rgba(36, 68, 62, 0.72) calc(100% - var(--hero-style-1-image-width) + 8px),
-      rgba(36, 68, 62, 0.26) calc(100% - var(--hero-style-1-image-width) + 16px),
-      rgba(36, 68, 62, 0) calc(100% - var(--hero-style-1-image-width) + 20px),
+      rgba(36, 68, 62, 1) calc(100% - var(--hero-fill-image-width)),
+      rgba(36, 68, 62, 0.72) calc(100% - var(--hero-fill-image-width) + 8px),
+      rgba(36, 68, 62, 0.26) calc(100% - var(--hero-fill-image-width) + 16px),
+      rgba(36, 68, 62, 0) calc(100% - var(--hero-fill-image-width) + 20px),
       rgba(36, 68, 62, 0) 100%
     ),
     url("/hero_bg.jpg");
   background-repeat: no-repeat;
   background-position: left top, left top, right top;
-  background-size: 100% 100%, 100% 100%, var(--hero-style-1-image-width) 100%;
+  background-size: 100% 100%, 100% 100%, var(--hero-fill-image-width) 100%;
+}
+
+[data-config-hero][data-hero-background-style="fill"] .hero-kicker::before {
+  background: linear-gradient(90deg, rgba(240, 198, 136, 0.9), rgba(240, 198, 136, 0));
+}
+
+[data-config-hero][data-hero-background-style="fill"] .hero-kicker .section-kicker-inline-label {
+  color: rgba(240, 232, 220, 0.86);
+}
+
+[data-config-hero][data-hero-background-style="fill"] .hero-title {
+  color: #f7f4ef;
+}
+
+[data-config-hero][data-hero-background-style="fill"] .hero-description {
+  color: rgba(247, 244, 239, 0.78);
+}
+
+[data-config-hero][data-hero-style="estilo_1"] {
+  --hero-fill-image-width: clamp(320px, 36vw, 540px);
+  --hero-style-1-stage-height: calc(var(--hero-fill-image-width) * 1669 / 1245);
+}
+
+[data-config-hero][data-hero-style="estilo_1"] .hero-stage {
+  height: var(--hero-style-1-stage-height);
+  background-repeat: no-repeat;
 }
 
 [data-config-hero][data-hero-style="estilo_1"] .hero-content-shell {
@@ -367,29 +398,7 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   margin-right: auto;
   max-width: none;
   min-width: 0;
-  width: calc(100% - var(--hero-style-1-image-width) - 3rem);
-}
-
-[data-config-hero][data-hero-style="estilo_1"] .hero-kicker::before {
-  background: linear-gradient(90deg, rgba(240, 198, 136, 0.9), rgba(240, 198, 136, 0));
-}
-
-[data-config-hero][data-hero-style="estilo_1"] .hero-kicker .section-kicker-inline-label {
-  color: rgba(240, 232, 220, 0.86);
-}
-
-[data-config-hero][data-hero-style="estilo_1"] .hero-title {
-  max-width: none;
-  color: #f7f4ef;
-}
-
-[data-config-hero][data-hero-style="estilo_1"] .hero-description {
-  max-width: none;
-  color: rgba(247, 244, 239, 0.78);
-}
-
-[data-config-hero][data-hero-style="estilo_2"] {
-  background-color: #f7f1e8;
+  width: calc(100% - var(--hero-fill-image-width) - 3rem);
 }
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-stage {
@@ -429,6 +438,10 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   height: 24%;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(247, 241, 232, 0) 0%, rgba(247, 241, 232, 0.92) 100%);
+}
+
+[data-config-hero][data-hero-style="estilo_2"][data-hero-background-style="fill"] .hero-visual-frame::after {
+  background: linear-gradient(180deg, rgba(36, 68, 62, 0) 0%, rgba(36, 68, 62, 0.92) 100%);
 }
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-visual-image {

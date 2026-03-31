@@ -15,6 +15,7 @@ type PatternPreview =
 const STORAGE_KEY = "pattern-preview-mode";
 const PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
 const HERO_STYLES_STORAGE_KEY = "hero-style-config";
+const HERO_BACKGROUND_STYLES_STORAGE_KEY = "hero-background-style-config";
 const HERO_VISIBILITY_STORAGE_KEY = "hero-visibility-config";
 const SECTION_STYLES_STORAGE_KEY = "section-style-config";
 const SECTION_VISIBILITY_STORAGE_KEY = "section-visibility-config";
@@ -22,7 +23,9 @@ const DIVIDER_STYLES_STORAGE_KEY = "divider-style-config";
 const DIVIDER_VISIBILITY_STORAGE_KEY = "divider-visibility-config";
 
 type HeroStyle = "padrao" | "estilo_1" | "estilo_2";
+type HeroBackgroundStyle = "none" | "foco" | "fill";
 type ConfigurableHero = {
+  defaultBackgroundStyle: HeroBackgroundStyle;
   defaultStyle: HeroStyle;
   key: string;
   label: string;
@@ -83,6 +86,24 @@ export default function PatternPreviewControl() {
 
     try {
       return JSON.parse(storedValue) as Record<string, HeroStyle>;
+    } catch {
+      return {};
+    }
+  });
+  const [heroBackgroundStyles, setHeroBackgroundStyles] = useState<
+    Record<string, HeroBackgroundStyle>
+  >(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(HERO_BACKGROUND_STYLES_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, HeroBackgroundStyle>;
     } catch {
       return {};
     }
@@ -181,6 +202,9 @@ export default function PatternPreviewControl() {
       const nextHeroes = Array.from(
         document.querySelectorAll<HTMLElement>("[data-config-hero]")
       ).map((element) => ({
+        defaultBackgroundStyle:
+          (element.dataset.defaultHeroBackgroundStyle as HeroBackgroundStyle | undefined) ??
+          "none",
         defaultStyle: (element.dataset.defaultHeroStyle as HeroStyle | undefined) ?? "padrao",
         key: element.dataset.configHero ?? "",
         label: element.dataset.configLabel ?? element.dataset.configHero ?? "Hero",
@@ -233,10 +257,19 @@ export default function PatternPreviewControl() {
       }
 
       element.dataset.heroStyle = heroStyles[hero.key] ?? hero.defaultStyle;
+      const appliedBackgroundStyle =
+        heroBackgroundStyles[hero.key] ?? hero.defaultBackgroundStyle;
+
+      if (appliedBackgroundStyle === "none") {
+        delete element.dataset.heroBackgroundStyle;
+      } else {
+        element.dataset.heroBackgroundStyle = appliedBackgroundStyle;
+      }
+
       const isVisible = heroVisibility[hero.key] ?? true;
       element.hidden = !isVisible;
     });
-  }, [heroStyles, heroVisibility, heroes]);
+  }, [heroStyles, heroBackgroundStyles, heroVisibility, heroes]);
 
   useEffect(() => {
     sections.forEach((section) => {
@@ -309,6 +342,24 @@ export default function PatternPreviewControl() {
       };
 
       window.localStorage.setItem(HERO_VISIBILITY_STORAGE_KEY, JSON.stringify(nextState));
+      return nextState;
+    });
+  };
+
+  const handleHeroBackgroundStyleChange = (
+    heroKey: string,
+    nextValue: HeroBackgroundStyle
+  ) => {
+    setHeroBackgroundStyles((currentValue) => {
+      const nextState = {
+        ...currentValue,
+        [heroKey]: nextValue,
+      };
+
+      window.localStorage.setItem(
+        HERO_BACKGROUND_STYLES_STORAGE_KEY,
+        JSON.stringify(nextState)
+      );
       return nextState;
     });
   };
@@ -460,6 +511,24 @@ export default function PatternPreviewControl() {
                       <option value="padrao">Padrao</option>
                       <option value="estilo_1">Estilo 1</option>
                       <option value="estilo_2">Estilo 2</option>
+                    </select>
+
+                    <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
+                      Configuracao de background
+                    </span>
+                    <select
+                      value={heroBackgroundStyles[hero.key] ?? hero.defaultBackgroundStyle}
+                      onChange={(event) =>
+                        handleHeroBackgroundStyleChange(
+                          hero.key,
+                          event.target.value as HeroBackgroundStyle
+                        )
+                      }
+                      className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                    >
+                      <option value="none">Sem</option>
+                      <option value="foco">Foco</option>
+                      <option value="fill">Fill</option>
                     </select>
 
                     <label className="mt-1 flex items-center gap-3">

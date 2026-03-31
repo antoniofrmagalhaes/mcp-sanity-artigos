@@ -9,6 +9,7 @@ export default function Hero() {
       data-config-hero="home-hero"
       data-config-label="Hero"
       data-default-hero-style="padrao"
+      data-default-hero-background-style="fill"
       className="hero-root relative"
     >
       <div className="hero-stage relative overflow-hidden">
