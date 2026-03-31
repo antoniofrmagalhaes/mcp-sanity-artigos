@@ -15,13 +15,13 @@ export default function Home() {
     <>
       <Hero />
       <FeatureCardsSection />
-      <SectionDivider />
+      <SectionDivider configKey="home-divider-1" configLabel="Divisor 1" />
       <ProfileSplitSection />
-      <SectionDivider />
+      <SectionDivider configKey="home-divider-2" configLabel="Divisor 2" />
       <AsymmetricServiceGridSection />
       <TexturedMessageBand />
       <TestimonialCarouselSection />
-      <SectionDivider />
+      <SectionDivider configKey="home-divider-3" configLabel="Divisor 3" />
       <ArticlePreviewCarouselSection />
       <BackgroundCtaSection />
       <ContactSection />

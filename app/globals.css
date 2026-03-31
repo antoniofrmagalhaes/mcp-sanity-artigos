@@ -320,6 +320,14 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   background-image: none;
 }
 
+[data-config-divider][data-divider-style="largo"] .config-divider-line {
+  height: 2px;
+}
+
+[data-config-divider][data-divider-style="largo"].config-divider-simple {
+  height: 2px;
+}
+
 html[data-pattern-preview="dot-pattern"] .pattern-preview-main::before {
   opacity: 1;
   background-image:

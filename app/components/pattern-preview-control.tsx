@@ -16,10 +16,17 @@ const STORAGE_KEY = "pattern-preview-mode";
 const PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
 const SECTION_STYLES_STORAGE_KEY = "section-style-config";
 const SECTION_VISIBILITY_STORAGE_KEY = "section-visibility-config";
+const DIVIDER_STYLES_STORAGE_KEY = "divider-style-config";
 
 type SectionBackgroundStyle = "none" | "foco";
 type ConfigurableSection = {
   defaultBackgroundStyle: SectionBackgroundStyle;
+  key: string;
+  label: string;
+};
+type DividerStyle = "padrao" | "largo";
+type ConfigurableDivider = {
+  defaultStyle: DividerStyle;
   key: string;
   label: string;
 };
@@ -52,6 +59,7 @@ export default function PatternPreviewControl() {
     return window.localStorage.getItem(PARALLAX_STORAGE_KEY) === "true";
   });
   const [sections, setSections] = useState<ConfigurableSection[]>([]);
+  const [dividers, setDividers] = useState<ConfigurableDivider[]>([]);
   const [sectionStyles, setSectionStyles] = useState<Record<string, SectionBackgroundStyle>>(() => {
     if (typeof window === "undefined") {
       return {};
@@ -84,6 +92,22 @@ export default function PatternPreviewControl() {
       return {};
     }
   });
+  const [dividerStyles, setDividerStyles] = useState<Record<string, DividerStyle>>(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(DIVIDER_STYLES_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, DividerStyle>;
+    } catch {
+      return {};
+    }
+  });
 
   useEffect(() => {
     document.documentElement.dataset.patternPreview = value;
@@ -105,6 +129,17 @@ export default function PatternPreviewControl() {
       }));
 
       setSections(nextSections.filter((section) => section.key));
+
+      const nextDividers = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-config-divider]")
+      ).map((element) => ({
+        defaultStyle:
+          (element.dataset.defaultDividerStyle as DividerStyle | undefined) ?? "padrao",
+        key: element.dataset.configDivider ?? "",
+        label: element.dataset.configLabel ?? element.dataset.configDivider ?? "Divisor",
+      }));
+
+      setDividers(nextDividers.filter((divider) => divider.key));
     };
 
     const frameId = window.requestAnimationFrame(syncSections);
@@ -143,6 +178,20 @@ export default function PatternPreviewControl() {
     });
   }, [sectionStyles, sectionVisibility, sections]);
 
+  useEffect(() => {
+    dividers.forEach((divider) => {
+      const element = document.querySelector<HTMLElement>(
+        `[data-config-divider="${divider.key}"]`
+      );
+
+      if (!element) {
+        return;
+      }
+
+      element.dataset.dividerStyle = dividerStyles[divider.key] ?? divider.defaultStyle;
+    });
+  }, [dividerStyles, dividers]);
+
   const handleChange = (nextValue: PatternPreview) => {
     setValue(nextValue);
     document.documentElement.dataset.patternPreview = nextValue;
@@ -178,6 +227,18 @@ export default function PatternPreviewControl() {
       };
 
       window.localStorage.setItem(SECTION_VISIBILITY_STORAGE_KEY, JSON.stringify(nextState));
+      return nextState;
+    });
+  };
+
+  const handleDividerStyleChange = (dividerKey: string, nextValue: DividerStyle) => {
+    setDividerStyles((currentValue) => {
+      const nextState = {
+        ...currentValue,
+        [dividerKey]: nextValue,
+      };
+
+      window.localStorage.setItem(DIVIDER_STYLES_STORAGE_KEY, JSON.stringify(nextState));
       return nextState;
     });
   };
@@ -273,6 +334,41 @@ export default function PatternPreviewControl() {
                     Mostrar na view
                   </span>
                 </label>
+              </label>
+            ))}
+          </div>
+        </section>
+
+        <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
+          <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
+            Divisores
+          </h2>
+
+          <div className="mt-3 grid gap-3">
+            {dividers.map((divider) => (
+              <label
+                key={divider.key}
+                className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
+              >
+                <span className="text-[13px] font-medium text-[var(--color-trust)]">
+                  {divider.label}
+                </span>
+                <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
+                  Estilo
+                </span>
+                <select
+                  value={dividerStyles[divider.key] ?? divider.defaultStyle}
+                  onChange={(event) =>
+                    handleDividerStyleChange(
+                      divider.key,
+                      event.target.value as DividerStyle
+                    )
+                  }
+                  className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                >
+                  <option value="padrao">Padrao</option>
+                  <option value="largo">Largo</option>
+                </select>
               </label>
             ))}
           </div>
