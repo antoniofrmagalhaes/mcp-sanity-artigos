@@ -24,8 +24,8 @@ const BOTTOM_BACKGROUND_STYLES_STORAGE_KEY = "bottom-background-style-config";
 const BOTTOM_BACKGROUND_COLORS_STORAGE_KEY = "bottom-background-colors-config";
 const SECTION_STYLES_STORAGE_KEY = "section-style-config";
 const SECTION_VISIBILITY_STORAGE_KEY = "section-visibility-config";
-const DIVIDER_STYLES_STORAGE_KEY = "divider-style-config";
-const DIVIDER_VISIBILITY_STORAGE_KEY = "divider-visibility-config";
+const SECTION_DIVIDER_VISIBILITY_STORAGE_KEY = "section-divider-visibility-config";
+const GLOBAL_DIVIDER_STYLE_STORAGE_KEY = "global-divider-style-config";
 
 type HeroStyle = "padrao" | "estilo_1" | "estilo_2";
 type HeroBackgroundStyle = "none" | "foco" | "fill";
@@ -58,15 +58,11 @@ type ConfigurableBottom = {
 type SectionBackgroundStyle = "none" | "foco";
 type ConfigurableSection = {
   defaultBackgroundStyle: SectionBackgroundStyle;
+  defaultDividerVisible: boolean;
   key: string;
   label: string;
 };
 type DividerStyle = "padrao" | "largo";
-type ConfigurableDivider = {
-  defaultStyle: DividerStyle;
-  key: string;
-  label: string;
-};
 
 const PATTERN_OPTIONS: Array<{ label: string; value: PatternPreview }> = [
   { label: "Sem padrao", value: "none" },
@@ -107,7 +103,6 @@ export default function PatternPreviewControl() {
   const [heroes, setHeroes] = useState<ConfigurableHero[]>([]);
   const [bottoms, setBottoms] = useState<ConfigurableBottom[]>([]);
   const [sections, setSections] = useState<ConfigurableSection[]>([]);
-  const [dividers, setDividers] = useState<ConfigurableDivider[]>([]);
   const [headerTypes, setHeaderTypes] = useState<Record<string, HeaderType>>(() => {
     if (typeof window === "undefined") {
       return {};
@@ -276,37 +271,35 @@ export default function PatternPreviewControl() {
       return {};
     }
   });
-  const [dividerStyles, setDividerStyles] = useState<Record<string, DividerStyle>>(() => {
+  const [sectionDividerVisibility, setSectionDividerVisibility] = useState<Record<string, boolean>>(
+    () => {
+      if (typeof window === "undefined") {
+        return {};
+      }
+
+      const storedValue = window.localStorage.getItem(SECTION_DIVIDER_VISIBILITY_STORAGE_KEY);
+      if (!storedValue) {
+        return {};
+      }
+
+      try {
+        return JSON.parse(storedValue) as Record<string, boolean>;
+      } catch {
+        return {};
+      }
+    }
+  );
+  const [globalDividerStyle, setGlobalDividerStyle] = useState<DividerStyle>(() => {
     if (typeof window === "undefined") {
-      return {};
+      return "padrao";
     }
 
-    const storedValue = window.localStorage.getItem(DIVIDER_STYLES_STORAGE_KEY);
+    const storedValue = window.localStorage.getItem(GLOBAL_DIVIDER_STYLE_STORAGE_KEY);
     if (!storedValue) {
-      return {};
+      return "padrao";
     }
 
-    try {
-      return JSON.parse(storedValue) as Record<string, DividerStyle>;
-    } catch {
-      return {};
-    }
-  });
-  const [dividerVisibility, setDividerVisibility] = useState<Record<string, boolean>>(() => {
-    if (typeof window === "undefined") {
-      return {};
-    }
-
-    const storedValue = window.localStorage.getItem(DIVIDER_VISIBILITY_STORAGE_KEY);
-    if (!storedValue) {
-      return {};
-    }
-
-    try {
-      return JSON.parse(storedValue) as Record<string, boolean>;
-    } catch {
-      return {};
-    }
+    return storedValue === "largo" ? "largo" : "padrao";
   });
 
   useEffect(() => {
@@ -360,22 +353,15 @@ export default function PatternPreviewControl() {
       ).map((element) => ({
         defaultBackgroundStyle:
           (element.dataset.defaultBackgroundStyle as SectionBackgroundStyle | undefined) ?? "none",
+        defaultDividerVisible:
+          document.querySelector<HTMLElement>(
+            `[data-divider-for="${element.dataset.configSection ?? ""}"]`
+          )?.dataset.defaultDividerVisible === "true",
         key: element.dataset.configSection ?? "",
         label: element.dataset.configLabel ?? element.dataset.configSection ?? "Section",
       }));
 
       setSections(nextSections.filter((section) => section.key));
-
-      const nextDividers = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-config-divider]")
-      ).map((element) => ({
-        defaultStyle:
-          (element.dataset.defaultDividerStyle as DividerStyle | undefined) ?? "padrao",
-        key: element.dataset.configDivider ?? "",
-        label: element.dataset.configLabel ?? element.dataset.configDivider ?? "Divisor",
-      }));
-
-      setDividers(nextDividers.filter((divider) => divider.key));
     };
 
     const frameId = window.requestAnimationFrame(syncSections);
@@ -492,24 +478,17 @@ export default function PatternPreviewControl() {
 
       const isVisible = sectionVisibility[section.key] ?? true;
       element.hidden = !isVisible;
-    });
-  }, [sectionStyles, sectionVisibility, sections]);
 
-  useEffect(() => {
-    dividers.forEach((divider) => {
-      const element = document.querySelector<HTMLElement>(
-        `[data-config-divider="${divider.key}"]`
+      const dividerElement = document.querySelector<HTMLElement>(
+        `[data-divider-for="${section.key}"]`
       );
-
-      if (!element) {
-        return;
+      if (dividerElement) {
+        dividerElement.dataset.dividerStyle = globalDividerStyle;
+        dividerElement.hidden = !(sectionDividerVisibility[section.key] ?? section.defaultDividerVisible);
       }
-
-      element.dataset.dividerStyle = dividerStyles[divider.key] ?? divider.defaultStyle;
-      const isVisible = dividerVisibility[divider.key] ?? true;
-      element.hidden = !isVisible;
     });
-  }, [dividerStyles, dividerVisibility, dividers]);
+    document.documentElement.dataset.globalDividerStyle = globalDividerStyle;
+  }, [sectionStyles, sectionVisibility, sectionDividerVisibility, globalDividerStyle, sections]);
 
   const handleChange = (nextValue: PatternPreview) => {
     setValue(nextValue);
@@ -672,26 +651,22 @@ export default function PatternPreviewControl() {
     });
   };
 
-  const handleDividerStyleChange = (dividerKey: string, nextValue: DividerStyle) => {
-    setDividerStyles((currentValue) => {
-      const nextState = {
-        ...currentValue,
-        [dividerKey]: nextValue,
-      };
-
-      window.localStorage.setItem(DIVIDER_STYLES_STORAGE_KEY, JSON.stringify(nextState));
-      return nextState;
-    });
+  const handleGlobalDividerStyleChange = (nextValue: DividerStyle) => {
+    setGlobalDividerStyle(nextValue);
+    window.localStorage.setItem(GLOBAL_DIVIDER_STYLE_STORAGE_KEY, nextValue);
   };
 
-  const handleDividerVisibilityChange = (dividerKey: string, nextValue: boolean) => {
-    setDividerVisibility((currentValue) => {
+  const handleSectionDividerVisibilityChange = (sectionKey: string, nextValue: boolean) => {
+    setSectionDividerVisibility((currentValue) => {
       const nextState = {
         ...currentValue,
-        [dividerKey]: nextValue,
+        [sectionKey]: nextValue,
       };
 
-      window.localStorage.setItem(DIVIDER_VISIBILITY_STORAGE_KEY, JSON.stringify(nextState));
+      window.localStorage.setItem(
+        SECTION_DIVIDER_VISIBILITY_STORAGE_KEY,
+        JSON.stringify(nextState)
+      );
       return nextState;
     });
   };
@@ -975,6 +950,22 @@ export default function PatternPreviewControl() {
                         Mostrar na view
                       </span>
                     </label>
+
+                    <label className="mt-1 flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        checked={
+                          sectionDividerVisibility[section.key] ?? section.defaultDividerVisible
+                        }
+                        onChange={(event) =>
+                          handleSectionDividerVisibilityChange(section.key, event.target.checked)
+                        }
+                        className="h-4 w-4 accent-[var(--color-trust)]"
+                      />
+                      <span className="text-[12px] text-[var(--color-trust)]">
+                        Adicionar divisor
+                      </span>
+                    </label>
                   </label>
                 ))}
               </div>
@@ -985,48 +976,19 @@ export default function PatternPreviewControl() {
                 Divisores
               </h2>
 
-              <div className="mt-3 grid gap-3">
-                {dividers.map((divider) => (
-                  <label
-                    key={divider.key}
-                    className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
-                  >
-                    <span className="text-[13px] font-medium text-[var(--color-trust)]">
-                      {divider.label}
-                    </span>
-                    <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
-                      Estilo
-                    </span>
-                    <select
-                      value={dividerStyles[divider.key] ?? divider.defaultStyle}
-                      onChange={(event) =>
-                        handleDividerStyleChange(
-                          divider.key,
-                          event.target.value as DividerStyle
-                        )
-                      }
-                      className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
-                    >
-                      <option value="padrao">Padrao</option>
-                      <option value="largo">Largo</option>
-                    </select>
-
-                    <label className="mt-1 flex items-center gap-3">
-                      <input
-                        type="checkbox"
-                        checked={dividerVisibility[divider.key] ?? true}
-                        onChange={(event) =>
-                          handleDividerVisibilityChange(divider.key, event.target.checked)
-                        }
-                        className="h-4 w-4 accent-[var(--color-trust)]"
-                      />
-                      <span className="text-[12px] text-[var(--color-trust)]">
-                        Mostrar na view
-                      </span>
-                    </label>
-                  </label>
-                ))}
-              </div>
+              <label className="mt-3 grid gap-2">
+                <span className="text-[12px] text-[rgba(36,68,62,0.62)]">Estilo</span>
+                <select
+                  value={globalDividerStyle}
+                  onChange={(event) =>
+                    handleGlobalDividerStyleChange(event.target.value as DividerStyle)
+                  }
+                  className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                >
+                  <option value="padrao">Padrao</option>
+                  <option value="largo">Largo</option>
+                </select>
+              </label>
             </section>
           </div>
         </div>

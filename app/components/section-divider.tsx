@@ -1,23 +1,22 @@
 type SectionDividerProps = Readonly<{
   className?: string;
-  configKey?: string;
-  configLabel?: string;
+  parentSectionKey?: string;
   simple?: boolean;
+  visibleByDefault?: boolean;
 }>;
 
 export default function SectionDivider({
   className = "",
-  configKey,
-  configLabel,
+  parentSectionKey,
   simple = false,
+  visibleByDefault = false,
 }: SectionDividerProps) {
   if (simple) {
     return (
       <div
         aria-hidden="true"
-        data-config-divider={configKey}
-        data-config-label={configLabel}
-        data-default-divider-style="padrao"
+        data-divider-for={parentSectionKey}
+        data-default-divider-visible={visibleByDefault ? "true" : "false"}
         className={`config-divider-simple mx-auto h-px w-full max-w-[1280px] bg-[rgba(203,170,139,0.65)] ${className}`.trim()}
       />
     );
@@ -26,9 +25,8 @@ export default function SectionDivider({
   return (
     <div
       aria-hidden="true"
-      data-config-divider={configKey}
-      data-config-label={configLabel}
-      data-default-divider-style="padrao"
+      data-divider-for={parentSectionKey}
+      data-default-divider-visible={visibleByDefault ? "true" : "false"}
       className={`config-divider-root mx-auto flex w-full max-w-7xl items-center ${className}`.trim()}
     >
       <div className="config-divider-line h-px flex-1 bg-[rgba(203,170,139,0.65)]" />

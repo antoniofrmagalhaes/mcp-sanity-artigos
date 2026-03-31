@@ -521,11 +521,11 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   object-position: bottom center;
 }
 
-[data-config-divider][data-divider-style="largo"] .config-divider-line {
+[data-divider-style="largo"] .config-divider-line {
   height: 2px;
 }
 
-[data-config-divider][data-divider-style="largo"].config-divider-simple {
+[data-divider-style="largo"].config-divider-simple {
   height: 2px;
 }
 

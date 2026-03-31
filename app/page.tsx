@@ -15,16 +15,21 @@ export default function Home() {
     <>
       <Hero />
       <FeatureCardsSection />
-      <SectionDivider configKey="home-divider-1" configLabel="Divisor 1" />
+      <SectionDivider parentSectionKey="home-feature-cards" visibleByDefault />
       <ProfileSplitSection />
-      <SectionDivider configKey="home-divider-2" configLabel="Divisor 2" />
+      <SectionDivider parentSectionKey="home-profile" visibleByDefault />
       <AsymmetricServiceGridSection />
+      <SectionDivider parentSectionKey="home-services" />
       <TexturedMessageBand />
+      <SectionDivider parentSectionKey="home-message-band" />
       <TestimonialCarouselSection />
-      <SectionDivider configKey="home-divider-3" configLabel="Divisor 3" />
+      <SectionDivider parentSectionKey="home-testimonials" visibleByDefault />
       <ArticlePreviewCarouselSection />
+      <SectionDivider parentSectionKey="home-article-preview" />
       <BackgroundCtaSection />
+      <SectionDivider parentSectionKey="home-background-cta" />
       <ContactSection />
+      <SectionDivider parentSectionKey="home-contact" />
       <FaqSection />
     </>
   );
