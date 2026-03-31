@@ -138,15 +138,24 @@ export default function PatternPreviewControl() {
   };
 
   return (
-    <div className="fixed right-5 bottom-24 z-50 w-[min(88vw,240px)] border border-[rgba(36,68,62,0.12)] bg-[rgba(247,241,232,0.96)] p-4 shadow-[0_18px_40px_rgba(15,23,42,0.12)] backdrop-blur-sm">
-      <div className="grid gap-4">
-        <section className="border-b border-[rgba(36,68,62,0.1)] pb-4">
+    <div className="fixed right-5 top-5 z-50 flex max-h-[calc(100dvh-40px)] w-[min(88vw,280px)] flex-col overflow-hidden border border-[rgba(36,68,62,0.14)] bg-[rgba(247,241,232,0.96)] shadow-[0_24px_54px_rgba(15,23,42,0.16)] backdrop-blur-md">
+      <div className="border-b border-[rgba(36,68,62,0.1)] px-4 py-4">
+        <p className="type-action-label text-[11px] text-[var(--color-lightness)]">
+          Configuracoes
+        </p>
+        <h1 className="mt-2 text-[15px] font-medium leading-[1.35] text-[var(--color-trust)]">
+          Preview de patterns e estilos de secao
+        </h1>
+      </div>
+
+      <div className="flex-1 overflow-y-auto px-4 py-4">
+        <section className="rounded-[20px] border border-[rgba(36,68,62,0.08)] bg-[rgba(255,255,255,0.38)] p-4">
           <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
             Padroes
           </h2>
 
           <label className="mt-3 grid gap-2">
-            <span className="text-[13px] text-[var(--color-trust)]">
+            <span className="text-[13px] font-medium text-[var(--color-trust)]">
               Visualizacao
             </span>
             <select
@@ -162,28 +171,31 @@ export default function PatternPreviewControl() {
             </select>
           </label>
 
-          <label className="mt-3 flex items-center gap-3">
+          <label className="mt-4 flex items-center gap-3">
             <input
               type="checkbox"
               checked={isParallaxEnabled}
               onChange={(event) => handleParallaxChange(event.target.checked)}
               className="h-4 w-4 accent-[var(--color-trust)]"
             />
-            <span className="text-[13px] text-[var(--color-trust)]">
+            <span className="text-[13px] font-medium text-[var(--color-trust)]">
               Ativar parallax
             </span>
           </label>
         </section>
 
-        <section>
+        <section className="mt-4 rounded-[20px] border border-[rgba(36,68,62,0.08)] bg-[rgba(255,255,255,0.3)] p-4">
           <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
             Secoes
           </h2>
 
           <div className="mt-3 grid gap-3">
             {sections.map((section) => (
-              <label key={section.key} className="grid gap-2">
-                <span className="text-[13px] text-[var(--color-trust)]">
+              <label
+                key={section.key}
+                className="grid gap-2 rounded-[16px] border border-[rgba(36,68,62,0.08)] bg-[rgba(255,255,255,0.52)] p-3"
+              >
+                <span className="text-[13px] font-medium text-[var(--color-trust)]">
                   {section.label}
                 </span>
                 <select
