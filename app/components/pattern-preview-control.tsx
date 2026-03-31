@@ -370,7 +370,7 @@ export default function PatternPreviewControl() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-5 right-5 z-50 inline-flex h-14 min-w-14 items-center justify-center border border-[rgba(36,68,62,0.14)] bg-[rgba(247,241,232,0.96)] px-4 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-trust)] shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur-md transition-opacity hover:opacity-90"
+          className="fixed right-5 top-5 z-50 inline-flex h-14 min-w-14 items-center justify-center border border-[rgba(36,68,62,0.14)] bg-[rgba(247,241,232,0.96)] px-4 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-trust)] shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur-md transition-opacity hover:opacity-90"
         >
           Configs
         </button>
