@@ -315,6 +315,10 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   background-position: center top;
 }
 
+[data-config-section][data-section-background-style="foco"] {
+  background-image: linear-gradient(180deg, #f7f4ef 0%, #ffffff 100%);
+}
+
 html[data-pattern-preview="dot-pattern"] .pattern-preview-main::before {
   opacity: 1;
   background-image:

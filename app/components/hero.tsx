@@ -5,7 +5,12 @@ export default function Hero() {
   const content = siteContent.pages.home.hero;
 
   return (
-    <section className="relative overflow-hidden">
+    <section
+      data-config-section="home-hero"
+      data-config-label="Hero"
+      data-default-background-style="none"
+      className="relative overflow-hidden"
+    >
       <div className="relative overflow-hidden">
         <div className="mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-32 pt-18 lg:px-10 lg:pb-32 lg:pt-24">
           <div className="relative z-10 max-w-[840px]">

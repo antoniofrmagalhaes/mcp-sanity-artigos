@@ -12,7 +12,12 @@ export default function ArticlePreviewCarouselSection() {
   const content = siteContent.pages.home.articlePreviewCarousel;
 
   return (
-    <section className="py-24">
+    <section
+      data-config-section="home-article-preview"
+      data-config-label="Artigos"
+      data-default-background-style="none"
+      className="py-24"
+    >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[760px]">

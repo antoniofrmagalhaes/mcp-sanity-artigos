@@ -7,6 +7,9 @@ export default function ProfileSplitSection() {
   return (
     <section
       id="sobre"
+      data-config-section="home-profile"
+      data-config-label="Sobre"
+      data-default-background-style="none"
       className="overflow-hidden py-20 lg:py-24"
     >
       <div className="mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1.18fr)_minmax(320px,0.72fr)] lg:gap-14 lg:px-10">

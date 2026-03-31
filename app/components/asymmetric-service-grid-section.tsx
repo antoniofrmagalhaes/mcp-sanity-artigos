@@ -6,7 +6,12 @@ export default function AsymmetricServiceGridSection() {
   const content = siteContent.pages.home.asymmetricServiceGrid;
 
   return (
-    <section className="bg-[#f7f1e8] py-20">
+    <section
+      data-config-section="home-services"
+      data-config-label="Servicos"
+      data-default-background-style="none"
+      className="bg-[#f7f1e8] py-20"
+    >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
           <article className="card-surface-warm min-h-[274px] px-5 py-6 lg:px-6 lg:py-8">

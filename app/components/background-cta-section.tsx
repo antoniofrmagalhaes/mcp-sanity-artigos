@@ -5,7 +5,12 @@ export default function BackgroundCtaSection() {
   const content = siteContent.pages.home.backgroundCta;
 
   return (
-    <section className="relative overflow-hidden">
+    <section
+      data-config-section="home-background-cta"
+      data-config-label="Chamada final"
+      data-default-background-style="none"
+      className="relative overflow-hidden"
+    >
       <div
         className="relative min-h-[530px] bg-cover bg-center bg-no-repeat"
         style={{

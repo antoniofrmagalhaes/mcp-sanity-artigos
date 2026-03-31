@@ -55,7 +55,12 @@ export default function ServicesPageContent() {
 
   return (
     <>
-      <section className="bg-[linear-gradient(180deg,#f7f4ef_0%,#ffffff_100%)] py-20 lg:py-24">
+      <section
+        data-config-section="services-main"
+        data-config-label="Servicos principal"
+        data-default-background-style="foco"
+        className="py-20 lg:py-24"
+      >
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           <div className="max-w-[860px]">
             <div className="section-kicker-inline">
@@ -182,7 +187,12 @@ export default function ServicesPageContent() {
         </div>
       </section>
 
-      <section className="bg-[#f7f1ea] py-16 lg:py-20">
+      <section
+        data-config-section="services-cta"
+        data-config-label="Servicos CTA"
+        data-default-background-style="none"
+        className="bg-[#f7f1ea] py-16 lg:py-20"
+      >
         <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10">
           <div className="max-w-[700px]">
             <p className="text-[13px] font-medium uppercase tracking-[0.26em] text-[var(--color-humanity)]">
