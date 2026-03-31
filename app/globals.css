@@ -432,7 +432,7 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-visual-image {
   height: auto;
-  width: clamp(320px, 30vw, 480px);
+  width: clamp(272px, 25.5vw, 408px);
   object-fit: contain;
   object-position: bottom center;
 }
