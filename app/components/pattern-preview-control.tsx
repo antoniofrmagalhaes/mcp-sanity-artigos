@@ -301,6 +301,10 @@ export default function PatternPreviewControl() {
       );
       element.style.setProperty("--hero-background-focus", appliedBackgroundColors.focoHex);
       element.style.setProperty(
+        "--hero-background-focus-rgb",
+        hexToRgbTriplet(appliedBackgroundColors.focoHex)
+      );
+      element.style.setProperty(
         "--hero-background-none",
         toRgbaString(appliedBackgroundColors.noneHex, appliedBackgroundColors.noneAlpha)
       );
