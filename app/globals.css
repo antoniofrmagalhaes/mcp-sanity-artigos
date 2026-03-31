@@ -400,7 +400,7 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-content-shell {
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: clamp(2rem, 4vw, 4.5rem);
   min-height: 760px;
   padding-top: 1.5rem;
@@ -524,7 +524,7 @@ html[data-pattern-preview="identidade-visual"] .pattern-preview-main::before {
 
   [data-config-hero][data-hero-style="estilo_2"] .hero-visual {
     display: flex;
-    align-self: flex-end;
+    align-self: center;
     justify-content: flex-end;
     flex: 0 0 auto;
   }
