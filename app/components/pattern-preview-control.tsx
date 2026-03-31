@@ -15,6 +15,7 @@ type PatternPreview =
 const STORAGE_KEY = "pattern-preview-mode";
 const PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
 const SECTION_STYLES_STORAGE_KEY = "section-style-config";
+const SECTION_VISIBILITY_STORAGE_KEY = "section-visibility-config";
 
 type SectionBackgroundStyle = "none" | "foco";
 type ConfigurableSection = {
@@ -67,6 +68,22 @@ export default function PatternPreviewControl() {
       return {};
     }
   });
+  const [sectionVisibility, setSectionVisibility] = useState<Record<string, boolean>>(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(SECTION_VISIBILITY_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, boolean>;
+    } catch {
+      return {};
+    }
+  });
 
   useEffect(() => {
     document.documentElement.dataset.patternPreview = value;
@@ -103,12 +120,14 @@ export default function PatternPreviewControl() {
 
       if (appliedStyle === "none") {
         delete element.dataset.sectionBackgroundStyle;
-        return;
+      } else {
+        element.dataset.sectionBackgroundStyle = appliedStyle;
       }
 
-      element.dataset.sectionBackgroundStyle = appliedStyle;
+      const isVisible = sectionVisibility[section.key] ?? true;
+      element.hidden = !isVisible;
     });
-  }, [sectionStyles, sections]);
+  }, [sectionStyles, sectionVisibility, sections]);
 
   const handleChange = (nextValue: PatternPreview) => {
     setValue(nextValue);
@@ -133,6 +152,18 @@ export default function PatternPreviewControl() {
       };
 
       window.localStorage.setItem(SECTION_STYLES_STORAGE_KEY, JSON.stringify(nextState));
+      return nextState;
+    });
+  };
+
+  const handleSectionVisibilityChange = (sectionKey: string, nextValue: boolean) => {
+    setSectionVisibility((currentValue) => {
+      const nextState = {
+        ...currentValue,
+        [sectionKey]: nextValue,
+      };
+
+      window.localStorage.setItem(SECTION_VISIBILITY_STORAGE_KEY, JSON.stringify(nextState));
       return nextState;
     });
   };
@@ -198,6 +229,9 @@ export default function PatternPreviewControl() {
                 <span className="text-[13px] font-medium text-[var(--color-trust)]">
                   {section.label}
                 </span>
+                <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
+                  Configuracao de background
+                </span>
                 <select
                   value={sectionStyles[section.key] ?? section.defaultBackgroundStyle}
                   onChange={(event) =>
@@ -211,6 +245,20 @@ export default function PatternPreviewControl() {
                   <option value="none">Sem</option>
                   <option value="foco">Foco</option>
                 </select>
+
+                <label className="mt-1 flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={sectionVisibility[section.key] ?? true}
+                    onChange={(event) =>
+                      handleSectionVisibilityChange(section.key, event.target.checked)
+                    }
+                    className="h-4 w-4 accent-[var(--color-trust)]"
+                  />
+                  <span className="text-[12px] text-[var(--color-trust)]">
+                    Mostrar na view
+                  </span>
+                </label>
               </label>
             ))}
           </div>
