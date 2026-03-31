@@ -41,12 +41,14 @@ export default function Hero() {
           </div>
 
           <div className="hero-visual relative z-10 hidden shrink-0 lg:flex">
-            <img
-              src="/hero_no_bg.png"
-              alt=""
-              aria-hidden="true"
-              className="hero-visual-image h-full w-auto object-contain"
-            />
+            <div className="hero-visual-frame relative">
+              <img
+                src="/hero_no_bg.png"
+                alt=""
+                aria-hidden="true"
+                className="hero-visual-image h-full w-auto object-contain"
+              />
+            </div>
           </div>
         </div>
       </div>
