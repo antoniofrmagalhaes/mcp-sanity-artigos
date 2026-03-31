@@ -302,6 +302,10 @@ button {
   transition: opacity 180ms ease;
 }
 
+html[data-pattern-parallax="true"] .pattern-preview-main::before {
+  background-attachment: fixed;
+}
+
 html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   opacity: 1;
   background-image:

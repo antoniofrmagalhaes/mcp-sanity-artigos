@@ -12,6 +12,7 @@ type PatternPreview =
   | "identidade-visual";
 
 const STORAGE_KEY = "pattern-preview-mode";
+const PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
 
 const PATTERN_OPTIONS: Array<{ label: string; value: PatternPreview }> = [
   { label: "Sem padrao", value: "none" },
@@ -32,15 +33,32 @@ export default function PatternPreviewControl() {
     const storedValue = window.localStorage.getItem(STORAGE_KEY) as PatternPreview | null;
     return PATTERN_OPTIONS.some((option) => option.value === storedValue) ? storedValue : "none";
   });
+  const [isParallaxEnabled, setIsParallaxEnabled] = useState<boolean>(() => {
+    if (typeof window === "undefined") {
+      return false;
+    }
+
+    return window.localStorage.getItem(PARALLAX_STORAGE_KEY) === "true";
+  });
 
   useEffect(() => {
     document.documentElement.dataset.patternPreview = value;
   }, [value]);
 
+  useEffect(() => {
+    document.documentElement.dataset.patternParallax = isParallaxEnabled ? "true" : "false";
+  }, [isParallaxEnabled]);
+
   const handleChange = (nextValue: PatternPreview) => {
     setValue(nextValue);
     document.documentElement.dataset.patternPreview = nextValue;
     window.localStorage.setItem(STORAGE_KEY, nextValue);
+  };
+
+  const handleParallaxChange = (nextValue: boolean) => {
+    setIsParallaxEnabled(nextValue);
+    document.documentElement.dataset.patternParallax = nextValue ? "true" : "false";
+    window.localStorage.setItem(PARALLAX_STORAGE_KEY, String(nextValue));
   };
 
   return (
@@ -60,6 +78,18 @@ export default function PatternPreviewControl() {
             </option>
           ))}
         </select>
+      </label>
+
+      <label className="mt-3 flex items-center gap-3">
+        <input
+          type="checkbox"
+          checked={isParallaxEnabled}
+          onChange={(event) => handleParallaxChange(event.target.checked)}
+          className="h-4 w-4 accent-[var(--color-trust)]"
+        />
+        <span className="text-[13px] text-[var(--color-trust)]">
+          Ativar parallax
+        </span>
       </label>
     </div>
   );
