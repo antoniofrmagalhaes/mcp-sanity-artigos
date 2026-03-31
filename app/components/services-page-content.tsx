@@ -100,7 +100,7 @@ export default function ServicesPageContent() {
                           {String(index + 1).padStart(2, "0")}
                         </p>
 
-                        <h2 className="type-card-title mt-4 text-[34px] leading-[0.98] tracking-[-0.04em]">
+                        <h2 className="type-card-title mt-4 text-[28px] leading-[0.98] tracking-[-0.04em]">
                           {service.title}
                         </h2>
 
