@@ -9,7 +9,7 @@ export default function Hero() {
       data-config-hero="home-hero"
       data-config-label="Hero"
       data-default-hero-style="padrao"
-      className="hero-root relative overflow-hidden"
+      className="hero-root relative"
     >
       <div className="hero-stage relative overflow-hidden">
         <div className="hero-content-shell mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-32 pt-18 lg:px-10 lg:pb-32 lg:pt-24">
@@ -42,7 +42,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="card-surface-warm relative z-20 mx-auto -mt-16 mb-10 grid w-[calc(100%-32px)] max-w-[920px] overflow-hidden sm:mb-12 sm:w-[min(100%-48px,920px)] md:grid-cols-3">
+      <div className="card-surface-warm absolute bottom-0 left-1/2 z-20 grid w-[calc(100%-32px)] max-w-[920px] -translate-x-1/2 translate-y-1/2 overflow-hidden sm:w-[min(100%-48px,920px)] md:grid-cols-3">
         {content.highlights.map((highlight) => (
           <div
             key={highlight}
