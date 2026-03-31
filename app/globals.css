@@ -404,22 +404,6 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   width: calc(100% - var(--hero-fill-image-width) - 3rem);
 }
 
-[data-config-hero][data-hero-style="estilo_1"][data-hero-background-style="fill"] .hero-kicker::before {
-  background: linear-gradient(90deg, rgba(240, 198, 136, 0.9), rgba(240, 198, 136, 0));
-}
-
-[data-config-hero][data-hero-style="estilo_1"][data-hero-background-style="fill"] .hero-kicker .section-kicker-inline-label {
-  color: rgba(240, 232, 220, 0.86);
-}
-
-[data-config-hero][data-hero-style="estilo_1"][data-hero-background-style="fill"] .hero-title {
-  color: #f7f4ef;
-}
-
-[data-config-hero][data-hero-style="estilo_1"][data-hero-background-style="fill"] .hero-description {
-  color: rgba(247, 244, 239, 0.78);
-}
-
 [data-config-hero][data-hero-style="estilo_2"] .hero-stage {
   overflow: visible;
 }
