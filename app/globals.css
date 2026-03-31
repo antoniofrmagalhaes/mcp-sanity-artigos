@@ -328,6 +328,63 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   --hero-fill-image-width: clamp(320px, 36vw, 540px);
 }
 
+.site-header-root[data-header-type="sticky"] {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+}
+
+.site-bottom-root {
+  --bottom-fill-color: var(--bottom-background-fill, var(--color-trust));
+  --bottom-focus-color: var(--bottom-background-focus, #f7f1e8);
+}
+
+.site-bottom-root[data-bottom-background-style="none"] {
+  background-color: var(--bottom-background-none, transparent);
+  color: var(--color-trust);
+}
+
+.site-bottom-root[data-bottom-background-style="foco"] {
+  background-color: var(--bottom-focus-color);
+  color: var(--color-trust);
+}
+
+.site-bottom-root[data-bottom-background-style="fill"] {
+  background-color: var(--bottom-fill-color);
+  color: #f2ebe2;
+}
+
+.site-bottom-root[data-bottom-background-style="none"] .border-t,
+.site-bottom-root[data-bottom-background-style="foco"] .border-t {
+  border-color: rgba(36, 68, 62, 0.12);
+}
+
+.site-bottom-root[data-bottom-background-style="none"] .text-\[\#efe3d3\],
+.site-bottom-root[data-bottom-background-style="none"] .text-\[\#f1e7db\],
+.site-bottom-root[data-bottom-background-style="none"] .text-\[\#f6ede3\],
+.site-bottom-root[data-bottom-background-style="none"] .text-\[\#f7f1e8\],
+.site-bottom-root[data-bottom-background-style="none"] .text-\[\#d7c7b4\],
+.site-bottom-root[data-bottom-background-style="foco"] .text-\[\#efe3d3\],
+.site-bottom-root[data-bottom-background-style="foco"] .text-\[\#f1e7db\],
+.site-bottom-root[data-bottom-background-style="foco"] .text-\[\#f6ede3\],
+.site-bottom-root[data-bottom-background-style="foco"] .text-\[\#f7f1e8\],
+.site-bottom-root[data-bottom-background-style="foco"] .text-\[\#d7c7b4\] {
+  color: var(--color-trust);
+}
+
+.site-bottom-root[data-bottom-background-style="none"] .bg-\[var\(--color-elegance\)\],
+.site-bottom-root[data-bottom-background-style="foco"] .bg-\[var\(--color-elegance\)\] {
+  background-color: var(--color-trust);
+}
+
+.site-bottom-root[data-bottom-background-style="none"] .border-\[var\(--color-elegance\)\],
+.site-bottom-root[data-bottom-background-style="foco"] .border-\[var\(--color-elegance\)\],
+.site-bottom-root[data-bottom-background-style="none"] .text-\[var\(--color-elegance\)\],
+.site-bottom-root[data-bottom-background-style="foco"] .text-\[var\(--color-elegance\)\] {
+  color: var(--color-trust);
+  border-color: var(--color-trust);
+}
+
 [data-config-hero][data-hero-background-style="foco"] {
   background-color: transparent;
 }

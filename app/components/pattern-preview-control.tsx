@@ -14,10 +14,14 @@ type PatternPreview =
 
 const STORAGE_KEY = "pattern-preview-mode";
 const PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
+const HEADER_TYPES_STORAGE_KEY = "header-type-config";
 const HERO_STYLES_STORAGE_KEY = "hero-style-config";
 const HERO_BACKGROUND_STYLES_STORAGE_KEY = "hero-background-style-config";
 const HERO_BACKGROUND_COLORS_STORAGE_KEY = "hero-background-colors-config";
 const HERO_VISIBILITY_STORAGE_KEY = "hero-visibility-config";
+const BOTTOM_STYLES_STORAGE_KEY = "bottom-style-config";
+const BOTTOM_BACKGROUND_STYLES_STORAGE_KEY = "bottom-background-style-config";
+const BOTTOM_BACKGROUND_COLORS_STORAGE_KEY = "bottom-background-colors-config";
 const SECTION_STYLES_STORAGE_KEY = "section-style-config";
 const SECTION_VISIBILITY_STORAGE_KEY = "section-visibility-config";
 const DIVIDER_STYLES_STORAGE_KEY = "divider-style-config";
@@ -25,15 +29,29 @@ const DIVIDER_VISIBILITY_STORAGE_KEY = "divider-visibility-config";
 
 type HeroStyle = "padrao" | "estilo_1" | "estilo_2";
 type HeroBackgroundStyle = "none" | "foco" | "fill";
-type HeroBackgroundColorConfig = {
+type BackgroundColorConfig = {
   fillHex: string;
   focoHex: string;
   noneAlpha: number;
   noneHex: string;
 };
+type HeaderType = "normal" | "sticky";
+type ConfigurableHeader = {
+  defaultType: HeaderType;
+  key: string;
+  label: string;
+};
 type ConfigurableHero = {
   defaultBackgroundStyle: HeroBackgroundStyle;
   defaultStyle: HeroStyle;
+  key: string;
+  label: string;
+};
+type BottomStyle = "default";
+type BottomBackgroundStyle = "none" | "foco" | "fill";
+type ConfigurableBottom = {
+  defaultBackgroundStyle: BottomBackgroundStyle;
+  defaultStyle: BottomStyle;
   key: string;
   label: string;
 };
@@ -60,7 +78,7 @@ const PATTERN_OPTIONS: Array<{ label: string; value: PatternPreview }> = [
   { label: "Identidade visual", value: "identidade-visual" },
 ];
 
-const DEFAULT_HERO_BACKGROUND_COLORS: HeroBackgroundColorConfig = {
+const DEFAULT_BACKGROUND_COLORS: BackgroundColorConfig = {
   fillHex: "#24443e",
   focoHex: "#f7f1e8",
   noneAlpha: 0,
@@ -85,9 +103,27 @@ export default function PatternPreviewControl() {
 
     return window.localStorage.getItem(PARALLAX_STORAGE_KEY) === "true";
   });
+  const [headers, setHeaders] = useState<ConfigurableHeader[]>([]);
   const [heroes, setHeroes] = useState<ConfigurableHero[]>([]);
+  const [bottoms, setBottoms] = useState<ConfigurableBottom[]>([]);
   const [sections, setSections] = useState<ConfigurableSection[]>([]);
   const [dividers, setDividers] = useState<ConfigurableDivider[]>([]);
+  const [headerTypes, setHeaderTypes] = useState<Record<string, HeaderType>>(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(HEADER_TYPES_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, HeaderType>;
+    } catch {
+      return {};
+    }
+  });
   const [heroStyles, setHeroStyles] = useState<Record<string, HeroStyle>>(() => {
     if (typeof window === "undefined") {
       return {};
@@ -123,7 +159,7 @@ export default function PatternPreviewControl() {
     }
   });
   const [heroBackgroundColors, setHeroBackgroundColors] = useState<
-    Record<string, HeroBackgroundColorConfig>
+    Record<string, BackgroundColorConfig>
   >(() => {
     if (typeof window === "undefined") {
       return {};
@@ -135,7 +171,59 @@ export default function PatternPreviewControl() {
     }
 
     try {
-      return JSON.parse(storedValue) as Record<string, HeroBackgroundColorConfig>;
+      return JSON.parse(storedValue) as Record<string, BackgroundColorConfig>;
+    } catch {
+      return {};
+    }
+  });
+  const [bottomStyles, setBottomStyles] = useState<Record<string, BottomStyle>>(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(BOTTOM_STYLES_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, BottomStyle>;
+    } catch {
+      return {};
+    }
+  });
+  const [bottomBackgroundStyles, setBottomBackgroundStyles] = useState<
+    Record<string, BottomBackgroundStyle>
+  >(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(BOTTOM_BACKGROUND_STYLES_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, BottomBackgroundStyle>;
+    } catch {
+      return {};
+    }
+  });
+  const [bottomBackgroundColors, setBottomBackgroundColors] = useState<
+    Record<string, BackgroundColorConfig>
+  >(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(BOTTOM_BACKGROUND_COLORS_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, BackgroundColorConfig>;
     } catch {
       return {};
     }
@@ -231,6 +319,16 @@ export default function PatternPreviewControl() {
 
   useEffect(() => {
     const syncSections = () => {
+      const nextHeaders = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-config-header]")
+      ).map((element) => ({
+        defaultType: (element.dataset.defaultHeaderType as HeaderType | undefined) ?? "normal",
+        key: element.dataset.configHeader ?? "",
+        label: element.dataset.configLabel ?? element.dataset.configHeader ?? "Header",
+      }));
+
+      setHeaders(nextHeaders.filter((header) => header.key));
+
       const nextHeroes = Array.from(
         document.querySelectorAll<HTMLElement>("[data-config-hero]")
       ).map((element) => ({
@@ -243,6 +341,19 @@ export default function PatternPreviewControl() {
       }));
 
       setHeroes(nextHeroes.filter((hero) => hero.key));
+
+      const nextBottoms = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-config-bottom]")
+      ).map((element) => ({
+        defaultBackgroundStyle:
+          (element.dataset.defaultBottomBackgroundStyle as BottomBackgroundStyle | undefined) ??
+          "fill",
+        defaultStyle: (element.dataset.defaultBottomStyle as BottomStyle | undefined) ?? "default",
+        key: element.dataset.configBottom ?? "",
+        label: element.dataset.configLabel ?? element.dataset.configBottom ?? "Bottom",
+      }));
+
+      setBottoms(nextBottoms.filter((bottom) => bottom.key));
 
       const nextSections = Array.from(
         document.querySelectorAll<HTMLElement>("[data-config-section]")
@@ -281,6 +392,20 @@ export default function PatternPreviewControl() {
   }, [pathname]);
 
   useEffect(() => {
+    headers.forEach((header) => {
+      const element = document.querySelector<HTMLElement>(
+        `[data-config-header="${header.key}"]`
+      );
+
+      if (!element) {
+        return;
+      }
+
+      element.dataset.headerType = headerTypes[header.key] ?? header.defaultType;
+    });
+  }, [headerTypes, headers]);
+
+  useEffect(() => {
     heroes.forEach((hero) => {
       const element = document.querySelector<HTMLElement>(`[data-config-hero="${hero.key}"]`);
 
@@ -292,7 +417,7 @@ export default function PatternPreviewControl() {
       const appliedBackgroundStyle =
         heroBackgroundStyles[hero.key] ?? hero.defaultBackgroundStyle;
       const appliedBackgroundColors =
-        heroBackgroundColors[hero.key] ?? DEFAULT_HERO_BACKGROUND_COLORS;
+        heroBackgroundColors[hero.key] ?? DEFAULT_BACKGROUND_COLORS;
       element.dataset.heroBackgroundStyle = appliedBackgroundStyle;
       element.style.setProperty("--hero-background-fill", appliedBackgroundColors.fillHex);
       element.style.setProperty(
@@ -313,6 +438,39 @@ export default function PatternPreviewControl() {
       element.hidden = !isVisible;
     });
   }, [heroStyles, heroBackgroundStyles, heroBackgroundColors, heroVisibility, heroes]);
+
+  useEffect(() => {
+    bottoms.forEach((bottom) => {
+      const element = document.querySelector<HTMLElement>(
+        `[data-config-bottom="${bottom.key}"]`
+      );
+
+      if (!element) {
+        return;
+      }
+
+      element.dataset.bottomStyle = bottomStyles[bottom.key] ?? bottom.defaultStyle;
+      element.dataset.bottomBackgroundStyle =
+        bottomBackgroundStyles[bottom.key] ?? bottom.defaultBackgroundStyle;
+
+      const appliedBackgroundColors =
+        bottomBackgroundColors[bottom.key] ?? DEFAULT_BACKGROUND_COLORS;
+      element.style.setProperty("--bottom-background-fill", appliedBackgroundColors.fillHex);
+      element.style.setProperty(
+        "--bottom-background-fill-rgb",
+        hexToRgbTriplet(appliedBackgroundColors.fillHex)
+      );
+      element.style.setProperty("--bottom-background-focus", appliedBackgroundColors.focoHex);
+      element.style.setProperty(
+        "--bottom-background-focus-rgb",
+        hexToRgbTriplet(appliedBackgroundColors.focoHex)
+      );
+      element.style.setProperty(
+        "--bottom-background-none",
+        toRgbaString(appliedBackgroundColors.noneHex, appliedBackgroundColors.noneAlpha)
+      );
+    });
+  }, [bottomStyles, bottomBackgroundStyles, bottomBackgroundColors, bottoms]);
 
   useEffect(() => {
     sections.forEach((section) => {
@@ -377,6 +535,18 @@ export default function PatternPreviewControl() {
     });
   };
 
+  const handleHeaderTypeChange = (headerKey: string, nextValue: HeaderType) => {
+    setHeaderTypes((currentValue) => {
+      const nextState = {
+        ...currentValue,
+        [headerKey]: nextValue,
+      };
+
+      window.localStorage.setItem(HEADER_TYPES_STORAGE_KEY, JSON.stringify(nextState));
+      return nextState;
+    });
+  };
+
   const handleHeroVisibilityChange = (heroKey: string, nextValue: boolean) => {
     setHeroVisibility((currentValue) => {
       const nextState = {
@@ -409,10 +579,10 @@ export default function PatternPreviewControl() {
 
   const updateHeroBackgroundColors = (
     heroKey: string,
-    recipe: (currentValue: HeroBackgroundColorConfig) => HeroBackgroundColorConfig
+    recipe: (currentValue: BackgroundColorConfig) => BackgroundColorConfig
   ) => {
     setHeroBackgroundColors((currentValue) => {
-      const nextConfig = recipe(currentValue[heroKey] ?? DEFAULT_HERO_BACKGROUND_COLORS);
+      const nextConfig = recipe(currentValue[heroKey] ?? DEFAULT_BACKGROUND_COLORS);
       const nextState = {
         ...currentValue,
         [heroKey]: nextConfig,
@@ -420,6 +590,55 @@ export default function PatternPreviewControl() {
 
       window.localStorage.setItem(
         HERO_BACKGROUND_COLORS_STORAGE_KEY,
+        JSON.stringify(nextState)
+      );
+      return nextState;
+    });
+  };
+
+  const handleBottomStyleChange = (bottomKey: string, nextValue: BottomStyle) => {
+    setBottomStyles((currentValue) => {
+      const nextState = {
+        ...currentValue,
+        [bottomKey]: nextValue,
+      };
+
+      window.localStorage.setItem(BOTTOM_STYLES_STORAGE_KEY, JSON.stringify(nextState));
+      return nextState;
+    });
+  };
+
+  const handleBottomBackgroundStyleChange = (
+    bottomKey: string,
+    nextValue: BottomBackgroundStyle
+  ) => {
+    setBottomBackgroundStyles((currentValue) => {
+      const nextState = {
+        ...currentValue,
+        [bottomKey]: nextValue,
+      };
+
+      window.localStorage.setItem(
+        BOTTOM_BACKGROUND_STYLES_STORAGE_KEY,
+        JSON.stringify(nextState)
+      );
+      return nextState;
+    });
+  };
+
+  const updateBottomBackgroundColors = (
+    bottomKey: string,
+    recipe: (currentValue: BackgroundColorConfig) => BackgroundColorConfig
+  ) => {
+    setBottomBackgroundColors((currentValue) => {
+      const nextConfig = recipe(currentValue[bottomKey] ?? DEFAULT_BACKGROUND_COLORS);
+      const nextState = {
+        ...currentValue,
+        [bottomKey]: nextConfig,
+      };
+
+      window.localStorage.setItem(
+        BOTTOM_BACKGROUND_COLORS_STORAGE_KEY,
         JSON.stringify(nextState)
       );
       return nextState;
@@ -548,6 +767,36 @@ export default function PatternPreviewControl() {
 
             <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
               <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
+                Header
+              </h2>
+
+              <div className="mt-3 grid gap-3">
+                {headers.map((header) => (
+                  <div
+                    key={header.key}
+                    className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
+                  >
+                    <span className="text-[13px] font-medium text-[var(--color-trust)]">
+                      {header.label}
+                    </span>
+                    <span className="text-[12px] text-[rgba(36,68,62,0.62)]">Tipo do header</span>
+                    <select
+                      value={headerTypes[header.key] ?? header.defaultType}
+                      onChange={(event) =>
+                        handleHeaderTypeChange(header.key, event.target.value as HeaderType)
+                      }
+                      className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                    >
+                      <option value="normal">Normal</option>
+                      <option value="sticky">Sticky</option>
+                    </select>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
+              <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
                 Hero
               </h2>
 
@@ -595,7 +844,7 @@ export default function PatternPreviewControl() {
 
                     {renderHeroBackgroundControls({
                       backgroundColors:
-                        heroBackgroundColors[hero.key] ?? DEFAULT_HERO_BACKGROUND_COLORS,
+                        heroBackgroundColors[hero.key] ?? DEFAULT_BACKGROUND_COLORS,
                       backgroundStyle:
                         heroBackgroundStyles[hero.key] ?? hero.defaultBackgroundStyle,
                       onChange: (nextValue) =>
@@ -618,6 +867,65 @@ export default function PatternPreviewControl() {
                         Mostrar na view
                       </span>
                     </label>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
+              <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
+                Bottom
+              </h2>
+
+              <div className="mt-3 grid gap-3">
+                {bottoms.map((bottom) => (
+                  <div
+                    key={bottom.key}
+                    className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
+                  >
+                    <span className="text-[13px] font-medium text-[var(--color-trust)]">
+                      {bottom.label}
+                    </span>
+                    <span className="text-[12px] text-[rgba(36,68,62,0.62)]">Estilo</span>
+                    <select
+                      value={bottomStyles[bottom.key] ?? bottom.defaultStyle}
+                      onChange={(event) =>
+                        handleBottomStyleChange(bottom.key, event.target.value as BottomStyle)
+                      }
+                      className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                    >
+                      <option value="default">Default</option>
+                    </select>
+
+                    <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
+                      Configuracao de background
+                    </span>
+                    <select
+                      value={bottomBackgroundStyles[bottom.key] ?? bottom.defaultBackgroundStyle}
+                      onChange={(event) =>
+                        handleBottomBackgroundStyleChange(
+                          bottom.key,
+                          event.target.value as BottomBackgroundStyle
+                        )
+                      }
+                      className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                    >
+                      <option value="none">Sem</option>
+                      <option value="foco">Foco</option>
+                      <option value="fill">Fill</option>
+                    </select>
+
+                    {renderHeroBackgroundControls({
+                      backgroundColors:
+                        bottomBackgroundColors[bottom.key] ?? DEFAULT_BACKGROUND_COLORS,
+                      backgroundStyle:
+                        bottomBackgroundStyles[bottom.key] ?? bottom.defaultBackgroundStyle,
+                      onChange: (nextValue) =>
+                        updateBottomBackgroundColors(bottom.key, (currentValue) => ({
+                          ...currentValue,
+                          ...nextValue,
+                        })),
+                    })}
                   </div>
                 ))}
               </div>
