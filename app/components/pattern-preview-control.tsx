@@ -94,16 +94,30 @@ export default function PatternPreviewControl() {
   }, [isParallaxEnabled]);
 
   useEffect(() => {
-    const nextSections = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-config-section]")
-    ).map((element) => ({
-      defaultBackgroundStyle:
-        (element.dataset.defaultBackgroundStyle as SectionBackgroundStyle | undefined) ?? "none",
-      key: element.dataset.configSection ?? "",
-      label: element.dataset.configLabel ?? element.dataset.configSection ?? "Section",
-    }));
+    const syncSections = () => {
+      const nextSections = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-config-section]")
+      ).map((element) => ({
+        defaultBackgroundStyle:
+          (element.dataset.defaultBackgroundStyle as SectionBackgroundStyle | undefined) ?? "none",
+        key: element.dataset.configSection ?? "",
+        label: element.dataset.configLabel ?? element.dataset.configSection ?? "Section",
+      }));
 
-    setSections(nextSections.filter((section) => section.key));
+      setSections(nextSections.filter((section) => section.key));
+    };
+
+    const frameId = window.requestAnimationFrame(syncSections);
+    const observer = new MutationObserver(syncSections);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      observer.disconnect();
+    };
   }, [pathname]);
 
   useEffect(() => {

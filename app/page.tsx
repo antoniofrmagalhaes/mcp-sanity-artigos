@@ -21,11 +21,11 @@ export default function Home() {
       <AsymmetricServiceGridSection />
       <TexturedMessageBand />
       <TestimonialCarouselSection />
-      <FaqSection />
       <SectionDivider />
       <ArticlePreviewCarouselSection />
       <BackgroundCtaSection />
       <ContactSection />
+      <FaqSection />
     </>
   );
 }
