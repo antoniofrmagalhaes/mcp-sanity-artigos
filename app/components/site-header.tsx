@@ -13,9 +13,11 @@ export default function SiteHeader() {
     <header className="border-b border-white/5 bg-[var(--color-trust)]">
       <div className="mx-auto flex h-[82px] w-full max-w-[1280px] items-center justify-between gap-8 px-6 lg:px-10">
         <Link href="/" className="flex items-center text-[var(--color-elegance)]">
-          <div className="flex h-16 w-16 items-center justify-center rounded-sm border border-[var(--color-elegance)] text-[12px] font-semibold uppercase tracking-[0.24em] text-[var(--color-elegance)]">
-            LOGO
-          </div>
+          <img
+            src="/logo.svg"
+            alt="Nathália de Campos Valadares"
+            className="h-16 w-auto"
+          />
         </Link>
 
         <nav className="hidden flex-1 items-center justify-end gap-6 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-transparency)] lg:flex lg:gap-8 lg:text-[12px]">
@@ -56,9 +58,11 @@ export default function SiteHeader() {
             className="fixed top-0 right-0 z-50 flex h-dvh w-[min(88vw,360px)] flex-col border-l border-white/10 bg-[var(--color-trust)] px-6 py-6 shadow-[-18px_0_40px_rgba(0,0,0,0.22)]"
           >
             <div className="mb-8 flex items-center justify-between">
-              <div className="flex h-14 w-14 items-center justify-center rounded-sm border border-[var(--color-elegance)] text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-elegance)]">
-                LOGO
-              </div>
+              <img
+                src="/logo.svg"
+                alt="Nathália de Campos Valadares"
+                className="h-14 w-auto"
+              />
 
               <button
                 type="button"

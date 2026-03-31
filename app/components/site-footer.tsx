@@ -9,12 +9,11 @@ export default function SiteFooter() {
     <footer className="bg-[var(--color-trust)] text-[#f2ebe2]">
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[1.2fr_1fr_1fr_1.1fr] lg:px-10">
         <div className="max-w-[250px]">
-          <div
-            aria-label={content.logoAlt}
-            className="mb-6 flex h-24 w-24 items-center justify-center rounded-sm border border-[var(--color-elegance)] text-[14px] font-semibold uppercase tracking-[0.28em] text-[var(--color-elegance)]"
-          >
-            LOGO
-          </div>
+          <img
+            src="/logo.svg"
+            alt={content.logoAlt}
+            className="mb-6 h-24 w-auto"
+          />
 
           <p className="mb-6 text-[15px] leading-[1.75] text-[#efe3d3]">{content.description}</p>
 
