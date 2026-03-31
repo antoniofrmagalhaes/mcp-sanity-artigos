@@ -59,7 +59,7 @@ export default function RootLayout({
         <div className="flex min-h-screen flex-col">
           {/* <AnnouncementBar /> */}
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main className="pattern-preview-main flex-1">{children}</main>
           <SiteFooter />
           <PatternPreviewControl />
           <WhatsAppFloatingButton />

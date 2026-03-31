@@ -287,33 +287,32 @@ button {
   background: var(--card-icon-bg-soft);
 }
 
-html[data-pattern-preview="editorial-grid"] .pattern-preview-light-surface {
+.pattern-preview-main {
+  position: relative;
+  isolation: isolate;
+}
+
+.pattern-preview-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
+  opacity: 1;
   background-image:
     linear-gradient(rgba(36, 68, 62, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(36, 68, 62, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
-  background-position: center;
+  background-position: center top;
 }
 
-html[data-pattern-preview="editorial-grid"] .pattern-preview-dark-surface {
-  background-image:
-    linear-gradient(rgba(247, 244, 239, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(247, 244, 239, 0.08) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: center;
-}
-
-html[data-pattern-preview="editorial-grid"] .card-surface-warm,
-html[data-pattern-preview="editorial-grid"] .card-surface-warm-interactive {
-  background-color: var(--card-bg-warm);
-  background-image:
-    linear-gradient(rgba(36, 68, 62, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(36, 68, 62, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-position: center;
-}
-
-html[data-pattern-preview="dot-pattern"] .pattern-preview-light-surface {
+html[data-pattern-preview="dot-pattern"] .pattern-preview-main::before {
+  opacity: 1;
   background-image:
     radial-gradient(circle, rgba(36, 68, 62, 0.11) 1.1px, transparent 1.2px),
     radial-gradient(circle, rgba(160, 128, 93, 0.08) 1px, transparent 1.1px);
@@ -321,25 +320,8 @@ html[data-pattern-preview="dot-pattern"] .pattern-preview-light-surface {
   background-position: 0 0, 13px 13px;
 }
 
-html[data-pattern-preview="dot-pattern"] .pattern-preview-dark-surface {
-  background-image:
-    radial-gradient(circle, rgba(247, 244, 239, 0.14) 1.1px, transparent 1.2px),
-    radial-gradient(circle, rgba(203, 170, 139, 0.12) 1px, transparent 1.1px);
-  background-size: 26px 26px, 26px 26px;
-  background-position: 0 0, 13px 13px;
-}
-
-html[data-pattern-preview="dot-pattern"] .card-surface-warm,
-html[data-pattern-preview="dot-pattern"] .card-surface-warm-interactive {
-  background-color: var(--card-bg-warm);
-  background-image:
-    radial-gradient(circle, rgba(36, 68, 62, 0.1) 1px, transparent 1.1px),
-    radial-gradient(circle, rgba(160, 128, 93, 0.07) 0.9px, transparent 1px);
-  background-size: 24px 24px, 24px 24px;
-  background-position: 0 0, 12px 12px;
-}
-
-html[data-pattern-preview="soft-grain"] .pattern-preview-light-surface {
+html[data-pattern-preview="soft-grain"] .pattern-preview-main::before {
+  opacity: 1;
   background-image:
     radial-gradient(circle at 20% 20%, rgba(36, 68, 62, 0.06) 0.7px, transparent 0.9px),
     radial-gradient(circle at 72% 44%, rgba(160, 128, 93, 0.07) 0.8px, transparent 1px),
@@ -349,79 +331,23 @@ html[data-pattern-preview="soft-grain"] .pattern-preview-light-surface {
   background-position: 0 0, 4px 8px, 8px 4px, 12px 2px;
 }
 
-html[data-pattern-preview="soft-grain"] .pattern-preview-dark-surface {
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(247, 244, 239, 0.09) 0.7px, transparent 0.9px),
-    radial-gradient(circle at 72% 44%, rgba(203, 170, 139, 0.08) 0.8px, transparent 1px),
-    radial-gradient(circle at 36% 78%, rgba(247, 244, 239, 0.08) 0.7px, transparent 0.9px),
-    radial-gradient(circle at 84% 18%, rgba(203, 170, 139, 0.07) 0.8px, transparent 1px);
-  background-size: 18px 18px, 22px 22px, 20px 20px, 24px 24px;
-  background-position: 0 0, 4px 8px, 8px 4px, 12px 2px;
-}
-
-html[data-pattern-preview="soft-grain"] .card-surface-warm,
-html[data-pattern-preview="soft-grain"] .card-surface-warm-interactive {
-  background-color: var(--card-bg-warm);
-  background-image:
-    radial-gradient(circle at 18% 28%, rgba(36, 68, 62, 0.055) 0.7px, transparent 0.9px),
-    radial-gradient(circle at 76% 42%, rgba(160, 128, 93, 0.06) 0.8px, transparent 1px),
-    radial-gradient(circle at 34% 74%, rgba(36, 68, 62, 0.045) 0.7px, transparent 0.9px);
-  background-size: 18px 18px, 22px 22px, 20px 20px;
-  background-position: 0 0, 4px 8px, 8px 4px;
-}
-
-html[data-pattern-preview="fine-lines"] .pattern-preview-light-surface {
+html[data-pattern-preview="fine-lines"] .pattern-preview-main::before {
+  opacity: 1;
   background-image:
     linear-gradient(135deg, transparent 0 47%, rgba(36, 68, 62, 0.07) 47% 48%, transparent 48% 100%),
     linear-gradient(45deg, transparent 0 47%, rgba(160, 128, 93, 0.06) 47% 48%, transparent 48% 100%);
   background-size: 48px 48px;
-  background-position: center;
+  background-position: center top;
 }
 
-html[data-pattern-preview="fine-lines"] .pattern-preview-dark-surface {
-  background-image:
-    linear-gradient(135deg, transparent 0 47%, rgba(247, 244, 239, 0.09) 47% 48%, transparent 48% 100%),
-    linear-gradient(45deg, transparent 0 47%, rgba(203, 170, 139, 0.08) 47% 48%, transparent 48% 100%);
-  background-size: 48px 48px;
-  background-position: center;
-}
-
-html[data-pattern-preview="fine-lines"] .card-surface-warm,
-html[data-pattern-preview="fine-lines"] .card-surface-warm-interactive {
-  background-color: var(--card-bg-warm);
-  background-image:
-    linear-gradient(135deg, transparent 0 47%, rgba(36, 68, 62, 0.06) 47% 48%, transparent 48% 100%),
-    linear-gradient(45deg, transparent 0 47%, rgba(160, 128, 93, 0.05) 47% 48%, transparent 48% 100%);
-  background-size: 42px 42px;
-  background-position: center;
-}
-
-html[data-pattern-preview="contour-lines"] .pattern-preview-light-surface {
+html[data-pattern-preview="contour-lines"] .pattern-preview-main::before {
+  opacity: 1;
   background-image:
     radial-gradient(ellipse at center, transparent 58%, rgba(36, 68, 62, 0.06) 58.8%, transparent 60.2%),
     radial-gradient(ellipse at center, transparent 69%, rgba(160, 128, 93, 0.05) 69.8%, transparent 71.2%),
     radial-gradient(ellipse at center, transparent 80%, rgba(36, 68, 62, 0.045) 80.8%, transparent 82.2%);
   background-size: 180px 120px;
-  background-position: center;
-}
-
-html[data-pattern-preview="contour-lines"] .pattern-preview-dark-surface {
-  background-image:
-    radial-gradient(ellipse at center, transparent 58%, rgba(247, 244, 239, 0.1) 58.8%, transparent 60.2%),
-    radial-gradient(ellipse at center, transparent 69%, rgba(203, 170, 139, 0.085) 69.8%, transparent 71.2%),
-    radial-gradient(ellipse at center, transparent 80%, rgba(247, 244, 239, 0.075) 80.8%, transparent 82.2%);
-  background-size: 180px 120px;
-  background-position: center;
-}
-
-html[data-pattern-preview="contour-lines"] .card-surface-warm,
-html[data-pattern-preview="contour-lines"] .card-surface-warm-interactive {
-  background-color: var(--card-bg-warm);
-  background-image:
-    radial-gradient(ellipse at center, transparent 58%, rgba(36, 68, 62, 0.055) 58.8%, transparent 60.2%),
-    radial-gradient(ellipse at center, transparent 71%, rgba(160, 128, 93, 0.045) 71.8%, transparent 73.2%);
-  background-size: 150px 108px;
-  background-position: center;
+  background-position: center top;
 }
 
 .section-kicker-inline {

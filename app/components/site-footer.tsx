@@ -6,7 +6,7 @@ export default function SiteFooter() {
   const content = siteContent.layout.footer;
 
   return (
-    <footer className="pattern-preview-dark-surface bg-[var(--color-trust)] text-[#f2ebe2]">
+    <footer className="bg-[var(--color-trust)] text-[#f2ebe2]">
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[1.2fr_1fr_1fr_1.1fr] lg:px-10">
         <div className="max-w-[250px]">
           <div
