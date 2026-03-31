@@ -530,8 +530,8 @@ html[data-pattern-preview="identidade-visual"] .pattern-preview-main::before {
   }
 
   [data-config-hero][data-hero-style="estilo_2"] .hero-content-shell {
-    padding-top: 13%;
-    padding-bottom: 13%;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
   }
 }
 
