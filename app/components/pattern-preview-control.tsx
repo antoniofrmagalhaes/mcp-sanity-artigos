@@ -14,11 +14,19 @@ type PatternPreview =
 
 const STORAGE_KEY = "pattern-preview-mode";
 const PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
+const HERO_STYLES_STORAGE_KEY = "hero-style-config";
+const HERO_VISIBILITY_STORAGE_KEY = "hero-visibility-config";
 const SECTION_STYLES_STORAGE_KEY = "section-style-config";
 const SECTION_VISIBILITY_STORAGE_KEY = "section-visibility-config";
 const DIVIDER_STYLES_STORAGE_KEY = "divider-style-config";
 const DIVIDER_VISIBILITY_STORAGE_KEY = "divider-visibility-config";
 
+type HeroStyle = "padrao" | "estilo_1";
+type ConfigurableHero = {
+  defaultStyle: HeroStyle;
+  key: string;
+  label: string;
+};
 type SectionBackgroundStyle = "none" | "foco";
 type ConfigurableSection = {
   defaultBackgroundStyle: SectionBackgroundStyle;
@@ -59,8 +67,41 @@ export default function PatternPreviewControl() {
 
     return window.localStorage.getItem(PARALLAX_STORAGE_KEY) === "true";
   });
+  const [heroes, setHeroes] = useState<ConfigurableHero[]>([]);
   const [sections, setSections] = useState<ConfigurableSection[]>([]);
   const [dividers, setDividers] = useState<ConfigurableDivider[]>([]);
+  const [heroStyles, setHeroStyles] = useState<Record<string, HeroStyle>>(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(HERO_STYLES_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, HeroStyle>;
+    } catch {
+      return {};
+    }
+  });
+  const [heroVisibility, setHeroVisibility] = useState<Record<string, boolean>>(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(HERO_VISIBILITY_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, boolean>;
+    } catch {
+      return {};
+    }
+  });
   const [sectionStyles, setSectionStyles] = useState<Record<string, SectionBackgroundStyle>>(() => {
     if (typeof window === "undefined") {
       return {};
@@ -136,6 +177,16 @@ export default function PatternPreviewControl() {
 
   useEffect(() => {
     const syncSections = () => {
+      const nextHeroes = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-config-hero]")
+      ).map((element) => ({
+        defaultStyle: (element.dataset.defaultHeroStyle as HeroStyle | undefined) ?? "padrao",
+        key: element.dataset.configHero ?? "",
+        label: element.dataset.configLabel ?? element.dataset.configHero ?? "Hero",
+      }));
+
+      setHeroes(nextHeroes.filter((hero) => hero.key));
+
       const nextSections = Array.from(
         document.querySelectorAll<HTMLElement>("[data-config-section]")
       ).map((element) => ({
@@ -171,6 +222,20 @@ export default function PatternPreviewControl() {
       observer.disconnect();
     };
   }, [pathname]);
+
+  useEffect(() => {
+    heroes.forEach((hero) => {
+      const element = document.querySelector<HTMLElement>(`[data-config-hero="${hero.key}"]`);
+
+      if (!element) {
+        return;
+      }
+
+      element.dataset.heroStyle = heroStyles[hero.key] ?? hero.defaultStyle;
+      const isVisible = heroVisibility[hero.key] ?? true;
+      element.hidden = !isVisible;
+    });
+  }, [heroStyles, heroVisibility, heroes]);
 
   useEffect(() => {
     sections.forEach((section) => {
@@ -221,6 +286,30 @@ export default function PatternPreviewControl() {
     setIsParallaxEnabled(nextValue);
     document.documentElement.dataset.patternParallax = nextValue ? "true" : "false";
     window.localStorage.setItem(PARALLAX_STORAGE_KEY, String(nextValue));
+  };
+
+  const handleHeroStyleChange = (heroKey: string, nextValue: HeroStyle) => {
+    setHeroStyles((currentValue) => {
+      const nextState = {
+        ...currentValue,
+        [heroKey]: nextValue,
+      };
+
+      window.localStorage.setItem(HERO_STYLES_STORAGE_KEY, JSON.stringify(nextState));
+      return nextState;
+    });
+  };
+
+  const handleHeroVisibilityChange = (heroKey: string, nextValue: boolean) => {
+    setHeroVisibility((currentValue) => {
+      const nextState = {
+        ...currentValue,
+        [heroKey]: nextValue,
+      };
+
+      window.localStorage.setItem(HERO_VISIBILITY_STORAGE_KEY, JSON.stringify(nextState));
+      return nextState;
+    });
   };
 
   const handleSectionBackgroundStyleChange = (
@@ -319,6 +408,52 @@ export default function PatternPreviewControl() {
               Ativar parallax
             </span>
           </label>
+        </section>
+
+        <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
+          <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
+            Hero
+          </h2>
+
+          <div className="mt-3 grid gap-3">
+            {heroes.map((hero) => (
+              <label
+                key={hero.key}
+                className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
+              >
+                <span className="text-[13px] font-medium text-[var(--color-trust)]">
+                  {hero.label}
+                </span>
+                <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
+                  Estilo
+                </span>
+                <select
+                  value={heroStyles[hero.key] ?? hero.defaultStyle}
+                  onChange={(event) =>
+                    handleHeroStyleChange(hero.key, event.target.value as HeroStyle)
+                  }
+                  className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                >
+                  <option value="padrao">Padrao</option>
+                  <option value="estilo_1">Estilo 1</option>
+                </select>
+
+                <label className="mt-1 flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={heroVisibility[hero.key] ?? true}
+                    onChange={(event) =>
+                      handleHeroVisibilityChange(hero.key, event.target.checked)
+                    }
+                    className="h-4 w-4 accent-[var(--color-trust)]"
+                  />
+                  <span className="text-[12px] text-[var(--color-trust)]">
+                    Mostrar na view
+                  </span>
+                </label>
+              </label>
+            ))}
+          </div>
         </section>
 
         <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">

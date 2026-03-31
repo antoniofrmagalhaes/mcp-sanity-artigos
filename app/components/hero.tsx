@@ -6,25 +6,25 @@ export default function Hero() {
 
   return (
     <section
-      data-config-section="home-hero"
+      data-config-hero="home-hero"
       data-config-label="Hero"
-      data-default-background-style="none"
-      className="relative overflow-hidden"
+      data-default-hero-style="padrao"
+      className="hero-root relative overflow-hidden"
     >
-      <div className="relative overflow-hidden">
-        <div className="mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-32 pt-18 lg:px-10 lg:pb-32 lg:pt-24">
-          <div className="relative z-10 max-w-[840px]">
-            <div className="section-kicker-inline">
+      <div className="hero-stage relative overflow-hidden">
+        <div className="hero-content-shell mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-32 pt-18 lg:px-10 lg:pb-32 lg:pt-24">
+          <div className="hero-content relative z-10 max-w-[840px]">
+            <div className="hero-kicker section-kicker-inline">
               <p className="section-kicker-inline-label">
                 Advocacia em fami&#769;lia e sucess&#245;es
               </p>
             </div>
 
-            <h1 className="type-section-title mt-5 max-w-[880px] text-[var(--color-trust)]">
+            <h1 className="hero-title type-section-title mt-5 max-w-[880px] text-[var(--color-trust)]">
               {content.title}
             </h1>
 
-            <p className="type-section-body mt-6 max-w-[580px] text-[rgba(36,68,62,0.74)]">
+            <p className="hero-description type-section-body mt-6 max-w-[580px] text-[rgba(36,68,62,0.74)]">
               {content.description}
             </p>
 
