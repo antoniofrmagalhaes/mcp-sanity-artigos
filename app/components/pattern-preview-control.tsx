@@ -812,7 +812,7 @@ export default function PatternPreviewControl() {
                       }
                       className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
                     >
-                      <option value="none">Sem</option>
+                      <option value="none">Opaco</option>
                       <option value="foco">Foco</option>
                       <option value="fill">Fill</option>
                     </select>
