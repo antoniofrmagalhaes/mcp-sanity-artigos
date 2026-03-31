@@ -481,8 +481,8 @@ html[data-pattern-preview="identidade-visual"] .pattern-preview-main::before {
   }
 
   [data-config-hero][data-hero-style="estilo_1"] .hero-content-shell {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    padding-left: 13%;
+    padding-right: 13%;
   }
 }
 
