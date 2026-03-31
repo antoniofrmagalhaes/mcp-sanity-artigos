@@ -52,6 +52,7 @@ const PATTERN_OPTIONS: Array<{ label: string; value: PatternPreview }> = [
 
 export default function PatternPreviewControl() {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
   const [value, setValue] = useState<PatternPreview>(() => {
     if (typeof window === "undefined") {
       return "none";
@@ -364,196 +365,220 @@ export default function PatternPreviewControl() {
   };
 
   return (
-    <div className="fixed right-5 top-5 z-50 flex h-[min(calc(100dvh-40px),calc(720px+380px))] w-[min(88vw,280px)] flex-col overflow-hidden border border-[rgba(36,68,62,0.14)] bg-[rgba(247,241,232,0.96)] shadow-[0_24px_54px_rgba(15,23,42,0.16)] backdrop-blur-md">
-      <div className="border-b border-[rgba(36,68,62,0.1)] px-4 py-4">
-        <p className="type-action-label text-[11px] text-[var(--color-lightness)]">
-          Configuracoes
-        </p>
-        <h1 className="mt-2 text-[15px] font-medium leading-[1.35] text-[var(--color-trust)]">
-          Preview de patterns e estilos de secao
-        </h1>
-      </div>
+    <>
+      {!isOpen ? (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className="fixed bottom-5 right-5 z-50 inline-flex h-14 min-w-14 items-center justify-center border border-[rgba(36,68,62,0.14)] bg-[rgba(247,241,232,0.96)] px-4 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-trust)] shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur-md transition-opacity hover:opacity-90"
+        >
+          Configs
+        </button>
+      ) : null}
 
-      <div className="flex-1 overflow-y-auto px-4 py-4">
-        <section className="pb-4">
-          <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
-            Padroes
-          </h2>
+      {isOpen ? (
+        <div className="fixed right-5 top-5 z-50 flex h-[min(calc(100dvh-40px),calc(720px+380px))] w-[min(88vw,280px)] flex-col overflow-hidden border border-[rgba(36,68,62,0.14)] bg-[rgba(247,241,232,0.96)] shadow-[0_24px_54px_rgba(15,23,42,0.16)] backdrop-blur-md">
+          <div className="flex items-start justify-between gap-4 border-b border-[rgba(36,68,62,0.1)] px-4 py-4">
+            <div>
+              <p className="type-action-label text-[11px] text-[var(--color-lightness)]">
+                Configuracoes
+              </p>
+              <h1 className="mt-2 text-[15px] font-medium leading-[1.35] text-[var(--color-trust)]">
+                Preview de patterns e estilos de secao
+              </h1>
+            </div>
 
-          <label className="mt-3 grid gap-2">
-            <span className="text-[13px] font-medium text-[var(--color-trust)]">
-              Visualizacao
-            </span>
-            <select
-              value={value}
-              onChange={(event) => handleChange(event.target.value as PatternPreview)}
-              className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="shrink-0 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity hover:opacity-70"
             >
-              {PATTERN_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </label>
+              Fechar
+            </button>
+          </div>
 
-          <label className="mt-4 flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={isParallaxEnabled}
-              onChange={(event) => handleParallaxChange(event.target.checked)}
-              className="h-4 w-4 accent-[var(--color-trust)]"
-            />
-            <span className="text-[13px] font-medium text-[var(--color-trust)]">
-              Ativar parallax
-            </span>
-          </label>
-        </section>
+          <div className="flex-1 overflow-y-auto px-4 py-4">
+            <section className="pb-4">
+              <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
+                Padroes
+              </h2>
 
-        <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
-          <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
-            Hero
-          </h2>
-
-          <div className="mt-3 grid gap-3">
-            {heroes.map((hero) => (
-              <label
-                key={hero.key}
-                className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
-              >
+              <label className="mt-3 grid gap-2">
                 <span className="text-[13px] font-medium text-[var(--color-trust)]">
-                  {hero.label}
-                </span>
-                <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
-                  Estilo
+                  Visualizacao
                 </span>
                 <select
-                  value={heroStyles[hero.key] ?? hero.defaultStyle}
-                  onChange={(event) =>
-                    handleHeroStyleChange(hero.key, event.target.value as HeroStyle)
-                  }
+                  value={value}
+                  onChange={(event) => handleChange(event.target.value as PatternPreview)}
                   className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
                 >
-                  <option value="padrao">Padrao</option>
-                  <option value="estilo_1">Estilo 1</option>
+                  {PATTERN_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
                 </select>
-
-                <label className="mt-1 flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    checked={heroVisibility[hero.key] ?? true}
-                    onChange={(event) =>
-                      handleHeroVisibilityChange(hero.key, event.target.checked)
-                    }
-                    className="h-4 w-4 accent-[var(--color-trust)]"
-                  />
-                  <span className="text-[12px] text-[var(--color-trust)]">
-                    Mostrar na view
-                  </span>
-                </label>
               </label>
-            ))}
-          </div>
-        </section>
 
-        <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
-          <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
-            Secoes
-          </h2>
-
-          <div className="mt-3 grid gap-3">
-            {sections.map((section) => (
-              <label
-                key={section.key}
-                className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
-              >
+              <label className="mt-4 flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  checked={isParallaxEnabled}
+                  onChange={(event) => handleParallaxChange(event.target.checked)}
+                  className="h-4 w-4 accent-[var(--color-trust)]"
+                />
                 <span className="text-[13px] font-medium text-[var(--color-trust)]">
-                  {section.label}
+                  Ativar parallax
                 </span>
-                <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
-                  Configuracao de background
-                </span>
-                <select
-                  value={sectionStyles[section.key] ?? section.defaultBackgroundStyle}
-                  onChange={(event) =>
-                    handleSectionBackgroundStyleChange(
-                      section.key,
-                      event.target.value as SectionBackgroundStyle
-                    )
-                  }
-                  className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
-                >
-                  <option value="none">Sem</option>
-                  <option value="foco">Foco</option>
-                </select>
-
-                <label className="mt-1 flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    checked={sectionVisibility[section.key] ?? true}
-                    onChange={(event) =>
-                      handleSectionVisibilityChange(section.key, event.target.checked)
-                    }
-                    className="h-4 w-4 accent-[var(--color-trust)]"
-                  />
-                  <span className="text-[12px] text-[var(--color-trust)]">
-                    Mostrar na view
-                  </span>
-                </label>
               </label>
-            ))}
+            </section>
+
+            <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
+              <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
+                Hero
+              </h2>
+
+              <div className="mt-3 grid gap-3">
+                {heroes.map((hero) => (
+                  <label
+                    key={hero.key}
+                    className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
+                  >
+                    <span className="text-[13px] font-medium text-[var(--color-trust)]">
+                      {hero.label}
+                    </span>
+                    <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
+                      Estilo
+                    </span>
+                    <select
+                      value={heroStyles[hero.key] ?? hero.defaultStyle}
+                      onChange={(event) =>
+                        handleHeroStyleChange(hero.key, event.target.value as HeroStyle)
+                      }
+                      className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                    >
+                      <option value="padrao">Padrao</option>
+                      <option value="estilo_1">Estilo 1</option>
+                    </select>
+
+                    <label className="mt-1 flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        checked={heroVisibility[hero.key] ?? true}
+                        onChange={(event) =>
+                          handleHeroVisibilityChange(hero.key, event.target.checked)
+                        }
+                        className="h-4 w-4 accent-[var(--color-trust)]"
+                      />
+                      <span className="text-[12px] text-[var(--color-trust)]">
+                        Mostrar na view
+                      </span>
+                    </label>
+                  </label>
+                ))}
+              </div>
+            </section>
+
+            <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
+              <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
+                Secoes
+              </h2>
+
+              <div className="mt-3 grid gap-3">
+                {sections.map((section) => (
+                  <label
+                    key={section.key}
+                    className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
+                  >
+                    <span className="text-[13px] font-medium text-[var(--color-trust)]">
+                      {section.label}
+                    </span>
+                    <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
+                      Configuracao de background
+                    </span>
+                    <select
+                      value={sectionStyles[section.key] ?? section.defaultBackgroundStyle}
+                      onChange={(event) =>
+                        handleSectionBackgroundStyleChange(
+                          section.key,
+                          event.target.value as SectionBackgroundStyle
+                        )
+                      }
+                      className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                    >
+                      <option value="none">Sem</option>
+                      <option value="foco">Foco</option>
+                    </select>
+
+                    <label className="mt-1 flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        checked={sectionVisibility[section.key] ?? true}
+                        onChange={(event) =>
+                          handleSectionVisibilityChange(section.key, event.target.checked)
+                        }
+                        className="h-4 w-4 accent-[var(--color-trust)]"
+                      />
+                      <span className="text-[12px] text-[var(--color-trust)]">
+                        Mostrar na view
+                      </span>
+                    </label>
+                  </label>
+                ))}
+              </div>
+            </section>
+
+            <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
+              <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
+                Divisores
+              </h2>
+
+              <div className="mt-3 grid gap-3">
+                {dividers.map((divider) => (
+                  <label
+                    key={divider.key}
+                    className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
+                  >
+                    <span className="text-[13px] font-medium text-[var(--color-trust)]">
+                      {divider.label}
+                    </span>
+                    <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
+                      Estilo
+                    </span>
+                    <select
+                      value={dividerStyles[divider.key] ?? divider.defaultStyle}
+                      onChange={(event) =>
+                        handleDividerStyleChange(
+                          divider.key,
+                          event.target.value as DividerStyle
+                        )
+                      }
+                      className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                    >
+                      <option value="padrao">Padrao</option>
+                      <option value="largo">Largo</option>
+                    </select>
+
+                    <label className="mt-1 flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        checked={dividerVisibility[divider.key] ?? true}
+                        onChange={(event) =>
+                          handleDividerVisibilityChange(divider.key, event.target.checked)
+                        }
+                        className="h-4 w-4 accent-[var(--color-trust)]"
+                      />
+                      <span className="text-[12px] text-[var(--color-trust)]">
+                        Mostrar na view
+                      </span>
+                    </label>
+                  </label>
+                ))}
+              </div>
+            </section>
           </div>
-        </section>
-
-        <section className="border-t border-[rgba(36,68,62,0.1)] pt-4">
-          <h2 className="type-action-label text-[11px] text-[var(--color-lightness)]">
-            Divisores
-          </h2>
-
-          <div className="mt-3 grid gap-3">
-            {dividers.map((divider) => (
-              <label
-                key={divider.key}
-                className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
-              >
-                <span className="text-[13px] font-medium text-[var(--color-trust)]">
-                  {divider.label}
-                </span>
-                <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
-                  Estilo
-                </span>
-                <select
-                  value={dividerStyles[divider.key] ?? divider.defaultStyle}
-                  onChange={(event) =>
-                    handleDividerStyleChange(
-                      divider.key,
-                      event.target.value as DividerStyle
-                    )
-                  }
-                  className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
-                >
-                  <option value="padrao">Padrao</option>
-                  <option value="largo">Largo</option>
-                </select>
-
-                <label className="mt-1 flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    checked={dividerVisibility[divider.key] ?? true}
-                    onChange={(event) =>
-                      handleDividerVisibilityChange(divider.key, event.target.checked)
-                    }
-                    className="h-4 w-4 accent-[var(--color-trust)]"
-                  />
-                  <span className="text-[12px] text-[var(--color-trust)]">
-                    Mostrar na view
-                  </span>
-                </label>
-              </label>
-            ))}
-          </div>
-        </section>
-      </div>
-    </div>
+        </div>
+      ) : null}
+    </>
   );
 }
