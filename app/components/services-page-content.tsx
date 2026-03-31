@@ -100,12 +100,12 @@ export default function ServicesPageContent() {
                           {String(index + 1).padStart(2, "0")}
                         </p>
 
-                        <h2 className="mt-4 font-serif text-[34px] leading-[0.98] tracking-[-0.04em]">
+                        <h2 className="type-card-title mt-4 text-[34px] leading-[0.98] tracking-[-0.04em]">
                           {service.title}
                         </h2>
 
                         <p
-                          className={`mt-4 max-w-[460px] text-[16px] leading-[1.55] ${
+                          className={`type-card-body mt-4 max-w-[460px] text-[16px] leading-[1.6] ${
                             isActive
                               ? "text-[rgba(247,244,239,0.82)]"
                               : "text-[rgba(36,68,62,0.72)]"
@@ -144,7 +144,7 @@ export default function ServicesPageContent() {
                   {content.detailTitlePrefix}
                 </p>
 
-                <h2 className="mt-3 max-w-[680px] font-serif text-[44px] leading-[0.96] tracking-[-0.05em] lg:text-[58px]">
+                <h2 className="type-section-title mt-3 max-w-[680px] text-[#f7f4ef]">
                   {selectedService?.title ?? content.detailFallbackLabel}
                 </h2>
 
@@ -152,7 +152,7 @@ export default function ServicesPageContent() {
                   {selectedService.detailTitle}
                 </h3>
 
-                <p className="mt-6 max-w-[700px] text-[18px] leading-[1.7] text-[rgba(247,244,239,0.82)]">
+                <p className="type-section-body mt-6 max-w-[700px] text-[rgba(247,244,239,0.82)]">
                   {selectedService.detailDescription}
                 </p>
 
@@ -170,7 +170,7 @@ export default function ServicesPageContent() {
                 <div className="mt-10">
                   <Link
                     href={selectedService.cta.href}
-                    className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.16em] text-[#d6b287] transition-opacity duration-200 hover:opacity-80"
+                    className="action-base type-action-label action-text-warm"
                   >
                     {selectedService.cta.label}
                     <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
@@ -189,18 +189,18 @@ export default function ServicesPageContent() {
               Direcionamento inicial
             </p>
 
-            <h2 className="mt-4 font-serif text-[42px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[58px]">
+            <h2 className="type-section-title mt-4 text-[var(--color-trust)]">
               {content.ctaTitle}
             </h2>
 
-            <p className="mt-5 text-[18px] leading-[1.65] text-[rgba(36,68,62,0.72)]">
+            <p className="type-section-body mt-5 text-[rgba(36,68,62,0.72)]">
               {content.ctaDescription}
             </p>
           </div>
 
           <Link
             href="/#contato"
-            className="inline-flex items-center gap-2 self-start bg-[var(--color-trust)] px-8 py-4 text-[13px] font-medium uppercase tracking-[0.16em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90"
+            className="action-base type-action-label cta-solid-dark self-start px-8 py-4"
           >
             Agendar uma conversa
             <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />

@@ -11,11 +11,11 @@ export default function AsymmetricServiceGridSection() {
         <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
           <article className="card-surface-warm min-h-[274px] px-5 py-6 lg:px-6 lg:py-8">
             <div className="flex h-full max-w-[290px] flex-col justify-end">
-              <h2 className="text-[36px] leading-[0.95] tracking-[-0.04em] text-[var(--color-trust)]">
+              <h2 className="type-card-title text-[36px] tracking-[-0.04em] text-[var(--color-trust)]">
                 {content.topLeft.title}
               </h2>
 
-              <p className="mt-4 text-[15px] leading-[1.28] text-[rgba(36,68,62,0.74)]">
+              <p className="type-card-body mt-4 text-[15px] leading-[1.5] text-[rgba(36,68,62,0.74)]">
                 {content.topLeft.description}
               </p>
             </div>
@@ -28,7 +28,7 @@ export default function AsymmetricServiceGridSection() {
                 {content.topRight.eyebrow}
               </p>
 
-              <h2 className="mt-3 max-w-[560px] text-[58px] leading-[0.9] tracking-[-0.05em] text-[#f7f4ef]">
+              <h2 className="type-section-title mt-3 max-w-[560px] text-[#f7f4ef]">
                 {content.topRight.title}
               </h2>
             </div>
@@ -47,7 +47,7 @@ export default function AsymmetricServiceGridSection() {
                   {card.title}
                 </h3>
 
-                <p className="mt-4 flex-1 type-card-body text-[15px] leading-[1.28] text-[rgba(36,68,62,0.74)]">
+                <p className="type-card-body mt-4 flex-1 text-[15px] leading-[1.5] text-[rgba(36,68,62,0.74)]">
                   {card.description}
                 </p>
 

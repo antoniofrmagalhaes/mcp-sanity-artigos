@@ -15,11 +15,11 @@ export default function Hero() {
               </p>
             </div>
 
-            <h1 className="mt-5 max-w-[880px] text-[46px] font-semibold leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)] sm:text-[56px] lg:text-[58px]">
+            <h1 className="type-section-title mt-5 max-w-[880px] text-[var(--color-trust)]">
               {content.title}
             </h1>
 
-            <p className="type-section-body mt-6 max-w-[580px] text-[rgba(36,68,62,0.74)] sm:text-[19px]">
+            <p className="type-section-body mt-6 max-w-[580px] text-[rgba(36,68,62,0.74)]">
               {content.description}
             </p>
 
@@ -43,7 +43,7 @@ export default function Hero() {
             key={highlight}
             className="relative flex min-h-[108px] flex-col justify-center border-b border-[rgba(36,68,62,0.08)] px-7 py-6 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
           >
-            <p className="font-serif text-[18px] leading-[1.15] text-[var(--color-trust)]">
+            <p className="type-card-title text-[18px] tracking-[-0.02em] text-[var(--color-trust)]">
               {highlight}
             </p>
           </div>

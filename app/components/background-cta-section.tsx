@@ -17,7 +17,7 @@ export default function BackgroundCtaSection() {
 
         <div className="relative mx-auto flex min-h-[440px] w-full max-w-[1280px] items-center justify-center px-6 py-16 text-center lg:px-10">
           <div className="max-w-[860px]">
-            <h2 className="font-serif text-[58px] leading-[0.98] tracking-[-0.04em] text-[#f7f4ef] [text-shadow:0_2px_12px_rgba(0,0,0,0.18)]">
+            <h2 className="type-section-title text-[#f7f4ef] [text-shadow:0_2px_12px_rgba(0,0,0,0.18)]">
               {content.title}
             </h2>
 

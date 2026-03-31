@@ -26,18 +26,18 @@ export default function FeatureCardsSection() {
             return (
               <article
                 key={title}
-                className="min-h-[250px] border border-[rgba(36,68,62,0.08)] bg-[#ece0d1] px-5 py-6 shadow-[0_10px_26px_rgba(15,23,42,0.08)]"
+                className="card-surface-warm min-h-[250px] px-5 py-6"
               >
                 <Icon
                   className="h-11 w-11 text-[var(--color-humanity)]"
                   strokeWidth={1.5}
                 />
 
-                <h3 className="mt-9 max-w-[210px] type-card-title text-[23px] text-[var(--color-trust)]">
+                <h3 className="type-card-title mt-9 max-w-[210px] text-[23px] text-[var(--color-trust)]">
                   {title}
                 </h3>
 
-                <p className="mt-3 max-w-[220px] type-card-body text-[14px] leading-[1.35] text-[var(--color-lightness)]">
+                <p className="type-card-body mt-3 max-w-[220px] text-[14px] leading-[1.45] text-[var(--color-lightness)]">
                   {description}
                 </p>
               </article>

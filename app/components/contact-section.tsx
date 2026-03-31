@@ -242,7 +242,7 @@ export default function ContactSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex min-w-[220px] cursor-pointer items-center justify-center bg-[var(--color-trust)] px-8 py-4 text-[14px] font-medium uppercase tracking-[0.08em] text-[#f7f4ef] transition-opacity duration-200 hover:opacity-90 disabled:cursor-default disabled:opacity-70"
+                  className="action-base type-action-label cta-solid-dark min-w-[220px] cursor-pointer px-8 py-4 disabled:cursor-default disabled:opacity-70"
                 >
                   {isSubmitting ? "Enviando..." : content.form.submitLabel}
                 </button>
