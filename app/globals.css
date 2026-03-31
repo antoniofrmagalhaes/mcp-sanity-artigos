@@ -321,12 +321,13 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 }
 
 [data-config-hero][data-hero-style="estilo_1"] {
-  --hero-style-1-image-width: min(46vw, 720px);
+  --hero-style-1-stage-height: 720px;
+  --hero-style-1-image-width: min(40vw, calc(var(--hero-style-1-stage-height) * 1245 / 1669));
   background-color: var(--color-trust);
 }
 
 [data-config-hero][data-hero-style="estilo_1"] .hero-stage {
-  min-height: 720px;
+  min-height: var(--hero-style-1-stage-height);
   background:
     linear-gradient(
       180deg,
@@ -336,31 +337,31 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
     ),
     linear-gradient(
       90deg,
-      rgba(36, 68, 62, 0) 0,
-      rgba(36, 68, 62, 0) calc(var(--hero-style-1-image-width) - 88px),
-      rgba(36, 68, 62, 0.3) calc(var(--hero-style-1-image-width) - 28px),
-      rgba(36, 68, 62, 0.78) calc(var(--hero-style-1-image-width) + 28px),
-      rgba(36, 68, 62, 0.98) calc(var(--hero-style-1-image-width) + 120px),
-      rgba(36, 68, 62, 1) 100%
+      rgba(36, 68, 62, 1) 0,
+      rgba(36, 68, 62, 1) calc(100% - var(--hero-style-1-image-width) - 120px),
+      rgba(36, 68, 62, 0.96) calc(100% - var(--hero-style-1-image-width) - 32px),
+      rgba(36, 68, 62, 0.58) calc(100% - var(--hero-style-1-image-width) + 42px),
+      rgba(36, 68, 62, 0.18) calc(100% - var(--hero-style-1-image-width) + 112px),
+      rgba(36, 68, 62, 0) calc(100% - 24px)
     ),
     url("/hero_bg.jpg");
   background-repeat: no-repeat;
-  background-position: left top, left top, left top;
+  background-position: left top, left top, right top;
   background-size: 100% 100%, 100% 100%, var(--hero-style-1-image-width) 100%;
 }
 
 [data-config-hero][data-hero-style="estilo_1"] .hero-content-shell {
   max-width: none;
-  min-height: 720px;
+  min-height: var(--hero-style-1-stage-height);
   padding-left: 1rem;
   padding-right: 1rem;
 }
 
 [data-config-hero][data-hero-style="estilo_1"] .hero-content {
-  margin-left: auto;
+  margin-right: auto;
   max-width: none;
   min-width: 0;
-  width: calc(100% - var(--hero-style-1-image-width) + 3rem);
+  width: calc(100% - var(--hero-style-1-image-width) - 3rem);
 }
 
 [data-config-hero][data-hero-style="estilo_1"] .hero-kicker::before {
