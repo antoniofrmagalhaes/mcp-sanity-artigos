@@ -287,6 +287,32 @@ button {
   background: var(--card-icon-bg-soft);
 }
 
+html[data-pattern-preview="editorial-grid"] .pattern-preview-light-surface {
+  background-image:
+    linear-gradient(rgba(36, 68, 62, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 68, 62, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+}
+
+html[data-pattern-preview="editorial-grid"] .pattern-preview-dark-surface {
+  background-image:
+    linear-gradient(rgba(247, 244, 239, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 244, 239, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+}
+
+html[data-pattern-preview="editorial-grid"] .card-surface-warm,
+html[data-pattern-preview="editorial-grid"] .card-surface-warm-interactive {
+  background-color: var(--card-bg-warm);
+  background-image:
+    linear-gradient(rgba(36, 68, 62, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 68, 62, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center;
+}
+
 .section-kicker-inline {
   display: flex;
   align-items: center;

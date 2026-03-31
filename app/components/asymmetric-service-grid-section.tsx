@@ -6,7 +6,7 @@ export default function AsymmetricServiceGridSection() {
   const content = siteContent.pages.home.asymmetricServiceGrid;
 
   return (
-    <section className="bg-[#f7f1e8] py-20">
+    <section className="pattern-preview-light-surface bg-[#f7f1e8] py-20">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
           <article className="card-surface-warm min-h-[274px] px-5 py-6 lg:px-6 lg:py-8">
@@ -21,7 +21,7 @@ export default function AsymmetricServiceGridSection() {
             </div>
           </article>
 
-          <article className="relative min-h-[274px] overflow-hidden bg-[var(--color-trust)] px-5 py-6 lg:px-9 lg:py-7">
+          <article className="pattern-preview-dark-surface relative min-h-[274px] overflow-hidden bg-[var(--color-trust)] px-5 py-6 lg:px-9 lg:py-7">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_36%),linear-gradient(180deg,rgba(5,33,38,0.1),rgba(5,33,38,0.1))]" />
             <div className="relative max-w-[560px]">
               <p className="type-kicker-centered text-[#d6b287]">

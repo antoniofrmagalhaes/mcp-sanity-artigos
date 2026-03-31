@@ -4,7 +4,7 @@ export default function TexturedMessageBand() {
   const content = siteContent.pages.home.texturedMessageBand;
 
   return (
-    <section className="relative overflow-hidden bg-[var(--color-trust)] py-28">
+    <section className="pattern-preview-dark-surface relative overflow-hidden bg-[var(--color-trust)] py-28">
       <div className="absolute inset-0 opacity-35">
         <div
           className="h-full w-full"
