@@ -321,13 +321,13 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 }
 
 [data-config-hero][data-hero-style="estilo_1"] {
-  --hero-style-1-stage-height: 720px;
-  --hero-style-1-image-width: min(40vw, calc(var(--hero-style-1-stage-height) * 1245 / 1669));
+  --hero-style-1-image-width: clamp(320px, 36vw, 540px);
+  --hero-style-1-stage-height: calc(var(--hero-style-1-image-width) * 1669 / 1245);
   background-color: var(--color-trust);
 }
 
 [data-config-hero][data-hero-style="estilo_1"] .hero-stage {
-  min-height: var(--hero-style-1-stage-height);
+  height: var(--hero-style-1-stage-height);
   background:
     linear-gradient(
       180deg,
@@ -352,9 +352,12 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 
 [data-config-hero][data-hero-style="estilo_1"] .hero-content-shell {
   max-width: none;
-  min-height: var(--hero-style-1-stage-height);
+  min-height: 0;
+  height: var(--hero-style-1-stage-height);
   padding-left: 1rem;
   padding-right: 1rem;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.75rem);
 }
 
 [data-config-hero][data-hero-style="estilo_1"] .hero-content {
