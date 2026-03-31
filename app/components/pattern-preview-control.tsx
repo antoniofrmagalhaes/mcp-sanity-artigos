@@ -16,6 +16,7 @@ const STORAGE_KEY = "pattern-preview-mode";
 const PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
 const HERO_STYLES_STORAGE_KEY = "hero-style-config";
 const HERO_BACKGROUND_STYLES_STORAGE_KEY = "hero-background-style-config";
+const HERO_BACKGROUND_COLORS_STORAGE_KEY = "hero-background-colors-config";
 const HERO_VISIBILITY_STORAGE_KEY = "hero-visibility-config";
 const SECTION_STYLES_STORAGE_KEY = "section-style-config";
 const SECTION_VISIBILITY_STORAGE_KEY = "section-visibility-config";
@@ -24,6 +25,12 @@ const DIVIDER_VISIBILITY_STORAGE_KEY = "divider-visibility-config";
 
 type HeroStyle = "padrao" | "estilo_1" | "estilo_2";
 type HeroBackgroundStyle = "none" | "foco" | "fill";
+type HeroBackgroundColorConfig = {
+  fillHex: string;
+  focoHex: string;
+  noneAlpha: number;
+  noneHex: string;
+};
 type ConfigurableHero = {
   defaultBackgroundStyle: HeroBackgroundStyle;
   defaultStyle: HeroStyle;
@@ -52,6 +59,13 @@ const PATTERN_OPTIONS: Array<{ label: string; value: PatternPreview }> = [
   { label: "Linhas de contorno", value: "contour-lines" },
   { label: "Identidade visual", value: "identidade-visual" },
 ];
+
+const DEFAULT_HERO_BACKGROUND_COLORS: HeroBackgroundColorConfig = {
+  fillHex: "#24443e",
+  focoHex: "#f7f1e8",
+  noneAlpha: 0,
+  noneHex: "#f7f1e8",
+};
 
 export default function PatternPreviewControl() {
   const pathname = usePathname();
@@ -104,6 +118,24 @@ export default function PatternPreviewControl() {
 
     try {
       return JSON.parse(storedValue) as Record<string, HeroBackgroundStyle>;
+    } catch {
+      return {};
+    }
+  });
+  const [heroBackgroundColors, setHeroBackgroundColors] = useState<
+    Record<string, HeroBackgroundColorConfig>
+  >(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(HERO_BACKGROUND_COLORS_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, HeroBackgroundColorConfig>;
     } catch {
       return {};
     }
@@ -259,17 +291,24 @@ export default function PatternPreviewControl() {
       element.dataset.heroStyle = heroStyles[hero.key] ?? hero.defaultStyle;
       const appliedBackgroundStyle =
         heroBackgroundStyles[hero.key] ?? hero.defaultBackgroundStyle;
-
-      if (appliedBackgroundStyle === "none") {
-        delete element.dataset.heroBackgroundStyle;
-      } else {
-        element.dataset.heroBackgroundStyle = appliedBackgroundStyle;
-      }
+      const appliedBackgroundColors =
+        heroBackgroundColors[hero.key] ?? DEFAULT_HERO_BACKGROUND_COLORS;
+      element.dataset.heroBackgroundStyle = appliedBackgroundStyle;
+      element.style.setProperty("--hero-background-fill", appliedBackgroundColors.fillHex);
+      element.style.setProperty(
+        "--hero-background-fill-rgb",
+        hexToRgbTriplet(appliedBackgroundColors.fillHex)
+      );
+      element.style.setProperty("--hero-background-focus", appliedBackgroundColors.focoHex);
+      element.style.setProperty(
+        "--hero-background-none",
+        toRgbaString(appliedBackgroundColors.noneHex, appliedBackgroundColors.noneAlpha)
+      );
 
       const isVisible = heroVisibility[hero.key] ?? true;
       element.hidden = !isVisible;
     });
-  }, [heroStyles, heroBackgroundStyles, heroVisibility, heroes]);
+  }, [heroStyles, heroBackgroundStyles, heroBackgroundColors, heroVisibility, heroes]);
 
   useEffect(() => {
     sections.forEach((section) => {
@@ -358,6 +397,25 @@ export default function PatternPreviewControl() {
 
       window.localStorage.setItem(
         HERO_BACKGROUND_STYLES_STORAGE_KEY,
+        JSON.stringify(nextState)
+      );
+      return nextState;
+    });
+  };
+
+  const updateHeroBackgroundColors = (
+    heroKey: string,
+    recipe: (currentValue: HeroBackgroundColorConfig) => HeroBackgroundColorConfig
+  ) => {
+    setHeroBackgroundColors((currentValue) => {
+      const nextConfig = recipe(currentValue[heroKey] ?? DEFAULT_HERO_BACKGROUND_COLORS);
+      const nextState = {
+        ...currentValue,
+        [heroKey]: nextConfig,
+      };
+
+      window.localStorage.setItem(
+        HERO_BACKGROUND_COLORS_STORAGE_KEY,
         JSON.stringify(nextState)
       );
       return nextState;
@@ -491,7 +549,7 @@ export default function PatternPreviewControl() {
 
               <div className="mt-3 grid gap-3">
                 {heroes.map((hero) => (
-                  <label
+                  <div
                     key={hero.key}
                     className="grid gap-2 border-b border-[rgba(36,68,62,0.08)] pb-3 last:border-b-0 last:pb-0"
                   >
@@ -531,6 +589,18 @@ export default function PatternPreviewControl() {
                       <option value="fill">Fill</option>
                     </select>
 
+                    {renderHeroBackgroundControls({
+                      backgroundColors:
+                        heroBackgroundColors[hero.key] ?? DEFAULT_HERO_BACKGROUND_COLORS,
+                      backgroundStyle:
+                        heroBackgroundStyles[hero.key] ?? hero.defaultBackgroundStyle,
+                      onChange: (nextValue) =>
+                        updateHeroBackgroundColors(hero.key, (currentValue) => ({
+                          ...currentValue,
+                          ...nextValue,
+                        })),
+                    })}
+
                     <label className="mt-1 flex items-center gap-3">
                       <input
                         type="checkbox"
@@ -544,7 +614,7 @@ export default function PatternPreviewControl() {
                         Mostrar na view
                       </span>
                     </label>
-                  </label>
+                  </div>
                 ))}
               </div>
             </section>
@@ -651,4 +721,141 @@ export default function PatternPreviewControl() {
       ) : null}
     </>
   );
+}
+
+function renderHeroBackgroundControls({
+  backgroundColors,
+  backgroundStyle,
+  onChange,
+}: Readonly<{
+  backgroundColors: HeroBackgroundColorConfig;
+  backgroundStyle: HeroBackgroundStyle;
+  onChange: (nextValue: Partial<HeroBackgroundColorConfig>) => void;
+}>) {
+  if (backgroundStyle === "fill") {
+    return (
+      <div className="grid gap-2">
+        <span className="text-[12px] text-[rgba(36,68,62,0.62)]">Hex do background</span>
+        <div className="flex items-center gap-2">
+          <input
+            type="color"
+            value={backgroundColors.fillHex}
+            onChange={(event) => onChange({ fillHex: event.target.value })}
+            className="h-11 w-11 border border-[rgba(36,68,62,0.12)] bg-white p-1"
+          />
+          <input
+            type="text"
+            value={backgroundColors.fillHex}
+            onChange={(event) =>
+              handleHexTextInputChange(event.target.value, (nextValue) =>
+                onChange({ fillHex: nextValue })
+              )
+            }
+            className="min-w-0 flex-1 border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] uppercase text-[var(--color-trust)] outline-none"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (backgroundStyle === "foco") {
+    return (
+      <div className="grid gap-2">
+        <span className="text-[12px] text-[rgba(36,68,62,0.62)]">Hex do background</span>
+        <div className="flex items-center gap-2">
+          <input
+            type="color"
+            value={backgroundColors.focoHex}
+            onChange={(event) => onChange({ focoHex: event.target.value })}
+            className="h-11 w-11 border border-[rgba(36,68,62,0.12)] bg-white p-1"
+          />
+          <input
+            type="text"
+            value={backgroundColors.focoHex}
+            onChange={(event) =>
+              handleHexTextInputChange(event.target.value, (nextValue) =>
+                onChange({ focoHex: nextValue })
+              )
+            }
+            className="min-w-0 flex-1 border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] uppercase text-[var(--color-trust)] outline-none"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid gap-2">
+      <span className="text-[12px] text-[rgba(36,68,62,0.62)]">Cor transparente</span>
+      <div className="flex items-center gap-2">
+        <input
+          type="color"
+          value={backgroundColors.noneHex}
+          onChange={(event) => onChange({ noneHex: event.target.value })}
+          className="h-11 w-11 border border-[rgba(36,68,62,0.12)] bg-white p-1"
+        />
+        <input
+          type="text"
+          value={backgroundColors.noneHex}
+          onChange={(event) =>
+            handleHexTextInputChange(event.target.value, (nextValue) =>
+              onChange({ noneHex: nextValue })
+            )
+          }
+          className="min-w-0 flex-1 border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] uppercase text-[var(--color-trust)] outline-none"
+        />
+      </div>
+      <label className="grid gap-2">
+        <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
+          Opacidade: {Math.round(backgroundColors.noneAlpha * 100)}%
+        </span>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value={Math.round(backgroundColors.noneAlpha * 100)}
+          onChange={(event) =>
+            onChange({ noneAlpha: Number(event.target.value) / 100 })
+          }
+          className="w-full accent-[var(--color-trust)]"
+        />
+      </label>
+      <div className="border border-[rgba(36,68,62,0.12)] bg-white px-3 py-2 text-[12px] text-[var(--color-trust)]">
+        {toRgbaString(backgroundColors.noneHex, backgroundColors.noneAlpha)}
+      </div>
+    </div>
+  );
+}
+
+function handleHexTextInputChange(value: string, onValidValue: (nextValue: string) => void) {
+  const normalizedValue = value.trim().toUpperCase();
+  if (/^#[0-9A-F]{6}$/.test(normalizedValue)) {
+    onValidValue(normalizedValue);
+  }
+}
+
+function hexToRgbTriplet(hex: string) {
+  const normalizedHex = hex.replace("#", "");
+  if (!/^[0-9A-Fa-f]{6}$/.test(normalizedHex)) {
+    return "36 68 62";
+  }
+
+  const red = Number.parseInt(normalizedHex.slice(0, 2), 16);
+  const green = Number.parseInt(normalizedHex.slice(2, 4), 16);
+  const blue = Number.parseInt(normalizedHex.slice(4, 6), 16);
+  return `${red} ${green} ${blue}`;
+}
+
+function toRgbaString(hex: string, alpha: number) {
+  const normalizedHex = hex.replace("#", "");
+  if (!/^[0-9A-Fa-f]{6}$/.test(normalizedHex)) {
+    return "rgba(247, 241, 232, 0)";
+  }
+
+  const red = Number.parseInt(normalizedHex.slice(0, 2), 16);
+  const green = Number.parseInt(normalizedHex.slice(2, 4), 16);
+  const blue = Number.parseInt(normalizedHex.slice(4, 6), 16);
+  const normalizedAlpha = Math.max(0, Math.min(1, alpha));
+  return `rgba(${red}, ${green}, ${blue}, ${normalizedAlpha})`;
 }

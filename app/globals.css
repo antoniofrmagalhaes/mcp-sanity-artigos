@@ -329,28 +329,32 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 }
 
 [data-config-hero][data-hero-background-style="foco"] {
-  background-color: #f7f1e8;
+  background-color: var(--hero-background-focus, #f7f1e8);
+}
+
+[data-config-hero][data-hero-background-style="none"] {
+  background-color: var(--hero-background-none, transparent);
 }
 
 [data-config-hero][data-hero-background-style="fill"] {
-  background-color: var(--color-trust);
+  background-color: var(--hero-background-fill, var(--color-trust));
 }
 
 [data-config-hero][data-hero-background-style="fill"] .hero-stage {
   background:
     linear-gradient(
       180deg,
-      rgba(36, 68, 62, 0.08) 0%,
-      rgba(36, 68, 62, 0.1) 100%
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0.08) 0%,
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0.1) 100%
     ),
     linear-gradient(
       90deg,
-      rgba(36, 68, 62, 1) 0,
-      rgba(36, 68, 62, 1) calc(100% - var(--hero-fill-image-width)),
-      rgba(36, 68, 62, 0.72) calc(100% - var(--hero-fill-image-width) + 8px),
-      rgba(36, 68, 62, 0.26) calc(100% - var(--hero-fill-image-width) + 16px),
-      rgba(36, 68, 62, 0) calc(100% - var(--hero-fill-image-width) + 20px),
-      rgba(36, 68, 62, 0) 100%
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 1) 0,
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 1) calc(100% - var(--hero-fill-image-width)),
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0.72) calc(100% - var(--hero-fill-image-width) + 8px),
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0.26) calc(100% - var(--hero-fill-image-width) + 16px),
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0) calc(100% - var(--hero-fill-image-width) + 20px),
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0) 100%
     ),
     url("/hero_bg.jpg");
   background-repeat: no-repeat;
@@ -441,7 +445,11 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 }
 
 [data-config-hero][data-hero-style="estilo_2"][data-hero-background-style="fill"] .hero-visual-frame::after {
-  background: linear-gradient(180deg, rgba(36, 68, 62, 0) 0%, rgba(36, 68, 62, 0.92) 100%);
+  background: linear-gradient(
+    180deg,
+    rgb(var(--hero-background-fill-rgb, 36 68 62) / 0) 0%,
+    rgb(var(--hero-background-fill-rgb, 36 68 62) / 0.92) 100%
+  );
 }
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-visual-image {
