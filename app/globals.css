@@ -348,6 +348,10 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   background-color: var(--hero-background-none, transparent);
 }
 
+[data-config-hero][data-hero-background-style="none"] .hero-stage {
+  background: none;
+}
+
 [data-config-hero][data-hero-background-style="fill"] {
   background-color: var(--hero-background-fill, var(--color-trust));
 }
@@ -418,8 +422,6 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 }
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-stage {
-  background-image: none;
-  background-color: transparent;
   overflow: visible;
 }
 
