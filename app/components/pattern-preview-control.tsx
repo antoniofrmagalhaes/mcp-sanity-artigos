@@ -2,9 +2,24 @@
 
 import { useEffect, useState } from "react";
 
-type PatternPreview = "none" | "editorial-grid";
+type PatternPreview =
+  | "none"
+  | "editorial-grid"
+  | "dot-pattern"
+  | "soft-grain"
+  | "fine-lines"
+  | "contour-lines";
 
 const STORAGE_KEY = "pattern-preview-mode";
+
+const PATTERN_OPTIONS: Array<{ label: string; value: PatternPreview }> = [
+  { label: "Sem pattern", value: "none" },
+  { label: "Editorial grid", value: "editorial-grid" },
+  { label: "Dot pattern", value: "dot-pattern" },
+  { label: "Soft grain", value: "soft-grain" },
+  { label: "Fine lines", value: "fine-lines" },
+  { label: "Contour lines", value: "contour-lines" },
+];
 
 export default function PatternPreviewControl() {
   const [value, setValue] = useState<PatternPreview>(() => {
@@ -13,7 +28,7 @@ export default function PatternPreviewControl() {
     }
 
     const storedValue = window.localStorage.getItem(STORAGE_KEY) as PatternPreview | null;
-    return storedValue === "editorial-grid" ? storedValue : "none";
+    return PATTERN_OPTIONS.some((option) => option.value === storedValue) ? storedValue : "none";
   });
 
   useEffect(() => {
@@ -37,8 +52,11 @@ export default function PatternPreviewControl() {
           onChange={(event) => handleChange(event.target.value as PatternPreview)}
           className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
         >
-          <option value="none">Sem pattern</option>
-          <option value="editorial-grid">Editorial grid</option>
+          {PATTERN_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
         </select>
       </label>
     </div>
