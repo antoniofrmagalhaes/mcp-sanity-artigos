@@ -9,10 +9,11 @@ export default function FaqSection() {
       data-config-section="home-faq"
       data-config-label="FAQ"
       data-default-background-style="none"
+      data-default-orientation="padrao"
       className="py-24"
     >
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <div className="max-w-[760px]">
+      <div className="faq-shell mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+        <div className="faq-intro max-w-[760px]">
           <div className="section-kicker-inline">
             <p className="section-kicker-inline-label">{content.eyebrow}</p>
           </div>
@@ -26,7 +27,7 @@ export default function FaqSection() {
           </p>
         </div>
 
-        <div className="mt-12 border-t border-[rgba(36,68,62,0.08)]">
+        <div className="faq-list mt-12 border-t border-[rgba(36,68,62,0.08)]">
           {content.items.map((item) => (
             <details
               key={item.question}
@@ -42,7 +43,7 @@ export default function FaqSection() {
                 </span>
               </summary>
 
-              <div className="max-w-[840px] pt-5">
+              <div className="faq-answer max-w-[840px] pt-5">
                 <p className="type-card-body text-[rgba(36,68,62,0.72)]">
                   {item.answer}
                 </p>

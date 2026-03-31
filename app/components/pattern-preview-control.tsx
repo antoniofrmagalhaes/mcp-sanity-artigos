@@ -24,6 +24,7 @@ const BOTTOM_BACKGROUND_STYLES_STORAGE_KEY = "bottom-background-style-config";
 const BOTTOM_BACKGROUND_COLORS_STORAGE_KEY = "bottom-background-colors-config";
 const SECTION_STYLES_STORAGE_KEY = "section-style-config";
 const SECTION_VISIBILITY_STORAGE_KEY = "section-visibility-config";
+const FAQ_ORIENTATION_STORAGE_KEY = "faq-orientation-config";
 const SECTION_DIVIDER_VISIBILITY_STORAGE_KEY = "section-divider-visibility-config";
 const GLOBAL_DIVIDER_STYLE_STORAGE_KEY = "global-divider-style-config";
 
@@ -59,6 +60,7 @@ type SectionBackgroundStyle = "none" | "foco";
 type ConfigurableSection = {
   defaultBackgroundStyle: SectionBackgroundStyle;
   defaultDividerVisible: boolean;
+  defaultOrientation?: "padrao" | "centralizado";
   key: string;
   label: string;
 };
@@ -271,6 +273,14 @@ export default function PatternPreviewControl() {
       return {};
     }
   });
+  const [faqOrientation, setFaqOrientation] = useState<"padrao" | "centralizado">(() => {
+    if (typeof window === "undefined") {
+      return "padrao";
+    }
+
+    const storedValue = window.localStorage.getItem(FAQ_ORIENTATION_STORAGE_KEY);
+    return storedValue === "centralizado" ? "centralizado" : "padrao";
+  });
   const [sectionDividerVisibility, setSectionDividerVisibility] = useState<Record<string, boolean>>(
     () => {
       if (typeof window === "undefined") {
@@ -357,6 +367,9 @@ export default function PatternPreviewControl() {
           document.querySelector<HTMLElement>(
             `[data-divider-for="${element.dataset.configSection ?? ""}"]`
           )?.dataset.defaultDividerVisible === "true",
+        defaultOrientation:
+          (element.dataset.defaultOrientation as "padrao" | "centralizado" | undefined) ??
+          "padrao",
         key: element.dataset.configSection ?? "",
         label: element.dataset.configLabel ?? element.dataset.configSection ?? "Section",
       }));
@@ -479,6 +492,10 @@ export default function PatternPreviewControl() {
       const isVisible = sectionVisibility[section.key] ?? true;
       element.hidden = !isVisible;
 
+      if (section.key === "home-faq") {
+        element.dataset.orientation = faqOrientation;
+      }
+
       const dividerElement = document.querySelector<HTMLElement>(
         `[data-divider-for="${section.key}"]`
       );
@@ -488,7 +505,14 @@ export default function PatternPreviewControl() {
       }
     });
     document.documentElement.dataset.globalDividerStyle = globalDividerStyle;
-  }, [sectionStyles, sectionVisibility, sectionDividerVisibility, globalDividerStyle, sections]);
+  }, [
+    sectionStyles,
+    sectionVisibility,
+    sectionDividerVisibility,
+    globalDividerStyle,
+    faqOrientation,
+    sections,
+  ]);
 
   const handleChange = (nextValue: PatternPreview) => {
     setValue(nextValue);
@@ -649,6 +673,11 @@ export default function PatternPreviewControl() {
       window.localStorage.setItem(SECTION_VISIBILITY_STORAGE_KEY, JSON.stringify(nextState));
       return nextState;
     });
+  };
+
+  const handleFaqOrientationChange = (nextValue: "padrao" | "centralizado") => {
+    setFaqOrientation(nextValue);
+    window.localStorage.setItem(FAQ_ORIENTATION_STORAGE_KEY, nextValue);
   };
 
   const handleGlobalDividerStyleChange = (nextValue: DividerStyle) => {
@@ -966,6 +995,26 @@ export default function PatternPreviewControl() {
                         Adicionar divisor
                       </span>
                     </label>
+
+                    {section.key === "home-faq" ? (
+                      <>
+                        <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
+                          Orientacao
+                        </span>
+                        <select
+                          value={faqOrientation}
+                          onChange={(event) =>
+                            handleFaqOrientationChange(
+                              event.target.value as "padrao" | "centralizado"
+                            )
+                          }
+                          className="w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 py-3 text-[14px] text-[var(--color-trust)] outline-none"
+                        >
+                          <option value="padrao">Padrao</option>
+                          <option value="centralizado">Centralizado</option>
+                        </select>
+                      </>
+                    ) : null}
                   </label>
                 ))}
               </div>

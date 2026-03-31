@@ -385,6 +385,32 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   border-color: var(--color-trust);
 }
 
+[data-config-section="home-faq"][data-orientation="centralizado"] .faq-intro {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+[data-config-section="home-faq"][data-orientation="centralizado"] .faq-intro .section-kicker-inline {
+  justify-content: center;
+}
+
+[data-config-section="home-faq"][data-orientation="centralizado"] .faq-intro .type-section-body {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+[data-config-section="home-faq"][data-orientation="centralizado"] .faq-list {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 960px;
+}
+
+[data-config-section="home-faq"][data-orientation="centralizado"] .faq-answer {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 [data-config-hero][data-hero-background-style="foco"] {
   background-color: transparent;
 }
