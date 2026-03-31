@@ -350,6 +350,14 @@ html[data-pattern-preview="contour-lines"] .pattern-preview-main::before {
   background-position: center top;
 }
 
+html[data-pattern-preview="identidade-visual"] .pattern-preview-main::before {
+  opacity: 0.09;
+  background-image: url("/icon.svg");
+  background-repeat: repeat;
+  background-size: 108px auto;
+  background-position: center top;
+}
+
 .section-kicker-inline {
   display: flex;
   align-items: center;

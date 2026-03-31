@@ -8,17 +8,19 @@ type PatternPreview =
   | "dot-pattern"
   | "soft-grain"
   | "fine-lines"
-  | "contour-lines";
+  | "contour-lines"
+  | "identidade-visual";
 
 const STORAGE_KEY = "pattern-preview-mode";
 
 const PATTERN_OPTIONS: Array<{ label: string; value: PatternPreview }> = [
-  { label: "Sem pattern", value: "none" },
-  { label: "Editorial grid", value: "editorial-grid" },
-  { label: "Dot pattern", value: "dot-pattern" },
-  { label: "Soft grain", value: "soft-grain" },
-  { label: "Fine lines", value: "fine-lines" },
-  { label: "Contour lines", value: "contour-lines" },
+  { label: "Sem padrao", value: "none" },
+  { label: "Grade editorial", value: "editorial-grid" },
+  { label: "Pontilhado", value: "dot-pattern" },
+  { label: "Grao suave", value: "soft-grain" },
+  { label: "Linhas finas", value: "fine-lines" },
+  { label: "Linhas de contorno", value: "contour-lines" },
+  { label: "Identidade visual", value: "identidade-visual" },
 ];
 
 export default function PatternPreviewControl() {
@@ -45,7 +47,7 @@ export default function PatternPreviewControl() {
     <div className="fixed right-5 bottom-24 z-50 w-[min(88vw,240px)] border border-[rgba(36,68,62,0.12)] bg-[rgba(247,241,232,0.96)] p-4 shadow-[0_18px_40px_rgba(15,23,42,0.12)] backdrop-blur-sm">
       <label className="grid gap-2">
         <span className="type-action-label text-[11px] text-[var(--color-lightness)]">
-          Pattern Preview
+          Visualizacao de padrao
         </span>
         <select
           value={value}
