@@ -444,7 +444,7 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-visual-frame {
   position: relative;
-  transform: translateY(-15px);
+  transform: translateY(-19px);
 }
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-visual-frame::after {
