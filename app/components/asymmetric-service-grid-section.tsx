@@ -9,8 +9,8 @@ export default function AsymmetricServiceGridSection() {
     <section
       data-config-section="home-services"
       data-config-label="Servicos"
-      data-default-background-style="none"
-      className="bg-[#f7f1e8] py-20"
+      data-default-background-style="foco"
+      className="py-20"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
