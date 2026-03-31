@@ -17,6 +17,7 @@ const PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
 const SECTION_STYLES_STORAGE_KEY = "section-style-config";
 const SECTION_VISIBILITY_STORAGE_KEY = "section-visibility-config";
 const DIVIDER_STYLES_STORAGE_KEY = "divider-style-config";
+const DIVIDER_VISIBILITY_STORAGE_KEY = "divider-visibility-config";
 
 type SectionBackgroundStyle = "none" | "foco";
 type ConfigurableSection = {
@@ -108,6 +109,22 @@ export default function PatternPreviewControl() {
       return {};
     }
   });
+  const [dividerVisibility, setDividerVisibility] = useState<Record<string, boolean>>(() => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+
+    const storedValue = window.localStorage.getItem(DIVIDER_VISIBILITY_STORAGE_KEY);
+    if (!storedValue) {
+      return {};
+    }
+
+    try {
+      return JSON.parse(storedValue) as Record<string, boolean>;
+    } catch {
+      return {};
+    }
+  });
 
   useEffect(() => {
     document.documentElement.dataset.patternPreview = value;
@@ -189,8 +206,10 @@ export default function PatternPreviewControl() {
       }
 
       element.dataset.dividerStyle = dividerStyles[divider.key] ?? divider.defaultStyle;
+      const isVisible = dividerVisibility[divider.key] ?? true;
+      element.hidden = !isVisible;
     });
-  }, [dividerStyles, dividers]);
+  }, [dividerStyles, dividerVisibility, dividers]);
 
   const handleChange = (nextValue: PatternPreview) => {
     setValue(nextValue);
@@ -239,6 +258,18 @@ export default function PatternPreviewControl() {
       };
 
       window.localStorage.setItem(DIVIDER_STYLES_STORAGE_KEY, JSON.stringify(nextState));
+      return nextState;
+    });
+  };
+
+  const handleDividerVisibilityChange = (dividerKey: string, nextValue: boolean) => {
+    setDividerVisibility((currentValue) => {
+      const nextState = {
+        ...currentValue,
+        [dividerKey]: nextValue,
+      };
+
+      window.localStorage.setItem(DIVIDER_VISIBILITY_STORAGE_KEY, JSON.stringify(nextState));
       return nextState;
     });
   };
@@ -369,6 +400,20 @@ export default function PatternPreviewControl() {
                   <option value="padrao">Padrao</option>
                   <option value="largo">Largo</option>
                 </select>
+
+                <label className="mt-1 flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={dividerVisibility[divider.key] ?? true}
+                    onChange={(event) =>
+                      handleDividerVisibilityChange(divider.key, event.target.checked)
+                    }
+                    className="h-4 w-4 accent-[var(--color-trust)]"
+                  />
+                  <span className="text-[12px] text-[var(--color-trust)]">
+                    Mostrar na view
+                  </span>
+                </label>
               </label>
             ))}
           </div>
