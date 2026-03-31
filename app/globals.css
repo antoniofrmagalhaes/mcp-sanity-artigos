@@ -336,8 +336,8 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
   background-image: linear-gradient(
     180deg,
     rgb(var(--hero-background-focus-rgb, 247 241 232) / 0) 0%,
-    rgb(var(--hero-background-focus-rgb, 247 241 232) / 1) 10%,
-    rgb(var(--hero-background-focus-rgb, 247 241 232) / 1) 90%,
+    rgb(var(--hero-background-focus-rgb, 247 241 232) / 1) 5%,
+    rgb(var(--hero-background-focus-rgb, 247 241 232) / 1) 95%,
     rgb(var(--hero-background-focus-rgb, 247 241 232) / 0) 100%
   );
   background-repeat: no-repeat;
@@ -444,7 +444,7 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before {
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-visual-frame {
   position: relative;
-  transform: translateY(-19px);
+  transform: translateY(0);
 }
 
 [data-config-hero][data-hero-style="estilo_2"] .hero-visual-frame::after {
