@@ -32,6 +32,11 @@ export type TestimonialItem = {
   content: string;
 };
 
+export type FaqItem = {
+  answer: string;
+  question: string;
+};
+
 export type ArticlePreviewItem = {
   slug: string;
   category: string;
@@ -130,6 +135,12 @@ export type SiteContent = {
         title: string;
         description: string;
         items: TestimonialItem[];
+      };
+      faq: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: FaqItem[];
       };
       articlePreviewCarousel: {
         eyebrow: string;
@@ -434,6 +445,34 @@ export const siteContent = {
             role: "Acordo familiar",
             content:
               "Precisávamos resolver um conflito familiar com rapidez e equilíbrio. O trabalho foi preciso, bem organizado e essencial para alcançarmos um acordo.",
+          },
+        ],
+      },
+      faq: {
+        eyebrow: "Perguntas frequentes",
+        title: "Esclarecimentos iniciais para decisões que pedem mais segurança.",
+        description:
+          "Respostas objetivas para dúvidas recorrentes antes do primeiro atendimento, sem perder a clareza e o cuidado que o tema exige.",
+        items: [
+          {
+            question: "Quando é importante buscar orientação jurídica em questões familiares?",
+            answer:
+              "Sempre que houver conflito em curso, urgência envolvendo filhos, patrimônio, convivência ou risco de decisão precipitada. A orientação inicial ajuda a organizar prioridades e evitar movimentos que possam fragilizar o caso.",
+          },
+          {
+            question: "O atendimento serve apenas para processos judiciais?",
+            answer:
+              "Não. O atendimento também pode envolver análise estratégica, organização preventiva, negociação, planejamento sucessório e definição da melhor forma de conduzir o caso antes mesmo de uma ação judicial.",
+          },
+          {
+            question: "É possível agendar uma conversa inicial para entender o cenário?",
+            answer:
+              "Sim. A conversa inicial serve para compreender o contexto, identificar os pontos mais sensíveis e indicar os próximos passos com mais clareza, segurança e direção prática.",
+          },
+          {
+            question: "Quais documentos ou informações ajudam no primeiro atendimento?",
+            answer:
+              "Em geral, ajudam documentos centrais, uma linha do tempo resumida dos fatos e as dúvidas principais. Se houver urgência, basta reunir os registros mais relevantes disponíveis no momento.",
           },
         ],
       },

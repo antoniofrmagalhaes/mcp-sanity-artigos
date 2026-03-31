@@ -8,6 +8,7 @@ import TestimonialCarouselSection from "./components/testimonial-carousel-sectio
 import TexturedMessageBand from "./components/textured-message-band";
 import Hero from "./components/hero";
 import FeatureCardsSection from "./components/feature-cards-section";
+import FaqSection from "./components/faq-section";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <AsymmetricServiceGridSection />
       <TexturedMessageBand />
       <TestimonialCarouselSection />
+      <FaqSection />
       <SectionDivider />
       <ArticlePreviewCarouselSection />
       <BackgroundCtaSection />
