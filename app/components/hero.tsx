@@ -43,7 +43,7 @@ export default function Hero() {
             key={highlight}
             className="relative flex min-h-[108px] flex-col justify-center border-b border-[rgba(36,68,62,0.08)] px-7 py-6 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
           >
-            <p className="type-card-title text-[18px] tracking-[-0.02em] text-[var(--color-trust)]">
+            <p className="type-hero-highlight text-[var(--color-trust)]">
               {highlight}
             </p>
           </div>

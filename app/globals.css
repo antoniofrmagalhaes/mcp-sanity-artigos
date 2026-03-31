@@ -54,6 +54,12 @@
   --type-card-body-size: 16px;
   --type-card-body-line-height: 1.7;
 
+  --type-hero-highlight-family: var(--font-family-sans);
+  --type-hero-highlight-weight: var(--font-weight-medium);
+  --type-hero-highlight-size: 16px;
+  --type-hero-highlight-line-height: 1.15;
+  --type-hero-highlight-tracking: -0.02em;
+
   --type-kicker-inline-family: var(--font-family-sans);
   --type-kicker-inline-weight: var(--font-weight-medium);
   --type-kicker-inline-size: 12px;
@@ -141,6 +147,14 @@ button {
   font-size: var(--type-card-body-size);
   font-weight: var(--type-card-body-weight);
   line-height: var(--type-card-body-line-height);
+}
+
+.type-hero-highlight {
+  font-family: var(--type-hero-highlight-family);
+  font-size: var(--type-hero-highlight-size);
+  font-weight: var(--type-hero-highlight-weight);
+  line-height: var(--type-hero-highlight-line-height);
+  letter-spacing: var(--type-hero-highlight-tracking);
 }
 
 .type-kicker-centered {
