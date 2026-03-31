@@ -39,6 +39,15 @@ export default function Hero() {
 
             <div className="mt-10 h-px w-28 bg-[linear-gradient(90deg,var(--color-humanity),rgba(203,170,139,0))]" />
           </div>
+
+          <div className="hero-visual relative z-10 hidden shrink-0 lg:flex">
+            <img
+              src="/hero_no_bg.png"
+              alt=""
+              aria-hidden="true"
+              className="hero-visual-image h-full w-auto object-contain"
+            />
+          </div>
         </div>
       </div>
 

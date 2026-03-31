@@ -21,7 +21,7 @@ const SECTION_VISIBILITY_STORAGE_KEY = "section-visibility-config";
 const DIVIDER_STYLES_STORAGE_KEY = "divider-style-config";
 const DIVIDER_VISIBILITY_STORAGE_KEY = "divider-visibility-config";
 
-type HeroStyle = "padrao" | "estilo_1";
+type HeroStyle = "padrao" | "estilo_1" | "estilo_2";
 type ConfigurableHero = {
   defaultStyle: HeroStyle;
   key: string;
@@ -459,6 +459,7 @@ export default function PatternPreviewControl() {
                     >
                       <option value="padrao">Padrao</option>
                       <option value="estilo_1">Estilo 1</option>
+                      <option value="estilo_2">Estilo 2</option>
                     </select>
 
                     <label className="mt-1 flex items-center gap-3">
