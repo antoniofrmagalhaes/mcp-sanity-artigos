@@ -23,6 +23,7 @@ import {
 const STORAGE_KEY = "home-layout-preset-draft";
 const LEGACY_PATTERN_STORAGE_KEY = "pattern-preview-mode";
 const LEGACY_PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
+const LEGACY_SECTION_DIVIDER_STORAGE_KEY = "section-divider-visibility-config";
 
 type HomeLayoutContextValue = {
   preset: HomeLayoutPreset;
@@ -30,6 +31,7 @@ type HomeLayoutContextValue = {
   setParallaxEnabled: (enabled: boolean) => void;
   setSectionEnabled: (key: HomeSectionKey, enabled: boolean) => void;
   setSectionVariant: (key: HomeSectionKey, variant: HomeSectionVariant) => void;
+  setSectionDividerVisibility: (key: HomeSectionKey, showDivider: boolean) => void;
   moveSection: (key: HomeSectionKey, direction: "up" | "down") => void;
   importPresetFromJson: (value: string) => { success: true } | { success: false; error: string };
   resetToDefaultPreset: () => void;
@@ -51,18 +53,37 @@ export function HomeLayoutProvider({
       const legacyPattern = window.localStorage.getItem(LEGACY_PATTERN_STORAGE_KEY);
       const legacyParallax =
         window.localStorage.getItem(LEGACY_PARALLAX_STORAGE_KEY) === "true";
+      const legacyDividerVisibility = window.localStorage.getItem(
+        LEGACY_SECTION_DIVIDER_STORAGE_KEY,
+      );
       const nextPattern = HOME_LAYOUT_PATTERN_OPTIONS.some(
         (patternOption) => patternOption.value === legacyPattern,
       )
         ? (legacyPattern as HomeLayoutPattern)
         : null;
+      let parsedLegacyDividerVisibility: Record<string, boolean> | null = null;
 
-      if (nextPattern) {
+      if (legacyDividerVisibility) {
+        try {
+          parsedLegacyDividerVisibility = JSON.parse(
+            legacyDividerVisibility,
+          ) as Record<string, boolean>;
+        } catch {
+          parsedLegacyDividerVisibility = null;
+        }
+      }
+
+      if (nextPattern || parsedLegacyDividerVisibility) {
         startTransition(() => {
           setPreset((currentPreset) => ({
             ...currentPreset,
             pattern: currentPreset.pattern === "none" ? nextPattern : currentPreset.pattern,
             parallaxEnabled: legacyParallax,
+            sections: currentPreset.sections.map((section) => ({
+              ...section,
+              showDivider:
+                parsedLegacyDividerVisibility?.[section.key] ?? section.showDivider,
+            })),
           }));
         });
       }
@@ -129,6 +150,20 @@ export function HomeLayoutProvider({
     );
   };
 
+  const setSectionDividerVisibility = (
+    key: HomeSectionKey,
+    showDivider: boolean,
+  ) => {
+    setPreset((currentPreset) =>
+      normalizeHomeLayoutPreset({
+        ...currentPreset,
+        sections: currentPreset.sections.map((section) =>
+          section.key === key ? { ...section, showDivider } : section,
+        ),
+      }),
+    );
+  };
+
   const moveSection = (key: HomeSectionKey, direction: "up" | "down") => {
     setPreset((currentPreset) => {
       const sortedSections = [...currentPreset.sections].sort(
@@ -189,6 +224,7 @@ export function HomeLayoutProvider({
         setParallaxEnabled,
         setSectionEnabled,
         setSectionVariant,
+        setSectionDividerVisibility,
         moveSection,
         importPresetFromJson,
         resetToDefaultPreset,

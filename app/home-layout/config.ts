@@ -31,6 +31,7 @@ export type HomeSectionLayoutConfig = {
   enabled: boolean;
   order: number;
   variant: HomeSectionVariant;
+  showDivider: boolean;
 };
 
 export type HomeLayoutPreset = {

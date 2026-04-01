@@ -16,6 +16,7 @@ export default function HomeLayoutControl() {
     setParallaxEnabled,
     setSectionEnabled,
     setSectionVariant,
+    setSectionDividerVisibility,
     moveSection,
     importPresetFromJson,
     resetToDefaultPreset,
@@ -217,6 +218,19 @@ export default function HomeLayoutControl() {
                       </option>
                     ))}
                   </select>
+
+                  {definition.divider ? (
+                    <label className="mt-4 flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
+                      <input
+                        type="checkbox"
+                        checked={section.showDivider}
+                        onChange={(event) =>
+                          setSectionDividerVisibility(section.key, event.target.checked)
+                        }
+                      />
+                      Mostrar divider abaixo
+                    </label>
+                  ) : null}
                 </article>
               );
             })}

@@ -33,10 +33,10 @@ export default function HomeLayoutRenderer() {
         return (
           <Fragment key={section.key}>
             {registryEntry.render(section.variant)}
-            {sectionDefinition.divider && hasNextSection ? (
+            {sectionDefinition.divider && section.showDivider && hasNextSection ? (
               <SectionDivider
                 parentSectionKey={sectionDefinition.configKey}
-                visibleByDefault={sectionDefinition.divider.visibleByDefault}
+                visibleByDefault={section.showDivider}
               />
             ) : null}
           </Fragment>

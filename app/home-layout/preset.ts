@@ -16,6 +16,7 @@ const homeSectionLayoutConfigSchema = z.object({
   enabled: z.boolean(),
   order: z.number().int(),
   variant: z.enum(HOME_SECTION_VARIANTS),
+  showDivider: z.boolean().optional(),
 });
 
 const homeLayoutPresetSchema = z.object({
@@ -34,6 +35,7 @@ const defaultSectionsByKey = new Map<HomeSectionKey, HomeSectionLayoutConfig>(
       enabled: section.enabled,
       order: section.order,
       variant: section.variant as HomeSectionVariant,
+      showDivider: Boolean(section.showDivider),
     },
   ]),
 );
@@ -70,6 +72,10 @@ export function normalizeHomeLayoutPreset(
       enabled: section.enabled,
       order: Number.isFinite(section.order) ? section.order : defaultSection.order,
       variant: isVariantSupported ? section.variant : defaultSection.variant,
+      showDivider:
+        typeof section.showDivider === "boolean"
+          ? section.showDivider
+          : defaultSection.showDivider,
     });
   }
 
