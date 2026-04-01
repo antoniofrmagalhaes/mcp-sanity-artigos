@@ -59,6 +59,10 @@ export default function HomeLayoutControl() {
   );
 
   const sortedSections = [...preset.sections].sort((left, right) => left.order - right.order);
+  const heroSection = sortedSections.find((section) => section.key === "hero");
+  const heroDefinition = HOME_SECTION_DEFINITIONS.find(
+    (sectionDefinition) => sectionDefinition.key === "hero",
+  );
   const exportValue = stringifyHomeLayoutPreset(preset);
 
   const handleImport = () => {
@@ -257,6 +261,28 @@ export default function HomeLayoutControl() {
 
                     <div className="space-y-6">
                       <ControlPanelSection title="Hero">
+                        {heroSection && heroDefinition ? (
+                          <>
+                            <label className={`mt-4 ${labelClassName}`}>Style</label>
+                            <select
+                              value={heroSection.variant}
+                              onChange={(event) =>
+                                setSectionVariant(
+                                  heroSection.key,
+                                  event.target.value as typeof heroSection.variant,
+                                )
+                              }
+                              className={selectClassName}
+                            >
+                              {heroDefinition.variants.map((variant) => (
+                                <option key={variant.value} value={variant.value}>
+                                  {variant.label}
+                                </option>
+                              ))}
+                            </select>
+                          </>
+                        ) : null}
+
                         <label className={`mt-4 ${labelClassName}`}>Background</label>
                         <select
                           value={preset.hero.backgroundStyle}
@@ -359,22 +385,28 @@ export default function HomeLayoutControl() {
                                 </div>
 
                                 <label className={`mt-4 ${labelClassName}`}>Variante</label>
-                                <select
-                                  value={section.variant}
-                                  onChange={(event) =>
-                                    setSectionVariant(
-                                      section.key,
-                                      event.target.value as typeof section.variant,
-                                    )
-                                  }
-                                  className={selectClassName}
-                                >
-                                  {definition.variants.map((variant) => (
-                                    <option key={variant.value} value={variant.value}>
-                                      {variant.label}
-                                    </option>
-                                  ))}
-                                </select>
+                                {section.key === "hero" ? (
+                                  <p className="mt-2 text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
+                                    O estilo da hero agora fica no painel Hero acima.
+                                  </p>
+                                ) : (
+                                  <select
+                                    value={section.variant}
+                                    onChange={(event) =>
+                                      setSectionVariant(
+                                        section.key,
+                                        event.target.value as typeof section.variant,
+                                      )
+                                    }
+                                    className={selectClassName}
+                                  >
+                                    {definition.variants.map((variant) => (
+                                      <option key={variant.value} value={variant.value}>
+                                        {variant.label}
+                                      </option>
+                                    ))}
+                                  </select>
+                                )}
 
                                 {definition.divider ? (
                                   <label className="mt-4 flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
