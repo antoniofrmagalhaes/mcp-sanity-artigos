@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Commit after implementation
 
 Sempre que terminar uma implementação, crie um commit com as alterações realizadas antes de encerrar o trabalho.
+
+# Visual changes require style guideline
+
+Se a tarefa envolver criar, editar ou alterar o visual da interface, carregue antes a guideline de styles em `docs/guidelines/style-guideline/GUIDELINE.md`.
