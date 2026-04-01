@@ -148,7 +148,7 @@ export default function Hero({
         className={`card-surface-warm z-20 grid overflow-hidden md:grid-cols-3 ${
           isEditorialVariant
             ? "relative mx-auto mt-4 w-[calc(100%-32px)] max-w-[1180px] sm:w-[min(100%-48px,1180px)]"
-            : "absolute bottom-0 w-[calc(100%-32px)] max-w-[920px] -translate-x-1/2 translate-y-1/2 sm:w-[min(100%-48px,920px)]"
+            : "absolute bottom-0 left-1/2 w-[calc(100%-32px)] max-w-[920px] -translate-x-1/2 translate-y-1/2 sm:w-[min(100%-48px,920px)]"
         }`}
       >
         {content.highlights.map((highlight) => (
