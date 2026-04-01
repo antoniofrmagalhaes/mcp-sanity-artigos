@@ -45,6 +45,8 @@ export const metadata: Metadata = {
   description: siteContent.layout.metadata.description,
 };
 
+const isPatternPreviewEnabled = process.env.NEXT_PUBLIC_ENABLE_PATTERN_PREVIEW === "true";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -61,7 +63,7 @@ export default function RootLayout({
           <SiteHeader />
           <main className="pattern-preview-main flex-1">{children}</main>
           <SiteFooter />
-          <PatternPreviewControl />
+          {isPatternPreviewEnabled ? <PatternPreviewControl /> : null}
           <WhatsAppFloatingButton />
         </div>
       </body>
