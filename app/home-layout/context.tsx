@@ -24,6 +24,7 @@ const STORAGE_KEY = "home-layout-preset-draft";
 const LEGACY_PATTERN_STORAGE_KEY = "pattern-preview-mode";
 const LEGACY_PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
 const LEGACY_SECTION_DIVIDER_STORAGE_KEY = "section-divider-visibility-config";
+const LEGACY_HERO_BACKGROUND_STYLE_STORAGE_KEY = "hero-background-style-config";
 const LEGACY_HEADER_TYPE_STORAGE_KEY = "header-type-config";
 const LEGACY_BOTTOM_STYLE_STORAGE_KEY = "bottom-style-config";
 const LEGACY_BOTTOM_BACKGROUND_STYLE_STORAGE_KEY = "bottom-background-style-config";
@@ -32,6 +33,12 @@ type HomeLayoutContextValue = {
   preset: HomeLayoutPreset;
   setPattern: (pattern: HomeLayoutPattern) => void;
   setParallaxEnabled: (enabled: boolean) => void;
+  setHeroBackgroundStyle: (
+    backgroundStyle: HomeLayoutPreset["hero"]["backgroundStyle"],
+  ) => void;
+  setHeroBackgroundToken: (
+    backgroundToken: HomeLayoutPreset["hero"]["backgroundToken"],
+  ) => void;
   setHeaderType: (type: HomeLayoutPreset["header"]["type"]) => void;
   setBottomBackgroundStyle: (
     backgroundStyle: HomeLayoutPreset["bottom"]["backgroundStyle"],
@@ -63,6 +70,9 @@ export function HomeLayoutProvider({
       const legacyDividerVisibility = window.localStorage.getItem(
         LEGACY_SECTION_DIVIDER_STORAGE_KEY,
       );
+      const legacyHeroBackgroundStyle = window.localStorage.getItem(
+        LEGACY_HERO_BACKGROUND_STYLE_STORAGE_KEY,
+      );
       const legacyHeaderType = window.localStorage.getItem(LEGACY_HEADER_TYPE_STORAGE_KEY);
       const legacyBottomStyle = window.localStorage.getItem(LEGACY_BOTTOM_STYLE_STORAGE_KEY);
       const legacyBottomBackgroundStyle = window.localStorage.getItem(
@@ -88,6 +98,20 @@ export function HomeLayoutProvider({
       let parsedLegacyHeaderType: "normal" | "sticky" | null = null;
       let parsedLegacyBottomStyle: "default" | null = null;
       let parsedLegacyBottomBackgroundStyle: "none" | "foco" | "fill" | null = null;
+      let parsedLegacyHeroBackgroundStyle: "none" | "foco" | "fill" | null = null;
+
+      if (legacyHeroBackgroundStyle) {
+        try {
+          const parsedValue = JSON.parse(legacyHeroBackgroundStyle) as Record<string, string>;
+          const nextValue = parsedValue["home-hero"];
+          parsedLegacyHeroBackgroundStyle =
+            nextValue === "none" || nextValue === "foco" || nextValue === "fill"
+              ? nextValue
+              : null;
+        } catch {
+          parsedLegacyHeroBackgroundStyle = null;
+        }
+      }
 
       if (legacyHeaderType) {
         try {
@@ -124,6 +148,7 @@ export function HomeLayoutProvider({
       if (
         nextPattern ||
         parsedLegacyDividerVisibility ||
+        parsedLegacyHeroBackgroundStyle ||
         parsedLegacyHeaderType ||
         parsedLegacyBottomStyle ||
         parsedLegacyBottomBackgroundStyle
@@ -133,6 +158,11 @@ export function HomeLayoutProvider({
             ...currentPreset,
             pattern: currentPreset.pattern === "none" ? nextPattern : currentPreset.pattern,
             parallaxEnabled: legacyParallax,
+            hero: {
+              ...currentPreset.hero,
+              backgroundStyle:
+                parsedLegacyHeroBackgroundStyle ?? currentPreset.hero.backgroundStyle,
+            },
             header: {
               type: parsedLegacyHeaderType ?? currentPreset.header.type,
             },
@@ -187,6 +217,30 @@ export function HomeLayoutProvider({
     setPreset((currentPreset) => ({
       ...currentPreset,
       parallaxEnabled: enabled,
+    }));
+  };
+
+  const setHeroBackgroundStyle = (
+    backgroundStyle: HomeLayoutPreset["hero"]["backgroundStyle"],
+  ) => {
+    setPreset((currentPreset) => ({
+      ...currentPreset,
+      hero: {
+        ...currentPreset.hero,
+        backgroundStyle,
+      },
+    }));
+  };
+
+  const setHeroBackgroundToken = (
+    backgroundToken: HomeLayoutPreset["hero"]["backgroundToken"],
+  ) => {
+    setPreset((currentPreset) => ({
+      ...currentPreset,
+      hero: {
+        ...currentPreset.hero,
+        backgroundToken,
+      },
     }));
   };
 
@@ -306,6 +360,8 @@ export function HomeLayoutProvider({
         preset,
         setPattern,
         setParallaxEnabled,
+        setHeroBackgroundStyle,
+        setHeroBackgroundToken,
         setHeaderType,
         setBottomBackgroundStyle,
         setSectionEnabled,

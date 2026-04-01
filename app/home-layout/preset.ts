@@ -1,6 +1,7 @@
 import { z } from "zod";
 import defaultHomeLayoutPresetJson from "./default-home-layout-preset.json";
 import {
+  HOME_LAYOUT_COLOR_TOKENS,
   HOME_LAYOUT_PATTERNS,
   HOME_SECTION_DEFINITIONS,
   HOME_SECTION_KEYS,
@@ -24,6 +25,10 @@ const homeLayoutPresetSchema = z.object({
   page: z.literal("home"),
   pattern: z.enum(HOME_LAYOUT_PATTERNS),
   parallaxEnabled: z.boolean(),
+  hero: z.object({
+    backgroundStyle: z.enum(["none", "foco", "fill"]),
+    backgroundToken: z.enum(HOME_LAYOUT_COLOR_TOKENS),
+  }),
   header: z.object({
     type: z.enum(["normal", "sticky"]),
   }),
@@ -102,6 +107,7 @@ export function normalizeHomeLayoutPreset(
     page: "home",
     pattern: preset.pattern,
     parallaxEnabled: preset.parallaxEnabled,
+    hero: preset.hero,
     header: preset.header,
     bottom: preset.bottom,
     sections: normalizedSections,

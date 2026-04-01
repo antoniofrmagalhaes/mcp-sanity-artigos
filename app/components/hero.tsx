@@ -1,15 +1,55 @@
 import CtaButton from "./cta-button";
 import { siteContent } from "../content/site-content";
-import type { HomeSectionVariant } from "@/app/home-layout/config";
+import {
+  HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
+  type HomeLayoutColorToken,
+  type HomeSectionVariant,
+} from "@/app/home-layout/config";
 
 type HeroProps = Readonly<{
+  backgroundStyle?: "none" | "foco" | "fill";
+  backgroundToken?: HomeLayoutColorToken;
   variant?: HomeSectionVariant;
 }>;
 
-export default function Hero({ variant = "default" }: HeroProps) {
+function hexToRgbTriplet(value: string) {
+  const normalizedValue = value.replace("#", "");
+  const isShortHex = normalizedValue.length === 3;
+  const safeValue = isShortHex
+    ? normalizedValue
+        .split("")
+        .map((character) => `${character}${character}`)
+        .join("")
+    : normalizedValue;
+
+  const red = Number.parseInt(safeValue.slice(0, 2), 16);
+  const green = Number.parseInt(safeValue.slice(2, 4), 16);
+  const blue = Number.parseInt(safeValue.slice(4, 6), 16);
+
+  if ([red, green, blue].some((channel) => Number.isNaN(channel))) {
+    return "36 68 62";
+  }
+
+  return `${red} ${green} ${blue}`;
+}
+
+function getColorByToken(token: HomeLayoutColorToken) {
+  return (
+    HOME_LAYOUT_COLOR_TOKEN_OPTIONS.find((option) => option.value === token)?.hex ??
+    "#24443e"
+  );
+}
+
+export default function Hero({
+  backgroundStyle = "fill",
+  backgroundToken = "trust",
+  variant = "default",
+}: HeroProps) {
   const content = siteContent.pages.home.hero;
   const isEditorialVariant = variant === "v1";
   const isImageFocusVariant = variant === "v2";
+  const backgroundHex = getColorByToken(backgroundToken);
+  const backgroundRgb = hexToRgbTriplet(backgroundHex);
 
   return (
     <section
@@ -18,8 +58,17 @@ export default function Hero({ variant = "default" }: HeroProps) {
       data-default-hero-style="padrao"
       data-default-hero-background-style="fill"
       data-hero-style={isImageFocusVariant ? "estilo_2" : "padrao"}
-      data-hero-background-style={isImageFocusVariant ? "fill" : undefined}
+      data-hero-background-style={backgroundStyle}
       data-layout-variant={variant}
+      style={
+        {
+          "--hero-background-fill": backgroundHex,
+          "--hero-background-fill-rgb": backgroundRgb,
+          "--hero-background-focus": backgroundHex,
+          "--hero-background-focus-rgb": backgroundRgb,
+          "--hero-background-none": backgroundHex,
+        } as React.CSSProperties
+      }
       className={`hero-root relative ${
         isImageFocusVariant
           ? "bg-[linear-gradient(180deg,#f3ede4_0%,#fbf8f2_100%)]"

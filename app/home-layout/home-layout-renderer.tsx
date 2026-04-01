@@ -32,7 +32,7 @@ export default function HomeLayoutRenderer() {
 
         return (
           <Fragment key={section.key}>
-            {registryEntry.render(section.variant)}
+            {registryEntry.render(section, preset)}
             {sectionDefinition.divider && section.showDivider && hasNextSection ? (
               <SectionDivider
                 parentSectionKey={sectionDefinition.configKey}

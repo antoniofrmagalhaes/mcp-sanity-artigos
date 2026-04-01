@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, Copy, RotateCcw } from "lucide-react";
 import {
+  HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
   HOME_LAYOUT_PATTERN_OPTIONS,
   HOME_SECTION_DEFINITIONS,
 } from "./config";
@@ -14,6 +15,8 @@ export default function HomeLayoutControl() {
     preset,
     setPattern,
     setParallaxEnabled,
+    setHeroBackgroundStyle,
+    setHeroBackgroundToken,
     setHeaderType,
     setBottomBackgroundStyle,
     setSectionEnabled,
@@ -112,6 +115,83 @@ export default function HomeLayoutControl() {
               {feedbackMessage}
             </p>
           ) : null}
+
+          <section className="mt-5 border border-[rgba(36,68,62,0.1)] bg-white p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+              Paleta Hero
+            </p>
+
+            <label className="mt-3 block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+              Background
+            </label>
+
+            <select
+              value={preset.hero.backgroundStyle}
+              onChange={(event) =>
+                setHeroBackgroundStyle(
+                  event.target.value as typeof preset.hero.backgroundStyle,
+                )
+              }
+              className="mt-2 h-11 w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 text-[14px] text-[var(--color-trust)] outline-none"
+            >
+              <option value="none">Sem</option>
+              <option value="foco">Foco</option>
+              <option value="fill">Fill</option>
+            </select>
+
+            <label className="mt-4 block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+              Token da paleta
+            </label>
+
+            <select
+              value={preset.hero.backgroundToken}
+              onChange={(event) =>
+                setHeroBackgroundToken(
+                  event.target.value as typeof preset.hero.backgroundToken,
+                )
+              }
+              className="mt-2 h-11 w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 text-[14px] text-[var(--color-trust)] outline-none"
+            >
+              {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => (
+                <option key={colorOption.value} value={colorOption.value}>
+                  {colorOption.label}
+                </option>
+              ))}
+            </select>
+
+            <div className="mt-4 grid gap-2">
+              {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => {
+                const isActive = preset.hero.backgroundToken === colorOption.value;
+
+                return (
+                  <button
+                    key={colorOption.value}
+                    type="button"
+                    onClick={() => setHeroBackgroundToken(colorOption.value)}
+                    className={`flex items-center gap-3 border px-3 py-2 text-left transition-colors ${
+                      isActive
+                        ? "border-[var(--color-trust)] bg-[rgba(36,68,62,0.04)]"
+                        : "border-[rgba(36,68,62,0.1)] bg-[#fcfbf8]"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-5 w-5 shrink-0 border border-[rgba(36,68,62,0.14)]"
+                      style={{ backgroundColor: colorOption.hex }}
+                    />
+                    <span className="min-w-0">
+                      <span className="block text-[13px] font-medium text-[var(--color-trust)]">
+                        {colorOption.label}
+                      </span>
+                      <span className="block text-[11px] uppercase tracking-[0.14em] text-[rgba(36,68,62,0.52)]">
+                        {colorOption.hex}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
 
           <section className="mt-5 border border-[rgba(36,68,62,0.1)] bg-white p-3">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">

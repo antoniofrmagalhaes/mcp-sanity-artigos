@@ -3,6 +3,10 @@
   "page": "home",
   "pattern": "none",
   "parallaxEnabled": false,
+  "hero": {
+    "backgroundStyle": "fill",
+    "backgroundToken": "trust"
+  },
   "header": {
     "type": "normal"
   },

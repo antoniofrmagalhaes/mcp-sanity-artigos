@@ -8,45 +8,51 @@ import Hero from "@/app/components/hero";
 import ProfileSplitSection from "@/app/components/profile-split-section";
 import TestimonialCarouselSection from "@/app/components/testimonial-carousel-section";
 import TexturedMessageBand from "@/app/components/textured-message-band";
-import type { HomeSectionVariant } from "./config";
+import type { HomeLayoutPreset, HomeSectionLayoutConfig } from "./config";
 
 export const homeSectionRegistry = {
   hero: {
-    render: (variant: HomeSectionVariant) => <Hero variant={variant} />,
+    render: (section: HomeSectionLayoutConfig, preset: HomeLayoutPreset) => (
+      <Hero
+        variant={section.variant}
+        backgroundStyle={preset.hero.backgroundStyle}
+        backgroundToken={preset.hero.backgroundToken}
+      />
+    ),
   },
   featureCards: {
     render: () => <FeatureCardsSection />,
   },
   profileSplit: {
-    render: (variant: HomeSectionVariant) => (
-      <ProfileSplitSection variant={variant} />
+    render: (section: HomeSectionLayoutConfig) => (
+      <ProfileSplitSection variant={section.variant} />
     ),
   },
   services: {
-    render: (variant: HomeSectionVariant) => (
-      <AsymmetricServiceGridSection variant={variant} />
+    render: (section: HomeSectionLayoutConfig) => (
+      <AsymmetricServiceGridSection variant={section.variant} />
     ),
   },
   messageBand: {
     render: () => <TexturedMessageBand />,
   },
   testimonials: {
-    render: (variant: HomeSectionVariant) => (
-      <TestimonialCarouselSection variant={variant} />
+    render: (section: HomeSectionLayoutConfig) => (
+      <TestimonialCarouselSection variant={section.variant} />
     ),
   },
   articles: {
     render: () => <ArticlePreviewCarouselSection />,
   },
   backgroundCta: {
-    render: (variant: HomeSectionVariant) => (
-      <BackgroundCtaSection variant={variant} />
+    render: (section: HomeSectionLayoutConfig) => (
+      <BackgroundCtaSection variant={section.variant} />
     ),
   },
   contact: {
     render: () => <ContactSection />,
   },
   faq: {
-    render: (variant: HomeSectionVariant) => <FaqSection variant={variant} />,
+    render: (section: HomeSectionLayoutConfig) => <FaqSection variant={section.variant} />,
   },
 };

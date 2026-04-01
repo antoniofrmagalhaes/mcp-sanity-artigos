@@ -21,10 +21,20 @@ export const HOME_LAYOUT_PATTERNS = [
   "contour-lines",
   "identidade-visual",
 ] as const;
+export const HOME_LAYOUT_COLOR_TOKENS = [
+  "trust",
+  "lightness",
+  "elegance",
+  "humanity",
+  "transparency",
+  "background",
+  "cardWarm",
+] as const;
 
 export type HomeSectionKey = (typeof HOME_SECTION_KEYS)[number];
 export type HomeSectionVariant = (typeof HOME_SECTION_VARIANTS)[number];
 export type HomeLayoutPattern = (typeof HOME_LAYOUT_PATTERNS)[number];
+export type HomeLayoutColorToken = (typeof HOME_LAYOUT_COLOR_TOKENS)[number];
 
 export type HomeSectionLayoutConfig = {
   key: HomeSectionKey;
@@ -39,6 +49,10 @@ export type HomeLayoutPreset = {
   page: "home";
   pattern: HomeLayoutPattern;
   parallaxEnabled: boolean;
+  hero: {
+    backgroundStyle: "none" | "foco" | "fill";
+    backgroundToken: HomeLayoutColorToken;
+  };
   header: {
     type: "normal" | "sticky";
   };
@@ -60,6 +74,56 @@ export const HOME_LAYOUT_PATTERN_OPTIONS: Array<{
   { label: "Linhas finas", value: "fine-lines" },
   { label: "Linhas de contorno", value: "contour-lines" },
   { label: "Identidade visual", value: "identidade-visual" },
+];
+
+export const HOME_LAYOUT_COLOR_TOKEN_OPTIONS: Array<{
+  description: string;
+  hex: string;
+  label: string;
+  value: HomeLayoutColorToken;
+}> = [
+  {
+    value: "trust",
+    label: "Authority",
+    hex: "#24443e",
+    description: "Header, footer, dark panels",
+  },
+  {
+    value: "lightness",
+    label: "Secondary dark",
+    hex: "#365650",
+    description: "Secondary dark text and support",
+  },
+  {
+    value: "elegance",
+    label: "Gold accent",
+    hex: "#a0805d",
+    description: "Labels, icons and secondary actions",
+  },
+  {
+    value: "humanity",
+    label: "Sand accent",
+    hex: "#cbaa8b",
+    description: "Dividers, soft accents and borders",
+  },
+  {
+    value: "transparency",
+    label: "Light text",
+    hex: "#f7f4ef",
+    description: "Text on dark surfaces",
+  },
+  {
+    value: "background",
+    label: "Page background",
+    hex: "#f7f1e8",
+    description: "Main page background",
+  },
+  {
+    value: "cardWarm",
+    label: "Standard card",
+    hex: "#e8dccb",
+    description: "Default light cards and framed panels",
+  },
 ];
 
 export type HomeSectionConfigDefinition = {
