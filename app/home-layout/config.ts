@@ -159,7 +159,7 @@ export const HOME_SECTION_DEFINITIONS: HomeSectionConfigDefinition[] = [
     variants: [
       { value: "default", label: "Padrao" },
       { value: "v1", label: "Editorial" },
-      { value: "v2", label: "Imagem em destaque" },
+      { value: "v2", label: "Editorial com imagem em destaque" },
     ],
   },
   {
