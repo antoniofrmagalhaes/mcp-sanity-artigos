@@ -6,10 +6,22 @@ type HeroProps = Readonly<{
   variant?: HomeSectionVariant;
 }>;
 
+function getLegacyHeroStyle(variant: HomeSectionVariant) {
+  switch (variant) {
+    case "v1":
+      return "estilo_1";
+    case "v2":
+      return "estilo_2";
+    default:
+      return "padrao";
+  }
+}
+
 export default function Hero({ variant = "default" }: HeroProps) {
   const content = siteContent.pages.home.hero;
   const isEditorialVariant = variant === "v1";
   const isImageFocusVariant = variant === "v2";
+  const legacyHeroStyle = getLegacyHeroStyle(variant);
 
   return (
     <section
@@ -17,6 +29,8 @@ export default function Hero({ variant = "default" }: HeroProps) {
       data-config-label="Hero"
       data-default-hero-style="padrao"
       data-default-hero-background-style="fill"
+      data-hero-style={legacyHeroStyle}
+      data-hero-background-style="fill"
       data-layout-variant={variant}
       className={`hero-root relative ${
         isImageFocusVariant
