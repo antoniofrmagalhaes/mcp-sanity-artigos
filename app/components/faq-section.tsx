@@ -1,8 +1,14 @@
 import { ChevronDown } from "lucide-react";
 import { siteContent } from "../content/site-content";
+import type { HomeSectionVariant } from "@/app/home-layout/config";
 
-export default function FaqSection() {
+type FaqSectionProps = Readonly<{
+  variant?: HomeSectionVariant;
+}>;
+
+export default function FaqSection({ variant = "default" }: FaqSectionProps) {
   const content = siteContent.pages.home.faq;
+  const isCenteredVariant = variant === "v1";
 
   return (
     <section
@@ -10,10 +16,15 @@ export default function FaqSection() {
       data-config-label="FAQ"
       data-default-background-style="none"
       data-default-orientation="padrao"
+      data-layout-variant={variant}
       className="py-24"
     >
       <div className="faq-shell mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <div className="faq-intro max-w-[760px]">
+        <div
+          className={`faq-intro ${
+            isCenteredVariant ? "mx-auto max-w-[760px] text-center" : "max-w-[760px]"
+          }`}
+        >
           <div className="section-kicker-inline">
             <p className="section-kicker-inline-label">{content.eyebrow}</p>
           </div>
@@ -22,7 +33,11 @@ export default function FaqSection() {
             {content.title}
           </h2>
 
-          <p className="type-section-body mt-5 max-w-[700px] text-[rgba(36,68,62,0.72)]">
+          <p
+            className={`type-section-body mt-5 text-[rgba(36,68,62,0.72)] ${
+              isCenteredVariant ? "mx-auto max-w-[700px]" : "max-w-[700px]"
+            }`}
+          >
             {content.description}
           </p>
         </div>
@@ -31,7 +46,9 @@ export default function FaqSection() {
           {content.items.map((item) => (
             <details
               key={item.question}
-              className="group border-b border-[rgba(36,68,62,0.08)] py-6"
+              className={`group border-b border-[rgba(36,68,62,0.08)] py-6 ${
+                isCenteredVariant ? "mx-auto max-w-[920px]" : ""
+              }`}
             >
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6">
                 <h3 className="type-card-title max-w-[860px] text-[24px] leading-[1.04] tracking-[-0.03em] text-[var(--color-trust)]">

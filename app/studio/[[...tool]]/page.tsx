@@ -4,6 +4,8 @@ import { NextStudio } from "next-sanity/studio/client-component";
 import { sanityEnv } from "@/sanity/env";
 import config from "@/sanity.config";
 
+export const dynamic = "force-dynamic";
+
 export default function StudioPage() {
   if (!sanityEnv.hasRequiredConfig) {
     return (

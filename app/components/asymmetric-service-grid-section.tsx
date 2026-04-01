@@ -1,19 +1,32 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteContent } from "../content/site-content";
+import type { HomeSectionVariant } from "@/app/home-layout/config";
 
-export default function AsymmetricServiceGridSection() {
+type AsymmetricServiceGridSectionProps = Readonly<{
+  variant?: HomeSectionVariant;
+}>;
+
+export default function AsymmetricServiceGridSection({
+  variant = "default",
+}: AsymmetricServiceGridSectionProps) {
   const content = siteContent.pages.home.asymmetricServiceGrid;
+  const isStackedVariant = variant === "v1";
 
   return (
     <section
       data-config-section="home-services"
       data-config-label="Servicos"
       data-default-background-style="foco"
+      data-layout-variant={variant}
       className="py-20"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <div className="grid gap-3 lg:grid-cols-[2fr_3fr]">
+        <div
+          className={`grid gap-3 ${
+            isStackedVariant ? "lg:grid-cols-1" : "lg:grid-cols-[2fr_3fr]"
+          }`}
+        >
           <article className="card-surface-warm min-h-[274px] px-5 py-6 lg:px-6 lg:py-8">
             <div className="flex h-full max-w-[290px] flex-col justify-end">
               <h2 className="type-card-title text-[36px] tracking-[-0.04em] text-[var(--color-trust)]">
@@ -40,7 +53,11 @@ export default function AsymmetricServiceGridSection() {
           </article>
         </div>
 
-        <div className="mt-3 grid gap-3 lg:grid-cols-3">
+        <div
+          className={`mt-3 grid gap-3 ${
+            isStackedVariant ? "lg:grid-cols-2" : "lg:grid-cols-3"
+          }`}
+        >
           {content.bottomCards.map((card) => (
             <Link
               key={card.title}

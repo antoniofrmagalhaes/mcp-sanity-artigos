@@ -7,6 +7,8 @@ export const metadata: Metadata = {
     "Solicite seu agendamento de consulta com data e horário preferenciais e continue pelo WhatsApp.",
 };
 
+export const dynamic = "force-dynamic";
+
 export default function ConsultationBookingPage() {
   return <ConsultationBookingPageContent />;
 }

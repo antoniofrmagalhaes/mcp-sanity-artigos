@@ -92,7 +92,9 @@ export default function PatternPreviewControl() {
     }
 
     const storedValue = window.localStorage.getItem(STORAGE_KEY) as PatternPreview | null;
-    return PATTERN_OPTIONS.some((option) => option.value === storedValue) ? storedValue : "none";
+    return PATTERN_OPTIONS.some((option) => option.value === storedValue)
+      ? (storedValue ?? "none")
+      : "none";
   });
   const [isParallaxEnabled, setIsParallaxEnabled] = useState<boolean>(() => {
     if (typeof window === "undefined") {
@@ -1051,9 +1053,9 @@ function renderHeroBackgroundControls({
   backgroundStyle,
   onChange,
 }: Readonly<{
-  backgroundColors: HeroBackgroundColorConfig;
+  backgroundColors: BackgroundColorConfig;
   backgroundStyle: HeroBackgroundStyle;
-  onChange: (nextValue: Partial<HeroBackgroundColorConfig>) => void;
+  onChange: (nextValue: Partial<BackgroundColorConfig>) => void;
 }>) {
   if (backgroundStyle === "fill") {
     return (

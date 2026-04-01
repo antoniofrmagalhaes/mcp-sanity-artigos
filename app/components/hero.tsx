@@ -1,8 +1,15 @@
 import CtaButton from "./cta-button";
 import { siteContent } from "../content/site-content";
+import type { HomeSectionVariant } from "@/app/home-layout/config";
 
-export default function Hero() {
+type HeroProps = Readonly<{
+  variant?: HomeSectionVariant;
+}>;
+
+export default function Hero({ variant = "default" }: HeroProps) {
   const content = siteContent.pages.home.hero;
+  const isEditorialVariant = variant === "v1";
+  const isImageFocusVariant = variant === "v2";
 
   return (
     <section
@@ -10,11 +17,28 @@ export default function Hero() {
       data-config-label="Hero"
       data-default-hero-style="padrao"
       data-default-hero-background-style="fill"
-      className="hero-root relative"
+      data-layout-variant={variant}
+      className={`hero-root relative ${
+        isImageFocusVariant
+          ? "bg-[linear-gradient(180deg,#f3ede4_0%,#fbf8f2_100%)]"
+          : ""
+      }`.trim()}
     >
       <div className="hero-stage relative overflow-hidden">
-        <div className="hero-content-shell mx-auto flex min-h-[680px] w-full max-w-[1280px] items-center px-6 pb-32 pt-18 lg:px-10 lg:pb-32 lg:pt-24">
-          <div className="hero-content relative z-10 max-w-[840px]">
+        <div
+          className={`hero-content-shell mx-auto grid min-h-[680px] w-full max-w-[1280px] items-center gap-10 px-6 pb-24 pt-18 lg:px-10 lg:pt-24 ${
+            isEditorialVariant
+              ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.8fr)] lg:pb-20"
+              : isImageFocusVariant
+                ? "lg:grid-cols-[minmax(340px,0.82fr)_minmax(0,1.08fr)] lg:pb-18"
+                : "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-32"
+          }`}
+        >
+          <div
+            className={`hero-content relative z-10 ${
+              isEditorialVariant ? "max-w-[720px]" : "max-w-[840px]"
+            }`}
+          >
             <div className="hero-kicker section-kicker-inline">
               <p className="section-kicker-inline-label">
                 Advocacia em fami&#769;lia e sucess&#245;es
@@ -41,20 +65,44 @@ export default function Hero() {
             <div className="mt-10 h-px w-28 bg-[linear-gradient(90deg,var(--color-humanity),rgba(203,170,139,0))]" />
           </div>
 
-          <div className="hero-visual relative z-10 hidden shrink-0 lg:flex">
-            <div className="hero-visual-frame relative">
+          <div
+            className={`hero-visual relative z-10 hidden shrink-0 lg:flex ${
+              isImageFocusVariant ? "justify-start" : "justify-end"
+            }`}
+          >
+            <div
+              className={`hero-visual-frame relative ${
+                isEditorialVariant
+                  ? "max-w-[420px]"
+                  : isImageFocusVariant
+                    ? "max-w-[520px]"
+                    : "max-w-[420px]"
+              }`}
+            >
+              {isImageFocusVariant ? (
+                <div className="absolute -left-6 -top-6 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(214,178,135,0.26),rgba(214,178,135,0))] blur-2xl" />
+              ) : null}
+
               <img
                 src="/hero_no_bg.png"
                 alt=""
                 aria-hidden="true"
-                className="hero-visual-image h-full w-auto object-contain"
+                className={`hero-visual-image h-full w-auto object-contain ${
+                  isImageFocusVariant ? "max-h-[620px]" : ""
+                }`}
               />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="card-surface-warm absolute bottom-0 left-1/2 z-20 grid w-[calc(100%-32px)] max-w-[920px] -translate-x-1/2 translate-y-1/2 overflow-hidden sm:w-[min(100%-48px,920px)] md:grid-cols-3">
+      <div
+        className={`card-surface-warm z-20 grid overflow-hidden md:grid-cols-3 ${
+          isEditorialVariant
+            ? "relative mx-auto mt-4 w-[calc(100%-32px)] max-w-[1180px] sm:w-[min(100%-48px,1180px)]"
+            : "absolute bottom-0 w-[calc(100%-32px)] max-w-[920px] -translate-x-1/2 translate-y-1/2 sm:w-[min(100%-48px,920px)]"
+        }`}
+      >
         {content.highlights.map((highlight) => (
           <div
             key={highlight}

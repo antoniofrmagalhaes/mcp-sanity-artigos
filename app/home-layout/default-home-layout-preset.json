@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "page": "home",
+  "sections": [
+    { "key": "hero", "enabled": true, "order": 0, "variant": "default" },
+    { "key": "featureCards", "enabled": true, "order": 1, "variant": "default" },
+    { "key": "profileSplit", "enabled": true, "order": 2, "variant": "default" },
+    { "key": "services", "enabled": true, "order": 3, "variant": "default" },
+    { "key": "messageBand", "enabled": true, "order": 4, "variant": "default" },
+    { "key": "testimonials", "enabled": true, "order": 5, "variant": "default" },
+    { "key": "articles", "enabled": true, "order": 6, "variant": "default" },
+    { "key": "backgroundCta", "enabled": true, "order": 7, "variant": "default" },
+    { "key": "contact", "enabled": true, "order": 8, "variant": "default" },
+    { "key": "faq", "enabled": true, "order": 9, "variant": "default" }
+  ]
+}

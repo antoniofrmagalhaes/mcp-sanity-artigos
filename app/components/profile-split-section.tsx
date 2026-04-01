@@ -1,8 +1,16 @@
 import Image from 'next/image';
 import { siteContent } from '../content/site-content';
+import type { HomeSectionVariant } from "@/app/home-layout/config";
 
-export default function ProfileSplitSection() {
+type ProfileSplitSectionProps = Readonly<{
+  variant?: HomeSectionVariant;
+}>;
+
+export default function ProfileSplitSection({
+  variant = "default",
+}: ProfileSplitSectionProps) {
   const content = siteContent.pages.home.profileSplit;
+  const isImageFirstVariant = variant === "v1";
 
   return (
     <section
@@ -10,9 +18,16 @@ export default function ProfileSplitSection() {
       data-config-section="home-profile"
       data-config-label="Sobre"
       data-default-background-style="none"
+      data-layout-variant={variant}
       className="overflow-hidden py-20 lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:grid-cols-[minmax(0,1.18fr)_minmax(320px,0.72fr)] lg:gap-14 lg:px-10">
+      <div
+        className={`mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:gap-14 lg:px-10 ${
+          isImageFirstVariant
+            ? "lg:grid-cols-[minmax(320px,0.72fr)_minmax(0,1.18fr)]"
+            : "lg:grid-cols-[minmax(0,1.18fr)_minmax(320px,0.72fr)]"
+        }`}
+      >
         <div className="relative max-w-[680px]">
           <div className="section-kicker-inline mb-8">
             <p className="section-kicker-inline-label">
@@ -43,7 +58,11 @@ export default function ProfileSplitSection() {
           </div>
         </div>
 
-        <div className="relative flex justify-center lg:justify-end">
+        <div
+          className={`relative flex justify-center ${
+            isImageFirstVariant ? "lg:order-first lg:justify-start" : "lg:justify-end"
+          }`}
+        >
           <div className="pointer-events-none absolute left-[6%] top-[4%] hidden h-32 w-32 rounded-full border border-[rgba(160,128,93,0.2)] lg:block" />
           <div className="pointer-events-none absolute bottom-[8%] left-0 hidden h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.2),rgba(203,170,139,0))] blur-2xl lg:block" />
 

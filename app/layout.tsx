@@ -4,7 +4,6 @@ import { Sora } from "next/font/google";
 // import AnnouncementBar from "./components/announcement-bar";
 import SiteFooter from "./components/site-footer";
 import SiteHeader from "./components/site-header";
-import PatternPreviewControl from "./components/pattern-preview-control";
 import WhatsAppFloatingButton from "./components/whatsapp-floating-button";
 import { siteContent } from "./content/site-content";
 import "./globals.css";
@@ -45,8 +44,6 @@ export const metadata: Metadata = {
   description: siteContent.layout.metadata.description,
 };
 
-const isPatternPreviewEnabled = process.env.NEXT_PUBLIC_ENABLE_PATTERN_PREVIEW === "true";
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -63,7 +60,6 @@ export default function RootLayout({
           <SiteHeader />
           <main className="pattern-preview-main flex-1">{children}</main>
           <SiteFooter />
-          {isPatternPreviewEnabled ? <PatternPreviewControl /> : null}
           <WhatsAppFloatingButton />
         </div>
       </body>
