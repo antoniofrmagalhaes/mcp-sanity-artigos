@@ -132,10 +132,14 @@ export default function HomeLayoutControl() {
                     key={colorOption.value}
                     className="flex items-center gap-3 border border-[rgba(36,68,62,0.12)] bg-[#fcfbf8] px-3 py-3"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="h-5 w-5 shrink-0 border border-[rgba(36,68,62,0.14)]"
-                      style={{ backgroundColor: currentHex }}
+                    <input
+                      type="color"
+                      value={currentHex}
+                      onChange={(event) =>
+                        setColorPaletteValue(colorOption.value, event.target.value)
+                      }
+                      className="h-8 w-8 shrink-0 cursor-pointer border border-[rgba(36,68,62,0.14)] bg-transparent p-0"
+                      aria-label={`Selecionar cor para ${colorOption.label}`}
                     />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[13px] font-medium text-[var(--color-trust)]">
@@ -145,15 +149,6 @@ export default function HomeLayoutControl() {
                         {currentHex}
                       </span>
                     </span>
-                    <input
-                      type="color"
-                      value={currentHex}
-                      onChange={(event) =>
-                        setColorPaletteValue(colorOption.value, event.target.value)
-                      }
-                      className="h-9 w-9 cursor-pointer border-0 bg-transparent p-0"
-                      aria-label={`Selecionar cor para ${colorOption.label}`}
-                    />
                   </label>
                 );
               })}
