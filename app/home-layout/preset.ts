@@ -1,6 +1,7 @@
 import { z } from "zod";
 import defaultHomeLayoutPresetJson from "./default-home-layout-preset.json";
 import {
+  DEFAULT_HOME_LAYOUT_PALETTE,
   HOME_LAYOUT_COLOR_TOKENS,
   HOME_LAYOUT_PATTERNS,
   HOME_SECTION_DEFINITIONS,
@@ -25,6 +26,7 @@ const homeLayoutPresetSchema = z.object({
   page: z.literal("home"),
   pattern: z.enum(HOME_LAYOUT_PATTERNS),
   parallaxEnabled: z.boolean(),
+  colorPalette: z.record(z.enum(HOME_LAYOUT_COLOR_TOKENS), z.string()),
   hero: z.object({
     backgroundStyle: z.enum(["none", "foco", "fill"]),
     backgroundToken: z.enum(HOME_LAYOUT_COLOR_TOKENS),
@@ -61,6 +63,11 @@ const sectionDefinitionByKey = new Map(
 
 export const defaultHomeLayoutPreset: HomeLayoutPreset =
   defaultHomeLayoutPresetJson as HomeLayoutPreset;
+
+function normalizeHex(value: string, fallback: string) {
+  const normalized = value.trim();
+  return /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(normalized) ? normalized : fallback;
+}
 
 export function normalizeHomeLayoutPreset(
   preset: HomeLayoutPreset,
@@ -107,6 +114,33 @@ export function normalizeHomeLayoutPreset(
     page: "home",
     pattern: preset.pattern,
     parallaxEnabled: preset.parallaxEnabled,
+    colorPalette: {
+      trust: normalizeHex(preset.colorPalette?.trust ?? "", DEFAULT_HOME_LAYOUT_PALETTE.trust),
+      lightness: normalizeHex(
+        preset.colorPalette?.lightness ?? "",
+        DEFAULT_HOME_LAYOUT_PALETTE.lightness,
+      ),
+      elegance: normalizeHex(
+        preset.colorPalette?.elegance ?? "",
+        DEFAULT_HOME_LAYOUT_PALETTE.elegance,
+      ),
+      humanity: normalizeHex(
+        preset.colorPalette?.humanity ?? "",
+        DEFAULT_HOME_LAYOUT_PALETTE.humanity,
+      ),
+      transparency: normalizeHex(
+        preset.colorPalette?.transparency ?? "",
+        DEFAULT_HOME_LAYOUT_PALETTE.transparency,
+      ),
+      background: normalizeHex(
+        preset.colorPalette?.background ?? "",
+        DEFAULT_HOME_LAYOUT_PALETTE.background,
+      ),
+      cardWarm: normalizeHex(
+        preset.colorPalette?.cardWarm ?? "",
+        DEFAULT_HOME_LAYOUT_PALETTE.cardWarm,
+      ),
+    },
     hero: preset.hero,
     header: preset.header,
     bottom: preset.bottom,

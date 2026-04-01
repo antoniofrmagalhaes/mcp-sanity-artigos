@@ -35,6 +35,7 @@ export type HomeSectionKey = (typeof HOME_SECTION_KEYS)[number];
 export type HomeSectionVariant = (typeof HOME_SECTION_VARIANTS)[number];
 export type HomeLayoutPattern = (typeof HOME_LAYOUT_PATTERNS)[number];
 export type HomeLayoutColorToken = (typeof HOME_LAYOUT_COLOR_TOKENS)[number];
+export type HomeLayoutPalette = Record<HomeLayoutColorToken, string>;
 
 export type HomeSectionLayoutConfig = {
   key: HomeSectionKey;
@@ -49,6 +50,7 @@ export type HomeLayoutPreset = {
   page: "home";
   pattern: HomeLayoutPattern;
   parallaxEnabled: boolean;
+  colorPalette: HomeLayoutPalette;
   hero: {
     backgroundStyle: "none" | "foco" | "fill";
     backgroundToken: HomeLayoutColorToken;
@@ -78,53 +80,63 @@ export const HOME_LAYOUT_PATTERN_OPTIONS: Array<{
 
 export const HOME_LAYOUT_COLOR_TOKEN_OPTIONS: Array<{
   description: string;
-  hex: string;
+  defaultHex: string;
   label: string;
   value: HomeLayoutColorToken;
 }> = [
   {
     value: "trust",
     label: "Authority",
-    hex: "#24443e",
+    defaultHex: "#24443e",
     description: "Header, footer, dark panels",
   },
   {
     value: "lightness",
     label: "Secondary dark",
-    hex: "#365650",
+    defaultHex: "#365650",
     description: "Secondary dark text and support",
   },
   {
     value: "elegance",
     label: "Gold accent",
-    hex: "#a0805d",
+    defaultHex: "#a0805d",
     description: "Labels, icons and secondary actions",
   },
   {
     value: "humanity",
     label: "Sand accent",
-    hex: "#cbaa8b",
+    defaultHex: "#cbaa8b",
     description: "Dividers, soft accents and borders",
   },
   {
     value: "transparency",
     label: "Light text",
-    hex: "#f7f4ef",
+    defaultHex: "#f7f4ef",
     description: "Text on dark surfaces",
   },
   {
     value: "background",
     label: "Page background",
-    hex: "#f7f1e8",
+    defaultHex: "#f7f1e8",
     description: "Main page background",
   },
   {
     value: "cardWarm",
     label: "Standard card",
-    hex: "#e8dccb",
+    defaultHex: "#e8dccb",
     description: "Default light cards and framed panels",
   },
 ];
+
+export const DEFAULT_HOME_LAYOUT_PALETTE: HomeLayoutPalette = {
+  trust: "#24443e",
+  lightness: "#365650",
+  elegance: "#a0805d",
+  humanity: "#cbaa8b",
+  transparency: "#f7f4ef",
+  background: "#f7f1e8",
+  cardWarm: "#e8dccb",
+};
 
 export type HomeSectionConfigDefinition = {
   key: HomeSectionKey;

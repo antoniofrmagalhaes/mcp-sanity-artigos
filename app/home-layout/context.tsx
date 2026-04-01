@@ -8,8 +8,10 @@ import {
   useState,
 } from "react";
 import {
+  DEFAULT_HOME_LAYOUT_PALETTE,
   HOME_LAYOUT_PATTERN_OPTIONS,
   type HomeLayoutPreset,
+  type HomeLayoutColorToken,
   type HomeLayoutPattern,
   type HomeSectionKey,
   type HomeSectionVariant,
@@ -33,6 +35,7 @@ type HomeLayoutContextValue = {
   preset: HomeLayoutPreset;
   setPattern: (pattern: HomeLayoutPattern) => void;
   setParallaxEnabled: (enabled: boolean) => void;
+  setColorPaletteValue: (token: HomeLayoutColorToken, hex: string) => void;
   setHeroBackgroundStyle: (
     backgroundStyle: HomeLayoutPreset["hero"]["backgroundStyle"],
   ) => void;
@@ -158,6 +161,7 @@ export function HomeLayoutProvider({
             ...currentPreset,
             pattern: currentPreset.pattern === "none" ? nextPattern : currentPreset.pattern,
             parallaxEnabled: legacyParallax,
+            colorPalette: currentPreset.colorPalette ?? DEFAULT_HOME_LAYOUT_PALETTE,
             hero: {
               ...currentPreset.hero,
               backgroundStyle:
@@ -218,6 +222,18 @@ export function HomeLayoutProvider({
       ...currentPreset,
       parallaxEnabled: enabled,
     }));
+  };
+
+  const setColorPaletteValue = (token: HomeLayoutColorToken, hex: string) => {
+    setPreset((currentPreset) =>
+      normalizeHomeLayoutPreset({
+        ...currentPreset,
+        colorPalette: {
+          ...currentPreset.colorPalette,
+          [token]: hex,
+        },
+      }),
+    );
   };
 
   const setHeroBackgroundStyle = (
@@ -360,6 +376,7 @@ export function HomeLayoutProvider({
         preset,
         setPattern,
         setParallaxEnabled,
+        setColorPaletteValue,
         setHeroBackgroundStyle,
         setHeroBackgroundToken,
         setHeaderType,

@@ -1,14 +1,16 @@
 import CtaButton from "./cta-button";
 import { siteContent } from "../content/site-content";
 import {
-  HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
+  DEFAULT_HOME_LAYOUT_PALETTE,
   type HomeLayoutColorToken,
+  type HomeLayoutPalette,
   type HomeSectionVariant,
 } from "@/app/home-layout/config";
 
 type HeroProps = Readonly<{
   backgroundStyle?: "none" | "foco" | "fill";
   backgroundToken?: HomeLayoutColorToken;
+  colorPalette?: HomeLayoutPalette;
   variant?: HomeSectionVariant;
 }>;
 
@@ -33,22 +35,17 @@ function hexToRgbTriplet(value: string) {
   return `${red} ${green} ${blue}`;
 }
 
-function getColorByToken(token: HomeLayoutColorToken) {
-  return (
-    HOME_LAYOUT_COLOR_TOKEN_OPTIONS.find((option) => option.value === token)?.hex ??
-    "#24443e"
-  );
-}
-
 export default function Hero({
   backgroundStyle = "fill",
   backgroundToken = "trust",
+  colorPalette = DEFAULT_HOME_LAYOUT_PALETTE,
   variant = "default",
 }: HeroProps) {
   const content = siteContent.pages.home.hero;
   const isEditorialVariant = variant === "v1";
   const isImageFocusVariant = variant === "v2";
-  const backgroundHex = getColorByToken(backgroundToken);
+  const backgroundHex =
+    colorPalette[backgroundToken] ?? DEFAULT_HOME_LAYOUT_PALETTE.trust;
   const backgroundRgb = hexToRgbTriplet(backgroundHex);
 
   return (

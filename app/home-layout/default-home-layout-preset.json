@@ -3,6 +3,15 @@
   "page": "home",
   "pattern": "none",
   "parallaxEnabled": false,
+  "colorPalette": {
+    "trust": "#24443e",
+    "lightness": "#365650",
+    "elegance": "#a0805d",
+    "humanity": "#cbaa8b",
+    "transparency": "#f7f4ef",
+    "background": "#f7f1e8",
+    "cardWarm": "#e8dccb"
+  },
   "hero": {
     "backgroundStyle": "fill",
     "backgroundToken": "trust"

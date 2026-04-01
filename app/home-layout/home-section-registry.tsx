@@ -17,6 +17,7 @@ export const homeSectionRegistry = {
         variant={section.variant}
         backgroundStyle={preset.hero.backgroundStyle}
         backgroundToken={preset.hero.backgroundToken}
+        colorPalette={preset.colorPalette}
       />
     ),
   },
