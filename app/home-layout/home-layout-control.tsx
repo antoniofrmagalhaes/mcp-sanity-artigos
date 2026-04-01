@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Copy, RotateCcw } from "lucide-react";
 import {
   HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
@@ -94,6 +94,34 @@ export default function HomeLayoutControl() {
       setFeedbackMessage("Nao foi possivel copiar automaticamente o preset.");
     }
   };
+
+  useEffect(() => {
+    const handleKeydown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") {
+        return;
+      }
+
+      const target = event.target;
+      const isEditableTarget =
+        target instanceof HTMLElement &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+
+      if (isEditableTarget) {
+        return;
+      }
+
+      setIsOpen((currentValue) => !currentValue);
+    };
+
+    window.addEventListener("keydown", handleKeydown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeydown);
+    };
+  }, []);
 
   return (
     <div className="fixed bottom-6 right-6 z-50">
