@@ -1,6 +1,7 @@
 import { z } from "zod";
 import defaultHomeLayoutPresetJson from "./default-home-layout-preset.json";
 import {
+  HOME_LAYOUT_PATTERNS,
   HOME_SECTION_DEFINITIONS,
   HOME_SECTION_KEYS,
   HOME_SECTION_VARIANTS,
@@ -20,6 +21,8 @@ const homeSectionLayoutConfigSchema = z.object({
 const homeLayoutPresetSchema = z.object({
   version: z.literal(1),
   page: z.literal("home"),
+  pattern: z.enum(HOME_LAYOUT_PATTERNS),
+  parallaxEnabled: z.boolean(),
   sections: z.array(homeSectionLayoutConfigSchema),
 });
 
@@ -84,6 +87,8 @@ export function normalizeHomeLayoutPreset(
   return {
     version: 1,
     page: "home",
+    pattern: preset.pattern,
+    parallaxEnabled: preset.parallaxEnabled,
     sections: normalizedSections,
   };
 }

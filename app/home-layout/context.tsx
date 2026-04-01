@@ -8,7 +8,9 @@ import {
   useState,
 } from "react";
 import {
+  HOME_LAYOUT_PATTERN_OPTIONS,
   type HomeLayoutPreset,
+  type HomeLayoutPattern,
   type HomeSectionKey,
   type HomeSectionVariant,
 } from "./config";
@@ -19,9 +21,13 @@ import {
 } from "./preset";
 
 const STORAGE_KEY = "home-layout-preset-draft";
+const LEGACY_PATTERN_STORAGE_KEY = "pattern-preview-mode";
+const LEGACY_PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
 
 type HomeLayoutContextValue = {
   preset: HomeLayoutPreset;
+  setPattern: (pattern: HomeLayoutPattern) => void;
+  setParallaxEnabled: (enabled: boolean) => void;
   setSectionEnabled: (key: HomeSectionKey, enabled: boolean) => void;
   setSectionVariant: (key: HomeSectionKey, variant: HomeSectionVariant) => void;
   moveSection: (key: HomeSectionKey, direction: "up" | "down") => void;
@@ -42,6 +48,25 @@ export function HomeLayoutProvider({
     const storedValue = window.localStorage.getItem(STORAGE_KEY);
 
     if (!storedValue) {
+      const legacyPattern = window.localStorage.getItem(LEGACY_PATTERN_STORAGE_KEY);
+      const legacyParallax =
+        window.localStorage.getItem(LEGACY_PARALLAX_STORAGE_KEY) === "true";
+      const nextPattern = HOME_LAYOUT_PATTERN_OPTIONS.some(
+        (patternOption) => patternOption.value === legacyPattern,
+      )
+        ? (legacyPattern as HomeLayoutPattern)
+        : null;
+
+      if (nextPattern) {
+        startTransition(() => {
+          setPreset((currentPreset) => ({
+            ...currentPreset,
+            pattern: currentPreset.pattern === "none" ? nextPattern : currentPreset.pattern,
+            parallaxEnabled: legacyParallax,
+          }));
+        });
+      }
+
       return;
     }
 
@@ -60,6 +85,27 @@ export function HomeLayoutProvider({
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preset));
   }, [preset]);
+
+  useEffect(() => {
+    document.documentElement.dataset.patternPreview = preset.pattern;
+    document.documentElement.dataset.patternParallax = preset.parallaxEnabled
+      ? "true"
+      : "false";
+  }, [preset.parallaxEnabled, preset.pattern]);
+
+  const setPattern = (pattern: HomeLayoutPattern) => {
+    setPreset((currentPreset) => ({
+      ...currentPreset,
+      pattern,
+    }));
+  };
+
+  const setParallaxEnabled = (enabled: boolean) => {
+    setPreset((currentPreset) => ({
+      ...currentPreset,
+      parallaxEnabled: enabled,
+    }));
+  };
 
   const setSectionEnabled = (key: HomeSectionKey, enabled: boolean) => {
     setPreset((currentPreset) =>
@@ -139,6 +185,8 @@ export function HomeLayoutProvider({
     <HomeLayoutContext.Provider
       value={{
         preset,
+        setPattern,
+        setParallaxEnabled,
         setSectionEnabled,
         setSectionVariant,
         moveSection,

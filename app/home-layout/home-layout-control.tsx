@@ -2,13 +2,18 @@
 
 import { useState } from "react";
 import { ArrowDown, ArrowUp, Copy, RotateCcw } from "lucide-react";
-import { HOME_SECTION_DEFINITIONS } from "./config";
+import {
+  HOME_LAYOUT_PATTERN_OPTIONS,
+  HOME_SECTION_DEFINITIONS,
+} from "./config";
 import { useHomeLayout } from "./context";
 import { stringifyHomeLayoutPreset } from "./preset";
 
 export default function HomeLayoutControl() {
   const {
     preset,
+    setPattern,
+    setParallaxEnabled,
     setSectionEnabled,
     setSectionVariant,
     moveSection,
@@ -104,6 +109,37 @@ export default function HomeLayoutControl() {
               {feedbackMessage}
             </p>
           ) : null}
+
+          <section className="mt-5 border border-[rgba(36,68,62,0.1)] bg-white p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+              Pattern
+            </p>
+
+            <label className="mt-3 block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+              Visualizacao
+            </label>
+
+            <select
+              value={preset.pattern}
+              onChange={(event) => setPattern(event.target.value as typeof preset.pattern)}
+              className="mt-2 h-11 w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 text-[14px] text-[var(--color-trust)] outline-none"
+            >
+              {HOME_LAYOUT_PATTERN_OPTIONS.map((patternOption) => (
+                <option key={patternOption.value} value={patternOption.value}>
+                  {patternOption.label}
+                </option>
+              ))}
+            </select>
+
+            <label className="mt-4 flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
+              <input
+                type="checkbox"
+                checked={preset.parallaxEnabled}
+                onChange={(event) => setParallaxEnabled(event.target.checked)}
+              />
+              Ativar parallax
+            </label>
+          </section>
 
           <div className="mt-5 space-y-3">
             {sortedSections.map((section, index) => {

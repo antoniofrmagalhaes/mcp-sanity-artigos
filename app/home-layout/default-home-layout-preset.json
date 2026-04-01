@@ -1,6 +1,8 @@
 {
   "version": 1,
   "page": "home",
+  "pattern": "none",
+  "parallaxEnabled": false,
   "sections": [
     { "key": "hero", "enabled": true, "order": 0, "variant": "default" },
     { "key": "featureCards", "enabled": true, "order": 1, "variant": "default" },
