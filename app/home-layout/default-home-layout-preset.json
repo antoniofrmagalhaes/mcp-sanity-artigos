@@ -3,6 +3,13 @@
   "page": "home",
   "pattern": "none",
   "parallaxEnabled": false,
+  "header": {
+    "type": "normal"
+  },
+  "bottom": {
+    "style": "default",
+    "backgroundStyle": "fill"
+  },
   "sections": [
     { "key": "hero", "enabled": true, "order": 0, "variant": "default", "showDivider": false },
     { "key": "featureCards", "enabled": true, "order": 1, "variant": "default", "showDivider": true },

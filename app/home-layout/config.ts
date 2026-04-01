@@ -39,6 +39,13 @@ export type HomeLayoutPreset = {
   page: "home";
   pattern: HomeLayoutPattern;
   parallaxEnabled: boolean;
+  header: {
+    type: "normal" | "sticky";
+  };
+  bottom: {
+    style: "default";
+    backgroundStyle: "none" | "foco" | "fill";
+  };
   sections: HomeSectionLayoutConfig[];
 };
 

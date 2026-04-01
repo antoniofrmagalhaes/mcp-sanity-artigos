@@ -24,6 +24,13 @@ const homeLayoutPresetSchema = z.object({
   page: z.literal("home"),
   pattern: z.enum(HOME_LAYOUT_PATTERNS),
   parallaxEnabled: z.boolean(),
+  header: z.object({
+    type: z.enum(["normal", "sticky"]),
+  }),
+  bottom: z.object({
+    style: z.literal("default"),
+    backgroundStyle: z.enum(["none", "foco", "fill"]),
+  }),
   sections: z.array(homeSectionLayoutConfigSchema),
 });
 
@@ -95,6 +102,8 @@ export function normalizeHomeLayoutPreset(
     page: "home",
     pattern: preset.pattern,
     parallaxEnabled: preset.parallaxEnabled,
+    header: preset.header,
+    bottom: preset.bottom,
     sections: normalizedSections,
   };
 }

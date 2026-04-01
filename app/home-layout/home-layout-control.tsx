@@ -14,6 +14,8 @@ export default function HomeLayoutControl() {
     preset,
     setPattern,
     setParallaxEnabled,
+    setHeaderType,
+    setBottomBackgroundStyle,
     setSectionEnabled,
     setSectionVariant,
     setSectionDividerVisibility,
@@ -140,6 +142,51 @@ export default function HomeLayoutControl() {
               />
               Ativar parallax
             </label>
+          </section>
+
+          <section className="mt-5 border border-[rgba(36,68,62,0.1)] bg-white p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+              Header
+            </p>
+
+            <label className="mt-3 block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+              Tipo
+            </label>
+
+            <select
+              value={preset.header.type}
+              onChange={(event) =>
+                setHeaderType(event.target.value as typeof preset.header.type)
+              }
+              className="mt-2 h-11 w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 text-[14px] text-[var(--color-trust)] outline-none"
+            >
+              <option value="normal">Normal</option>
+              <option value="sticky">Sticky</option>
+            </select>
+          </section>
+
+          <section className="mt-5 border border-[rgba(36,68,62,0.1)] bg-white p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+              Bottom
+            </p>
+
+            <label className="mt-3 block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+              Background
+            </label>
+
+            <select
+              value={preset.bottom.backgroundStyle}
+              onChange={(event) =>
+                setBottomBackgroundStyle(
+                  event.target.value as typeof preset.bottom.backgroundStyle,
+                )
+              }
+              className="mt-2 h-11 w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 text-[14px] text-[var(--color-trust)] outline-none"
+            >
+              <option value="none">Sem</option>
+              <option value="foco">Foco</option>
+              <option value="fill">Fill</option>
+            </select>
           </section>
 
           <div className="mt-5 space-y-3">

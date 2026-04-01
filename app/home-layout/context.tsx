@@ -24,11 +24,18 @@ const STORAGE_KEY = "home-layout-preset-draft";
 const LEGACY_PATTERN_STORAGE_KEY = "pattern-preview-mode";
 const LEGACY_PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
 const LEGACY_SECTION_DIVIDER_STORAGE_KEY = "section-divider-visibility-config";
+const LEGACY_HEADER_TYPE_STORAGE_KEY = "header-type-config";
+const LEGACY_BOTTOM_STYLE_STORAGE_KEY = "bottom-style-config";
+const LEGACY_BOTTOM_BACKGROUND_STYLE_STORAGE_KEY = "bottom-background-style-config";
 
 type HomeLayoutContextValue = {
   preset: HomeLayoutPreset;
   setPattern: (pattern: HomeLayoutPattern) => void;
   setParallaxEnabled: (enabled: boolean) => void;
+  setHeaderType: (type: HomeLayoutPreset["header"]["type"]) => void;
+  setBottomBackgroundStyle: (
+    backgroundStyle: HomeLayoutPreset["bottom"]["backgroundStyle"],
+  ) => void;
   setSectionEnabled: (key: HomeSectionKey, enabled: boolean) => void;
   setSectionVariant: (key: HomeSectionKey, variant: HomeSectionVariant) => void;
   setSectionDividerVisibility: (key: HomeSectionKey, showDivider: boolean) => void;
@@ -56,6 +63,11 @@ export function HomeLayoutProvider({
       const legacyDividerVisibility = window.localStorage.getItem(
         LEGACY_SECTION_DIVIDER_STORAGE_KEY,
       );
+      const legacyHeaderType = window.localStorage.getItem(LEGACY_HEADER_TYPE_STORAGE_KEY);
+      const legacyBottomStyle = window.localStorage.getItem(LEGACY_BOTTOM_STYLE_STORAGE_KEY);
+      const legacyBottomBackgroundStyle = window.localStorage.getItem(
+        LEGACY_BOTTOM_BACKGROUND_STYLE_STORAGE_KEY,
+      );
       const nextPattern = HOME_LAYOUT_PATTERN_OPTIONS.some(
         (patternOption) => patternOption.value === legacyPattern,
       )
@@ -73,12 +85,62 @@ export function HomeLayoutProvider({
         }
       }
 
-      if (nextPattern || parsedLegacyDividerVisibility) {
+      let parsedLegacyHeaderType: "normal" | "sticky" | null = null;
+      let parsedLegacyBottomStyle: "default" | null = null;
+      let parsedLegacyBottomBackgroundStyle: "none" | "foco" | "fill" | null = null;
+
+      if (legacyHeaderType) {
+        try {
+          const parsedValue = JSON.parse(legacyHeaderType) as Record<string, string>;
+          const nextValue = parsedValue["site-header"];
+          parsedLegacyHeaderType = nextValue === "sticky" ? "sticky" : "normal";
+        } catch {
+          parsedLegacyHeaderType = null;
+        }
+      }
+
+      if (legacyBottomStyle) {
+        try {
+          const parsedValue = JSON.parse(legacyBottomStyle) as Record<string, string>;
+          parsedLegacyBottomStyle = parsedValue["site-bottom"] === "default" ? "default" : null;
+        } catch {
+          parsedLegacyBottomStyle = null;
+        }
+      }
+
+      if (legacyBottomBackgroundStyle) {
+        try {
+          const parsedValue = JSON.parse(legacyBottomBackgroundStyle) as Record<string, string>;
+          const nextValue = parsedValue["site-bottom"];
+          parsedLegacyBottomBackgroundStyle =
+            nextValue === "none" || nextValue === "foco" || nextValue === "fill"
+              ? nextValue
+              : null;
+        } catch {
+          parsedLegacyBottomBackgroundStyle = null;
+        }
+      }
+
+      if (
+        nextPattern ||
+        parsedLegacyDividerVisibility ||
+        parsedLegacyHeaderType ||
+        parsedLegacyBottomStyle ||
+        parsedLegacyBottomBackgroundStyle
+      ) {
         startTransition(() => {
           setPreset((currentPreset) => ({
             ...currentPreset,
             pattern: currentPreset.pattern === "none" ? nextPattern : currentPreset.pattern,
             parallaxEnabled: legacyParallax,
+            header: {
+              type: parsedLegacyHeaderType ?? currentPreset.header.type,
+            },
+            bottom: {
+              style: parsedLegacyBottomStyle ?? currentPreset.bottom.style,
+              backgroundStyle:
+                parsedLegacyBottomBackgroundStyle ?? currentPreset.bottom.backgroundStyle,
+            },
             sections: currentPreset.sections.map((section) => ({
               ...section,
               showDivider:
@@ -125,6 +187,28 @@ export function HomeLayoutProvider({
     setPreset((currentPreset) => ({
       ...currentPreset,
       parallaxEnabled: enabled,
+    }));
+  };
+
+  const setHeaderType = (type: HomeLayoutPreset["header"]["type"]) => {
+    setPreset((currentPreset) => ({
+      ...currentPreset,
+      header: {
+        ...currentPreset.header,
+        type,
+      },
+    }));
+  };
+
+  const setBottomBackgroundStyle = (
+    backgroundStyle: HomeLayoutPreset["bottom"]["backgroundStyle"],
+  ) => {
+    setPreset((currentPreset) => ({
+      ...currentPreset,
+      bottom: {
+        ...currentPreset.bottom,
+        backgroundStyle,
+      },
     }));
   };
 
@@ -222,6 +306,8 @@ export function HomeLayoutProvider({
         preset,
         setPattern,
         setParallaxEnabled,
+        setHeaderType,
+        setBottomBackgroundStyle,
         setSectionEnabled,
         setSectionVariant,
         setSectionDividerVisibility,

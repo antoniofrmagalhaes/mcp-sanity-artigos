@@ -1,9 +1,11 @@
 import { Clock3, Mail, Phone } from "lucide-react";
 import { IoLogoInstagram, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
 import { siteContent } from "../content/site-content";
+import { useHomeLayout } from "@/app/home-layout/context";
 
 export default function SiteFooter() {
   const content = siteContent.layout.footer;
+  const { preset } = useHomeLayout();
 
   return (
     <footer
@@ -11,6 +13,8 @@ export default function SiteFooter() {
       data-config-label="Bottom"
       data-default-bottom-style="default"
       data-default-bottom-background-style="fill"
+      data-bottom-style={preset.bottom.style}
+      data-bottom-background-style={preset.bottom.backgroundStyle}
       className="site-bottom-root bg-[var(--color-trust)] text-[#f2ebe2]"
     >
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[1.2fr_1fr_1fr_1.1fr] lg:px-10">
