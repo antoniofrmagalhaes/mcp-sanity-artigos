@@ -287,25 +287,6 @@ export default function HomeLayoutControl() {
                         </select>
                       </ControlPanelSection>
 
-                      <ControlPanelSection defaultOpen title="Bottom">
-                        <label className={`mt-4 ${labelClassName}`}>Background</label>
-                        <select
-                          value={preset.bottom.backgroundStyle}
-                          onChange={(event) =>
-                            setBottomBackgroundStyle(
-                              event.target.value as typeof preset.bottom.backgroundStyle,
-                            )
-                          }
-                          className={selectClassName}
-                        >
-                          <option value="none">Sem</option>
-                          <option value="foco">Foco</option>
-                          <option value="fill">Fill</option>
-                        </select>
-                      </ControlPanelSection>
-                    </div>
-
-                    <div className="space-y-6">
                       <ControlPanelSection defaultOpen title="Hero">
                         {heroSection && heroDefinition ? (
                           <>
@@ -361,6 +342,26 @@ export default function HomeLayoutControl() {
                           ))}
                         </select>
                       </ControlPanelSection>
+
+                      <ControlPanelSection defaultOpen title="Bottom">
+                        <label className={`mt-4 ${labelClassName}`}>Background</label>
+                        <select
+                          value={preset.bottom.backgroundStyle}
+                          onChange={(event) =>
+                            setBottomBackgroundStyle(
+                              event.target.value as typeof preset.bottom.backgroundStyle,
+                            )
+                          }
+                          className={selectClassName}
+                        >
+                          <option value="none">Sem</option>
+                          <option value="foco">Foco</option>
+                          <option value="fill">Fill</option>
+                        </select>
+                      </ControlPanelSection>
+                    </div>
+
+                    <div className="space-y-6">
 
                       <div>
                         <div className="mb-4 flex items-end justify-between gap-3">
