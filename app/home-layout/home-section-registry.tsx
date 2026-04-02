@@ -34,6 +34,11 @@ export const homeSectionRegistry = {
       <AsymmetricServiceGridSection variant={section.variant} />
     ),
   },
+  backgroundCta: {
+    render: (section: HomeSectionLayoutConfig) => (
+      <BackgroundCtaSection variant={section.variant} />
+    ),
+  },
   messageBand: {
     render: () => <TexturedMessageBand />,
   },
@@ -44,11 +49,6 @@ export const homeSectionRegistry = {
   },
   articles: {
     render: () => <ArticlePreviewCarouselSection />,
-  },
-  backgroundCta: {
-    render: (section: HomeSectionLayoutConfig) => (
-      <BackgroundCtaSection variant={section.variant} />
-    ),
   },
   contact: {
     render: () => <ContactSection />,
