@@ -94,9 +94,12 @@ export default function Hero({
             </div>
 
             <h1
-              className={`hero-title type-section-title mt-5 max-w-[880px] text-[var(--color-trust)] ${
-                isEditorialVariant ? "font-sans" : ""
-              }`}
+              className="hero-title type-section-title mt-5 max-w-[880px] text-[var(--color-trust)]"
+              style={
+                isEditorialVariant
+                  ? ({ fontFamily: "var(--font-family-sans)" } as React.CSSProperties)
+                  : undefined
+              }
             >
               {content.title}
             </h1>
