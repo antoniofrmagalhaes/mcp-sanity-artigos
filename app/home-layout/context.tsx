@@ -159,7 +159,10 @@ export function HomeLayoutProvider({
         startTransition(() => {
           setPreset((currentPreset) => ({
             ...currentPreset,
-            pattern: currentPreset.pattern === "none" ? nextPattern : currentPreset.pattern,
+            pattern:
+              currentPreset.pattern === "none"
+                ? (nextPattern ?? currentPreset.pattern)
+                : currentPreset.pattern,
             parallaxEnabled: legacyParallax,
             colorPalette: currentPreset.colorPalette ?? DEFAULT_HOME_LAYOUT_PALETTE,
             hero: {

@@ -41,6 +41,8 @@ const homeLayoutPresetSchema = z.object({
   sections: z.array(homeSectionLayoutConfigSchema),
 });
 
+type HomeLayoutPresetInput = z.infer<typeof homeLayoutPresetSchema>;
+
 const defaultSectionsByKey = new Map<HomeSectionKey, HomeSectionLayoutConfig>(
   defaultHomeLayoutPresetJson.sections.map((section) => [
     section.key as HomeSectionKey,
@@ -70,7 +72,7 @@ function normalizeHex(value: string, fallback: string) {
 }
 
 export function normalizeHomeLayoutPreset(
-  preset: HomeLayoutPreset,
+  preset: HomeLayoutPresetInput,
 ): HomeLayoutPreset {
   const sectionsMap = new Map<HomeSectionKey, HomeSectionLayoutConfig>();
 
