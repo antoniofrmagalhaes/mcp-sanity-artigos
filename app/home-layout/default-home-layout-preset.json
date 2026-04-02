@@ -1,8 +1,8 @@
 {
   "version": 1,
   "page": "home",
-  "pattern": "none",
-  "parallaxEnabled": false,
+  "pattern": "identidade-visual",
+  "parallaxEnabled": true,
   "colorPalette": {
     "trust": "#24443e",
     "lightness": "#365650",
@@ -14,7 +14,7 @@
   },
   "hero": {
     "backgroundStyle": "fill",
-    "backgroundToken": "trust"
+    "backgroundToken": "background"
   },
   "header": {
     "type": "normal"
@@ -24,15 +24,15 @@
     "backgroundStyle": "fill"
   },
   "sections": [
-    { "key": "hero", "enabled": true, "order": 0, "variant": "default", "showDivider": false },
+    { "key": "hero", "enabled": true, "order": 0, "variant": "v1", "showDivider": false },
     { "key": "featureCards", "enabled": true, "order": 1, "variant": "default", "showDivider": true },
     { "key": "profileSplit", "enabled": true, "order": 2, "variant": "default", "showDivider": true },
     { "key": "services", "enabled": true, "order": 3, "variant": "default", "showDivider": false },
-    { "key": "messageBand", "enabled": true, "order": 4, "variant": "default", "showDivider": false },
+    { "key": "backgroundCta", "enabled": true, "order": 4, "variant": "default", "showDivider": false },
     { "key": "testimonials", "enabled": true, "order": 5, "variant": "default", "showDivider": true },
     { "key": "articles", "enabled": true, "order": 6, "variant": "default", "showDivider": false },
-    { "key": "backgroundCta", "enabled": true, "order": 7, "variant": "default", "showDivider": false },
-    { "key": "contact", "enabled": true, "order": 8, "variant": "default", "showDivider": false },
+    { "key": "messageBand", "enabled": true, "order": 7, "variant": "default", "showDivider": false },
+    { "key": "contact", "enabled": false, "order": 8, "variant": "default", "showDivider": false },
     { "key": "faq", "enabled": true, "order": 9, "variant": "default", "showDivider": false }
   ]
 }
