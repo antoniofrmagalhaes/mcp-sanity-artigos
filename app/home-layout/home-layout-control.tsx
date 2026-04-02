@@ -134,6 +134,7 @@ export default function HomeLayoutControl() {
 
   const sortedSections = [...preset.sections].sort((left, right) => left.order - right.order);
   const heroSection = sortedSections.find((section) => section.key === "hero");
+  const managedSections = sortedSections.filter((section) => section.key !== "hero");
   const heroDefinition = HOME_SECTION_DEFINITIONS.find(
     (sectionDefinition) => sectionDefinition.key === "hero",
   );
@@ -456,7 +457,7 @@ export default function HomeLayoutControl() {
                         </div>
 
                         <div className="grid gap-4">
-                          {sortedSections.map((section, index) => {
+                          {managedSections.map((section, index) => {
                             const definition = HOME_SECTION_DEFINITIONS.find(
                               (sectionDefinition) => sectionDefinition.key === section.key,
                             );
@@ -503,7 +504,7 @@ export default function HomeLayoutControl() {
                                   <button
                                     type="button"
                                     onClick={() => moveSection(section.key, "down")}
-                                    disabled={index === sortedSections.length - 1}
+                                    disabled={index === managedSections.length - 1}
                                     className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
                                   >
                                     <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.9} />
@@ -512,28 +513,22 @@ export default function HomeLayoutControl() {
                                 </div>
 
                                 <label className={`mt-4 ${labelClassName}`}>Variante</label>
-                                {section.key === "hero" ? (
-                                  <p className="mt-2 text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
-                                    O estilo da hero agora fica no painel Hero acima.
-                                  </p>
-                                ) : (
-                                  <select
-                                    value={section.variant}
-                                    onChange={(event) =>
-                                      setSectionVariant(
-                                        section.key,
-                                        event.target.value as typeof section.variant,
-                                      )
-                                    }
-                                    className={selectClassName}
-                                  >
-                                    {definition.variants.map((variant) => (
-                                      <option key={variant.value} value={variant.value}>
-                                        {variant.label}
-                                      </option>
-                                    ))}
-                                  </select>
-                                )}
+                                <select
+                                  value={section.variant}
+                                  onChange={(event) =>
+                                    setSectionVariant(
+                                      section.key,
+                                      event.target.value as typeof section.variant,
+                                    )
+                                  }
+                                  className={selectClassName}
+                                >
+                                  {definition.variants.map((variant) => (
+                                    <option key={variant.value} value={variant.value}>
+                                      {variant.label}
+                                    </option>
+                                  ))}
+                                </select>
 
                                 <label className={`mt-4 ${labelClassName}`}>Background</label>
                                 <select

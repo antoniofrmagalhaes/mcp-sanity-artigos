@@ -231,6 +231,10 @@ export function HomeLayoutProvider({
 
   useEffect(() => {
     preset.sections.forEach((section) => {
+      if (section.key === "hero") {
+        return;
+      }
+
       const configKey = HOME_SECTION_DEFINITIONS.find(
         (definition) => definition.key === section.key,
       )?.configKey;
