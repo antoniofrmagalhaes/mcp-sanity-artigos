@@ -15,7 +15,17 @@ const panelClassName =
 const labelClassName =
   "block text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]";
 const selectClassName =
-  "mt-2 h-11 w-full border border-[rgba(36,68,62,0.12)] bg-white px-3 text-[14px] text-[var(--color-trust)] outline-none";
+  "mt-2 h-11 w-full cursor-pointer border border-[rgba(36,68,62,0.12)] bg-white px-3 text-[14px] text-[var(--color-trust)] outline-none";
+
+const EXPORT_FORMAT_OPTIONS = [
+  {
+    value: "json",
+    label: "JSON",
+    description: "Estrutura completa do preset para copiar e reutilizar em outro preview.",
+  },
+] as const;
+
+type ExportFormat = (typeof EXPORT_FORMAT_OPTIONS)[number]["value"];
 
 function ControlPanelSection({
   children,
@@ -34,7 +44,7 @@ function ControlPanelSection({
         type="button"
         onClick={() => setIsExpanded((currentValue) => !currentValue)}
         aria-expanded={isExpanded}
-        className="flex w-full items-center justify-between gap-3 text-left"
+        className="flex w-full cursor-pointer items-center justify-between gap-3 text-left"
       >
         <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
           {title}
@@ -66,10 +76,7 @@ function ControlPanelModal({
       <div className="w-full max-w-[760px] border border-[rgba(36,68,62,0.12)] bg-[#fbfaf7] shadow-[0_24px_70px_rgba(15,23,42,0.18)]">
         <div className="border-b border-[rgba(36,68,62,0.12)] px-5 py-5 lg:px-8">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-              Home layout
-            </p>
-            <h3 className="mt-2 text-[24px] font-semibold leading-[1] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[30px]">
+            <h3 className="text-[24px] font-semibold leading-[1] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[30px]">
               {title}
             </h3>
           </div>
@@ -106,6 +113,7 @@ export default function HomeLayoutControl() {
   } = useHomeLayout();
   const [isOpen, setIsOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<"export" | "import" | null>(null);
+  const [exportFormat, setExportFormat] = useState<ExportFormat>("json");
   const [importValue, setImportValue] = useState("");
   const [feedbackMessage, setFeedbackMessage] = useState("");
   const [feedbackTone, setFeedbackTone] = useState<"success" | "error" | "muted">(
@@ -192,7 +200,7 @@ export default function HomeLayoutControl() {
       <button
         type="button"
         onClick={() => setIsOpen((currentValue) => !currentValue)}
-        className="border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#f7f4ef] shadow-[0_18px_40px_rgba(15,23,42,0.18)]"
+        className="cursor-pointer border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#f7f4ef] shadow-[0_18px_40px_rgba(15,23,42,0.18)]"
       >
         {isOpen ? "Fechar layout" : "Abrir layout"}
       </button>
@@ -220,7 +228,7 @@ export default function HomeLayoutControl() {
                       <button
                         type="button"
                         onClick={handleReset}
-                        className="inline-flex items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
+                        className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
                       >
                         <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.9} />
                         Default
@@ -228,7 +236,7 @@ export default function HomeLayoutControl() {
                       <button
                         type="button"
                         onClick={() => setActiveModal("export")}
-                        className="inline-flex items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
+                        className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
                       >
                         <Copy className="h-3.5 w-3.5" strokeWidth={1.9} />
                         Exportar JSON
@@ -236,14 +244,14 @@ export default function HomeLayoutControl() {
                       <button
                         type="button"
                         onClick={() => setActiveModal("import")}
-                        className="inline-flex items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
+                        className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
                       >
                         Importar JSON
                       </button>
                       <button
                         type="button"
                         onClick={() => setIsOpen(false)}
-                        className="inline-flex items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7f4ef]"
+                        className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7f4ef]"
                       >
                         Fechar layout
                       </button>
@@ -474,7 +482,7 @@ export default function HomeLayoutControl() {
                                     type="button"
                                     onClick={() => moveSection(section.key, "up")}
                                     disabled={index === 0}
-                                    className="inline-flex items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
                                   >
                                     <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.9} />
                                     Subir
@@ -484,7 +492,7 @@ export default function HomeLayoutControl() {
                                     type="button"
                                     onClick={() => moveSection(section.key, "down")}
                                     disabled={index === sortedSections.length - 1}
-                                    className="inline-flex items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
                                   >
                                     <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.9} />
                                     Descer
@@ -544,20 +552,20 @@ export default function HomeLayoutControl() {
 
           {activeModal === "export" ? (
             <ControlPanelModal
-              title="Exportar JSON"
+              title="Exportar Configuracoes"
               footer={
                 <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                   <button
                     type="button"
                     onClick={() => setActiveModal(null)}
-                    className="inline-flex items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[rgba(36,68,62,0.72)]"
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[rgba(36,68,62,0.72)]"
                   >
                     Fechar
                   </button>
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7f4ef]"
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7f4ef]"
                   >
                     <Copy className="h-3.5 w-3.5" strokeWidth={1.9} />
                     Copiar
@@ -565,8 +573,39 @@ export default function HomeLayoutControl() {
                 </div>
               }
             >
+              <div>
+                <p className={labelClassName}>Formato</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {EXPORT_FORMAT_OPTIONS.map((option) => {
+                    const isActive = option.value === exportFormat;
+
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        onClick={() => setExportFormat(option.value)}
+                        aria-pressed={isActive}
+                        className={`inline-flex cursor-pointer items-center justify-center border px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                          isActive
+                            ? "border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] text-[#f7f4ef]"
+                            : "border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="mt-3 text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
+                  {
+                    EXPORT_FORMAT_OPTIONS.find((option) => option.value === exportFormat)
+                      ?.description
+                  }
+                </p>
+              </div>
+
               <p className="text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
-                Copie o preset atual para salvar ou reutilizar em outro preview.
+                Copie as configuracoes atuais para salvar ou reutilizar em outro preview.
               </p>
 
               <textarea
@@ -585,14 +624,14 @@ export default function HomeLayoutControl() {
                   <button
                     type="button"
                     onClick={() => setActiveModal(null)}
-                    className="inline-flex items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[rgba(36,68,62,0.72)]"
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[rgba(36,68,62,0.72)]"
                   >
                     Fechar
                   </button>
                   <button
                     type="button"
                     onClick={handleImport}
-                    className="inline-flex items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f7f4ef]"
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f7f4ef]"
                   >
                     Importar preset
                   </button>
