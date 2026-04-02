@@ -191,46 +191,32 @@ Rules:
 - Dark text
 - Soft gold shadow
 - Hover with slight lift or shadow increase
-- Use for primary conversion actions
 
-Examples:
-- hero CTA
-- background CTA section
-- load more / show more primary actions
+Usage: Use for primary conversion actions only
 
 #### Solid Dark CTA
 - `var(--color-trust)` background
 - light text
 - no promotional gradient
 - hover by opacity, not by dramatic motion
-- Use for functional actions such as submit, confirm, or service-flow continuation
 
-Examples:
-- contact form submit
-- booking form submit
-- service page contact CTA
+Usage: Use for functional actions such as submit, confirm, or service-flow continuation
 
 #### Light Outline CTA
 - Transparent background
 - warm gold/sand border
 - gold accent text
 - soft warm hover wash
-- Use for secondary actions on light surfaces
 
-Examples:
-- `Ver todos`
-- editorial section secondary links
+Usage: Use for secondary actions on light surfaces
 
 #### Dark-Surface Outline CTA
 - Transparent background
 - light border
 - light text
 - hover remains restrained
-- Use on dark backgrounds only
 
-Examples:
-- header `Contato`
-- mobile drawer `Contato`
+Usage: Use on dark backgrounds only
 
 #### Warm Text Action
 - No border
@@ -238,11 +224,8 @@ Examples:
 - gold accent text
 - uppercase
 - usually paired with a small arrow
-- Use inside cards and lighter editorial contexts
 
-Examples:
-- `Saiba mais`
-- secondary card-level read actions
+Usage: Use inside cards and lighter editorial contexts
 
 #### Dark Text Action
 - No border
@@ -250,10 +233,8 @@ Examples:
 - dark green text
 - uppercase
 - usually paired with a small arrow
-- Use for section-closing navigation or quieter directional actions
 
-Examples:
-- `Ver todos os serviços`
+Usage: Use for section-closing navigation or quieter directional actions
 
 #### Observed Variant
 - There is also a light-surface outline action with dark border and gold text.
