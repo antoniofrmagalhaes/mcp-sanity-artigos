@@ -23,6 +23,8 @@ import {
 } from "./preset";
 
 const STORAGE_KEY = "home-layout-preset-draft";
+const STORAGE_VERSION_KEY = "home-layout-preset-draft-version";
+const STORAGE_VERSION = "2";
 const LEGACY_PATTERN_STORAGE_KEY = "pattern-preview-mode";
 const LEGACY_PARALLAX_STORAGE_KEY = "pattern-preview-parallax";
 const LEGACY_SECTION_DIVIDER_STORAGE_KEY = "section-divider-visibility-config";
@@ -64,6 +66,13 @@ export function HomeLayoutProvider({
   const [preset, setPreset] = useState<HomeLayoutPreset>(() => defaultHomeLayoutPreset);
 
   useEffect(() => {
+    const storedVersion = window.localStorage.getItem(STORAGE_VERSION_KEY);
+
+    if (storedVersion !== STORAGE_VERSION) {
+      window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.setItem(STORAGE_VERSION_KEY, STORAGE_VERSION);
+    }
+
     const storedValue = window.localStorage.getItem(STORAGE_KEY);
 
     if (!storedValue) {
@@ -204,6 +213,7 @@ export function HomeLayoutProvider({
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preset));
+    window.localStorage.setItem(STORAGE_VERSION_KEY, STORAGE_VERSION);
   }, [preset]);
 
   useEffect(() => {
