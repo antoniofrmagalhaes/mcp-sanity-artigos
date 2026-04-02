@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, Copy, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Copy, RotateCcw } from "lucide-react";
 import {
   HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
   HOME_LAYOUT_PATTERN_OPTIONS,
@@ -19,17 +19,35 @@ const selectClassName =
 
 function ControlPanelSection({
   children,
+  defaultOpen = false,
   title,
 }: Readonly<{
   children: React.ReactNode;
+  defaultOpen?: boolean;
   title: string;
 }>) {
+  const [isExpanded, setIsExpanded] = useState(defaultOpen);
+
   return (
     <section className={panelClassName}>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
-        {title}
-      </p>
-      {children}
+      <button
+        type="button"
+        onClick={() => setIsExpanded((currentValue) => !currentValue)}
+        aria-expanded={isExpanded}
+        className="flex w-full items-center justify-between gap-3 text-left"
+      >
+        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+          {title}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-[var(--color-elegance)] transition-transform ${
+            isExpanded ? "rotate-180" : ""
+          }`}
+          strokeWidth={1.9}
+        />
+      </button>
+
+      {isExpanded ? children : null}
     </section>
   );
 }
@@ -223,7 +241,7 @@ export default function HomeLayoutControl() {
                         </div>
                       </ControlPanelSection>
 
-                      <ControlPanelSection title="Pattern">
+                      <ControlPanelSection defaultOpen title="Pattern">
                         <div className="mt-4 space-y-4">
                           <div>
                             <label className={labelClassName}>Visualizacao</label>
@@ -255,7 +273,7 @@ export default function HomeLayoutControl() {
                     </div>
 
                     <div className="space-y-6">
-                      <ControlPanelSection title="Header">
+                      <ControlPanelSection defaultOpen title="Header">
                         <label className={`mt-4 ${labelClassName}`}>Tipo</label>
                         <select
                           value={preset.header.type}
@@ -269,7 +287,7 @@ export default function HomeLayoutControl() {
                         </select>
                       </ControlPanelSection>
 
-                      <ControlPanelSection title="Bottom">
+                      <ControlPanelSection defaultOpen title="Bottom">
                         <label className={`mt-4 ${labelClassName}`}>Background</label>
                         <select
                           value={preset.bottom.backgroundStyle}
@@ -288,7 +306,7 @@ export default function HomeLayoutControl() {
                     </div>
 
                     <div className="space-y-6">
-                      <ControlPanelSection title="Hero">
+                      <ControlPanelSection defaultOpen title="Hero">
                         {heroSection && heroDefinition ? (
                           <>
                             <label className={`mt-4 ${labelClassName}`}>Style</label>
