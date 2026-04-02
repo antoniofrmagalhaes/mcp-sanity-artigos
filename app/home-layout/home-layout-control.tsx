@@ -204,8 +204,8 @@ export default function HomeLayoutControl() {
       {isOpen ? (
         <div className="fixed inset-0 z-50 bg-[rgba(17,27,24,0.38)] backdrop-blur-[3px]">
           <div className="h-full overflow-y-auto">
-            <div className="flex min-h-screen w-full flex-col p-3 sm:p-4 lg:p-5">
-              <div className="min-h-[calc(100vh-24px)] border border-[rgba(36,68,62,0.12)] bg-[#fbfaf7] shadow-[0_24px_70px_rgba(15,23,42,0.18)] sm:min-h-[calc(100vh-32px)] lg:min-h-[calc(100vh-40px)]">
+            <div className="flex h-screen w-screen flex-col">
+              <div className="flex min-h-full flex-1 flex-col bg-[#fbfaf7] shadow-[0_24px_70px_rgba(15,23,42,0.18)]">
                 <div className="border-b border-[rgba(36,68,62,0.12)] px-5 py-5 lg:px-8">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div className="max-w-[720px]">
@@ -269,7 +269,7 @@ export default function HomeLayoutControl() {
                   ) : null}
                 </div>
 
-                <div className="h-[calc(100vh-170px)] overflow-y-auto px-5 py-5 lg:px-8 lg:py-8">
+                <div className="flex-1 overflow-y-auto px-5 py-5 lg:px-8 lg:py-8">
                   <div className="grid gap-6 xl:grid-cols-3 xl:items-start">
                     <div className="space-y-6">
                       <ControlPanelSection title="Color Palette">
