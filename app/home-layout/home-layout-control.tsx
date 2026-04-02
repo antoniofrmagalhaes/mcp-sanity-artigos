@@ -54,17 +54,17 @@ function ControlPanelSection({
 
 function ControlPanelModal({
   children,
-  onClose,
+  footer,
   title,
 }: Readonly<{
   children: React.ReactNode;
-  onClose: () => void;
+  footer: React.ReactNode;
   title: string;
 }>) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(17,27,24,0.45)] p-3 backdrop-blur-[3px] sm:p-4 lg:p-6">
       <div className="w-full max-w-[760px] border border-[rgba(36,68,62,0.12)] bg-[#fbfaf7] shadow-[0_24px_70px_rgba(15,23,42,0.18)]">
-        <div className="flex items-end justify-between gap-4 border-b border-[rgba(36,68,62,0.12)] px-5 py-5 lg:px-8">
+        <div className="border-b border-[rgba(36,68,62,0.12)] px-5 py-5 lg:px-8">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
               Home layout
@@ -73,18 +73,14 @@ function ControlPanelModal({
               {title}
             </h3>
           </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7f4ef]"
-          >
-            Fechar
-          </button>
         </div>
 
         <div className="max-h-[calc(100vh-120px)] overflow-y-auto px-5 py-5 lg:px-8 lg:py-8">
           {children}
+        </div>
+
+        <div className="border-t border-[rgba(36,68,62,0.12)] px-5 py-5 lg:px-8">
+          {footer}
         </div>
       </div>
     </div>
@@ -547,21 +543,31 @@ export default function HomeLayoutControl() {
           </div>
 
           {activeModal === "export" ? (
-            <ControlPanelModal title="Exportar JSON" onClose={() => setActiveModal(null)}>
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
-                  Copie o preset atual para salvar ou reutilizar em outro preview.
-                </p>
-
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="inline-flex shrink-0 items-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
-                >
-                  <Copy className="h-3.5 w-3.5" strokeWidth={1.9} />
-                  Copiar
-                </button>
-              </div>
+            <ControlPanelModal
+              title="Exportar JSON"
+              footer={
+                <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="inline-flex items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[rgba(36,68,62,0.72)]"
+                  >
+                    Fechar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="inline-flex items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7f4ef]"
+                  >
+                    <Copy className="h-3.5 w-3.5" strokeWidth={1.9} />
+                    Copiar
+                  </button>
+                </div>
+              }
+            >
+              <p className="text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
+                Copie o preset atual para salvar ou reutilizar em outro preview.
+              </p>
 
               <textarea
                 value={exportValue}
@@ -572,7 +578,27 @@ export default function HomeLayoutControl() {
           ) : null}
 
           {activeModal === "import" ? (
-            <ControlPanelModal title="Importar JSON" onClose={() => setActiveModal(null)}>
+            <ControlPanelModal
+              title="Importar JSON"
+              footer={
+                <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="inline-flex items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[rgba(36,68,62,0.72)]"
+                  >
+                    Fechar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleImport}
+                    className="inline-flex items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f7f4ef]"
+                  >
+                    Importar preset
+                  </button>
+                </div>
+              }
+            >
               <p className="text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
                 Cole um preset valido para sobrescrever o draft atual.
               </p>
@@ -583,14 +609,6 @@ export default function HomeLayoutControl() {
                 placeholder="Cole aqui um preset JSON da home"
                 className="mt-4 min-h-[360px] w-full border border-[rgba(36,68,62,0.12)] bg-white p-3 font-mono text-[12px] leading-[1.6] text-[var(--color-trust)] outline-none placeholder:text-[rgba(36,68,62,0.36)]"
               />
-
-              <button
-                type="button"
-                onClick={handleImport}
-                className="mt-4 w-full border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f7f4ef]"
-              >
-                Importar preset
-              </button>
             </ControlPanelModal>
           ) : null}
         </div>
