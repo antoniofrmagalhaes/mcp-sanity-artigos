@@ -27,18 +27,6 @@ export default function AsymmetricServiceGridSection({
             isStackedVariant ? "lg:grid-cols-1" : "lg:grid-cols-[2fr_3fr]"
           }`}
         >
-          <article className="card-surface-warm min-h-[274px] px-5 py-6 lg:px-6 lg:py-8">
-            <div className="flex h-full max-w-[290px] flex-col justify-end">
-              <h2 className="type-card-title text-[36px] tracking-[-0.04em] text-[var(--color-trust)]">
-                {content.topLeft.title}
-              </h2>
-
-              <p className="type-card-body mt-4 text-[15px] leading-[1.5] text-[rgba(36,68,62,0.74)]">
-                {content.topLeft.description}
-              </p>
-            </div>
-          </article>
-
           <article className="relative min-h-[274px] overflow-hidden bg-[var(--color-trust)] px-5 py-6 lg:px-9 lg:py-7">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_36%),linear-gradient(180deg,rgba(5,33,38,0.1),rgba(5,33,38,0.1))]" />
             <div className="relative max-w-[560px]">
@@ -49,6 +37,18 @@ export default function AsymmetricServiceGridSection({
               <h2 className="type-section-title mt-3 max-w-[560px] text-[#f7f4ef]">
                 {content.topRight.title}
               </h2>
+            </div>
+          </article>
+
+          <article className="card-surface-warm min-h-[274px] px-5 py-6 lg:px-6 lg:py-8">
+            <div className="flex h-full max-w-[290px] flex-col justify-end">
+              <h2 className="type-card-title text-[36px] tracking-[-0.04em] text-[var(--color-trust)]">
+                {content.topLeft.title}
+              </h2>
+
+              <p className="type-card-body mt-4 text-[15px] leading-[1.5] text-[rgba(36,68,62,0.74)]">
+                {content.topLeft.description}
+              </p>
             </div>
           </article>
         </div>
