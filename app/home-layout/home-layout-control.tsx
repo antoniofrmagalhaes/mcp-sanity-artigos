@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, ChevronDown, Copy, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Copy, RotateCcw, X } from "lucide-react";
 import {
   HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
   HOME_LAYOUT_PATTERN_OPTIONS,
@@ -65,20 +65,31 @@ function ControlPanelSection({
 function ControlPanelModal({
   children,
   footer,
+  onClose,
   title,
 }: Readonly<{
   children: React.ReactNode;
   footer: React.ReactNode;
+  onClose: () => void;
   title: string;
 }>) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(17,27,24,0.45)] p-3 backdrop-blur-[3px] sm:p-4 lg:p-6">
       <div className="w-full max-w-[760px] border border-[rgba(36,68,62,0.12)] bg-[#fbfaf7] shadow-[0_24px_70px_rgba(15,23,42,0.18)]">
         <div className="border-b border-[rgba(36,68,62,0.12)] px-5 py-5 lg:px-8">
-          <div>
+          <div className="flex items-start justify-between gap-4">
             <h3 className="text-[24px] font-semibold leading-[1] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[30px]">
               {title}
             </h3>
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Fechar modal"
+              className="inline-flex cursor-pointer items-center justify-center border border-[rgba(36,68,62,0.12)] bg-white p-3 text-[var(--color-trust)]"
+            >
+              <X className="h-4 w-4" strokeWidth={1.9} />
+            </button>
           </div>
         </div>
 
@@ -553,6 +564,7 @@ export default function HomeLayoutControl() {
           {activeModal === "export" ? (
             <ControlPanelModal
               title="Exportar Configuracoes"
+              onClose={() => setActiveModal(null)}
               footer={
                 <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                   <button
@@ -619,6 +631,7 @@ export default function HomeLayoutControl() {
           {activeModal === "import" ? (
             <ControlPanelModal
               title="Importar JSON"
+              onClose={() => setActiveModal(null)}
               footer={
                 <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                   <button
