@@ -52,6 +52,45 @@ function ControlPanelSection({
   );
 }
 
+function ControlPanelModal({
+  children,
+  onClose,
+  title,
+}: Readonly<{
+  children: React.ReactNode;
+  onClose: () => void;
+  title: string;
+}>) {
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(17,27,24,0.45)] p-3 backdrop-blur-[3px] sm:p-4 lg:p-6">
+      <div className="w-full max-w-[760px] border border-[rgba(36,68,62,0.12)] bg-[#fbfaf7] shadow-[0_24px_70px_rgba(15,23,42,0.18)]">
+        <div className="flex items-end justify-between gap-4 border-b border-[rgba(36,68,62,0.12)] px-5 py-5 lg:px-8">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+              Home layout
+            </p>
+            <h3 className="mt-2 text-[24px] font-semibold leading-[1] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[30px]">
+              {title}
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7f4ef]"
+          >
+            Fechar
+          </button>
+        </div>
+
+        <div className="max-h-[calc(100vh-120px)] overflow-y-auto px-5 py-5 lg:px-8 lg:py-8">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function HomeLayoutControl() {
   const {
     preset,
@@ -70,6 +109,7 @@ export default function HomeLayoutControl() {
     resetToDefaultPreset,
   } = useHomeLayout();
   const [isOpen, setIsOpen] = useState(false);
+  const [activeModal, setActiveModal] = useState<"export" | "import" | null>(null);
   const [importValue, setImportValue] = useState("");
   const [feedbackMessage, setFeedbackMessage] = useState("");
   const [feedbackTone, setFeedbackTone] = useState<"success" | "error" | "muted">(
@@ -131,6 +171,11 @@ export default function HomeLayoutControl() {
         return;
       }
 
+      if (activeModal) {
+        setActiveModal(null);
+        return;
+      }
+
       setIsOpen((currentValue) => !currentValue);
     };
 
@@ -139,7 +184,7 @@ export default function HomeLayoutControl() {
     return () => {
       window.removeEventListener("keydown", handleKeydown);
     };
-  }, []);
+  }, [activeModal]);
 
   return (
     <div className="fixed bottom-6 right-6 z-50">
@@ -181,6 +226,21 @@ export default function HomeLayoutControl() {
                       </button>
                       <button
                         type="button"
+                        onClick={() => setActiveModal("export")}
+                        className="inline-flex items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
+                      >
+                        <Copy className="h-3.5 w-3.5" strokeWidth={1.9} />
+                        Exportar JSON
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveModal("import")}
+                        className="inline-flex items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
+                      >
+                        Importar JSON
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setIsOpen(false)}
                         className="inline-flex items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7f4ef]"
                       >
@@ -205,7 +265,7 @@ export default function HomeLayoutControl() {
                 </div>
 
                 <div className="h-[calc(100vh-170px)] overflow-y-auto px-5 py-5 lg:px-8 lg:py-8">
-                  <div className="grid gap-6 xl:grid-cols-4 xl:items-start">
+                  <div className="grid gap-6 xl:grid-cols-3 xl:items-start">
                     <div className="space-y-6">
                       <ControlPanelSection title="Color Palette">
                         <div className="mt-4 grid gap-2">
@@ -362,7 +422,6 @@ export default function HomeLayoutControl() {
                     </div>
 
                     <div className="space-y-6">
-
                       <div>
                         <div className="mb-4 flex items-end justify-between gap-3">
                           <div>
@@ -476,57 +535,59 @@ export default function HomeLayoutControl() {
                         </div>
                       </div>
                     </div>
-
-                    <aside className="space-y-6">
-                      <ControlPanelSection title="Exportar JSON">
-                        <div className="mt-4 flex items-center justify-between gap-3">
-                          <p className="text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
-                            Copie o preset atual para salvar ou reutilizar em outro preview.
-                          </p>
-
-                          <button
-                            type="button"
-                            onClick={handleCopy}
-                            className="inline-flex shrink-0 items-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
-                          >
-                            <Copy className="h-3.5 w-3.5" strokeWidth={1.9} />
-                            Copiar
-                          </button>
-                        </div>
-
-                        <textarea
-                          value={exportValue}
-                          readOnly
-                          className="mt-4 min-h-[220px] w-full border border-[rgba(36,68,62,0.12)] bg-[#f6f3ed] p-3 font-mono text-[12px] leading-[1.6] text-[var(--color-trust)] outline-none"
-                        />
-                      </ControlPanelSection>
-
-                      <ControlPanelSection title="Importar JSON">
-                        <p className="mt-4 text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
-                          Cole um preset valido para sobrescrever o draft atual.
-                        </p>
-
-                        <textarea
-                          value={importValue}
-                          onChange={(event) => setImportValue(event.target.value)}
-                          placeholder="Cole aqui um preset JSON da home"
-                          className="mt-4 min-h-[220px] w-full border border-[rgba(36,68,62,0.12)] bg-white p-3 font-mono text-[12px] leading-[1.6] text-[var(--color-trust)] outline-none placeholder:text-[rgba(36,68,62,0.36)]"
-                        />
-
-                        <button
-                          type="button"
-                          onClick={handleImport}
-                          className="mt-4 w-full border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f7f4ef]"
-                        >
-                          Importar preset
-                        </button>
-                      </ControlPanelSection>
-                    </aside>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
+          {activeModal === "export" ? (
+            <ControlPanelModal title="Exportar JSON" onClose={() => setActiveModal(null)}>
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
+                  Copie o preset atual para salvar ou reutilizar em outro preview.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex shrink-0 items-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
+                >
+                  <Copy className="h-3.5 w-3.5" strokeWidth={1.9} />
+                  Copiar
+                </button>
+              </div>
+
+              <textarea
+                value={exportValue}
+                readOnly
+                className="mt-4 min-h-[360px] w-full border border-[rgba(36,68,62,0.12)] bg-[#f6f3ed] p-3 font-mono text-[12px] leading-[1.6] text-[var(--color-trust)] outline-none"
+              />
+            </ControlPanelModal>
+          ) : null}
+
+          {activeModal === "import" ? (
+            <ControlPanelModal title="Importar JSON" onClose={() => setActiveModal(null)}>
+              <p className="text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
+                Cole um preset valido para sobrescrever o draft atual.
+              </p>
+
+              <textarea
+                value={importValue}
+                onChange={(event) => setImportValue(event.target.value)}
+                placeholder="Cole aqui um preset JSON da home"
+                className="mt-4 min-h-[360px] w-full border border-[rgba(36,68,62,0.12)] bg-white p-3 font-mono text-[12px] leading-[1.6] text-[var(--color-trust)] outline-none placeholder:text-[rgba(36,68,62,0.36)]"
+              />
+
+              <button
+                type="button"
+                onClick={handleImport}
+                className="mt-4 w-full border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f7f4ef]"
+              >
+                Importar preset
+              </button>
+            </ControlPanelModal>
+          ) : null}
         </div>
       ) : null}
     </div>
