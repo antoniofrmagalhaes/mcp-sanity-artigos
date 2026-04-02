@@ -159,6 +159,16 @@ export default function HomeLayoutControl() {
         return;
       }
 
+      if (activeModal) {
+        setActiveModal(null);
+        return;
+      }
+
+      if (isOpen) {
+        setIsOpen(false);
+        return;
+      }
+
       const target = event.target;
       const isEditableTarget =
         target instanceof HTMLElement &&
@@ -171,12 +181,7 @@ export default function HomeLayoutControl() {
         return;
       }
 
-      if (activeModal) {
-        setActiveModal(null);
-        return;
-      }
-
-      setIsOpen((currentValue) => !currentValue);
+      setIsOpen(true);
     };
 
     window.addEventListener("keydown", handleKeydown);
@@ -184,7 +189,7 @@ export default function HomeLayoutControl() {
     return () => {
       window.removeEventListener("keydown", handleKeydown);
     };
-  }, [activeModal]);
+  }, [activeModal, isOpen]);
 
   return (
     <div className="fixed bottom-6 right-6 z-50">
