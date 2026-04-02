@@ -97,7 +97,10 @@ export default function Hero({
               className="hero-title type-section-title mt-5 max-w-[880px] text-[var(--color-trust)]"
               style={
                 isEditorialVariant
-                  ? ({ fontFamily: "var(--font-family-sans)" } as React.CSSProperties)
+                  ? ({
+                      fontFamily: "var(--font-family-sans)",
+                      fontWeight: "500",
+                    } as React.CSSProperties)
                   : undefined
               }
             >
