@@ -93,7 +93,11 @@ export default function Hero({
               </p>
             </div>
 
-            <h1 className="hero-title type-section-title mt-5 max-w-[880px] text-[var(--color-trust)]">
+            <h1
+              className={`hero-title type-section-title mt-5 max-w-[880px] text-[var(--color-trust)] ${
+                isEditorialVariant ? "font-sans" : ""
+              }`}
+            >
               {content.title}
             </h1>
 
