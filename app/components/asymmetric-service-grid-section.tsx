@@ -24,7 +24,7 @@ export default function AsymmetricServiceGridSection({
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div
           className={`grid gap-3 ${
-            isStackedVariant ? "lg:grid-cols-1" : "lg:grid-cols-[2fr_3fr]"
+            isStackedVariant ? "lg:grid-cols-1" : "lg:grid-cols-[3fr_2fr]"
           }`}
         >
           <article className="relative min-h-[274px] overflow-hidden bg-[var(--color-trust)] px-5 py-6 lg:px-9 lg:py-7">
