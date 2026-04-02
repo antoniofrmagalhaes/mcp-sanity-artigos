@@ -9,11 +9,13 @@ import {
 } from "react";
 import {
   DEFAULT_HOME_LAYOUT_PALETTE,
+  HOME_SECTION_DEFINITIONS,
   HOME_LAYOUT_PATTERN_OPTIONS,
   type HomeLayoutPreset,
   type HomeLayoutColorToken,
   type HomeLayoutPattern,
   type HomeSectionKey,
+  type HomeSectionLayoutConfig,
   type HomeSectionVariant,
 } from "./config";
 import {
@@ -47,6 +49,10 @@ type HomeLayoutContextValue = {
   setHeaderType: (type: HomeLayoutPreset["header"]["type"]) => void;
   setBottomBackgroundStyle: (
     backgroundStyle: HomeLayoutPreset["bottom"]["backgroundStyle"],
+  ) => void;
+  setSectionBackgroundStyle: (
+    key: HomeSectionKey,
+    backgroundStyle: HomeSectionLayoutConfig["backgroundStyle"],
   ) => void;
   setSectionEnabled: (key: HomeSectionKey, enabled: boolean) => void;
   setSectionVariant: (key: HomeSectionKey, variant: HomeSectionVariant) => void;
@@ -223,6 +229,32 @@ export function HomeLayoutProvider({
       : "false";
   }, [preset.parallaxEnabled, preset.pattern]);
 
+  useEffect(() => {
+    preset.sections.forEach((section) => {
+      const configKey = HOME_SECTION_DEFINITIONS.find(
+        (definition) => definition.key === section.key,
+      )?.configKey;
+
+      if (!configKey) {
+        return;
+      }
+
+      const element = document.querySelector<HTMLElement>(
+        `[data-config-section="${configKey}"]`,
+      );
+
+      if (!element) {
+        return;
+      }
+
+      if (section.backgroundStyle === "none") {
+        delete element.dataset.sectionBackgroundStyle;
+      } else {
+        element.dataset.sectionBackgroundStyle = section.backgroundStyle;
+      }
+    });
+  }, [preset.sections]);
+
   const setPattern = (pattern: HomeLayoutPattern) => {
     setPreset((currentPreset) => ({
       ...currentPreset,
@@ -293,6 +325,20 @@ export function HomeLayoutProvider({
         backgroundStyle,
       },
     }));
+  };
+
+  const setSectionBackgroundStyle = (
+    key: HomeSectionKey,
+    backgroundStyle: HomeSectionLayoutConfig["backgroundStyle"],
+  ) => {
+    setPreset((currentPreset) =>
+      normalizeHomeLayoutPreset({
+        ...currentPreset,
+        sections: currentPreset.sections.map((section) =>
+          section.key === key ? { ...section, backgroundStyle } : section,
+        ),
+      }),
+    );
   };
 
   const setSectionEnabled = (key: HomeSectionKey, enabled: boolean) => {
@@ -394,6 +440,7 @@ export function HomeLayoutProvider({
         setHeroBackgroundToken,
         setHeaderType,
         setBottomBackgroundStyle,
+        setSectionBackgroundStyle,
         setSectionEnabled,
         setSectionVariant,
         setSectionDividerVisibility,

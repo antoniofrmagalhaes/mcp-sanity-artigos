@@ -115,6 +115,7 @@ export default function HomeLayoutControl() {
     setHeroBackgroundToken,
     setHeaderType,
     setBottomBackgroundStyle,
+    setSectionBackgroundStyle,
     setSectionEnabled,
     setSectionVariant,
     setSectionDividerVisibility,
@@ -533,6 +534,21 @@ export default function HomeLayoutControl() {
                                     ))}
                                   </select>
                                 )}
+
+                                <label className={`mt-4 ${labelClassName}`}>Background</label>
+                                <select
+                                  value={section.backgroundStyle}
+                                  onChange={(event) =>
+                                    setSectionBackgroundStyle(
+                                      section.key,
+                                      event.target.value as typeof section.backgroundStyle,
+                                    )
+                                  }
+                                  className={selectClassName}
+                                >
+                                  <option value="none">Sem</option>
+                                  <option value="foco">Foco</option>
+                                </select>
 
                                 {definition.divider ? (
                                   <label className="mt-4 flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">

@@ -38,6 +38,7 @@ export type HomeLayoutColorToken = (typeof HOME_LAYOUT_COLOR_TOKENS)[number];
 export type HomeLayoutPalette = Record<HomeLayoutColorToken, string>;
 
 export type HomeSectionLayoutConfig = {
+  backgroundStyle: "none" | "foco";
   key: HomeSectionKey;
   enabled: boolean;
   order: number;

@@ -14,6 +14,7 @@ import {
 } from "./config";
 
 const homeSectionLayoutConfigSchema = z.object({
+  backgroundStyle: z.enum(["none", "foco"]).optional(),
   key: z.enum(HOME_SECTION_KEYS),
   enabled: z.boolean(),
   order: z.number().int(),
@@ -47,6 +48,7 @@ const defaultSectionsByKey = new Map<HomeSectionKey, HomeSectionLayoutConfig>(
   defaultHomeLayoutPresetJson.sections.map((section) => [
     section.key as HomeSectionKey,
     {
+      backgroundStyle: (section.backgroundStyle as "none" | "foco" | undefined) ?? "none",
       key: section.key as HomeSectionKey,
       enabled: section.enabled,
       order: section.order,
@@ -89,6 +91,7 @@ export function normalizeHomeLayoutPreset(
     );
 
     sectionsMap.set(section.key, {
+      backgroundStyle: section.backgroundStyle ?? defaultSection.backgroundStyle,
       key: section.key,
       enabled: section.enabled,
       order: Number.isFinite(section.order) ? section.order : defaultSection.order,
