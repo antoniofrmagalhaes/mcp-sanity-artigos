@@ -197,7 +197,7 @@ function EditorialNumberedFaq() {
               </span>
             </summary>
 
-            <div className="pt-5 lg:pl-[56px]">
+            <div className="pt-5 lg:pl-[80px]">
               <p className="type-card-body max-w-[760px] text-[rgba(36,68,62,0.72)]">
                 {item.answer}
               </p>
