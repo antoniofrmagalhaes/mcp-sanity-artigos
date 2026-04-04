@@ -11,7 +11,7 @@ export const HOME_SECTION_KEYS = [
   "faq",
 ] as const;
 
-export const HOME_SECTION_VARIANTS = ["default", "v1", "v2", "v3"] as const;
+export const HOME_SECTION_VARIANTS = ["default", "v1", "v2", "v3", "v4"] as const;
 export const HOME_LAYOUT_PATTERNS = [
   "none",
   "editorial-grid",
@@ -237,7 +237,10 @@ export const HOME_SECTION_DEFINITIONS: HomeSectionConfigDefinition[] = [
     configKey: "home-faq",
     variants: [
       { value: "default", label: "Lista" },
-      { value: "v1", label: "Centralizado" },
+      { value: "v1", label: "Cartoes quentes" },
+      { value: "v2", label: "Painel escuro" },
+      { value: "v3", label: "Editorial numerado" },
+      { value: "v4", label: "Grade premium" },
     ],
   },
 ];

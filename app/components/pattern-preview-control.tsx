@@ -61,6 +61,7 @@ type ConfigurableSection = {
   defaultBackgroundStyle: SectionBackgroundStyle;
   defaultDividerVisible: boolean;
   defaultOrientation?: "padrao" | "centralizado";
+  layoutVariant?: string;
   key: string;
   label: string;
 };
@@ -372,6 +373,7 @@ export default function PatternPreviewControl() {
         defaultOrientation:
           (element.dataset.defaultOrientation as "padrao" | "centralizado" | undefined) ??
           "padrao",
+        layoutVariant: element.dataset.layoutVariant ?? "default",
         key: element.dataset.configSection ?? "",
         label: element.dataset.configLabel ?? element.dataset.configSection ?? "Section",
       }));
@@ -998,7 +1000,7 @@ export default function PatternPreviewControl() {
                       </span>
                     </label>
 
-                    {section.key === "home-faq" ? (
+                    {section.key === "home-faq" && section.layoutVariant === "default" ? (
                       <>
                         <span className="text-[12px] text-[rgba(36,68,62,0.62)]">
                           Orientacao
