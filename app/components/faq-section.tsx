@@ -181,8 +181,8 @@ function EditorialNumberedFaq() {
       <div className="faq-list mt-14 border-t border-[rgba(36,68,62,0.08)]">
         {content.items.map((item, index) => (
           <details key={item.question} className="group border-b border-[rgba(36,68,62,0.08)] py-8">
-            <summary className="grid cursor-pointer list-none gap-5 lg:grid-cols-[72px_minmax(0,1fr)_56px] lg:items-start">
-              <span className="type-action-label pt-1 text-[var(--color-elegance)]">
+            <summary className="grid cursor-pointer list-none gap-4 lg:grid-cols-[56px_minmax(0,1fr)_56px] lg:items-start lg:gap-6">
+              <span className="type-action-label flex h-10 items-center text-[var(--color-elegance)]">
                 {String(index + 1).padStart(2, "0")}
               </span>
 
@@ -197,7 +197,7 @@ function EditorialNumberedFaq() {
               </span>
             </summary>
 
-            <div className="pt-5 lg:pl-[72px]">
+            <div className="pt-5 lg:pl-[56px]">
               <p className="type-card-body max-w-[760px] text-[rgba(36,68,62,0.72)]">
                 {item.answer}
               </p>
