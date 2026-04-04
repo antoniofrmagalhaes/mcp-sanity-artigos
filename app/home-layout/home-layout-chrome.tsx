@@ -19,31 +19,39 @@ export default function HomeLayoutChrome({
   const [clientPathname, setClientPathname] = useState("/");
 
   useEffect(() => {
+    let frameId = 0;
+
     const updatePathname = () => {
       setClientPathname(window.location.pathname || "/");
     };
 
-    updatePathname();
+    const schedulePathnameSync = () => {
+      window.cancelAnimationFrame(frameId);
+      frameId = window.requestAnimationFrame(updatePathname);
+    };
+
+    schedulePathnameSync();
 
     const originalPushState = window.history.pushState.bind(window.history);
     const originalReplaceState = window.history.replaceState.bind(window.history);
 
     window.history.pushState = function pushState(...args) {
       originalPushState(...args);
-      updatePathname();
+      schedulePathnameSync();
     };
 
     window.history.replaceState = function replaceState(...args) {
       originalReplaceState(...args);
-      updatePathname();
+      schedulePathnameSync();
     };
 
-    window.addEventListener("popstate", updatePathname);
+    window.addEventListener("popstate", schedulePathnameSync);
 
     return () => {
+      window.cancelAnimationFrame(frameId);
       window.history.pushState = originalPushState;
       window.history.replaceState = originalReplaceState;
-      window.removeEventListener("popstate", updatePathname);
+      window.removeEventListener("popstate", schedulePathnameSync);
     };
   }, []);
 
