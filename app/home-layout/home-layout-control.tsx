@@ -403,7 +403,7 @@ export default function HomeLayoutControl() {
                         </div>
                       </ControlPanelSection>
 
-                      <ControlPanelSection defaultOpen title="Pattern">
+                      <ControlPanelSection title="Pattern">
                         <div className="mt-4 space-y-4">
                           <div>
                             <label className={labelClassName}>Visualizacao</label>
@@ -435,7 +435,7 @@ export default function HomeLayoutControl() {
                     </div>
 
                     <div className="space-y-6">
-                      <ControlPanelSection defaultOpen title="Header">
+                      <ControlPanelSection title="Header">
                         <label className={`mt-4 ${labelClassName}`}>Tipo</label>
                         <select
                           value={preset.global.header.type}
@@ -450,7 +450,7 @@ export default function HomeLayoutControl() {
                       </ControlPanelSection>
 
                       {homePagePreset && heroSection && heroDefinition ? (
-                        <ControlPanelSection defaultOpen title="Hero">
+                        <ControlPanelSection title="Hero">
                           <label className={`mt-4 ${labelClassName}`}>Style</label>
                           <select
                             value={heroSection.variant}
@@ -503,7 +503,7 @@ export default function HomeLayoutControl() {
                         </ControlPanelSection>
                       ) : null}
 
-                      <ControlPanelSection defaultOpen title="Bottom">
+                      <ControlPanelSection title="Bottom">
                         <label className={`mt-4 ${labelClassName}`}>Background</label>
                         <select
                           value={preset.global.bottom.backgroundStyle}
