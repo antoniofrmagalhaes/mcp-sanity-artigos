@@ -13,8 +13,8 @@ export default function SiteFooter() {
       data-config-label="Bottom"
       data-default-bottom-style="default"
       data-default-bottom-background-style="fill"
-      data-bottom-style={preset.bottom.style}
-      data-bottom-background-style={preset.bottom.backgroundStyle}
+      data-bottom-style={preset.global.bottom.style}
+      data-bottom-background-style={preset.global.bottom.backgroundStyle}
       className="site-bottom-root bg-[var(--color-trust)] text-[#f2ebe2]"
     >
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[1.2fr_1fr_1fr_1.1fr] lg:px-10">

@@ -5,10 +5,10 @@ import { ArrowDown, ArrowUp, ChevronDown, Copy, RotateCcw, X } from "lucide-reac
 import {
   HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
   HOME_LAYOUT_PATTERN_OPTIONS,
-  HOME_SECTION_DEFINITIONS,
+  getSectionDefinitionsForPage,
 } from "./config";
-import { useHomeLayout } from "./context";
-import { stringifyHomeLayoutPreset } from "./preset";
+import { useCurrentPageDefinition, useHomeLayout } from "./context";
+import { stringifySiteStylePreset } from "./preset";
 
 const panelClassName =
   "border border-[rgba(36,68,62,0.12)] bg-white p-4 lg:p-5";
@@ -21,7 +21,7 @@ const EXPORT_FORMAT_OPTIONS = [
   {
     value: "json",
     label: "JSON",
-    description: "Estrutura completa do preset para copiar e reutilizar em outro preview.",
+    description: "Estrutura completa do preset do site para copiar e reutilizar em outro preview.",
   },
 ] as const;
 
@@ -108,6 +108,8 @@ function ControlPanelModal({
 export default function HomeLayoutControl() {
   const {
     preset,
+    activePagePreset,
+    activePageKey,
     setPattern,
     setParallaxEnabled,
     setColorPaletteValue,
@@ -123,6 +125,8 @@ export default function HomeLayoutControl() {
     importPresetFromJson,
     resetToDefaultPreset,
   } = useHomeLayout();
+  const pageDefinition = useCurrentPageDefinition();
+  const sectionDefinitions = getSectionDefinitionsForPage(activePageKey);
   const [isOpen, setIsOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<"export" | "import" | null>(null);
   const [exportFormat, setExportFormat] = useState<ExportFormat>("json");
@@ -132,13 +136,23 @@ export default function HomeLayoutControl() {
     "muted",
   );
 
-  const sortedSections = [...preset.sections].sort((left, right) => left.order - right.order);
-  const heroSection = sortedSections.find((section) => section.key === "hero");
-  const managedSections = sortedSections.filter((section) => section.key !== "hero");
-  const heroDefinition = HOME_SECTION_DEFINITIONS.find(
-    (sectionDefinition) => sectionDefinition.key === "hero",
+  const sortedSections = [...activePagePreset.sections].sort(
+    (left, right) => left.order - right.order,
   );
-  const exportValue = stringifyHomeLayoutPreset(preset);
+  const homePagePreset = activePagePreset.page === "home" ? activePagePreset : null;
+  const heroSection =
+    homePagePreset
+      ? sortedSections.find((section) => section.key === "hero")
+      : undefined;
+  const managedSections =
+    homePagePreset
+      ? sortedSections.filter((section) => section.key !== "hero")
+      : sortedSections;
+  const heroDefinition =
+    homePagePreset
+      ? sectionDefinitions.find((sectionDefinition) => sectionDefinition.key === "hero")
+      : undefined;
+  const exportValue = stringifySiteStylePreset(preset);
 
   const handleImport = () => {
     const result = importPresetFromJson(importValue);
@@ -227,13 +241,14 @@ export default function HomeLayoutControl() {
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div className="max-w-[720px]">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-                        Home layout
+                        {pageDefinition?.label ?? "Site"} layout
                       </p>
                       <h2 className="mt-2 text-[28px] font-semibold leading-[1] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[38px]">
-                        Preset da home
+                        {pageDefinition?.title ?? "Preset do site"}
                       </h2>
                       <p className="mt-3 text-[13px] leading-[1.7] text-[rgba(36,68,62,0.7)] lg:text-[14px]">
-                        Controle layout, ordem e variacoes da home em uma estrutura unica de preview.
+                        {pageDefinition?.description ??
+                          "Controle configuracoes globais e por pagina em uma estrutura unica de preview."}
                       </p>
                     </div>
 
@@ -293,7 +308,8 @@ export default function HomeLayoutControl() {
                         <div className="mt-4 grid gap-2">
                           {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => {
                             const currentHex =
-                              preset.colorPalette[colorOption.value] ?? colorOption.defaultHex;
+                              preset.global.colorPalette[colorOption.value] ??
+                              colorOption.defaultHex;
 
                             return (
                               <label
@@ -328,9 +344,9 @@ export default function HomeLayoutControl() {
                           <div>
                             <label className={labelClassName}>Visualizacao</label>
                             <select
-                              value={preset.pattern}
+                              value={preset.global.pattern}
                               onChange={(event) =>
-                                setPattern(event.target.value as typeof preset.pattern)
+                                setPattern(event.target.value as typeof preset.global.pattern)
                               }
                               className={selectClassName}
                             >
@@ -345,7 +361,7 @@ export default function HomeLayoutControl() {
                           <label className="flex h-11 items-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 text-[12px] font-medium text-[var(--color-trust)]">
                             <input
                               type="checkbox"
-                              checked={preset.parallaxEnabled}
+                              checked={preset.global.parallaxEnabled}
                               onChange={(event) => setParallaxEnabled(event.target.checked)}
                             />
                             Ativar parallax
@@ -358,9 +374,9 @@ export default function HomeLayoutControl() {
                       <ControlPanelSection defaultOpen title="Header">
                         <label className={`mt-4 ${labelClassName}`}>Tipo</label>
                         <select
-                          value={preset.header.type}
+                          value={preset.global.header.type}
                           onChange={(event) =>
-                            setHeaderType(event.target.value as typeof preset.header.type)
+                            setHeaderType(event.target.value as typeof preset.global.header.type)
                           }
                           className={selectClassName}
                         >
@@ -369,69 +385,67 @@ export default function HomeLayoutControl() {
                         </select>
                       </ControlPanelSection>
 
-                      <ControlPanelSection defaultOpen title="Hero">
-                        {heroSection && heroDefinition ? (
-                          <>
-                            <label className={`mt-4 ${labelClassName}`}>Style</label>
-                            <select
-                              value={heroSection.variant}
-                              onChange={(event) =>
-                                setSectionVariant(
-                                  heroSection.key,
-                                  event.target.value as typeof heroSection.variant,
-                                )
-                              }
-                              className={selectClassName}
-                            >
-                              {heroDefinition.variants.map((variant) => (
-                                <option key={variant.value} value={variant.value}>
-                                  {variant.label}
-                                </option>
-                              ))}
-                            </select>
-                          </>
-                        ) : null}
+                      {homePagePreset && heroSection && heroDefinition ? (
+                        <ControlPanelSection defaultOpen title="Hero">
+                          <label className={`mt-4 ${labelClassName}`}>Style</label>
+                          <select
+                            value={heroSection.variant}
+                            onChange={(event) =>
+                              setSectionVariant(
+                                heroSection.key,
+                                event.target.value as typeof heroSection.variant,
+                              )
+                            }
+                            className={selectClassName}
+                          >
+                            {heroDefinition.variants.map((variant) => (
+                              <option key={variant.value} value={variant.value}>
+                                {variant.label}
+                              </option>
+                            ))}
+                          </select>
 
-                        <label className={`mt-4 ${labelClassName}`}>Background</label>
-                        <select
-                          value={preset.hero.backgroundStyle}
-                          onChange={(event) =>
-                            setHeroBackgroundStyle(
-                              event.target.value as typeof preset.hero.backgroundStyle,
-                            )
-                          }
-                          className={selectClassName}
-                        >
-                          <option value="none">Sem</option>
-                          <option value="foco">Foco</option>
-                          <option value="fill">Fill</option>
-                        </select>
+                          <label className={`mt-4 ${labelClassName}`}>Background</label>
+                          <select
+                            value={homePagePreset.hero.backgroundStyle}
+                            onChange={(event) =>
+                              setHeroBackgroundStyle(
+                                event.target.value as typeof homePagePreset.hero.backgroundStyle,
+                              )
+                            }
+                            className={selectClassName}
+                          >
+                            <option value="none">Sem</option>
+                            <option value="foco">Foco</option>
+                            <option value="fill">Fill</option>
+                          </select>
 
-                        <label className={`mt-4 ${labelClassName}`}>Background color</label>
-                        <select
-                          value={preset.hero.backgroundToken}
-                          onChange={(event) =>
-                            setHeroBackgroundToken(
-                              event.target.value as typeof preset.hero.backgroundToken,
-                            )
-                          }
-                          className={selectClassName}
-                        >
-                          {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => (
-                            <option key={colorOption.value} value={colorOption.value}>
-                              {colorOption.label}
-                            </option>
-                          ))}
-                        </select>
-                      </ControlPanelSection>
+                          <label className={`mt-4 ${labelClassName}`}>Background color</label>
+                          <select
+                            value={homePagePreset.hero.backgroundToken}
+                            onChange={(event) =>
+                              setHeroBackgroundToken(
+                                event.target.value as typeof homePagePreset.hero.backgroundToken,
+                              )
+                            }
+                            className={selectClassName}
+                          >
+                            {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => (
+                              <option key={colorOption.value} value={colorOption.value}>
+                                {colorOption.label}
+                              </option>
+                            ))}
+                          </select>
+                        </ControlPanelSection>
+                      ) : null}
 
                       <ControlPanelSection defaultOpen title="Bottom">
                         <label className={`mt-4 ${labelClassName}`}>Background</label>
                         <select
-                          value={preset.bottom.backgroundStyle}
+                          value={preset.global.bottom.backgroundStyle}
                           onChange={(event) =>
                             setBottomBackgroundStyle(
-                              event.target.value as typeof preset.bottom.backgroundStyle,
+                              event.target.value as typeof preset.global.bottom.backgroundStyle,
                             )
                           }
                           className={selectClassName}
@@ -458,7 +472,7 @@ export default function HomeLayoutControl() {
 
                         <div className="grid gap-4">
                           {managedSections.map((section, index) => {
-                            const definition = HOME_SECTION_DEFINITIONS.find(
+                            const definition = sectionDefinitions.find(
                               (sectionDefinition) => sectionDefinition.key === section.key,
                             );
 
@@ -628,7 +642,7 @@ export default function HomeLayoutControl() {
               </div>
 
               <p className="text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
-                Copie as configuracoes atuais para salvar ou reutilizar em outro preview.
+                Copie as configuracoes atuais do site para salvar ou reutilizar em outro preview.
               </p>
 
               <textarea
@@ -663,13 +677,13 @@ export default function HomeLayoutControl() {
               }
             >
               <p className="text-[12px] leading-[1.6] text-[rgba(36,68,62,0.65)]">
-                Cole um preset valido para sobrescrever o draft atual.
+                Cole um preset valido para sobrescrever o draft atual do site.
               </p>
 
               <textarea
                 value={importValue}
                 onChange={(event) => setImportValue(event.target.value)}
-                placeholder="Cole aqui um preset JSON da home"
+                placeholder="Cole aqui um preset JSON do site"
                 className="mt-4 min-h-[360px] w-full border border-[rgba(36,68,62,0.12)] bg-white p-3 font-mono text-[12px] leading-[1.6] text-[var(--color-trust)] outline-none placeholder:text-[rgba(36,68,62,0.36)]"
               />
             </ControlPanelModal>

@@ -1,9 +1,10 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import SiteFooter from "@/app/components/site-footer";
 import SiteHeader from "@/app/components/site-header";
 import WhatsAppFloatingButton from "@/app/components/whatsapp-floating-button";
+import { getPageKeyFromPathname } from "./config";
 import HomeLayoutControl from "./home-layout-control";
 import { HomeLayoutProvider } from "./context";
 
@@ -15,16 +16,46 @@ export default function HomeLayoutChrome({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const pathname = usePathname();
-  const isHomePage = pathname === "/";
+  const [clientPathname, setClientPathname] = useState("/");
+
+  useEffect(() => {
+    const updatePathname = () => {
+      setClientPathname(window.location.pathname || "/");
+    };
+
+    updatePathname();
+
+    const originalPushState = window.history.pushState.bind(window.history);
+    const originalReplaceState = window.history.replaceState.bind(window.history);
+
+    window.history.pushState = function pushState(...args) {
+      originalPushState(...args);
+      updatePathname();
+    };
+
+    window.history.replaceState = function replaceState(...args) {
+      originalReplaceState(...args);
+      updatePathname();
+    };
+
+    window.addEventListener("popstate", updatePathname);
+
+    return () => {
+      window.history.pushState = originalPushState;
+      window.history.replaceState = originalReplaceState;
+      window.removeEventListener("popstate", updatePathname);
+    };
+  }, []);
+
+  const activePageKey = getPageKeyFromPathname(clientPathname);
 
   return (
-    <HomeLayoutProvider>
+    <HomeLayoutProvider activePageKey={activePageKey}>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
         <main className="pattern-preview-main flex-1">{children}</main>
         <SiteFooter />
-        {isLayoutPreviewEnabled && isHomePage ? <HomeLayoutControl /> : null}
+        {isLayoutPreviewEnabled ? <HomeLayoutControl /> : null}
         <WhatsAppFloatingButton />
       </div>
     </HomeLayoutProvider>

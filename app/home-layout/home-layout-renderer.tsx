@@ -14,8 +14,12 @@ const sectionDefinitionByKey = new Map(
 );
 
 export default function HomeLayoutRenderer() {
-  const { preset } = useHomeLayout();
-  const activeSections = [...preset.sections]
+  const { activePagePreset, preset } = useHomeLayout();
+  if (activePagePreset.page !== "home") {
+    return null;
+  }
+
+  const activeSections = [...activePagePreset.sections]
     .sort((left, right) => left.order - right.order)
     .filter((section) => section.enabled);
 
@@ -32,7 +36,7 @@ export default function HomeLayoutRenderer() {
 
         return (
           <Fragment key={section.key}>
-            {registryEntry.render(section, preset)}
+            {registryEntry.render(section, activePagePreset, preset.global)}
             {sectionDefinition.divider && section.showDivider && hasNextSection ? (
               <SectionDivider
                 parentSectionKey={sectionDefinition.configKey}

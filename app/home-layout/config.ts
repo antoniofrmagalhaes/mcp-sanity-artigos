@@ -1,3 +1,12 @@
+export const SITE_PAGE_KEYS = [
+  "home",
+  "services",
+  "mediaAppearances",
+  "articles",
+  "contact",
+  "booking",
+] as const;
+
 export const HOME_SECTION_KEYS = [
   "hero",
   "featureCards",
@@ -11,7 +20,19 @@ export const HOME_SECTION_KEYS = [
   "faq",
 ] as const;
 
+export const SERVICES_SECTION_KEYS = [
+  "servicesMain",
+  "servicesCta",
+  "contact",
+] as const;
+
+export const MEDIA_APPEARANCES_SECTION_KEYS = ["mediaHero", "mediaList"] as const;
+export const ARTICLES_SECTION_KEYS = ["articlesHero", "articlesList"] as const;
+export const CONTACT_SECTION_KEYS = ["contact"] as const;
+export const BOOKING_SECTION_KEYS = ["bookingMain"] as const;
+
 export const HOME_SECTION_VARIANTS = ["default", "v1", "v2", "v3", "v4"] as const;
+export const DEFAULT_SECTION_VARIANTS = ["default"] as const;
 export const HOME_LAYOUT_PATTERNS = [
   "none",
   "editorial-grid",
@@ -31,31 +52,44 @@ export const HOME_LAYOUT_COLOR_TOKENS = [
   "cardWarm",
 ] as const;
 
+export type SitePageKey = (typeof SITE_PAGE_KEYS)[number];
 export type HomeSectionKey = (typeof HOME_SECTION_KEYS)[number];
+export type ServicesSectionKey = (typeof SERVICES_SECTION_KEYS)[number];
+export type MediaAppearancesSectionKey = (typeof MEDIA_APPEARANCES_SECTION_KEYS)[number];
+export type ArticlesSectionKey = (typeof ARTICLES_SECTION_KEYS)[number];
+export type ContactSectionKey = (typeof CONTACT_SECTION_KEYS)[number];
+export type BookingSectionKey = (typeof BOOKING_SECTION_KEYS)[number];
+export type StyleSectionKey =
+  | HomeSectionKey
+  | ServicesSectionKey
+  | MediaAppearancesSectionKey
+  | ArticlesSectionKey
+  | ContactSectionKey
+  | BookingSectionKey;
 export type HomeSectionVariant = (typeof HOME_SECTION_VARIANTS)[number];
+export type StyleSectionVariant = HomeSectionVariant | "default";
 export type HomeLayoutPattern = (typeof HOME_LAYOUT_PATTERNS)[number];
 export type HomeLayoutColorToken = (typeof HOME_LAYOUT_COLOR_TOKENS)[number];
 export type HomeLayoutPalette = Record<HomeLayoutColorToken, string>;
 
-export type HomeSectionLayoutConfig = {
+export type StyleSectionLayoutConfig = {
   backgroundStyle: "none" | "foco";
-  key: HomeSectionKey;
+  key: StyleSectionKey;
   enabled: boolean;
   order: number;
-  variant: HomeSectionVariant;
+  variant: StyleSectionVariant;
   showDivider: boolean;
 };
 
-export type HomeLayoutPreset = {
-  version: 1;
-  page: "home";
+export type HomeSectionLayoutConfig = StyleSectionLayoutConfig & {
+  key: HomeSectionKey;
+  variant: HomeSectionVariant;
+};
+
+export type SiteGlobalStyleConfig = {
   pattern: HomeLayoutPattern;
   parallaxEnabled: boolean;
   colorPalette: HomeLayoutPalette;
-  hero: {
-    backgroundStyle: "none" | "foco" | "fill";
-    backgroundToken: HomeLayoutColorToken;
-  };
   header: {
     type: "normal" | "sticky";
   };
@@ -63,8 +97,38 @@ export type HomeLayoutPreset = {
     style: "default";
     backgroundStyle: "none" | "foco" | "fill";
   };
+};
+
+export type PageHeroStyleConfig = {
+  backgroundStyle: "none" | "foco" | "fill";
+  backgroundToken: HomeLayoutColorToken;
+};
+
+export type HomePageStylePreset = {
+  page: "home";
+  hero: PageHeroStyleConfig;
   sections: HomeSectionLayoutConfig[];
 };
+
+export type GenericPageStylePreset = {
+  page: Exclude<SitePageKey, "home">;
+  sections: StyleSectionLayoutConfig[];
+};
+
+export type SiteStylePreset = {
+  version: 2;
+  global: SiteGlobalStyleConfig;
+  pages: {
+    home: HomePageStylePreset;
+    services: GenericPageStylePreset & { page: "services" };
+    mediaAppearances: GenericPageStylePreset & { page: "mediaAppearances" };
+    articles: GenericPageStylePreset & { page: "articles" };
+    contact: GenericPageStylePreset & { page: "contact" };
+    booking: GenericPageStylePreset & { page: "booking" };
+  };
+};
+
+export type SitePagePreset = SiteStylePreset["pages"][SitePageKey];
 
 export const HOME_LAYOUT_PATTERN_OPTIONS: Array<{
   label: string;
@@ -139,12 +203,12 @@ export const DEFAULT_HOME_LAYOUT_PALETTE: HomeLayoutPalette = {
   cardWarm: "#e8dccb",
 };
 
-export type HomeSectionConfigDefinition = {
-  key: HomeSectionKey;
+export type StyleSectionConfigDefinition = {
+  key: StyleSectionKey;
   label: string;
   configKey: string;
   variants: Array<{
-    value: HomeSectionVariant;
+    value: StyleSectionVariant;
     label: string;
   }>;
   divider?: {
@@ -152,7 +216,61 @@ export type HomeSectionConfigDefinition = {
   };
 };
 
-export const HOME_SECTION_DEFINITIONS: HomeSectionConfigDefinition[] = [
+export type SitePageDefinition = {
+  description: string;
+  key: SitePageKey;
+  label: string;
+  pathname: string;
+  title: string;
+};
+
+export const SITE_PAGE_DEFINITIONS: SitePageDefinition[] = [
+  {
+    key: "home",
+    label: "Home",
+    pathname: "/",
+    title: "Preset da home",
+    description:
+      "Controle layout, ordem e variacoes da home em uma estrutura unica de preview.",
+  },
+  {
+    key: "services",
+    label: "Servicos",
+    pathname: "/servicos",
+    title: "Preset de servicos",
+    description: "Controle ordem, variacoes e superfices da pagina de servicos.",
+  },
+  {
+    key: "mediaAppearances",
+    label: "Imprensa",
+    pathname: "/imprensa",
+    title: "Preset da imprensa",
+    description: "Controle hierarquia visual e superfices da pagina de imprensa.",
+  },
+  {
+    key: "articles",
+    label: "Artigos",
+    pathname: "/artigos",
+    title: "Preset de artigos",
+    description: "Controle hierarquia visual e superfices da listagem de artigos.",
+  },
+  {
+    key: "contact",
+    label: "Contato",
+    pathname: "/contato",
+    title: "Preset de contato",
+    description: "Controle os estilos aplicados a pagina de contato.",
+  },
+  {
+    key: "booking",
+    label: "Agendamento",
+    pathname: "/agendar-consulta",
+    title: "Preset de agendamento",
+    description: "Controle os estilos aplicados a pagina de agendamento.",
+  },
+];
+
+export const HOME_SECTION_DEFINITIONS: StyleSectionConfigDefinition[] = [
   {
     key: "hero",
     label: "Hero",
@@ -238,9 +356,102 @@ export const HOME_SECTION_DEFINITIONS: HomeSectionConfigDefinition[] = [
     variants: [
       { value: "default", label: "Lista" },
       { value: "v1", label: "Cartoes quentes" },
-      { value: "v2", label: "Painel escuro" },
-      { value: "v3", label: "Editorial numerado" },
-      { value: "v4", label: "Grade premium" },
     ],
+    divider: { visibleByDefault: false },
   },
 ];
+
+const DEFAULT_SECTION_VARIANT_OPTIONS = [{ value: "default", label: "Padrao" }] as const;
+
+export const PAGE_SECTION_DEFINITIONS: Record<SitePageKey, StyleSectionConfigDefinition[]> = {
+  home: HOME_SECTION_DEFINITIONS,
+  services: [
+    {
+      key: "servicesMain",
+      label: "Servicos principal",
+      configKey: "services-main",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+    {
+      key: "servicesCta",
+      label: "Servicos CTA",
+      configKey: "services-cta",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+    {
+      key: "contact",
+      label: "Contato",
+      configKey: "home-contact",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+  ],
+  mediaAppearances: [
+    {
+      key: "mediaHero",
+      label: "Imprensa capa",
+      configKey: "media-hero",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+    {
+      key: "mediaList",
+      label: "Imprensa listagem",
+      configKey: "media-list",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+  ],
+  articles: [
+    {
+      key: "articlesHero",
+      label: "Artigos capa",
+      configKey: "articles-hero",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+    {
+      key: "articlesList",
+      label: "Artigos listagem",
+      configKey: "articles-list",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+  ],
+  contact: [
+    {
+      key: "contact",
+      label: "Contato",
+      configKey: "home-contact",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+  ],
+  booking: [
+    {
+      key: "bookingMain",
+      label: "Agendamento",
+      configKey: "booking-main",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+  ],
+};
+
+const pageDefinitionByPathname = new Map(
+  SITE_PAGE_DEFINITIONS.map((definition) => [definition.pathname, definition.key]),
+);
+
+export function getPageKeyFromPathname(pathname: string): SitePageKey {
+  return pageDefinitionByPathname.get(pathname) ?? "home";
+}
+
+export function getPageDefinition(pageKey: SitePageKey) {
+  return SITE_PAGE_DEFINITIONS.find((definition) => definition.key === pageKey);
+}
+
+export function getSectionDefinitionsForPage(pageKey: SitePageKey) {
+  return PAGE_SECTION_DEFINITIONS[pageKey];
+}

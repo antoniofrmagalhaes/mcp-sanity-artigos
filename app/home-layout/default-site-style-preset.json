@@ -1,0 +1,78 @@
+{
+  "version": 2,
+  "global": {
+    "pattern": "identidade-visual",
+    "parallaxEnabled": true,
+    "colorPalette": {
+      "trust": "#24443e",
+      "lightness": "#365650",
+      "elegance": "#a0805d",
+      "humanity": "#cbaa8b",
+      "transparency": "#f7f4ef",
+      "background": "#f7f1e8",
+      "cardWarm": "#e8dccb"
+    },
+    "header": {
+      "type": "normal"
+    },
+    "bottom": {
+      "style": "default",
+      "backgroundStyle": "fill"
+    }
+  },
+  "pages": {
+    "home": {
+      "page": "home",
+      "hero": {
+        "backgroundStyle": "fill",
+        "backgroundToken": "background"
+      },
+      "sections": [
+        { "key": "hero", "enabled": true, "order": 0, "variant": "v1", "backgroundStyle": "none", "showDivider": false },
+        { "key": "featureCards", "enabled": true, "order": 1, "variant": "default", "backgroundStyle": "none", "showDivider": true },
+        { "key": "profileSplit", "enabled": true, "order": 2, "variant": "default", "backgroundStyle": "foco", "showDivider": true },
+        { "key": "services", "enabled": true, "order": 3, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "backgroundCta", "enabled": true, "order": 4, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "testimonials", "enabled": true, "order": 5, "variant": "default", "backgroundStyle": "none", "showDivider": true },
+        { "key": "articles", "enabled": true, "order": 6, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "messageBand", "enabled": true, "order": 7, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "contact", "enabled": false, "order": 8, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "faq", "enabled": true, "order": 9, "variant": "default", "backgroundStyle": "none", "showDivider": false }
+      ]
+    },
+    "services": {
+      "page": "services",
+      "sections": [
+        { "key": "servicesMain", "enabled": true, "order": 0, "variant": "default", "backgroundStyle": "foco", "showDivider": false },
+        { "key": "servicesCta", "enabled": true, "order": 1, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "contact", "enabled": true, "order": 2, "variant": "default", "backgroundStyle": "none", "showDivider": false }
+      ]
+    },
+    "mediaAppearances": {
+      "page": "mediaAppearances",
+      "sections": [
+        { "key": "mediaHero", "enabled": true, "order": 0, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "mediaList", "enabled": true, "order": 1, "variant": "default", "backgroundStyle": "none", "showDivider": false }
+      ]
+    },
+    "articles": {
+      "page": "articles",
+      "sections": [
+        { "key": "articlesHero", "enabled": true, "order": 0, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "articlesList", "enabled": true, "order": 1, "variant": "default", "backgroundStyle": "none", "showDivider": false }
+      ]
+    },
+    "contact": {
+      "page": "contact",
+      "sections": [
+        { "key": "contact", "enabled": true, "order": 0, "variant": "default", "backgroundStyle": "none", "showDivider": false }
+      ]
+    },
+    "booking": {
+      "page": "booking",
+      "sections": [
+        { "key": "bookingMain", "enabled": true, "order": 0, "variant": "default", "backgroundStyle": "foco", "showDivider": false }
+      ]
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import defaultHomeLayoutPresetJson from "./default-home-layout-preset.json";
+import defaultSiteStylePresetJson from "./default-site-style-preset.json";
 import {
   DEFAULT_HOME_LAYOUT_PALETTE,
   HOME_LAYOUT_COLOR_TOKENS,
@@ -7,13 +8,78 @@ import {
   HOME_SECTION_DEFINITIONS,
   HOME_SECTION_KEYS,
   HOME_SECTION_VARIANTS,
-  type HomeLayoutPreset,
+  PAGE_SECTION_DEFINITIONS,
+  SITE_PAGE_KEYS,
+  type HomePageStylePreset,
   type HomeSectionKey,
   type HomeSectionLayoutConfig,
   type HomeSectionVariant,
+  type SitePageKey,
+  type SitePagePreset,
+  type SiteStylePreset,
+  type StyleSectionConfigDefinition,
+  type StyleSectionKey,
+  type StyleSectionLayoutConfig,
+  type StyleSectionVariant,
 } from "./config";
 
-const homeSectionLayoutConfigSchema = z.object({
+const siteSectionLayoutConfigSchema = z.object({
+  backgroundStyle: z.enum(["none", "foco"]).optional(),
+  key: z.string(),
+  enabled: z.boolean(),
+  order: z.number().int(),
+  variant: z.string(),
+  showDivider: z.boolean().optional(),
+});
+
+const heroSchema = z.object({
+  backgroundStyle: z.enum(["none", "foco", "fill"]),
+  backgroundToken: z.enum(HOME_LAYOUT_COLOR_TOKENS),
+});
+
+const pagePresetSchema = z.object({
+  page: z.enum(SITE_PAGE_KEYS),
+  sections: z.array(siteSectionLayoutConfigSchema),
+});
+
+const siteStylePresetSchema = z.object({
+  version: z.literal(2),
+  global: z.object({
+    pattern: z.enum(HOME_LAYOUT_PATTERNS),
+    parallaxEnabled: z.boolean(),
+    colorPalette: z.record(z.enum(HOME_LAYOUT_COLOR_TOKENS), z.string()),
+    header: z.object({
+      type: z.enum(["normal", "sticky"]),
+    }),
+    bottom: z.object({
+      style: z.literal("default"),
+      backgroundStyle: z.enum(["none", "foco", "fill"]),
+    }),
+  }),
+  pages: z.object({
+    home: pagePresetSchema.extend({
+      page: z.literal("home"),
+      hero: heroSchema,
+    }),
+    services: pagePresetSchema.extend({
+      page: z.literal("services"),
+    }),
+    mediaAppearances: pagePresetSchema.extend({
+      page: z.literal("mediaAppearances"),
+    }),
+    articles: pagePresetSchema.extend({
+      page: z.literal("articles"),
+    }),
+    contact: pagePresetSchema.extend({
+      page: z.literal("contact"),
+    }),
+    booking: pagePresetSchema.extend({
+      page: z.literal("booking"),
+    }),
+  }),
+});
+
+const legacyHomeSectionLayoutConfigSchema = z.object({
   backgroundStyle: z.enum(["none", "foco"]).optional(),
   key: z.enum(HOME_SECTION_KEYS),
   enabled: z.boolean(),
@@ -22,16 +88,13 @@ const homeSectionLayoutConfigSchema = z.object({
   showDivider: z.boolean().optional(),
 });
 
-const homeLayoutPresetSchema = z.object({
+const legacyHomeLayoutPresetSchema = z.object({
   version: z.literal(1),
   page: z.literal("home"),
   pattern: z.enum(HOME_LAYOUT_PATTERNS),
   parallaxEnabled: z.boolean(),
   colorPalette: z.record(z.enum(HOME_LAYOUT_COLOR_TOKENS), z.string()),
-  hero: z.object({
-    backgroundStyle: z.enum(["none", "foco", "fill"]),
-    backgroundToken: z.enum(HOME_LAYOUT_COLOR_TOKENS),
-  }),
+  hero: heroSchema,
   header: z.object({
     type: z.enum(["normal", "sticky"]),
   }),
@@ -39,48 +102,80 @@ const homeLayoutPresetSchema = z.object({
     style: z.literal("default"),
     backgroundStyle: z.enum(["none", "foco", "fill"]),
   }),
-  sections: z.array(homeSectionLayoutConfigSchema),
+  sections: z.array(legacyHomeSectionLayoutConfigSchema),
 });
 
-type HomeLayoutPresetInput = z.infer<typeof homeLayoutPresetSchema>;
+type SiteStylePresetInput = z.infer<typeof siteStylePresetSchema>;
+type LegacyHomeLayoutPresetInput = z.infer<typeof legacyHomeLayoutPresetSchema>;
 
-const defaultSectionsByKey = new Map<HomeSectionKey, HomeSectionLayoutConfig>(
-  defaultHomeLayoutPresetJson.sections.map((section) => [
-    section.key as HomeSectionKey,
-    {
-      backgroundStyle: (section.backgroundStyle as "none" | "foco" | undefined) ?? "none",
-      key: section.key as HomeSectionKey,
-      enabled: section.enabled,
-      order: section.order,
-      variant: section.variant as HomeSectionVariant,
-      showDivider: Boolean(section.showDivider),
-    },
+const defaultSiteStylePresetParsed = defaultSiteStylePresetJson as SiteStylePreset;
+const defaultHomeStylePresetParsed = defaultHomeLayoutPresetJson as LegacyHomeLayoutPresetInput;
+
+const defaultPageSectionsByPage = new Map<
+  SitePageKey,
+  Map<StyleSectionKey, StyleSectionLayoutConfig>
+>(
+  SITE_PAGE_KEYS.map((pageKey) => [
+    pageKey,
+    new Map(
+      defaultSiteStylePresetParsed.pages[pageKey].sections.map((section) => [
+        section.key,
+        {
+          backgroundStyle: section.backgroundStyle,
+          key: section.key,
+          enabled: section.enabled,
+          order: section.order,
+          variant: section.variant,
+          showDivider: Boolean(section.showDivider),
+        },
+      ]),
+    ),
   ]),
 );
 
-const sectionDefinitionByKey = new Map(
-  HOME_SECTION_DEFINITIONS.map((sectionDefinition) => [
-    sectionDefinition.key,
-    sectionDefinition,
+const sectionDefinitionsByPage = new Map<SitePageKey, Map<StyleSectionKey, StyleSectionConfigDefinition>>(
+  SITE_PAGE_KEYS.map((pageKey) => [
+    pageKey,
+    new Map(
+      PAGE_SECTION_DEFINITIONS[pageKey].map((sectionDefinition) => [
+        sectionDefinition.key,
+        sectionDefinition,
+      ]),
+    ),
   ]),
 );
 
-export const defaultHomeLayoutPreset: HomeLayoutPreset =
-  defaultHomeLayoutPresetJson as HomeLayoutPreset;
+export const defaultSiteStylePreset: SiteStylePreset = defaultSiteStylePresetParsed;
 
 function normalizeHex(value: string, fallback: string) {
   const normalized = value.trim();
   return /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(normalized) ? normalized : fallback;
 }
 
-export function normalizeHomeLayoutPreset(
-  preset: HomeLayoutPresetInput,
-): HomeLayoutPreset {
-  const sectionsMap = new Map<HomeSectionKey, HomeSectionLayoutConfig>();
+function normalizeSections(
+  pageKey: SitePageKey,
+  sections: Array<{
+    backgroundStyle?: "none" | "foco";
+    key: string;
+    enabled: boolean;
+    order: number;
+    variant: string;
+    showDivider?: boolean;
+  }>,
+): StyleSectionLayoutConfig[] {
+  const defaultSections = defaultPageSectionsByPage.get(pageKey);
+  const pageDefinitions = sectionDefinitionsByPage.get(pageKey);
 
-  for (const section of preset.sections) {
-    const defaultSection = defaultSectionsByKey.get(section.key);
-    const sectionDefinition = sectionDefinitionByKey.get(section.key);
+  if (!defaultSections || !pageDefinitions) {
+    throw new Error(`Missing default section registry for page: ${pageKey}`);
+  }
+
+  const sectionsMap = new Map<StyleSectionKey, StyleSectionLayoutConfig>();
+
+  for (const section of sections) {
+    const sectionKey = section.key as StyleSectionKey;
+    const defaultSection = defaultSections.get(sectionKey);
+    const sectionDefinition = pageDefinitions.get(sectionKey);
 
     if (!defaultSection || !sectionDefinition) {
       continue;
@@ -90,12 +185,12 @@ export function normalizeHomeLayoutPreset(
       (variant) => variant.value === section.variant,
     );
 
-    sectionsMap.set(section.key, {
+    sectionsMap.set(sectionKey, {
       backgroundStyle: section.backgroundStyle ?? defaultSection.backgroundStyle,
-      key: section.key,
+      key: sectionKey,
       enabled: section.enabled,
       order: Number.isFinite(section.order) ? section.order : defaultSection.order,
-      variant: isVariantSupported ? section.variant : defaultSection.variant,
+      variant: isVariantSupported ? (section.variant as StyleSectionVariant) : defaultSection.variant,
       showDivider:
         typeof section.showDivider === "boolean"
           ? section.showDivider
@@ -103,80 +198,172 @@ export function normalizeHomeLayoutPreset(
     });
   }
 
-  const normalizedSections = HOME_SECTION_KEYS.map((key) => {
-    const defaultSection = defaultSectionsByKey.get(key);
-    const section = sectionsMap.get(key);
-
-    if (!defaultSection) {
-      throw new Error(`Missing default section for key: ${key}`);
-    }
-
-    return section ?? defaultSection;
-  }).sort((left, right) => left.order - right.order);
-
-  return {
-    version: 1,
-    page: "home",
-    pattern: preset.pattern,
-    parallaxEnabled: preset.parallaxEnabled,
-    colorPalette: {
-      trust: normalizeHex(preset.colorPalette?.trust ?? "", DEFAULT_HOME_LAYOUT_PALETTE.trust),
-      lightness: normalizeHex(
-        preset.colorPalette?.lightness ?? "",
-        DEFAULT_HOME_LAYOUT_PALETTE.lightness,
-      ),
-      elegance: normalizeHex(
-        preset.colorPalette?.elegance ?? "",
-        DEFAULT_HOME_LAYOUT_PALETTE.elegance,
-      ),
-      humanity: normalizeHex(
-        preset.colorPalette?.humanity ?? "",
-        DEFAULT_HOME_LAYOUT_PALETTE.humanity,
-      ),
-      transparency: normalizeHex(
-        preset.colorPalette?.transparency ?? "",
-        DEFAULT_HOME_LAYOUT_PALETTE.transparency,
-      ),
-      background: normalizeHex(
-        preset.colorPalette?.background ?? "",
-        DEFAULT_HOME_LAYOUT_PALETTE.background,
-      ),
-      cardWarm: normalizeHex(
-        preset.colorPalette?.cardWarm ?? "",
-        DEFAULT_HOME_LAYOUT_PALETTE.cardWarm,
-      ),
-    },
-    hero: preset.hero,
-    header: preset.header,
-    bottom: preset.bottom,
-    sections: normalizedSections,
-  };
+  return Array.from(defaultSections.values())
+    .map((defaultSection) => sectionsMap.get(defaultSection.key) ?? defaultSection)
+    .sort((left, right) => left.order - right.order);
 }
 
-export function parseHomeLayoutPreset(
-  input: unknown,
-): { success: true; preset: HomeLayoutPreset } | { success: false; error: string } {
-  const parsed = homeLayoutPresetSchema.safeParse(input);
+function normalizePagePreset(
+  pageKey: SitePageKey,
+  pagePreset: SiteStylePresetInput["pages"][SitePageKey],
+): SitePagePreset {
+  const normalizedSections = normalizeSections(pageKey, pagePreset.sections);
 
-  if (!parsed.success) {
+  if (pagePreset.page === "home") {
     return {
-      success: false,
-      error: "JSON invalido para preset da home.",
+      page: "home",
+      hero: pagePreset.hero,
+      sections: normalizedSections as HomeSectionLayoutConfig[],
     };
   }
 
   return {
-    success: true,
-    preset: normalizeHomeLayoutPreset(parsed.data),
+    page: pageKey,
+    sections: normalizedSections,
+  } as SitePagePreset;
+}
+
+export function normalizeSiteStylePreset(preset: SiteStylePresetInput): SiteStylePreset {
+  return {
+    version: 2,
+    global: {
+      pattern: preset.global.pattern,
+      parallaxEnabled: preset.global.parallaxEnabled,
+      colorPalette: {
+        trust: normalizeHex(
+          preset.global.colorPalette?.trust ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.trust,
+        ),
+        lightness: normalizeHex(
+          preset.global.colorPalette?.lightness ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.lightness,
+        ),
+        elegance: normalizeHex(
+          preset.global.colorPalette?.elegance ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.elegance,
+        ),
+        humanity: normalizeHex(
+          preset.global.colorPalette?.humanity ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.humanity,
+        ),
+        transparency: normalizeHex(
+          preset.global.colorPalette?.transparency ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.transparency,
+        ),
+        background: normalizeHex(
+          preset.global.colorPalette?.background ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.background,
+        ),
+        cardWarm: normalizeHex(
+          preset.global.colorPalette?.cardWarm ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.cardWarm,
+        ),
+      },
+      header: preset.global.header,
+      bottom: preset.global.bottom,
+    },
+    pages: {
+      home: normalizePagePreset("home", preset.pages.home) as HomePageStylePreset,
+      services: normalizePagePreset("services", preset.pages.services) as SiteStylePreset["pages"]["services"],
+      mediaAppearances: normalizePagePreset(
+        "mediaAppearances",
+        preset.pages.mediaAppearances,
+      ) as SiteStylePreset["pages"]["mediaAppearances"],
+      articles: normalizePagePreset("articles", preset.pages.articles) as SiteStylePreset["pages"]["articles"],
+      contact: normalizePagePreset("contact", preset.pages.contact) as SiteStylePreset["pages"]["contact"],
+      booking: normalizePagePreset("booking", preset.pages.booking) as SiteStylePreset["pages"]["booking"],
+    },
   };
 }
 
-export function parseHomeLayoutPresetJson(
+function migrateLegacyHomeLayoutPreset(
+  legacyPreset: LegacyHomeLayoutPresetInput,
+): SiteStylePreset {
+  const normalizedHomeSections = normalizeSections("home", legacyPreset.sections).map((section) => ({
+    ...section,
+    key: section.key as HomeSectionKey,
+    variant: section.variant as HomeSectionVariant,
+  })) as HomeSectionLayoutConfig[];
+
+  return {
+    version: 2,
+    global: {
+      pattern: legacyPreset.pattern,
+      parallaxEnabled: legacyPreset.parallaxEnabled,
+      colorPalette: {
+        trust: normalizeHex(legacyPreset.colorPalette?.trust ?? "", DEFAULT_HOME_LAYOUT_PALETTE.trust),
+        lightness: normalizeHex(
+          legacyPreset.colorPalette?.lightness ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.lightness,
+        ),
+        elegance: normalizeHex(
+          legacyPreset.colorPalette?.elegance ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.elegance,
+        ),
+        humanity: normalizeHex(
+          legacyPreset.colorPalette?.humanity ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.humanity,
+        ),
+        transparency: normalizeHex(
+          legacyPreset.colorPalette?.transparency ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.transparency,
+        ),
+        background: normalizeHex(
+          legacyPreset.colorPalette?.background ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.background,
+        ),
+        cardWarm: normalizeHex(
+          legacyPreset.colorPalette?.cardWarm ?? "",
+          DEFAULT_HOME_LAYOUT_PALETTE.cardWarm,
+        ),
+      },
+      header: legacyPreset.header,
+      bottom: legacyPreset.bottom,
+    },
+    pages: {
+      ...defaultSiteStylePresetParsed.pages,
+      home: {
+        page: "home",
+        hero: legacyPreset.hero,
+        sections: normalizedHomeSections,
+      },
+    },
+  };
+}
+
+export function parseSiteStylePreset(
+  input: unknown,
+): { success: true; preset: SiteStylePreset } | { success: false; error: string } {
+  const parsedSitePreset = siteStylePresetSchema.safeParse(input);
+
+  if (parsedSitePreset.success) {
+    return {
+      success: true,
+      preset: normalizeSiteStylePreset(parsedSitePreset.data),
+    };
+  }
+
+  const parsedLegacyPreset = legacyHomeLayoutPresetSchema.safeParse(input);
+
+  if (parsedLegacyPreset.success) {
+    return {
+      success: true,
+      preset: migrateLegacyHomeLayoutPreset(parsedLegacyPreset.data),
+    };
+  }
+
+  return {
+    success: false,
+    error: "JSON invalido para preset de estilos do site.",
+  };
+}
+
+export function parseSiteStylePresetJson(
   value: string,
-): { success: true; preset: HomeLayoutPreset } | { success: false; error: string } {
+): { success: true; preset: SiteStylePreset } | { success: false; error: string } {
   try {
     const parsedJson = JSON.parse(value) as unknown;
-    return parseHomeLayoutPreset(parsedJson);
+    return parseSiteStylePreset(parsedJson);
   } catch {
     return {
       success: false,
@@ -185,6 +372,10 @@ export function parseHomeLayoutPresetJson(
   }
 }
 
-export function stringifyHomeLayoutPreset(preset: HomeLayoutPreset) {
-  return JSON.stringify(normalizeHomeLayoutPreset(preset), null, 2);
+export function stringifySiteStylePreset(preset: SiteStylePreset) {
+  return JSON.stringify(normalizeSiteStylePreset(preset), null, 2);
 }
+
+export const defaultHomeLayoutPreset = migrateLegacyHomeLayoutPreset(defaultHomeStylePresetParsed);
+export const parseHomeLayoutPresetJson = parseSiteStylePresetJson;
+export const stringifyHomeLayoutPreset = stringifySiteStylePreset;

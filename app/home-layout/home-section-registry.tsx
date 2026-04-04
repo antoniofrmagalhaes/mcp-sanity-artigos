@@ -8,16 +8,24 @@ import Hero from "@/app/components/hero";
 import ProfileSplitSection from "@/app/components/profile-split-section";
 import TestimonialCarouselSection from "@/app/components/testimonial-carousel-section";
 import TexturedMessageBand from "@/app/components/textured-message-band";
-import type { HomeLayoutPreset, HomeSectionLayoutConfig } from "./config";
+import type {
+  HomePageStylePreset,
+  HomeSectionLayoutConfig,
+  SiteGlobalStyleConfig,
+} from "./config";
 
 export const homeSectionRegistry = {
   hero: {
-    render: (section: HomeSectionLayoutConfig, preset: HomeLayoutPreset) => (
+    render: (
+      section: HomeSectionLayoutConfig,
+      pagePreset: HomePageStylePreset,
+      globalPreset: SiteGlobalStyleConfig,
+    ) => (
       <Hero
         variant={section.variant}
-        backgroundStyle={preset.hero.backgroundStyle}
-        backgroundToken={preset.hero.backgroundToken}
-        colorPalette={preset.colorPalette}
+        backgroundStyle={pagePreset.hero.backgroundStyle}
+        backgroundToken={pagePreset.hero.backgroundToken}
+        colorPalette={globalPreset.colorPalette}
       />
     ),
   },

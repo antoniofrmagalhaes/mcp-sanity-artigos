@@ -16,7 +16,7 @@ export default function SiteHeader() {
       data-config-header="site-header"
       data-config-label="Header"
       data-default-header-type="normal"
-      data-header-type={preset.header.type}
+      data-header-type={preset.global.header.type}
       className="site-header-root border-b border-white/5 bg-[var(--color-trust)]"
     >
       <div className="mx-auto flex h-[82px] w-full max-w-[1280px] items-center justify-between gap-8 px-6 lg:px-10">
