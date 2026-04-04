@@ -170,6 +170,9 @@ Rules:
 - Cards should feel separated, not dramatic.
 - Padding should feel comfortable and editorial, never cramped.
 - Borders and shadows should be soft.
+- Corners should remain square by default.
+- Do not introduce rounded outer containers or pill treatments unless the design system is intentionally updated first.
+- Separation should come from spacing, borders, contrast, and shadow, not from `border-radius`.
 
 ## 7. Actions
 - Primary CTA: warm gold filled button with subtle lift or shadow increase.

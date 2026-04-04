@@ -99,10 +99,7 @@ function WarmCardFaq() {
 
       <div className="faq-list mt-12 grid gap-5 md:grid-cols-2">
         {content.items.map((item) => (
-          <details
-            key={item.question}
-            className="group card-surface-warm rounded-[30px] p-7 md:p-8"
-          >
+          <details key={item.question} className="group card-surface-warm p-7 md:p-8">
             <FaqItem
               item={item}
               summaryClassName="flex cursor-pointer list-none items-start justify-between gap-5"
@@ -122,7 +119,7 @@ function DarkPanelFaq() {
   const content = siteContent.pages.home.faq;
 
   return (
-    <div className="faq-panel mt-4 rounded-[36px] bg-[var(--color-trust)] px-6 py-8 text-[var(--color-transparency)] shadow-[0_28px_60px_rgba(25,42,38,0.16)] md:px-8 lg:px-12 lg:py-12">
+    <div className="faq-panel mt-4 bg-[var(--color-trust)] px-6 py-8 text-[var(--color-transparency)] shadow-[0_28px_60px_rgba(25,42,38,0.16)] md:px-8 lg:px-12 lg:py-12">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
         <div className="faq-intro max-w-[520px]">
           <div className="section-kicker-inline text-[var(--color-humanity)] before:bg-[var(--color-humanity)]">
@@ -236,7 +233,7 @@ function PremiumGridFaq() {
           return (
             <details
               key={item.question}
-              className={`group overflow-hidden rounded-[32px] ${
+              className={`group overflow-hidden ${
                 isFeatured
                   ? "lg:col-span-2 bg-[var(--color-trust)] px-7 py-8 text-[var(--color-transparency)] shadow-[0_28px_60px_rgba(25,42,38,0.14)] md:px-8"
                   : "card-surface-warm p-7 md:p-8"
@@ -248,7 +245,7 @@ function PremiumGridFaq() {
                 }`}
               >
                 <span
-                  className={`type-action-label ${isFeatured ? "border-[rgba(247,244,239,0.18)]" : "border-[rgba(160,128,93,0.22)]"} rounded-full border px-3 py-2`}
+                  className={`type-action-label ${isFeatured ? "border-[rgba(247,244,239,0.18)]" : "border-[rgba(160,128,93,0.22)]"} border px-3 py-2`}
                 >
                   Pergunta {String(index + 1).padStart(2, "0")}
                 </span>
