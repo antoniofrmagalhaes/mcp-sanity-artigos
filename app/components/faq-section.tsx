@@ -239,18 +239,6 @@ function PremiumGridFaq() {
                   : "card-surface-warm p-7 md:p-8"
               }`}
             >
-              <div
-                className={`mb-5 flex items-center gap-3 ${
-                  isFeatured ? "text-[var(--color-humanity)]" : "text-[var(--color-elegance)]"
-                }`}
-              >
-                <span
-                  className={`type-action-label ${isFeatured ? "border-[rgba(247,244,239,0.18)]" : "border-[rgba(160,128,93,0.22)]"} border px-3 py-2`}
-                >
-                  Pergunta {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
-
               <FaqItem
                 item={item}
                 summaryClassName="flex cursor-pointer list-none items-start justify-between gap-5"
