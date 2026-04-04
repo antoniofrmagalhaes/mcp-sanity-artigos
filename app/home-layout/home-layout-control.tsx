@@ -175,6 +175,23 @@ export default function HomeLayoutControl() {
       articles: "Artigos",
     }[selectedTab] ?? "Pagina";
 
+  const patternPreviewClassName =
+    {
+      none: "bg-[#f7f1e8]",
+      "editorial-grid":
+        "bg-[#f7f1e8] bg-[linear-gradient(rgba(36,68,62,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(36,68,62,0.08)_1px,transparent_1px)] bg-[size:24px_24px]",
+      "dot-pattern":
+        "bg-[#f7f1e8] bg-[radial-gradient(circle,rgba(36,68,62,0.16)_1.2px,transparent_1.2px)] bg-[size:18px_18px]",
+      "soft-grain":
+        "bg-[#f7f1e8] bg-[radial-gradient(circle_at_20%_20%,rgba(36,68,62,0.08),transparent_38%),radial-gradient(circle_at_80%_30%,rgba(160,128,93,0.08),transparent_32%),radial-gradient(circle_at_50%_80%,rgba(203,170,139,0.1),transparent_36%)]",
+      "fine-lines":
+        "bg-[#f7f1e8] bg-[repeating-linear-gradient(135deg,rgba(36,68,62,0.08)_0,rgba(36,68,62,0.08)_1px,transparent_1px,transparent_9px)]",
+      "contour-lines":
+        "bg-[#f7f1e8] bg-[repeating-radial-gradient(circle_at_20%_30%,rgba(36,68,62,0.08)_0,rgba(36,68,62,0.08)_1px,transparent_1px,transparent_14px)]",
+      "identidade-visual":
+        "bg-[#f7f1e8] bg-[radial-gradient(circle_at_top_left,rgba(160,128,93,0.18),transparent_28%),linear-gradient(135deg,rgba(36,68,62,0.06),transparent_40%),repeating-linear-gradient(90deg,rgba(36,68,62,0.06)_0,rgba(36,68,62,0.06)_1px,transparent_1px,transparent_18px)]",
+    }[preset.global.pattern] ?? "bg-[#f7f1e8]";
+
   const handleImport = () => {
     const result = importPresetFromJson(importValue);
 
@@ -361,7 +378,13 @@ export default function HomeLayoutControl() {
                   {selectedTab === "appearance" ? (
                     <div className="grid gap-6 xl:grid-cols-2 xl:items-start">
                       <div className="space-y-6">
-                        <ControlPanelSection title="Color Palette">
+                        <section className={panelClassName}>
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+                              Color Palette
+                            </span>
+                          </div>
+
                           <div className="mt-4 grid gap-2">
                             {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => {
                               const currentHex =
@@ -394,11 +417,17 @@ export default function HomeLayoutControl() {
                               );
                             })}
                           </div>
-                        </ControlPanelSection>
+                        </section>
                       </div>
 
                       <div className="space-y-6">
-                        <ControlPanelSection title="Pattern">
+                        <section className={panelClassName}>
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+                              Pattern
+                            </span>
+                          </div>
+
                           <div className="mt-4 space-y-4">
                             <div>
                               <label className={labelClassName}>Visualizacao</label>
@@ -425,8 +454,24 @@ export default function HomeLayoutControl() {
                               />
                               Ativar parallax
                             </label>
+
+                            <div>
+                              <span className={labelClassName}>Preview</span>
+                              <div className="mt-2 flex items-start">
+                                <div className="relative h-[200px] w-full max-w-[200px] overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[#f7f1e8]">
+                                  <div className={`absolute inset-0 ${patternPreviewClassName}`} />
+                                  <div className="absolute inset-x-0 top-0 h-14 bg-[var(--color-trust)]" />
+                                  <div className="absolute left-4 top-4 h-2 w-16 bg-[rgba(247,244,239,0.82)]" />
+                                  <div className="absolute left-4 top-20 h-8 w-28 border border-[rgba(36,68,62,0.12)] bg-[var(--card-bg-warm)]" />
+                                  <div className="absolute right-4 bottom-4 h-10 w-[72px] bg-[rgba(203,170,139,0.7)]" />
+                                  {preset.global.parallaxEnabled ? (
+                                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.24),transparent_28%)] opacity-90" />
+                                  ) : null}
+                                </div>
+                              </div>
+                            </div>
                           </div>
-                        </ControlPanelSection>
+                        </section>
                       </div>
                     </div>
                   ) : selectedTab === "layout" ? (
