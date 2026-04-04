@@ -26,6 +26,13 @@ const EXPORT_FORMAT_OPTIONS = [
 ] as const;
 
 type ExportFormat = (typeof EXPORT_FORMAT_OPTIONS)[number]["value"];
+type PanelTabKey =
+  | "home"
+  | "services"
+  | "about"
+  | "contact"
+  | "mediaAppearances"
+  | "articles";
 
 function ControlPanelSection({
   children,
@@ -128,6 +135,7 @@ export default function HomeLayoutControl() {
   } = useHomeLayout();
   const sectionDefinitions = getSectionDefinitionsForPage(editingPageKey);
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedTab, setSelectedTab] = useState<PanelTabKey>("home");
   const [activeModal, setActiveModal] = useState<"export" | "import" | null>(null);
   const [exportFormat, setExportFormat] = useState<ExportFormat>("json");
   const [importValue, setImportValue] = useState("");
@@ -153,6 +161,15 @@ export default function HomeLayoutControl() {
       ? sectionDefinitions.find((sectionDefinition) => sectionDefinition.key === "hero")
       : undefined;
   const exportValue = stringifySiteStylePreset(preset);
+  const selectedTabLabel =
+    {
+      home: "Home",
+      services: "Servicos",
+      about: "Sobre",
+      contact: "Contato",
+      mediaAppearances: "Imprensa",
+      articles: "Artigos",
+    }[selectedTab] ?? "Pagina";
 
   const handleImport = () => {
     const result = importPresetFromJson(importValue);
@@ -305,14 +322,24 @@ export default function HomeLayoutControl() {
                     {[
                       { key: "home", label: "Home" },
                       { key: "services", label: "Servicos" },
+                      { key: "about", label: "Sobre" },
+                      { key: "contact", label: "Contato" },
+                      { key: "mediaAppearances", label: "Imprensa" },
+                      { key: "articles", label: "Artigos" },
                     ].map((tab) => {
-                      const isActive = editingPageKey === tab.key;
+                      const isActive = selectedTab === tab.key;
 
                       return (
                         <button
                           key={tab.key}
                           type="button"
-                          onClick={() => setEditingPageKey(tab.key as typeof editingPageKey)}
+                          onClick={() => {
+                            setSelectedTab(tab.key as PanelTabKey);
+
+                            if (tab.key === "home" || tab.key === "services") {
+                              setEditingPageKey(tab.key);
+                            }
+                          }}
                           className={`inline-flex cursor-pointer items-center justify-center border px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] ${
                             isActive
                               ? "border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] text-[#f7f4ef]"
@@ -325,17 +352,17 @@ export default function HomeLayoutControl() {
                     })}
                   </div>
 
-                  {editingPageKey === "services" ? (
+                  {selectedTab !== "home" ? (
                     <div className={panelClassName}>
                       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
-                        Servicos
+                        {selectedTabLabel}
                       </p>
                       <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-trust)]">
                         Sem configuracoes por enquanto
                       </h3>
                       <p className="mt-3 max-w-[640px] text-[14px] leading-[1.7] text-[rgba(36,68,62,0.68)]">
-                        A aba de servicos fica reservada para a proxima etapa. A configuracao da
-                        home continua disponivel integralmente na aba Home.
+                        A aba {selectedTabLabel} fica reservada para a proxima etapa. A
+                        configuracao da home continua disponivel integralmente na aba Home.
                       </p>
                     </div>
                   ) : (
