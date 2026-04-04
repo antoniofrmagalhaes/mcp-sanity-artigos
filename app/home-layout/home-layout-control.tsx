@@ -7,7 +7,7 @@ import {
   HOME_LAYOUT_PATTERN_OPTIONS,
   getSectionDefinitionsForPage,
 } from "./config";
-import { useCurrentPageDefinition, useHomeLayout } from "./context";
+import { useHomeLayout } from "./context";
 import { stringifySiteStylePreset } from "./preset";
 
 const panelClassName =
@@ -108,8 +108,9 @@ function ControlPanelModal({
 export default function HomeLayoutControl() {
   const {
     preset,
-    activePagePreset,
-    activePageKey,
+    editingPagePreset,
+    editingPageKey,
+    setEditingPageKey,
     setPattern,
     setParallaxEnabled,
     setColorPaletteValue,
@@ -125,8 +126,7 @@ export default function HomeLayoutControl() {
     importPresetFromJson,
     resetToDefaultPreset,
   } = useHomeLayout();
-  const pageDefinition = useCurrentPageDefinition();
-  const sectionDefinitions = getSectionDefinitionsForPage(activePageKey);
+  const sectionDefinitions = getSectionDefinitionsForPage(editingPageKey);
   const [isOpen, setIsOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<"export" | "import" | null>(null);
   const [exportFormat, setExportFormat] = useState<ExportFormat>("json");
@@ -136,10 +136,10 @@ export default function HomeLayoutControl() {
     "muted",
   );
 
-  const sortedSections = [...activePagePreset.sections].sort(
+  const sortedSections = [...editingPagePreset.sections].sort(
     (left, right) => left.order - right.order,
   );
-  const homePagePreset = activePagePreset.page === "home" ? activePagePreset : null;
+  const homePagePreset = editingPagePreset.page === "home" ? editingPagePreset : null;
   const heroSection =
     homePagePreset
       ? sortedSections.find((section) => section.key === "hero")
@@ -241,14 +241,13 @@ export default function HomeLayoutControl() {
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div className="max-w-[720px]">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-                        {pageDefinition?.label ?? "Site"} layout
+                        Site layout
                       </p>
                       <h2 className="mt-2 text-[28px] font-semibold leading-[1] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[38px]">
-                        {pageDefinition?.title ?? "Preset do site"}
+                        Preset do site
                       </h2>
                       <p className="mt-3 text-[13px] leading-[1.7] text-[rgba(36,68,62,0.7)] lg:text-[14px]">
-                        {pageDefinition?.description ??
-                          "Controle configuracoes globais e por pagina em uma estrutura unica de preview."}
+                        Controle configuracoes globais e por pagina em uma estrutura unica de preview.
                       </p>
                     </div>
 
@@ -302,6 +301,44 @@ export default function HomeLayoutControl() {
                 </div>
 
                 <div className="flex-1 overflow-y-auto px-5 py-5 lg:px-8 lg:py-8">
+                  <div className="mb-6 flex flex-wrap gap-2">
+                    {[
+                      { key: "home", label: "Home" },
+                      { key: "services", label: "Servicos" },
+                    ].map((tab) => {
+                      const isActive = editingPageKey === tab.key;
+
+                      return (
+                        <button
+                          key={tab.key}
+                          type="button"
+                          onClick={() => setEditingPageKey(tab.key as typeof editingPageKey)}
+                          className={`inline-flex cursor-pointer items-center justify-center border px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                            isActive
+                              ? "border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] text-[#f7f4ef]"
+                              : "border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {editingPageKey === "services" ? (
+                    <div className={panelClassName}>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+                        Servicos
+                      </p>
+                      <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-trust)]">
+                        Sem configuracoes por enquanto
+                      </h3>
+                      <p className="mt-3 max-w-[640px] text-[14px] leading-[1.7] text-[rgba(36,68,62,0.68)]">
+                        A aba de servicos fica reservada para a proxima etapa. A configuracao da
+                        home continua disponivel integralmente na aba Home.
+                      </p>
+                    </div>
+                  ) : (
                   <div className="grid gap-6 xl:grid-cols-3 xl:items-start">
                     <div className="space-y-6">
                       <ControlPanelSection title="Color Palette">
@@ -581,6 +618,7 @@ export default function HomeLayoutControl() {
                       </div>
                     </div>
                   </div>
+                  )}
                 </div>
               </div>
             </div>

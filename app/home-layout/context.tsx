@@ -44,6 +44,9 @@ type HomeLayoutContextValue = {
   preset: SiteStylePreset;
   activePageKey: SitePageKey;
   activePagePreset: SitePagePreset;
+  editingPageKey: SitePageKey;
+  editingPagePreset: SitePagePreset;
+  setEditingPageKey: (pageKey: SitePageKey) => void;
   setPattern: (pattern: HomeLayoutPattern) => void;
   setParallaxEnabled: (enabled: boolean) => void;
   setColorPaletteValue: (token: HomeLayoutColorToken, hex: string) => void;
@@ -204,6 +207,7 @@ export function HomeLayoutProvider({
   children: React.ReactNode;
 }>) {
   const [preset, setPreset] = useState<SiteStylePreset>(() => defaultSiteStylePreset);
+  const [editingPageKey, setEditingPageKey] = useState<SitePageKey>("home");
 
   useEffect(() => {
     const storedVersion = window.localStorage.getItem(STORAGE_VERSION_KEY);
@@ -255,6 +259,10 @@ export function HomeLayoutProvider({
   }, [preset.global.parallaxEnabled, preset.global.pattern]);
 
   const activePagePreset = useMemo(() => preset.pages[activePageKey], [activePageKey, preset.pages]);
+  const editingPagePreset = useMemo(
+    () => preset.pages[editingPageKey],
+    [editingPageKey, preset.pages],
+  );
 
   useEffect(() => {
     const sectionDefinitions = getSectionDefinitionsForPage(activePageKey);
@@ -320,7 +328,7 @@ export function HomeLayoutProvider({
   };
 
   const setHeroBackgroundStyle = (backgroundStyle: "none" | "foco" | "fill") => {
-    if (activePageKey !== "home") {
+    if (editingPageKey !== "home") {
       return;
     }
 
@@ -340,7 +348,7 @@ export function HomeLayoutProvider({
   };
 
   const setHeroBackgroundToken = (backgroundToken: HomeLayoutColorToken) => {
-    if (activePageKey !== "home") {
+    if (editingPageKey !== "home") {
       return;
     }
 
@@ -395,9 +403,9 @@ export function HomeLayoutProvider({
         ...currentPreset,
         pages: {
           ...currentPreset.pages,
-          [activePageKey]: {
-            ...currentPreset.pages[activePageKey],
-            sections: updater(currentPreset.pages[activePageKey].sections),
+          [editingPageKey]: {
+            ...currentPreset.pages[editingPageKey],
+            sections: updater(currentPreset.pages[editingPageKey].sections),
           },
         },
       }),
@@ -486,6 +494,9 @@ export function HomeLayoutProvider({
       preset,
       activePageKey,
       activePagePreset,
+      editingPageKey,
+      editingPagePreset,
+      setEditingPageKey,
       setPattern,
       setParallaxEnabled,
       setColorPaletteValue,
@@ -501,7 +512,7 @@ export function HomeLayoutProvider({
       importPresetFromJson,
       resetToDefaultPreset,
     }),
-    [activePageKey, activePagePreset, preset],
+    [activePageKey, activePagePreset, editingPageKey, editingPagePreset, preset],
   );
 
   return <HomeLayoutContext.Provider value={value}>{children}</HomeLayoutContext.Provider>;
