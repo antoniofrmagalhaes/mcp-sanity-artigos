@@ -457,13 +457,23 @@ export default function HomeLayoutControl() {
 
                             <div>
                               <span className={labelClassName}>Preview</span>
-                              <div
-                                className={`mt-2 h-[200px] w-full overflow-hidden border border-[rgba(36,68,62,0.12)] ${patternPreviewClassName} ${
-                                  preset.global.parallaxEnabled
-                                    ? "after:pointer-events-none after:absolute after:inset-0 after:bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.24),transparent_28%)] after:content-['']"
-                                    : ""
-                                } relative`}
-                              />
+                              <div className="mt-2 h-[200px] w-full overflow-y-auto border border-[rgba(36,68,62,0.12)]">
+                                <div
+                                  className={`relative min-h-[100vh] w-full ${patternPreviewClassName} ${
+                                    preset.global.parallaxEnabled
+                                      ? "after:pointer-events-none after:absolute after:inset-0 after:bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.24),transparent_28%)] after:content-['']"
+                                      : ""
+                                  }`}
+                                >
+                                  <div className="sticky top-0 h-16 bg-[rgba(247,241,232,0.78)] backdrop-blur-[2px]" />
+                                  <div className="px-4 py-6">
+                                    <div className="h-24 border border-[rgba(36,68,62,0.1)] bg-[rgba(255,255,255,0.28)]" />
+                                    <div className="mt-4 h-40 border border-[rgba(36,68,62,0.08)] bg-[rgba(255,255,255,0.16)]" />
+                                    <div className="mt-4 h-56 border border-[rgba(36,68,62,0.08)] bg-[rgba(255,255,255,0.12)]" />
+                                    <div className="mt-4 h-48 border border-[rgba(36,68,62,0.08)] bg-[rgba(255,255,255,0.18)]" />
+                                  </div>
+                                </div>
+                              </div>
                             </div>
                           </div>
                         </section>
