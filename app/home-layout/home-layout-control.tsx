@@ -522,127 +522,126 @@ export default function HomeLayoutControl() {
                     </div>
 
                     <div className="space-y-6">
-                      <div>
-                        <div className="mb-4 flex items-end justify-between gap-3">
-                          <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
-                              Sections
-                            </p>
-                            <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-trust)]">
-                              Ordem e visibilidade
-                            </h3>
+                      <ControlPanelSection title="Sections">
+                        <div className="mt-4">
+                          <div className="mb-4 flex items-end justify-between gap-3">
+                            <div>
+                              <h3 className="text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-trust)]">
+                                Ordem e visibilidade
+                              </h3>
+                            </div>
                           </div>
-                        </div>
 
-                        <div className="grid gap-4">
-                          {managedSections.map((section, index) => {
-                            const definition = sectionDefinitions.find(
-                              (sectionDefinition) => sectionDefinition.key === section.key,
-                            );
+                          <div className="grid gap-4">
+                            {managedSections.map((section, index) => {
+                              const definition = sectionDefinitions.find(
+                                (sectionDefinition) => sectionDefinition.key === section.key,
+                              );
 
-                            if (!definition) {
-                              return null;
-                            }
+                              if (!definition) {
+                                return null;
+                              }
 
-                            return (
-                              <article key={section.key} className={panelClassName}>
-                                <div className="flex items-start justify-between gap-3">
-                                  <div>
-                                    <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-                                      {String(index + 1).padStart(2, "0")}
-                                    </p>
-                                    <h3 className="mt-2 text-[18px] leading-[1.05] tracking-[-0.03em] text-[var(--color-trust)]">
-                                      {definition.label}
-                                    </h3>
+                              return (
+                                <article key={section.key} className={panelClassName}>
+                                  <div className="flex items-start justify-between gap-3">
+                                    <div>
+                                      <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
+                                        {String(index + 1).padStart(2, "0")}
+                                      </p>
+                                      <h3 className="mt-2 text-[18px] leading-[1.05] tracking-[-0.03em] text-[var(--color-trust)]">
+                                        {definition.label}
+                                      </h3>
+                                    </div>
+
+                                    <label className="flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
+                                      <input
+                                        type="checkbox"
+                                        checked={section.enabled}
+                                        onChange={(event) =>
+                                          setSectionEnabled(section.key, event.target.checked)
+                                        }
+                                      />
+                                      Ativa
+                                    </label>
                                   </div>
 
-                                  <label className="flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
-                                    <input
-                                      type="checkbox"
-                                      checked={section.enabled}
-                                      onChange={(event) =>
-                                        setSectionEnabled(section.key, event.target.checked)
-                                      }
-                                    />
-                                    Ativa
-                                  </label>
-                                </div>
+                                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                                    <button
+                                      type="button"
+                                      onClick={() => moveSection(section.key, "up")}
+                                      disabled={index === 0}
+                                      className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
+                                    >
+                                      <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.9} />
+                                      Subir
+                                    </button>
 
-                                <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                                  <button
-                                    type="button"
-                                    onClick={() => moveSection(section.key, "up")}
-                                    disabled={index === 0}
-                                    className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
+                                    <button
+                                      type="button"
+                                      onClick={() => moveSection(section.key, "down")}
+                                      disabled={index === managedSections.length - 1}
+                                      className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
+                                    >
+                                      <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.9} />
+                                      Descer
+                                    </button>
+                                  </div>
+
+                                  <label className={`mt-4 ${labelClassName}`}>Variante</label>
+                                  <select
+                                    value={section.variant}
+                                    onChange={(event) =>
+                                      setSectionVariant(
+                                        section.key,
+                                        event.target.value as typeof section.variant,
+                                      )
+                                    }
+                                    className={selectClassName}
                                   >
-                                    <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.9} />
-                                    Subir
-                                  </button>
+                                    {definition.variants.map((variant) => (
+                                      <option key={variant.value} value={variant.value}>
+                                        {variant.label}
+                                      </option>
+                                    ))}
+                                  </select>
 
-                                  <button
-                                    type="button"
-                                    onClick={() => moveSection(section.key, "down")}
-                                    disabled={index === managedSections.length - 1}
-                                    className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
+                                  <label className={`mt-4 ${labelClassName}`}>Background</label>
+                                  <select
+                                    value={section.backgroundStyle}
+                                    onChange={(event) =>
+                                      setSectionBackgroundStyle(
+                                        section.key,
+                                        event.target.value as typeof section.backgroundStyle,
+                                      )
+                                    }
+                                    className={selectClassName}
                                   >
-                                    <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.9} />
-                                    Descer
-                                  </button>
-                                </div>
+                                    <option value="none">Sem</option>
+                                    <option value="foco">Foco</option>
+                                  </select>
 
-                                <label className={`mt-4 ${labelClassName}`}>Variante</label>
-                                <select
-                                  value={section.variant}
-                                  onChange={(event) =>
-                                    setSectionVariant(
-                                      section.key,
-                                      event.target.value as typeof section.variant,
-                                    )
-                                  }
-                                  className={selectClassName}
-                                >
-                                  {definition.variants.map((variant) => (
-                                    <option key={variant.value} value={variant.value}>
-                                      {variant.label}
-                                    </option>
-                                  ))}
-                                </select>
-
-                                <label className={`mt-4 ${labelClassName}`}>Background</label>
-                                <select
-                                  value={section.backgroundStyle}
-                                  onChange={(event) =>
-                                    setSectionBackgroundStyle(
-                                      section.key,
-                                      event.target.value as typeof section.backgroundStyle,
-                                    )
-                                  }
-                                  className={selectClassName}
-                                >
-                                  <option value="none">Sem</option>
-                                  <option value="foco">Foco</option>
-                                </select>
-
-                                {definition.divider ? (
-                                  <label className="mt-4 flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
-                                    <input
-                                      type="checkbox"
-                                      checked={section.showDivider}
-                                      onChange={(event) =>
-                                        setSectionDividerVisibility(
-                                          section.key,
-                                          event.target.checked,
-                                        )
-                                      }
-                                    />
-                                    Mostrar divider abaixo
-                                  </label>
-                                ) : null}
-                              </article>
-                            );
-                          })}
+                                  {definition.divider ? (
+                                    <label className="mt-4 flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
+                                      <input
+                                        type="checkbox"
+                                        checked={section.showDivider}
+                                        onChange={(event) =>
+                                          setSectionDividerVisibility(
+                                            section.key,
+                                            event.target.checked,
+                                          )
+                                        }
+                                      />
+                                      Mostrar divider abaixo
+                                    </label>
+                                  ) : null}
+                                </article>
+                              );
+                            })}
+                          </div>
                         </div>
-                      </div>
+                      </ControlPanelSection>
                     </div>
                   </div>
                   )}
