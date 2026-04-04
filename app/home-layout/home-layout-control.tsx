@@ -27,6 +27,8 @@ const EXPORT_FORMAT_OPTIONS = [
 
 type ExportFormat = (typeof EXPORT_FORMAT_OPTIONS)[number]["value"];
 type PanelTabKey =
+  | "appearance"
+  | "layout"
   | "home"
   | "services"
   | "about"
@@ -163,6 +165,8 @@ export default function HomeLayoutControl() {
   const exportValue = stringifySiteStylePreset(preset);
   const selectedTabLabel =
     {
+      appearance: "Aparencia",
+      layout: "Layout",
       home: "Home",
       services: "Servicos",
       about: "Sobre",
@@ -320,6 +324,8 @@ export default function HomeLayoutControl() {
                 <div className="flex-1 overflow-y-auto px-5 py-5 lg:px-8 lg:py-8">
                   <div className="mb-6 flex flex-wrap gap-2">
                     {[
+                      { key: "appearance", label: "Aparencia" },
+                      { key: "layout", label: "Layout" },
                       { key: "home", label: "Home" },
                       { key: "services", label: "Servicos" },
                       { key: "about", label: "Sobre" },
@@ -352,129 +358,103 @@ export default function HomeLayoutControl() {
                     })}
                   </div>
 
-                  {selectedTab !== "home" ? (
-                    <div className={panelClassName}>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
-                        {selectedTabLabel}
-                      </p>
-                      <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-trust)]">
-                        Sem configuracoes por enquanto
-                      </h3>
-                      <p className="mt-3 max-w-[640px] text-[14px] leading-[1.7] text-[rgba(36,68,62,0.68)]">
-                        A aba {selectedTabLabel} fica reservada para a proxima etapa. A
-                        configuracao da home continua disponivel integralmente na aba Home.
-                      </p>
-                    </div>
-                  ) : (
-                  <div className="grid gap-6 xl:grid-cols-3 xl:items-start">
-                    <div className="space-y-6">
-                      <ControlPanelSection title="Color Palette">
-                        <div className="mt-4 grid gap-2">
-                          {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => {
-                            const currentHex =
-                              preset.global.colorPalette[colorOption.value] ??
-                              colorOption.defaultHex;
+                  {selectedTab === "appearance" ? (
+                    <div className="grid gap-6 xl:grid-cols-2 xl:items-start">
+                      <div className="space-y-6">
+                        <ControlPanelSection title="Color Palette">
+                          <div className="mt-4 grid gap-2">
+                            {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => {
+                              const currentHex =
+                                preset.global.colorPalette[colorOption.value] ??
+                                colorOption.defaultHex;
 
-                            return (
-                              <label
-                                key={colorOption.value}
-                                className="flex items-center gap-3 border border-[rgba(36,68,62,0.12)] bg-[#fcfbf8] px-3 py-3"
-                              >
-                                <input
-                                  type="color"
-                                  value={currentHex}
-                                  onChange={(event) =>
-                                    setColorPaletteValue(colorOption.value, event.target.value)
-                                  }
-                                  className="h-8 w-8 shrink-0 cursor-pointer border border-[rgba(36,68,62,0.14)] bg-transparent p-0"
-                                  aria-label={`Selecionar cor para ${colorOption.label}`}
-                                />
-                                <span className="min-w-0 flex-1">
-                                  <span className="block text-[13px] font-medium text-[var(--color-trust)]">
-                                    {colorOption.label}
+                              return (
+                                <label
+                                  key={colorOption.value}
+                                  className="flex items-center gap-3 border border-[rgba(36,68,62,0.12)] bg-[#fcfbf8] px-3 py-3"
+                                >
+                                  <input
+                                    type="color"
+                                    value={currentHex}
+                                    onChange={(event) =>
+                                      setColorPaletteValue(colorOption.value, event.target.value)
+                                    }
+                                    className="h-8 w-8 shrink-0 cursor-pointer border border-[rgba(36,68,62,0.14)] bg-transparent p-0"
+                                    aria-label={`Selecionar cor para ${colorOption.label}`}
+                                  />
+                                  <span className="min-w-0 flex-1">
+                                    <span className="block text-[13px] font-medium text-[var(--color-trust)]">
+                                      {colorOption.label}
+                                    </span>
+                                    <span className="block text-[11px] uppercase tracking-[0.14em] text-[rgba(36,68,62,0.52)]">
+                                      {currentHex}
+                                    </span>
                                   </span>
-                                  <span className="block text-[11px] uppercase tracking-[0.14em] text-[rgba(36,68,62,0.52)]">
-                                    {currentHex}
-                                  </span>
-                                </span>
-                              </label>
-                            );
-                          })}
-                        </div>
-                      </ControlPanelSection>
-
-                      <ControlPanelSection title="Pattern">
-                        <div className="mt-4 space-y-4">
-                          <div>
-                            <label className={labelClassName}>Visualizacao</label>
-                            <select
-                              value={preset.global.pattern}
-                              onChange={(event) =>
-                                setPattern(event.target.value as typeof preset.global.pattern)
-                              }
-                              className={selectClassName}
-                            >
-                              {HOME_LAYOUT_PATTERN_OPTIONS.map((patternOption) => (
-                                <option key={patternOption.value} value={patternOption.value}>
-                                  {patternOption.label}
-                                </option>
-                              ))}
-                            </select>
+                                </label>
+                              );
+                            })}
                           </div>
+                        </ControlPanelSection>
+                      </div>
 
-                          <label className="flex h-11 items-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 text-[12px] font-medium text-[var(--color-trust)]">
-                            <input
-                              type="checkbox"
-                              checked={preset.global.parallaxEnabled}
-                              onChange={(event) => setParallaxEnabled(event.target.checked)}
-                            />
-                            Ativar parallax
-                          </label>
-                        </div>
-                      </ControlPanelSection>
+                      <div className="space-y-6">
+                        <ControlPanelSection title="Pattern">
+                          <div className="mt-4 space-y-4">
+                            <div>
+                              <label className={labelClassName}>Visualizacao</label>
+                              <select
+                                value={preset.global.pattern}
+                                onChange={(event) =>
+                                  setPattern(event.target.value as typeof preset.global.pattern)
+                                }
+                                className={selectClassName}
+                              >
+                                {HOME_LAYOUT_PATTERN_OPTIONS.map((patternOption) => (
+                                  <option key={patternOption.value} value={patternOption.value}>
+                                    {patternOption.label}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <label className="flex h-11 items-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 text-[12px] font-medium text-[var(--color-trust)]">
+                              <input
+                                type="checkbox"
+                                checked={preset.global.parallaxEnabled}
+                                onChange={(event) => setParallaxEnabled(event.target.checked)}
+                              />
+                              Ativar parallax
+                            </label>
+                          </div>
+                        </ControlPanelSection>
+                      </div>
                     </div>
-
-                    <div className="space-y-6">
-                      <ControlPanelSection title="Header">
-                        <label className={`mt-4 ${labelClassName}`}>Tipo</label>
-                        <select
-                          value={preset.global.header.type}
-                          onChange={(event) =>
-                            setHeaderType(event.target.value as typeof preset.global.header.type)
-                          }
-                          className={selectClassName}
-                        >
-                          <option value="normal">Normal</option>
-                          <option value="sticky">Sticky</option>
-                        </select>
-                      </ControlPanelSection>
-
-                      {homePagePreset && heroSection && heroDefinition ? (
-                        <ControlPanelSection title="Hero">
-                          <label className={`mt-4 ${labelClassName}`}>Style</label>
+                  ) : selectedTab === "layout" ? (
+                    <div className="grid gap-6 xl:grid-cols-2 xl:items-start">
+                      <div className="space-y-6">
+                        <ControlPanelSection title="Header">
+                          <label className={`mt-4 ${labelClassName}`}>Tipo</label>
                           <select
-                            value={heroSection.variant}
+                            value={preset.global.header.type}
                             onChange={(event) =>
-                              setSectionVariant(
-                                heroSection.key,
-                                event.target.value as typeof heroSection.variant,
-                              )
+                              setHeaderType(event.target.value as typeof preset.global.header.type)
                             }
                             className={selectClassName}
                           >
-                            {heroDefinition.variants.map((variant) => (
-                              <option key={variant.value} value={variant.value}>
-                                {variant.label}
-                              </option>
-                            ))}
+                            <option value="normal">Normal</option>
+                            <option value="sticky">Sticky</option>
                           </select>
+                        </ControlPanelSection>
+                      </div>
 
+                      <div className="space-y-6">
+                        <ControlPanelSection title="Footer">
                           <label className={`mt-4 ${labelClassName}`}>Background</label>
                           <select
-                            value={homePagePreset.hero.backgroundStyle}
+                            value={preset.global.bottom.backgroundStyle}
                             onChange={(event) =>
-                              setHeroBackgroundStyle(
-                                event.target.value as typeof homePagePreset.hero.backgroundStyle,
+                              setBottomBackgroundStyle(
+                                event.target.value as typeof preset.global.bottom.backgroundStyle,
                               )
                             }
                             className={selectClassName}
@@ -483,167 +463,206 @@ export default function HomeLayoutControl() {
                             <option value="foco">Foco</option>
                             <option value="fill">Fill</option>
                           </select>
-
-                          <label className={`mt-4 ${labelClassName}`}>Background color</label>
-                          <select
-                            value={homePagePreset.hero.backgroundToken}
-                            onChange={(event) =>
-                              setHeroBackgroundToken(
-                                event.target.value as typeof homePagePreset.hero.backgroundToken,
-                              )
-                            }
-                            className={selectClassName}
-                          >
-                            {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => (
-                              <option key={colorOption.value} value={colorOption.value}>
-                                {colorOption.label}
-                              </option>
-                            ))}
-                          </select>
                         </ControlPanelSection>
-                      ) : null}
-
-                      <ControlPanelSection title="Bottom">
-                        <label className={`mt-4 ${labelClassName}`}>Background</label>
-                        <select
-                          value={preset.global.bottom.backgroundStyle}
-                          onChange={(event) =>
-                            setBottomBackgroundStyle(
-                              event.target.value as typeof preset.global.bottom.backgroundStyle,
-                            )
-                          }
-                          className={selectClassName}
-                        >
-                          <option value="none">Sem</option>
-                          <option value="foco">Foco</option>
-                          <option value="fill">Fill</option>
-                        </select>
-                      </ControlPanelSection>
+                      </div>
                     </div>
+                  ) : selectedTab === "home" ? (
+                    <div className={panelClassName}>
+                      <div className="grid gap-6 xl:grid-cols-3 xl:items-start">
+                        <div className="space-y-6 xl:col-span-1" />
 
-                    <div className="space-y-6">
-                      <ControlPanelSection title="Sections">
-                        <div className="mt-4">
-                          <div className="mb-4 flex items-end justify-between gap-3">
-                            <div>
-                              <h3 className="text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-trust)]">
-                                Ordem e visibilidade
-                              </h3>
-                            </div>
-                          </div>
+                        <div className="space-y-6">
+                          {homePagePreset && heroSection && heroDefinition ? (
+                            <ControlPanelSection title="Hero">
+                              <label className={`mt-4 ${labelClassName}`}>Style</label>
+                              <select
+                                value={heroSection.variant}
+                                onChange={(event) =>
+                                  setSectionVariant(
+                                    heroSection.key,
+                                    event.target.value as typeof heroSection.variant,
+                                  )
+                                }
+                                className={selectClassName}
+                              >
+                                {heroDefinition.variants.map((variant) => (
+                                  <option key={variant.value} value={variant.value}>
+                                    {variant.label}
+                                  </option>
+                                ))}
+                              </select>
 
-                          <div className="grid gap-4">
-                            {managedSections.map((section, index) => {
-                              const definition = sectionDefinitions.find(
-                                (sectionDefinition) => sectionDefinition.key === section.key,
-                              );
+                              <label className={`mt-4 ${labelClassName}`}>Background</label>
+                              <select
+                                value={homePagePreset.hero.backgroundStyle}
+                                onChange={(event) =>
+                                  setHeroBackgroundStyle(
+                                    event.target.value as typeof homePagePreset.hero.backgroundStyle,
+                                  )
+                                }
+                                className={selectClassName}
+                              >
+                                <option value="none">Sem</option>
+                                <option value="foco">Foco</option>
+                                <option value="fill">Fill</option>
+                              </select>
 
-                              if (!definition) {
-                                return null;
-                              }
+                              <label className={`mt-4 ${labelClassName}`}>Background color</label>
+                              <select
+                                value={homePagePreset.hero.backgroundToken}
+                                onChange={(event) =>
+                                  setHeroBackgroundToken(
+                                    event.target.value as typeof homePagePreset.hero.backgroundToken,
+                                  )
+                                }
+                                className={selectClassName}
+                              >
+                                {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => (
+                                  <option key={colorOption.value} value={colorOption.value}>
+                                    {colorOption.label}
+                                  </option>
+                                ))}
+                              </select>
+                            </ControlPanelSection>
+                          ) : null}
+                        </div>
 
-                              return (
-                                <article key={section.key} className={panelClassName}>
-                                  <div className="flex items-start justify-between gap-3">
-                                    <div>
-                                      <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-                                        {String(index + 1).padStart(2, "0")}
-                                      </p>
-                                      <h3 className="mt-2 text-[18px] leading-[1.05] tracking-[-0.03em] text-[var(--color-trust)]">
-                                        {definition.label}
-                                      </h3>
-                                    </div>
+                        <div className="space-y-6">
+                          <ControlPanelSection title="Sections">
+                            <div className="mt-4">
+                              <div className="mb-4 flex items-end justify-between gap-3">
+                                <div>
+                                  <h3 className="text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-trust)]">
+                                    Ordem e visibilidade
+                                  </h3>
+                                </div>
+                              </div>
 
-                                    <label className="flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
-                                      <input
-                                        type="checkbox"
-                                        checked={section.enabled}
+                              <div className="grid gap-4">
+                                {managedSections.map((section, index) => {
+                                  const definition = sectionDefinitions.find(
+                                    (sectionDefinition) => sectionDefinition.key === section.key,
+                                  );
+
+                                  if (!definition) {
+                                    return null;
+                                  }
+
+                                  return (
+                                    <article key={section.key} className={panelClassName}>
+                                      <div className="flex items-start justify-between gap-3">
+                                        <div>
+                                          <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
+                                            {String(index + 1).padStart(2, "0")}
+                                          </p>
+                                          <h3 className="mt-2 text-[18px] leading-[1.05] tracking-[-0.03em] text-[var(--color-trust)]">
+                                            {definition.label}
+                                          </h3>
+                                        </div>
+
+                                        <label className="flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
+                                          <input
+                                            type="checkbox"
+                                            checked={section.enabled}
+                                            onChange={(event) =>
+                                              setSectionEnabled(section.key, event.target.checked)
+                                            }
+                                          />
+                                          Ativa
+                                        </label>
+                                      </div>
+
+                                      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                                        <button
+                                          type="button"
+                                          onClick={() => moveSection(section.key, "up")}
+                                          disabled={index === 0}
+                                          className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
+                                        >
+                                          <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.9} />
+                                          Subir
+                                        </button>
+
+                                        <button
+                                          type="button"
+                                          onClick={() => moveSection(section.key, "down")}
+                                          disabled={index === managedSections.length - 1}
+                                          className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
+                                        >
+                                          <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.9} />
+                                          Descer
+                                        </button>
+                                      </div>
+
+                                      <label className={`mt-4 ${labelClassName}`}>Variante</label>
+                                      <select
+                                        value={section.variant}
                                         onChange={(event) =>
-                                          setSectionEnabled(section.key, event.target.checked)
-                                        }
-                                      />
-                                      Ativa
-                                    </label>
-                                  </div>
-
-                                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                                    <button
-                                      type="button"
-                                      onClick={() => moveSection(section.key, "up")}
-                                      disabled={index === 0}
-                                      className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
-                                    >
-                                      <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.9} />
-                                      Subir
-                                    </button>
-
-                                    <button
-                                      type="button"
-                                      onClick={() => moveSection(section.key, "down")}
-                                      disabled={index === managedSections.length - 1}
-                                      className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[rgba(36,68,62,0.12)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)] disabled:cursor-not-allowed disabled:opacity-40"
-                                    >
-                                      <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.9} />
-                                      Descer
-                                    </button>
-                                  </div>
-
-                                  <label className={`mt-4 ${labelClassName}`}>Variante</label>
-                                  <select
-                                    value={section.variant}
-                                    onChange={(event) =>
-                                      setSectionVariant(
-                                        section.key,
-                                        event.target.value as typeof section.variant,
-                                      )
-                                    }
-                                    className={selectClassName}
-                                  >
-                                    {definition.variants.map((variant) => (
-                                      <option key={variant.value} value={variant.value}>
-                                        {variant.label}
-                                      </option>
-                                    ))}
-                                  </select>
-
-                                  <label className={`mt-4 ${labelClassName}`}>Background</label>
-                                  <select
-                                    value={section.backgroundStyle}
-                                    onChange={(event) =>
-                                      setSectionBackgroundStyle(
-                                        section.key,
-                                        event.target.value as typeof section.backgroundStyle,
-                                      )
-                                    }
-                                    className={selectClassName}
-                                  >
-                                    <option value="none">Sem</option>
-                                    <option value="foco">Foco</option>
-                                  </select>
-
-                                  {definition.divider ? (
-                                    <label className="mt-4 flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
-                                      <input
-                                        type="checkbox"
-                                        checked={section.showDivider}
-                                        onChange={(event) =>
-                                          setSectionDividerVisibility(
+                                          setSectionVariant(
                                             section.key,
-                                            event.target.checked,
+                                            event.target.value as typeof section.variant,
                                           )
                                         }
-                                      />
-                                      Mostrar divider abaixo
-                                    </label>
-                                  ) : null}
-                                </article>
-                              );
-                            })}
-                          </div>
+                                        className={selectClassName}
+                                      >
+                                        {definition.variants.map((variant) => (
+                                          <option key={variant.value} value={variant.value}>
+                                            {variant.label}
+                                          </option>
+                                        ))}
+                                      </select>
+
+                                      <label className={`mt-4 ${labelClassName}`}>Background</label>
+                                      <select
+                                        value={section.backgroundStyle}
+                                        onChange={(event) =>
+                                          setSectionBackgroundStyle(
+                                            section.key,
+                                            event.target.value as typeof section.backgroundStyle,
+                                          )
+                                        }
+                                        className={selectClassName}
+                                      >
+                                        <option value="none">Sem</option>
+                                        <option value="foco">Foco</option>
+                                      </select>
+
+                                      {definition.divider ? (
+                                        <label className="mt-4 flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
+                                          <input
+                                            type="checkbox"
+                                            checked={section.showDivider}
+                                            onChange={(event) =>
+                                              setSectionDividerVisibility(
+                                                section.key,
+                                                event.target.checked,
+                                              )
+                                            }
+                                          />
+                                          Mostrar divider abaixo
+                                        </label>
+                                      ) : null}
+                                    </article>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </ControlPanelSection>
                         </div>
-                      </ControlPanelSection>
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className={panelClassName}>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+                        {selectedTabLabel}
+                      </p>
+                      <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-trust)]">
+                        Sem configuracoes por enquanto
+                      </h3>
+                      <p className="mt-3 max-w-[640px] text-[14px] leading-[1.7] text-[rgba(36,68,62,0.68)]">
+                        A aba {selectedTabLabel} fica reservada para a proxima etapa.
+                      </p>
+                    </div>
                   )}
                 </div>
               </div>
