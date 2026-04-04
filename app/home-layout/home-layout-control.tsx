@@ -181,15 +181,15 @@ export default function HomeLayoutControl() {
       "editorial-grid":
         "bg-[#f7f1e8] bg-[linear-gradient(rgba(36,68,62,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(36,68,62,0.08)_1px,transparent_1px)] bg-[size:24px_24px]",
       "dot-pattern":
-        "bg-[#f7f1e8] bg-[radial-gradient(circle,rgba(36,68,62,0.16)_1.2px,transparent_1.2px)] bg-[size:18px_18px]",
+        "bg-[#f7f1e8] bg-[radial-gradient(circle,rgba(36,68,62,0.16)_1.5px,transparent_1.5px)] bg-[size:24px_24px]",
       "soft-grain":
-        "bg-[#f7f1e8] bg-[radial-gradient(circle_at_20%_20%,rgba(36,68,62,0.08),transparent_38%),radial-gradient(circle_at_80%_30%,rgba(160,128,93,0.08),transparent_32%),radial-gradient(circle_at_50%_80%,rgba(203,170,139,0.1),transparent_36%)]",
+        "bg-[#f7f1e8] bg-[radial-gradient(circle_at_20%_20%,rgba(36,68,62,0.08),transparent_24px),radial-gradient(circle_at_80%_30%,rgba(160,128,93,0.08),transparent_24px),radial-gradient(circle_at_50%_80%,rgba(203,170,139,0.1),transparent_24px)] bg-[size:24px_24px]",
       "fine-lines":
-        "bg-[#f7f1e8] bg-[repeating-linear-gradient(135deg,rgba(36,68,62,0.08)_0,rgba(36,68,62,0.08)_1px,transparent_1px,transparent_9px)]",
+        "bg-[#f7f1e8] bg-[repeating-linear-gradient(135deg,rgba(36,68,62,0.08)_0,rgba(36,68,62,0.08)_1px,transparent_1px,transparent_24px)]",
       "contour-lines":
-        "bg-[#f7f1e8] bg-[repeating-radial-gradient(circle_at_20%_30%,rgba(36,68,62,0.08)_0,rgba(36,68,62,0.08)_1px,transparent_1px,transparent_14px)]",
+        "bg-[#f7f1e8] bg-[repeating-radial-gradient(circle_at_20%_30%,rgba(36,68,62,0.08)_0,rgba(36,68,62,0.08)_1px,transparent_1px,transparent_24px)]",
       "identidade-visual":
-        "bg-[#f7f1e8] bg-[radial-gradient(circle_at_top_left,rgba(160,128,93,0.18),transparent_28%),linear-gradient(135deg,rgba(36,68,62,0.06),transparent_40%),repeating-linear-gradient(90deg,rgba(36,68,62,0.06)_0,rgba(36,68,62,0.06)_1px,transparent_1px,transparent_18px)]",
+        "bg-[#f7f1e8] bg-[radial-gradient(circle_at_top_left,rgba(160,128,93,0.18),transparent_24px),linear-gradient(135deg,rgba(36,68,62,0.06),transparent_24px),repeating-linear-gradient(90deg,rgba(36,68,62,0.06)_0,rgba(36,68,62,0.06)_1px,transparent_1px,transparent_24px)] bg-[size:24px_24px]",
     }[preset.global.pattern] ?? "bg-[#f7f1e8]";
 
   const handleImport = () => {
