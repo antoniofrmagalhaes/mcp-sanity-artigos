@@ -390,7 +390,7 @@ export const siteContent = {
         eyebrow: "Atuação",
         title: "Serviços jurídicos organizados em uma única jornada de decisão",
         description:
-          "Nesta página, cada serviço apresenta seu foco principal e um detalhamento claro do que é conduzido em cada frente. A ideia é facilitar a leitura e concentrar a explicação em um só lugar.",
+          "Aqui você encontra, de forma organizada, as principais frentes de atuação em família e sucessões, com explicações objetivas para entender qual caminho faz mais sentido para o seu caso.",
         detailEyebrow: "Detalhamento do serviço",
         detailTitlePrefix: "Serviço selecionado",
         detailFallbackLabel: "Selecione um serviço",
