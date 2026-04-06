@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import ContactSection from "../components/contact-section";
-import ServicesPageContent from "../components/services-page-content";
+import ServicesPageRenderer from "../components/services-page-renderer";
 
 export const metadata: Metadata = {
   title: "Serviços | Nathália Valadares",
@@ -9,10 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  return (
-    <>
-      <ServicesPageContent />
-      <ContactSection />
-    </>
-  );
+  return <ServicesPageRenderer />;
 }
