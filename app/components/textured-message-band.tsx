@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siteContent } from "../content/site-content";
 
 export default function TexturedMessageBand() {
@@ -36,6 +37,15 @@ export default function TexturedMessageBand() {
         <p className="type-section-body mx-auto mt-5 max-w-[760px] text-[#f1ebe2]">
           {content.description}
         </p>
+
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/contato"
+            className="action-base type-action-label cta-outline-dark-surface"
+          >
+            Fale conosco
+          </Link>
+        </div>
       </div>
     </section>
   );
