@@ -208,7 +208,7 @@ export function ServicesCtaSection({
       configLabel="Servicos CTA"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
-      className="bg-[#f7f1ea] py-16 lg:py-20"
+      className="py-16 lg:py-20"
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <div className="max-w-[700px]">
