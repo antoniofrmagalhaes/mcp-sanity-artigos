@@ -238,10 +238,13 @@ button {
   border: 1px solid var(--color-transparency);
   background: transparent;
   color: var(--color-transparency);
-  transition: opacity 200ms ease;
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
 }
 
 .cta-outline-dark-surface:hover {
+  transform: translateY(-1px);
   opacity: 0.8;
 }
 
