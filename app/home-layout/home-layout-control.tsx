@@ -440,13 +440,13 @@ export default function HomeLayoutControl() {
 
                             <div>
                               <span className={labelClassName}>Preview</span>
-                              <div className="mt-2 h-[200px] w-full overflow-y-auto border border-[rgba(36,68,62,0.12)]">
+                              <div className="mt-2 h-[200px] w-full overflow-hidden border border-[rgba(36,68,62,0.12)]">
                                 <div
                                   data-pattern-preview={preset.global.pattern}
                                   data-pattern-parallax={
                                     preset.global.parallaxEnabled ? "true" : "false"
                                   }
-                                  className="pattern-surface min-h-[100vh] w-full bg-[#f7f1e8]"
+                                  className="pattern-surface h-full w-full bg-[#f7f1e8]"
                                 />
                               </div>
                             </div>
