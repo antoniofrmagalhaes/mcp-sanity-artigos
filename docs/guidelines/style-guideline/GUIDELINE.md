@@ -248,6 +248,13 @@ Usage: Use for section-closing navigation or quieter directional actions
 - Prefer opacity, subtle translation, icon drift, or small shadow changes.
 - Avoid expressive animation, glassmorphism, or attention-seeking motion systems.
 
+### 8.1 Default CTA Hover
+- Button hover motion should use a restrained upward shift of `translateY(-1px)`.
+- Use `200ms ease` as the default timing for hover motion.
+- Filled CTAs may combine the upward shift with a soft shadow increase.
+- Outline or text-first CTAs should keep the same upward shift without introducing dramatic scaling.
+- When an action uses only opacity on hover today, prefer migrating it toward this shared motion standard when visually appropriate.
+
 ## 9. Imagery
 - Photography is supportive, not mandatory.
 - Typical uses:
