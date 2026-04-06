@@ -30,38 +30,63 @@ export const homeSectionRegistry = {
     ),
   },
   featureCards: {
-    render: () => <FeatureCardsSection />,
+    render: (section: HomeSectionLayoutConfig) => (
+      <FeatureCardsSection backgroundStyle={section.backgroundStyle} />
+    ),
   },
   profileSplit: {
     render: (section: HomeSectionLayoutConfig) => (
-      <ProfileSplitSection variant={section.variant} />
+      <ProfileSplitSection
+        variant={section.variant}
+        backgroundStyle={section.backgroundStyle}
+      />
     ),
   },
   services: {
     render: (section: HomeSectionLayoutConfig) => (
-      <AsymmetricServiceGridSection variant={section.variant} />
+      <AsymmetricServiceGridSection
+        variant={section.variant}
+        backgroundStyle={section.backgroundStyle}
+      />
     ),
   },
   backgroundCta: {
     render: (section: HomeSectionLayoutConfig) => (
-      <BackgroundCtaSection variant={section.variant} />
+      <BackgroundCtaSection
+        variant={section.variant}
+        backgroundStyle={section.backgroundStyle}
+      />
     ),
   },
   messageBand: {
-    render: () => <TexturedMessageBand />,
+    render: (section: HomeSectionLayoutConfig) => (
+      <TexturedMessageBand backgroundStyle={section.backgroundStyle} />
+    ),
   },
   testimonials: {
     render: (section: HomeSectionLayoutConfig) => (
-      <TestimonialCarouselSection variant={section.variant} />
+      <TestimonialCarouselSection
+        variant={section.variant}
+        backgroundStyle={section.backgroundStyle}
+      />
     ),
   },
   articles: {
-    render: () => <ArticlePreviewCarouselSection />,
+    render: (section: HomeSectionLayoutConfig) => (
+      <ArticlePreviewCarouselSection backgroundStyle={section.backgroundStyle} />
+    ),
   },
   contact: {
-    render: () => <ContactSection />,
+    render: (section: HomeSectionLayoutConfig) => (
+      <ContactSection backgroundStyle={section.backgroundStyle} />
+    ),
   },
   faq: {
-    render: (section: HomeSectionLayoutConfig) => <FaqSection variant={section.variant} />,
+    render: (section: HomeSectionLayoutConfig) => (
+      <FaqSection
+        variant={section.variant}
+        backgroundStyle={section.backgroundStyle}
+      />
+    ),
   },
 };

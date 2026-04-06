@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { StyleSectionLayoutConfig } from "@/app/home-layout/config";
+import ConfigurableSection from "./configurable-section";
 import { siteContent } from "../content/site-content";
 
 const contactFormSchema = z.object({
@@ -25,7 +27,11 @@ type ViewIndex = 0 | 1 | 2;
 const fieldBaseClassName =
   "w-full border bg-white text-[15px] text-[var(--color-trust)] outline-none transition-colors duration-200 placeholder:text-[rgba(36,68,62,0.38)]";
 
-export default function ContactSection() {
+export default function ContactSection({
+  backgroundStyle = "none",
+}: {
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+}) {
   const content = siteContent.pages.home.contact;
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
   const [viewIndex, setViewIndex] = useState<ViewIndex>(0);
@@ -108,11 +114,12 @@ export default function ContactSection() {
   };
 
   return (
-    <section
+    <ConfigurableSection
       id="contato"
-      data-config-section="home-contact"
-      data-config-label="Contato"
-      data-default-background-style="none"
+      configSection="home-contact"
+      configLabel="Contato"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
       className="py-24"
     >
       {viewIndex === 0 ? (
@@ -275,7 +282,7 @@ export default function ContactSection() {
           tone={viewIndex === 1 ? "success" : "error"}
         />
       )}
-    </section>
+    </ConfigurableSection>
   );
 }
 

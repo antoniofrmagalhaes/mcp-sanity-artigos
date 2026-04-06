@@ -1,23 +1,30 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteContent } from "../content/site-content";
-import type { HomeSectionVariant } from "@/app/home-layout/config";
+import type {
+  HomeSectionVariant,
+  StyleSectionLayoutConfig,
+} from "@/app/home-layout/config";
+import ConfigurableSection from "./configurable-section";
 
 type AsymmetricServiceGridSectionProps = Readonly<{
   variant?: HomeSectionVariant;
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
 }>;
 
 export default function AsymmetricServiceGridSection({
   variant = "default",
+  backgroundStyle = "foco",
 }: AsymmetricServiceGridSectionProps) {
   const content = siteContent.pages.home.asymmetricServiceGrid;
   const isStackedVariant = variant === "v1";
 
   return (
-    <section
-      data-config-section="home-services"
-      data-config-label="Servicos"
-      data-default-background-style="foco"
+    <ConfigurableSection
+      configSection="home-services"
+      configLabel="Servicos"
+      defaultBackgroundStyle="foco"
+      backgroundStyle={backgroundStyle}
       data-layout-variant={variant}
       className="py-20"
     >
@@ -98,6 +105,6 @@ export default function AsymmetricServiceGridSection({
           </Link>
         </div>
       </div>
-    </section>
+    </ConfigurableSection>
   );
 }

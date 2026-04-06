@@ -7,15 +7,24 @@ import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
+import type { StyleSectionLayoutConfig } from "@/app/home-layout/config";
+import ConfigurableSection from "./configurable-section";
 
-export default function ArticlePreviewCarouselSection() {
+type ArticlePreviewCarouselSectionProps = Readonly<{
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+}>;
+
+export default function ArticlePreviewCarouselSection({
+  backgroundStyle = "none",
+}: ArticlePreviewCarouselSectionProps) {
   const content = siteContent.pages.home.articlePreviewCarousel;
 
   return (
-    <section
-      data-config-section="home-article-preview"
-      data-config-label="Artigos"
-      data-default-background-style="none"
+    <ConfigurableSection
+      configSection="home-article-preview"
+      configLabel="Artigos"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
       className="py-24"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
@@ -87,6 +96,6 @@ export default function ArticlePreviewCarouselSection() {
           </Swiper>
         </div>
       </div>
-    </section>
+    </ConfigurableSection>
   );
 }

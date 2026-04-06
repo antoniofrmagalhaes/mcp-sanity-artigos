@@ -1,23 +1,30 @@
 import Image from 'next/image';
 import { siteContent } from '../content/site-content';
-import type { HomeSectionVariant } from "@/app/home-layout/config";
+import type {
+  HomeSectionVariant,
+  StyleSectionLayoutConfig,
+} from "@/app/home-layout/config";
+import ConfigurableSection from "./configurable-section";
 
 type ProfileSplitSectionProps = Readonly<{
   variant?: HomeSectionVariant;
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
 }>;
 
 export default function ProfileSplitSection({
   variant = "default",
+  backgroundStyle = "none",
 }: ProfileSplitSectionProps) {
   const content = siteContent.pages.home.profileSplit;
   const isImageFirstVariant = variant === "v1";
 
   return (
-    <section
+    <ConfigurableSection
       id="sobre"
-      data-config-section="home-profile"
-      data-config-label="Sobre"
-      data-default-background-style="none"
+      configSection="home-profile"
+      configLabel="Sobre"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
       data-layout-variant={variant}
       className="overflow-hidden py-20 lg:py-24"
     >
@@ -90,6 +97,6 @@ export default function ProfileSplitSection({
           </div>
         </div>
       </div>
-    </section>
+    </ConfigurableSection>
   );
 }

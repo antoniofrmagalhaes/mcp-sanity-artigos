@@ -12,7 +12,6 @@ import {
   DEFAULT_HOME_LAYOUT_PALETTE,
   HOME_LAYOUT_PATTERN_OPTIONS,
   getPageDefinition,
-  getSectionDefinitionsForPage,
   type HomeLayoutColorToken,
   type HomeLayoutPattern,
   type SitePageKey,
@@ -263,34 +262,6 @@ export function HomeLayoutProvider({
     () => preset.pages[editingPageKey],
     [editingPageKey, preset.pages],
   );
-
-  useEffect(() => {
-    const sectionDefinitions = getSectionDefinitionsForPage(activePageKey);
-
-    activePagePreset.sections.forEach((section) => {
-      const configKey = sectionDefinitions.find(
-        (definition) => definition.key === section.key,
-      )?.configKey;
-
-      if (!configKey) {
-        return;
-      }
-
-      const element = document.querySelector<HTMLElement>(
-        `[data-config-section="${configKey}"]`,
-      );
-
-      if (!element) {
-        return;
-      }
-
-      if (section.backgroundStyle === "none") {
-        delete element.dataset.sectionBackgroundStyle;
-      } else {
-        element.dataset.sectionBackgroundStyle = section.backgroundStyle;
-      }
-    });
-  }, [activePageKey, activePagePreset.sections]);
 
   const setPattern = (pattern: HomeLayoutPattern) => {
     setPreset((currentPreset) => ({

@@ -1,16 +1,25 @@
 import { CircleAlert, HandCoins, HousePlus, Link2 } from "lucide-react";
+import type { StyleSectionLayoutConfig } from "@/app/home-layout/config";
+import ConfigurableSection from "./configurable-section";
 import { siteContent } from "../content/site-content";
 
 const icons = [CircleAlert, Link2, HandCoins, HousePlus];
 
-export default function FeatureCardsSection() {
+type FeatureCardsSectionProps = Readonly<{
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+}>;
+
+export default function FeatureCardsSection({
+  backgroundStyle = "none",
+}: FeatureCardsSectionProps) {
   const content = siteContent.pages.home.featureCards;
 
   return (
-    <section
-      data-config-section="home-feature-cards"
-      data-config-label="Cards de destaque"
-      data-default-background-style="none"
+    <ConfigurableSection
+      configSection="home-feature-cards"
+      configLabel="Cards de destaque"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
       className="py-24"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
@@ -50,6 +59,6 @@ export default function FeatureCardsSection() {
           })}
         </div>
       </div>
-    </section>
+    </ConfigurableSection>
   );
 }

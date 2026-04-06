@@ -1,14 +1,23 @@
 import Link from "next/link";
+import type { StyleSectionLayoutConfig } from "@/app/home-layout/config";
+import ConfigurableSection from "./configurable-section";
 import { siteContent } from "../content/site-content";
 
-export default function TexturedMessageBand() {
+type TexturedMessageBandProps = Readonly<{
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+}>;
+
+export default function TexturedMessageBand({
+  backgroundStyle = "none",
+}: TexturedMessageBandProps) {
   const content = siteContent.pages.home.texturedMessageBand;
 
   return (
-    <section
-      data-config-section="home-message-band"
-      data-config-label="Faixa institucional"
-      data-default-background-style="none"
+    <ConfigurableSection
+      configSection="home-message-band"
+      configLabel="Faixa institucional"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
       className="relative overflow-hidden bg-[var(--color-trust)] py-28"
     >
       <div className="absolute inset-0 opacity-35">
@@ -47,6 +56,6 @@ export default function TexturedMessageBand() {
           </Link>
         </div>
       </div>
-    </section>
+    </ConfigurableSection>
   );
 }

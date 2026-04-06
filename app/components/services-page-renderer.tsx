@@ -35,9 +35,15 @@ export default function ServicesPageRenderer() {
 
         return (
           <Fragment key={section.key}>
-            {section.key === "servicesMain" ? <ServicesMainSection /> : null}
-            {section.key === "servicesCta" ? <ServicesCtaSection /> : null}
-            {section.key === "contact" ? <ContactSection /> : null}
+            {section.key === "servicesMain" ? (
+              <ServicesMainSection backgroundStyle={section.backgroundStyle} />
+            ) : null}
+            {section.key === "servicesCta" ? (
+              <ServicesCtaSection backgroundStyle={section.backgroundStyle} />
+            ) : null}
+            {section.key === "contact" ? (
+              <ContactSection backgroundStyle={section.backgroundStyle} />
+            ) : null}
             {sectionDefinition.divider && section.showDivider && hasNextSection ? (
               <SectionDivider
                 parentSectionKey={sectionDefinition.configKey}

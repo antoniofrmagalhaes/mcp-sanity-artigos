@@ -6,23 +6,30 @@ import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
-import type { HomeSectionVariant } from "@/app/home-layout/config";
+import type {
+  HomeSectionVariant,
+  StyleSectionLayoutConfig,
+} from "@/app/home-layout/config";
+import ConfigurableSection from "./configurable-section";
 
 type TestimonialCarouselSectionProps = Readonly<{
   variant?: HomeSectionVariant;
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
 }>;
 
 export default function TestimonialCarouselSection({
   variant = "default",
+  backgroundStyle = "none",
 }: TestimonialCarouselSectionProps) {
   const content = siteContent.pages.home.testimonials;
   const isSplitVariant = variant === "v1";
 
   return (
-    <section
-      data-config-section="home-testimonials"
-      data-config-label="Depoimentos"
-      data-default-background-style="none"
+    <ConfigurableSection
+      configSection="home-testimonials"
+      configLabel="Depoimentos"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
       data-layout-variant={variant}
       className="py-24"
     >
@@ -152,6 +159,6 @@ export default function TestimonialCarouselSection({
           </Swiper>
         </div>
       </div>
-    </section>
+    </ConfigurableSection>
   );
 }

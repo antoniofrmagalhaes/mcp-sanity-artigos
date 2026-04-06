@@ -1,9 +1,14 @@
 import { ChevronDown } from "lucide-react";
 import { siteContent } from "../content/site-content";
-import type { HomeSectionVariant } from "@/app/home-layout/config";
+import type {
+  HomeSectionVariant,
+  StyleSectionLayoutConfig,
+} from "@/app/home-layout/config";
+import ConfigurableSection from "./configurable-section";
 
 type FaqSectionProps = Readonly<{
   variant?: HomeSectionVariant;
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
 }>;
 
 type FaqItemProps = Readonly<{
@@ -267,14 +272,18 @@ function PremiumGridFaq() {
   );
 }
 
-export default function FaqSection({ variant = "default" }: FaqSectionProps) {
+export default function FaqSection({
+  variant = "default",
+  backgroundStyle = "none",
+}: FaqSectionProps) {
   const isDefaultVariant = variant === "default";
 
   return (
-    <section
-      data-config-section="home-faq"
-      data-config-label="FAQ"
-      data-default-background-style="none"
+    <ConfigurableSection
+      configSection="home-faq"
+      configLabel="FAQ"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
       data-default-orientation="padrao"
       data-layout-variant={variant}
       className="py-24"
@@ -286,6 +295,6 @@ export default function FaqSection({ variant = "default" }: FaqSectionProps) {
         {variant === "v4" ? <PremiumGridFaq /> : null}
         {isDefaultVariant ? <DefaultFaq /> : null}
       </div>
-    </section>
+    </ConfigurableSection>
   );
 }
