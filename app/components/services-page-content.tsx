@@ -210,7 +210,7 @@ export default function ServicesPageContent() {
 
           <Link
             href="/#contato"
-            className="action-base type-action-label cta-solid-dark self-start px-8 py-4"
+            className="action-base type-action-label cta-solid-dark px-8 py-4"
           >
             Agendar uma conversa
             <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
