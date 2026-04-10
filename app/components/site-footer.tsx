@@ -17,7 +17,7 @@ export default function SiteFooter() {
       data-bottom-background-style={preset.global.bottom.backgroundStyle}
       className="site-bottom-root bg-[var(--color-trust)] text-[#f2ebe2]"
     >
-      <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[1.2fr_1fr_1fr_1.1fr] lg:px-10">
+      <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_200px_180px_291px] lg:px-10">
         <div className="max-w-[250px]">
           <img
             src="/logo.svg"
