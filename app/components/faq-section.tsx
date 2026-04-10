@@ -653,8 +653,16 @@ function SegmentedLightAnimatedFaq() {
         {content.items.map((item) => (
           <details
             key={item.question}
-            className="group relative overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-surface)] before:absolute before:left-0 before:top-0 before:h-px before:w-0 before:bg-[rgba(160,128,93,0.6)] before:transition-[width] before:duration-300 before:ease-out after:absolute after:right-0 after:top-0 after:h-0 after:w-px after:bg-[rgba(160,128,93,0.6)] after:transition-[height] after:duration-300 after:ease-out hover:before:w-full hover:after:h-full open:before:w-0 open:after:h-0"
+            className="group relative overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-surface)]"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full group-open:w-0"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full group-open:h-0"
+            />
             <span
               aria-hidden="true"
               className="pointer-events-none absolute bottom-0 right-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full group-open:w-0"
