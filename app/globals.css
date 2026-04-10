@@ -663,7 +663,7 @@ html[data-pattern-preview="identidade-visual"] .pattern-preview-main::before,
 
 @media (min-width: 640px) {
   :root {
-    --type-section-title-size: 60px;
+    --type-section-title-size: 46px;
   }
 
   [data-config-hero][data-hero-style="estilo_1"] .hero-content-shell {
@@ -674,7 +674,7 @@ html[data-pattern-preview="identidade-visual"] .pattern-preview-main::before,
 
 @media (min-width: 1024px) {
   :root {
-    --type-section-title-size: 58px;
+    --type-section-title-size: 46px;
   }
 
   [data-config-hero][data-hero-style="estilo_1"] .hero-content-shell {
