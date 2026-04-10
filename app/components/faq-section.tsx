@@ -581,11 +581,11 @@ function SegmentedDarkFaq() {
         </p>
       </div>
 
-      <div className="mx-auto mt-12 max-w-[980px] overflow-hidden border border-[rgba(247,244,239,0.14)] bg-[rgba(15,26,24,0.18)]">
+      <div className="mx-auto mt-12 grid max-w-[980px] gap-5">
         {content.items.map((item, index) => (
           <details
             key={item.question}
-            className={`group bg-transparent ${index > 0 ? "border-t border-[rgba(247,244,239,0.14)]" : ""}`}
+            className="group overflow-hidden border border-[rgba(247,244,239,0.14)] bg-[rgba(15,26,24,0.18)]"
           >
             <FaqItem
               item={item}
@@ -615,11 +615,11 @@ function SegmentedLightFaq() {
         </p>
       </div>
 
-      <div className="mx-auto mt-12 max-w-[980px] overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-surface)]">
-        {content.items.map((item, index) => (
+      <div className="mx-auto mt-12 grid max-w-[980px] gap-5">
+        {content.items.map((item) => (
           <details
             key={item.question}
-            className={`group bg-transparent ${index > 0 ? "border-t border-[rgba(36,68,62,0.1)]" : ""}`}
+            className="group overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-surface)]"
           >
             <FaqItem
               item={item}
