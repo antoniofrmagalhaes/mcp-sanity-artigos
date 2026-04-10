@@ -162,14 +162,6 @@ export type SiteContent = {
           href: string;
         };
       };
-      aboutClosingCta: {
-        eyebrow: string;
-        title: string;
-        cta: {
-          label: string;
-          href: string;
-        };
-      };
       contact: {
         eyebrow: string;
         title: string;
@@ -412,10 +404,9 @@ export const siteContent = {
           "A avaliação inicial ajuda a identificar a frente adequada, definir prioridades e orientar os próximos passos com clareza.",
       },
       texturedMessageBand: {
-        eyebrow: "Em momentos sensíveis",
-        title: "Clareza e segurança fazem diferença.",
-        description:
-          "Cada decisão bem conduzida reduz desgaste emocional e protege o futuro da sua família.",
+        eyebrow: "Cada caso exige estratégia.",
+        title: "Agende uma conversa inicial para compreender o seu cenário.",
+        description: "",
       },
       testimonials: {
         eyebrow: "Depoimentos",
@@ -563,14 +554,6 @@ export const siteContent = {
         title: "Você merece orientação qualificada em decisões que afetam sua família, seu patrimônio e seu negócio",
         description:
           "Atuação estratégica para conduzir conflitos familiares e questões sucessórias com firmeza e sensibilidade.",
-        cta: {
-          label: "Agendar Consulta",
-          href: "/agendar-consulta",
-        },
-      },
-      aboutClosingCta: {
-        eyebrow: "Cada caso exige estratégia.",
-        title: "Agende uma conversa inicial para compreender o seu cenário.",
         cta: {
           label: "Agendar Consulta",
           href: "/agendar-consulta",

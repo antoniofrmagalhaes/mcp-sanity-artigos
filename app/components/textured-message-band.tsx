@@ -43,9 +43,11 @@ export default function TexturedMessageBand({
           {content.title}
         </h2>
 
-        <p className="type-section-body mx-auto mt-5 max-w-[760px] text-[#f1ebe2]">
-          {content.description}
-        </p>
+        {content.description ? (
+          <p className="type-section-body mx-auto mt-5 max-w-[760px] text-[#f1ebe2]">
+            {content.description}
+          </p>
+        ) : null}
 
         <div className="mt-8 flex justify-center">
           <Link
