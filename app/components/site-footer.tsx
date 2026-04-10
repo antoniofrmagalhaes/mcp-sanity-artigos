@@ -51,7 +51,7 @@ export default function SiteFooter() {
           {content.columns.services.map((item) => (
             <a
               key={item}
-              href="#"
+              href="/servicos"
               className="block text-[15px] text-[#f1e7db] transition-opacity duration-200 hover:opacity-80"
             >
               {item}
