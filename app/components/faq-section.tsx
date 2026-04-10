@@ -41,7 +41,7 @@ function FaqItem({
       </summary>
 
       <div className={answerWrapperClassName}>
-        <p className={answerClassName}>{item.answer}</p>
+        <p className={`${answerClassName} whitespace-pre-line`}>{item.answer}</p>
       </div>
     </>
   );

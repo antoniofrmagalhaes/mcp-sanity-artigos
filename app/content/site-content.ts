@@ -455,24 +455,34 @@ export const siteContent = {
           "Respostas objetivas para dúvidas recorrentes antes do primeiro atendimento, sem perder a clareza e o cuidado que o tema exige.",
         items: [
           {
-            question: "Quando é importante buscar orientação jurídica em questões familiares?",
+            question: "O atendimento pode ser feito de forma online?",
             answer:
-              "Sempre que houver conflito em curso, urgência envolvendo filhos, patrimônio, convivência ou risco de decisão precipitada. A orientação inicial ajuda a organizar prioridades e evitar movimentos que possam fragilizar o caso.",
+              "Sim, as consultas e reuniões podem acontecer remotamente ou presencial na cidade de Belo Horizonte/MG.",
           },
           {
-            question: "O atendimento serve apenas para processos judiciais?",
+            question: "A atuação jurídica do escritório abrange todo o território nacional?",
             answer:
-              "Não. O atendimento também pode envolver análise estratégica, organização preventiva, negociação, planejamento sucessório e definição da melhor forma de conduzir o caso antes mesmo de uma ação judicial.",
+              "Sim. É possível conduzir demandas em diferentes estados, inclusive de forma digital, o que permite atendimento próximo, estratégico e eficiente, independentemente da localização do cliente.",
           },
           {
             question: "É possível agendar uma conversa inicial para entender o cenário?",
             answer:
-              "Sim. A conversa inicial serve para compreender o contexto, identificar os pontos mais sensíveis e indicar os próximos passos com mais clareza, segurança e direção prática.",
+              "Sim. A consulta inicial é primordial para compreender o contexto, identificar os pontos mais sensíveis e indicar os próximos passos com clareza, segurança e direção prática, permitindo uma análise técnica adequada desde o início.",
           },
           {
-            question: "Quais documentos ou informações ajudam no primeiro atendimento?",
+            question: "O atendimento serve apenas para processos judiciais?",
             answer:
-              "Em geral, ajudam documentos centrais, uma linha do tempo resumida dos fatos e as dúvidas principais. Se houver urgência, basta reunir os registros mais relevantes disponíveis no momento.",
+              "O atendimento envolve análise estratégica, organização preventiva, negociação e definição da melhor forma de conduzir o caso antes de eventual judicialização.\n\nTambém abrange a elaboração de instrumentos como pactos antenupciais e testamentos, bem como a organização do patrimônio por meio de planejamento patrimonial e sucessório, incluindo a estruturação de holdings, sempre com foco na proteção das relações familiares e de bens e negócios.",
+          },
+          {
+            question: "Como é a comunicação durante o caso?",
+            answer:
+              "A comunicação é próxima e contínua, com acompanhamento cuidadoso nas etapas do caso. As atualizações são feitas de forma clara e objetiva, e o cliente tem acesso direto para tratar dos pontos relevantes sempre que necessário, garantindo alinhamento ao longo de todo o processo.",
+          },
+          {
+            question: "A atuação pode ser direcionada apenas às instâncias superiores?",
+            answer:
+              "Sim. A atuação pode ser voltada exclusivamente para os tribunais, incluindo a realização de sustentações orais, despachos com Desembargadores e Ministros, bem como o acompanhamento estratégico de recursos, quando essa for a necessidade do caso.",
           },
         ],
       },
