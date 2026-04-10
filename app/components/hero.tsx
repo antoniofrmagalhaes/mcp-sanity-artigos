@@ -73,6 +73,14 @@ function renderNonFloatingHeroDivider(
   dividerStyle: HomeHeroDividerStyle,
   highlights: string[],
 ) {
+  if (dividerStyle === "authority-rule") {
+    return (
+      <div className="relative z-20 mt-4 px-6 sm:px-8 lg:px-10" aria-hidden="true">
+        <div className="mx-auto w-full max-w-[1280px] border-b border-[var(--color-trust)]" />
+      </div>
+    );
+  }
+
   if (dividerStyle === "icon-repeat-band") {
     return (
       <div

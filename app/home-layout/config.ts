@@ -53,6 +53,7 @@ export const HOME_LAYOUT_COLOR_TOKENS = [
 ] as const;
 export const HOME_HERO_DIVIDER_STYLES = [
   "none",
+  "authority-rule",
   "highlight-cards",
   "highlight-cards-split",
   "highlight-cards-outline",
@@ -223,6 +224,7 @@ export const HOME_HERO_DIVIDER_STYLE_OPTIONS: Array<{
   value: HomeHeroDividerStyle;
 }> = [
   { value: "none", label: "Sem" },
+  { value: "authority-rule", label: "Linha authority" },
   { value: "highlight-cards", label: "Painel de destaques" },
   { value: "highlight-cards-split", label: "Cards destacados" },
   { value: "highlight-cards-outline", label: "Cards em contorno" },
