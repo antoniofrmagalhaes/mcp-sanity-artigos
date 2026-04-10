@@ -362,13 +362,13 @@ export const siteContent = {
       },
       profileSplit: {
         name: "Nathália de Campos Valadares",
-        role: "Advogada | Professora I Mestra",
+        role: "Advogada | Professora | Mestra",
         summary:
-          "Advogada com atuação focada em Direito de Família e Sucessões, dedicada a conduzir situações delicadas com estratégia, acolhimento e rigor técnico.",
+          "Com atuação dedicada ao Direito de Família e Sucessões, possui formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.",
         paragraphs: [
-          "Atuação em divórcio, dissolução de união estável, guarda, regulamentação de convivência e pensão alimentícia, sempre buscando soluções consistentes e juridicamente seguras.",
-          "Condução de inventários, partilhas e organização sucessória com olhar estratégico para reduzir conflitos, proteger patrimônio e preservar relações familiares quando possível.",
-          "Atendimento próximo e individualizado para auxiliar famílias em decisões sensíveis, com comunicação clara, planejamento cuidadoso e defesa firme dos interesses envolvidos. Autora do livro Famílias Coparentais, publicado pela Juruá em 10 de maio de 2022.",
+          "A trajetória reúne sólida formação acadêmica, produção jurídica relevante e experiência prática na condução de demandas complexas, tanto no âmbito consultivo quanto contencioso. É autora da obra Famílias Coparentais, reconhecida como a primeira no país a tratar do tema e hoje referência nacional na área, além de participação recorrente na mídia em discussões jurídicas envolvendo Direito de Família e Sucessões.",
+          "Integra comissões nacionais do Instituto Brasileiro de Direito de Família (IBDFAM) e atua também no planejamento patrimonial, incluindo a estruturação de holdings familiares, com foco na organização, proteção e continuidade do patrimônio.",
+          "A atuação é pautada por estratégia, rigor técnico e compreensão aprofundada das dinâmicas familiares, com condução de casos que envolvem divórcio, pensão alimentícia, adoção, curatela, inventário, testamento e planejamento sucessório, sempre com atenção às particularidades de cada contexto.",
         ],
         imageAlt: "Retrato profissional de Nathália Valadares",
       },
