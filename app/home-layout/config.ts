@@ -46,6 +46,7 @@ export const HOME_SECTION_VARIANTS = [
   "v11",
   "v12",
   "v13",
+  "v14",
 ] as const;
 export const DEFAULT_SECTION_VARIANTS = ["default"] as const;
 export const HOME_LAYOUT_PATTERNS = [
@@ -419,6 +420,7 @@ export const HOME_SECTION_DEFINITIONS: StyleSectionConfigDefinition[] = [
       { value: "v11", label: "Faixas centralizadas" },
       { value: "v12", label: "Sidebar com cards" },
       { value: "v13", label: "Caixas segmentadas escuras" },
+      { value: "v14", label: "Caixas segmentadas claras" },
     ],
     divider: { visibleByDefault: false },
   },

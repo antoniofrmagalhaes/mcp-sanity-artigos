@@ -602,6 +602,40 @@ function SegmentedDarkFaq() {
   );
 }
 
+function SegmentedLightFaq() {
+  const content = siteContent.pages.home.faq;
+
+  return (
+    <div className="bg-[rgba(247,241,232,0.72)] px-5 py-14 text-[var(--color-trust)] md:px-8 lg:px-12 lg:py-18">
+      <div className="mx-auto max-w-[860px] text-center">
+        <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
+        <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{content.title}</h2>
+        <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(36,68,62,0.72)]">
+          {content.description}
+        </p>
+      </div>
+
+      <div className="mx-auto mt-12 max-w-[980px] overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--card-bg-warm)]">
+        {content.items.map((item, index) => (
+          <details
+            key={item.question}
+            className={`group bg-transparent ${index > 0 ? "border-t border-[rgba(36,68,62,0.1)]" : ""}`}
+          >
+            <FaqItem
+              item={item}
+              summaryClassName="flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 md:px-8"
+              questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-trust)]"
+              iconClassName="h-8 w-8 border-transparent text-[var(--color-elegance)]"
+              answerWrapperClassName="border-t border-[rgba(36,68,62,0.08)] px-5 py-6 md:px-8"
+              answerClassName="max-w-[760px] text-[16px] leading-[1.9] text-[rgba(36,68,62,0.74)]"
+            />
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function FaqSection({
   variant = "default",
   backgroundStyle = "none",
@@ -632,6 +666,7 @@ export default function FaqSection({
         {variant === "v11" ? <StripedCenterFaq /> : null}
         {variant === "v12" ? <SidebarCardsFaq /> : null}
         {variant === "v13" ? <SegmentedDarkFaq /> : null}
+        {variant === "v14" ? <SegmentedLightFaq /> : null}
         {isDefaultVariant ? <DefaultFaq /> : null}
       </div>
     </ConfigurableSection>
