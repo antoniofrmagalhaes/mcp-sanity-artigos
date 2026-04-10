@@ -406,9 +406,9 @@ export const siteContent = {
       },
       testimonials: {
         eyebrow: "Depoimentos",
-        title: "Confiança construída em casos familiares complexos",
+        title: "Confiança construída em demandas jurídicas complexas",
         description:
-          "Relatos de clientes que buscaram orientação em família e sucessões com atendimento humano e atuação técnica.",
+          "Relatos de clientes que buscaram orientação em Direito de Família, Sucessões e Planejamento Patrimonial, com atuação técnica, estratégica e direcionada a soluções consistentes.",
         items: [
           {
             name: "Mariana T.",
