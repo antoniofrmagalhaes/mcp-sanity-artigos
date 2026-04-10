@@ -255,6 +255,17 @@ Usage: Use for section-closing navigation or quieter directional actions
 - Outline or text-first CTAs should keep the same upward shift without introducing dramatic scaling.
 - When an action uses only opacity on hover today, prefer migrating it toward this shared motion standard when visually appropriate.
 
+### 8.2 Directional Icon Hover
+- Textual and secondary actions that use a trailing arrow should animate the icon, not the whole label block.
+- The default icon motion is a short horizontal drift to the right using `translateX`.
+- Use `group-hover:translate-x-1` with `transition-transform duration-200`.
+- Keep the motion restrained and directional. Do not use bounce, rotation, or scale for these arrows.
+- This pattern is preferred for:
+  - warm text actions
+  - dark text actions
+  - section-level directional links
+  - service-card and article-card navigation
+
 ## 9. Imagery
 - Photography is supportive, not mandatory.
 - Typical uses:

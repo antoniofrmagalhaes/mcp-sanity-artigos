@@ -66,9 +66,15 @@ export default function ProfileSplitSection({
             ))}
           </div>
 
-          <Link href="/sobre" className="action-base type-action-label action-text-warm mt-8">
+          <Link
+            href="/sobre"
+            className="action-base type-action-label action-text-warm group mt-8"
+          >
             Conhecer mais sobre a atuação
-            <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+            <ArrowRight
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+              strokeWidth={1.8}
+            />
           </Link>
         </div>
 
