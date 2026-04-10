@@ -677,6 +677,10 @@ html[data-pattern-preview="identidade-visual"] .pattern-preview-main::before,
     --type-section-title-size: 46px;
   }
 
+  [data-config-hero] .hero-title {
+    font-size: 58px;
+  }
+
   [data-config-hero][data-hero-style="estilo_1"] .hero-content-shell {
     padding-left: 13%;
     padding-right: 13%;
