@@ -29,8 +29,7 @@ export default function FeatureCardsSection({
           </p>
 
           <h2 className="type-section-title mt-4 text-[var(--color-trust)]">
-            <span className="block">Direito de Família e Sucessões com atuação</span>
-            <span className="block whitespace-nowrap">com visão integral</span>
+            {content.title}
           </h2>
         </div>
 
