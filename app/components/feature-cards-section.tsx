@@ -23,15 +23,13 @@ export default function FeatureCardsSection({
       className="py-24"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <div className="mx-auto max-w-[760px] text-center">
+        <div className="mx-auto max-w-[1180px] text-center">
           <p className="type-kicker-centered text-[var(--color-humanity)]">
             {content.eyebrow}
           </p>
 
           <h2 className="type-section-title mt-4 text-[var(--color-trust)]">
-            <span className="block whitespace-nowrap">
-              {content.title.replace(" com visão integral", "")}
-            </span>
+            <span className="block">Direito de Família e Sucessões com atuação</span>
             <span className="block whitespace-nowrap">com visão integral</span>
           </h2>
         </div>
