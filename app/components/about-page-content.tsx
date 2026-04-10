@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpenText, Landmark, Scale, ShieldCheck } from "lucide-react";
+import { BookOpenText, ExternalLink, Landmark, Scale, ShieldCheck } from "lucide-react";
 import CtaButton from "./cta-button";
 import { siteContent } from "../content/site-content";
 
@@ -279,6 +279,28 @@ export default function AboutPageContent() {
               aprofundada, organização prática e comunicação clara ao longo de toda a
               condução.
             </p>
+
+            <div className="mt-8 space-y-3 border-t border-[rgba(160,128,93,0.18)] pt-5">
+              <a
+                href="https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/"
+                target="_blank"
+                rel="noreferrer"
+                className="action-base type-action-label action-text-warm justify-start"
+              >
+                LinkedIn
+                <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+              </a>
+
+              <a
+                href="http://lattes.cnpq.br/2654924105669407"
+                target="_blank"
+                rel="noreferrer"
+                className="action-base type-action-label action-text-warm justify-start"
+              >
+                Currículo Lattes
+                <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+              </a>
+            </div>
           </div>
         </div>
       </section>
