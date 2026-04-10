@@ -18,7 +18,7 @@ export default function MediaAppearancesPage() {
             <p className="text-[14px] font-medium uppercase tracking-[0.32em] text-[#d8b68a]">
               {content.eyebrow}
             </p>
-            <h1 className="mt-4 font-serif text-[46px] leading-[0.94] tracking-[-0.05em] text-[#f7f4ef] sm:text-[58px] lg:text-[64px]">
+            <h1 className="mt-4 font-serif text-[46px] leading-[0.94] tracking-[-0.05em] text-[#f7f4ef] sm:text-[58px] lg:text-[54px]">
               {content.title}
             </h1>
             <p className="mt-6 text-[18px] leading-[1.75] text-[rgba(247,244,239,0.78)]">

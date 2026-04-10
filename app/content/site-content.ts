@@ -601,9 +601,9 @@ export const siteContent = {
     },
     mediaAppearances: {
       eyebrow: "Imprensa",
-      title: "Participações na imprensa sobre questões jurídicas.",
+      title: "Presença na mídia como referência em temas jurídicos",
       description:
-        "Entrevistas, reportagens e participações em vídeo sobre temas jurídicos.",
+        "Entrevistas, reportagens e conteúdos em vídeo com análises qualificadas sobre questões relevantes do Direito de Família, Sucessório e Patrimonial.",
       listTitle: "Publicações e participações",
       items: [
         {
