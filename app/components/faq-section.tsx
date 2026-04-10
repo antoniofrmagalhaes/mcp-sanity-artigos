@@ -570,18 +570,18 @@ function SegmentedDarkFaq() {
   const content = siteContent.pages.home.faq;
 
   return (
-    <div className="bg-[#050505] px-5 py-14 text-[var(--color-transparency)] md:px-8 lg:px-12 lg:py-18">
+    <div className="bg-[var(--color-trust)] px-5 py-14 text-[var(--color-transparency)] shadow-[0_28px_60px_rgba(25,42,38,0.16)] md:px-8 lg:px-12 lg:py-18">
       <div className="mx-auto max-w-[860px] text-center">
-        <p className="type-kicker-centered text-[#d26757]">{content.eyebrow}</p>
-        <h2 className="mt-4 text-[44px] font-[400] leading-[0.98] tracking-[0.12em] text-[var(--color-transparency)] sm:text-[50px]">
-          FAQ JURIDICO
+        <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
+        <h2 className="type-section-title mt-4 text-[var(--color-transparency)]">
+          {content.title}
         </h2>
-        <p className="mt-5 text-[15px] leading-[1.7] text-[rgba(247,244,239,0.62)]">
-          Conteudo informativo. Nao constitui consulta juridica individualizada.
+        <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(247,244,239,0.72)]">
+          {content.description}
         </p>
       </div>
 
-      <div className="mx-auto mt-12 max-w-[980px] overflow-hidden border border-[rgba(247,244,239,0.16)]">
+      <div className="mx-auto mt-12 max-w-[980px] overflow-hidden border border-[rgba(247,244,239,0.14)] bg-[rgba(15,26,24,0.18)]">
         {content.items.map((item, index) => (
           <details
             key={item.question}
@@ -590,8 +590,8 @@ function SegmentedDarkFaq() {
             <FaqItem
               item={item}
               summaryClassName="flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 md:px-8"
-              questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[rgba(247,244,239,0.92)]"
-              iconClassName="h-8 w-8 border-transparent text-[rgba(247,244,239,0.52)]"
+              questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[rgba(247,244,239,0.94)]"
+              iconClassName="h-8 w-8 border-transparent text-[var(--color-humanity)]"
               answerWrapperClassName="border-t border-[rgba(247,244,239,0.12)] px-5 py-6 md:px-8"
               answerClassName="max-w-[760px] text-[16px] leading-[1.9] text-[rgba(247,244,239,0.72)]"
             />
