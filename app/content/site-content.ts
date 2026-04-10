@@ -552,8 +552,9 @@ export const siteContent = {
       },
       backgroundCta: {
         eyebrow: "Cada caso exige estratégia",
-        title: "Agende uma conversa inicial para compreender o seu cenário.",
-        description: "",
+        title: "Você merece orientação segura em decisões que afetam sua família",
+        description:
+          "Atuação estratégica para conduzir conflitos familiares e questões sucessórias com firmeza e sensibilidade.",
         cta: {
           label: "Agendar Consulta",
           href: "/agendar-consulta",
