@@ -653,23 +653,23 @@ function SegmentedLightAnimatedFaq() {
         {content.items.map((item) => (
           <details
             key={item.question}
-            className="group relative overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-surface)]"
+            className="faq-animated-segmented-card group relative overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-surface)]"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-3 z-20 h-px w-0 bg-[rgba(160,128,93,0.85)] transition-[width] duration-300 ease-out group-hover:w-[calc(100%-24px)]"
+              className="faq-edge-top pointer-events-none absolute left-0 top-0 z-20 h-px w-0 bg-[rgba(160,128,93,0.75)]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-3 top-3 z-20 h-0 w-px bg-[rgba(160,128,93,0.85)] transition-[height] duration-300 ease-out group-hover:h-[calc(100%-24px)]"
+              className="faq-edge-right pointer-events-none absolute right-0 top-0 z-20 h-0 w-px bg-[rgba(160,128,93,0.75)]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 right-3 z-20 h-px w-0 bg-[rgba(160,128,93,0.85)] transition-[width] duration-300 ease-out group-hover:w-[calc(100%-24px)]"
+              className="faq-edge-bottom pointer-events-none absolute bottom-0 right-0 z-20 h-px w-0 bg-[rgba(160,128,93,0.75)]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 left-3 z-20 h-0 w-px bg-[rgba(160,128,93,0.85)] transition-[height] duration-300 ease-out group-hover:h-[calc(100%-24px)]"
+              className="faq-edge-left pointer-events-none absolute bottom-0 left-0 z-20 h-0 w-px bg-[rgba(160,128,93,0.75)]"
             />
             <FaqItem
               item={item}
