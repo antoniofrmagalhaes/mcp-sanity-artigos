@@ -314,19 +314,10 @@ export default function AboutPageContent() {
       <section className="pb-18 lg:pb-24">
         <div className="mx-auto w-full max-w-[1180px] px-6 lg:px-10">
           <div className="card-surface-warm px-7 py-10 text-center lg:px-12 lg:py-12">
-            <p className="type-kicker-centered text-[var(--color-humanity)]">Próximo passo</p>
+            <p className="type-kicker-centered text-[var(--color-humanity)]">{cta.eyebrow}</p>
             <h2 className="type-section-title mt-6 text-[var(--color-trust)]">{cta.title}</h2>
-            <p className="type-section-body mx-auto mt-6 max-w-[720px] text-[rgba(36,68,62,0.74)]">
-              {cta.description}
-            </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <div className="mt-10 flex justify-center">
               <CtaButton href={cta.cta.href}>{cta.cta.label}</CtaButton>
-              <Link
-                href="/contato"
-                className="action-base type-action-label cta-outline-light px-6"
-              >
-                Entrar em contato
-              </Link>
             </div>
           </div>
         </div>
