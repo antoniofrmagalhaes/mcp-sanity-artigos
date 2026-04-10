@@ -59,7 +59,7 @@ export default function AboutPageContent() {
   const cta = siteContent.pages.home.backgroundCta;
 
   return (
-    <div className="use-royal-castle overflow-hidden">
+    <div className="overflow-hidden">
       <section className="relative overflow-hidden border-b border-[rgba(160,128,93,0.18)] bg-[linear-gradient(180deg,#f6f0e7_0%,#fbf8f2_100%)]">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(255,255,255,0.38),rgba(255,255,255,0))]" />
         <div className="pointer-events-none absolute right-[-6rem] top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.2),rgba(203,170,139,0))] blur-3xl" />

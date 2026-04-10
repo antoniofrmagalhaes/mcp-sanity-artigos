@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --font-family-sans: var(--font-roboto), var(--font-sora), Helvetica, Arial, var(--font-arpona-sans), sans-serif;
-  --font-family-royal-castle: var(--font-royal-castle), Georgia, serif;
+  --font-family-sans: var(--font-sora), Helvetica, Arial, var(--font-arpona-sans), sans-serif;
   --font-family-serif: var(--font-family-sans);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -102,11 +101,6 @@ body {
 
 .font-serif {
   font-family: var(--font-family-serif);
-}
-
-.use-royal-castle {
-  --font-family-serif: var(--font-family-royal-castle);
-  --type-section-title-family: var(--font-family-royal-castle);
 }
 
 a {

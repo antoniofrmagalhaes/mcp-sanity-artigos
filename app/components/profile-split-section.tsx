@@ -28,7 +28,7 @@ export default function ProfileSplitSection({
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
       data-layout-variant={variant}
-      className="use-royal-castle overflow-hidden py-20 lg:py-24"
+      className="overflow-hidden py-20 lg:py-24"
     >
       <div
         className={`mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:gap-14 lg:px-10 ${
