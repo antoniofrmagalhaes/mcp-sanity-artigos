@@ -593,7 +593,7 @@ function SegmentedDarkFaq() {
               questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[rgba(247,244,239,0.94)]"
               iconClassName="h-8 w-8 border-transparent text-[var(--color-humanity)]"
               answerWrapperClassName="border-t border-[rgba(247,244,239,0.12)] px-5 py-6 md:px-8"
-              answerClassName="max-w-[760px] text-[16px] leading-[1.9] text-[rgba(247,244,239,0.72)]"
+              answerClassName="text-[16px] leading-[1.9] text-[rgba(247,244,239,0.72)]"
             />
           </details>
         ))}
@@ -627,7 +627,7 @@ function SegmentedLightFaq() {
               questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-trust)]"
               iconClassName="h-8 w-8 border-transparent text-[var(--color-elegance)]"
               answerWrapperClassName="border-t border-[rgba(36,68,62,0.08)] px-5 py-6 md:px-8"
-              answerClassName="max-w-[760px] text-[16px] leading-[1.9] text-[rgba(36,68,62,0.74)]"
+              answerClassName="text-[16px] leading-[1.9] text-[rgba(36,68,62,0.74)]"
             />
           </details>
         ))}
