@@ -657,19 +657,19 @@ function SegmentedLightAnimatedFaq() {
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full group-open:w-0"
+              className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full group-open:h-0"
+              className="pointer-events-none absolute right-0 top-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 right-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full group-open:w-0"
+              className="pointer-events-none absolute bottom-0 right-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full group-open:h-0"
+              className="pointer-events-none absolute bottom-0 left-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full"
             />
             <FaqItem
               item={item}
