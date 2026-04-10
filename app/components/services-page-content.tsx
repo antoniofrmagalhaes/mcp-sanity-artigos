@@ -76,9 +76,10 @@ export function ServicesMainSection({
           </div>
 
           <h1 className="type-section-title mt-4 text-[var(--color-trust)]">
-            {content.title.replace(" com visão integral", "")}
-            <br />
-            com visão integral
+            <span className="block whitespace-nowrap">
+              {content.title.replace(" com visão integral", "")}
+            </span>
+            <span className="block whitespace-nowrap">com visão integral</span>
           </h1>
 
           <p className="type-section-body mt-6 max-w-[760px] text-[rgba(36,68,62,0.72)]">
