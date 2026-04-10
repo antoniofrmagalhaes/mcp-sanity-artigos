@@ -1,5 +1,7 @@
-import Image from 'next/image';
-import { siteContent } from '../content/site-content';
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { siteContent } from "../content/site-content";
 import type {
   HomeSectionVariant,
   StyleSectionLayoutConfig,
@@ -63,6 +65,11 @@ export default function ProfileSplitSection({
               </p>
             ))}
           </div>
+
+          <Link href="/sobre" className="action-base type-action-label action-text-warm mt-8">
+            Conhecer mais sobre a atuação
+            <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+          </Link>
         </div>
 
         <div
