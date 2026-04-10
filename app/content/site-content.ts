@@ -336,27 +336,27 @@ export const siteContent = {
       },
       featureCards: {
         eyebrow: "Como podemos ajudar",
-        title: "Atuação jurídica em família e sucessões com visão integral",
+        title: "Direito de Família e Sucessões com atuação ampla e qualificada",
         items: [
           {
-            title: "Proteção nas relações familiares",
+            title: "Dinâmicas familiares conduzidas com precisão jurídica",
             description:
-              "Atuação cuidadosa em divórcio, guarda, convivência e alimentos.",
+              "Divórcio, guarda, convivência e alimentos tratados com rigor técnico e sensibilidade estratégica.",
           },
           {
-            title: "Organização sucessória com previsibilidade",
+            title: "Sucessão patrimonial com previsibilidade e estrutura",
             description:
-              "Estratégias para reduzir conflitos e dar clareza à sucessão patrimonial.",
+              "Organização jurídica voltada à redução de conflitos, à preservação do patrimônio e continuidade dos negócios.",
           },
           {
-            title: "Inventários e partilhas com condução segura",
+            title: "Definição de estratégias em cenários de alta complexidade",
             description:
-              "Acompanhamento técnico para preservar direitos e acelerar decisões relevantes.",
+              "Condução de casos que exigem conhecimento aprofundado e tomada de decisão qualificada.",
           },
           {
-            title: "Planejamento para o futuro da família",
+            title: "Planejamento patrimonial para continuidade e proteção",
             description:
-              "Instrumentos jurídicos para proteger patrimônio, vontade e continuidade familiar.",
+              "Estruturação jurídica orientada à proteção do patrimônio e à perpetuidade da empresa.",
           },
         ],
       },
