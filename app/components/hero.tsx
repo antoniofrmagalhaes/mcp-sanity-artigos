@@ -2,6 +2,7 @@ import CtaButton from "./cta-button";
 import { siteContent } from "../content/site-content";
 import {
   DEFAULT_HOME_LAYOUT_PALETTE,
+  type HomeHeroDividerStyle,
   type HomeLayoutColorToken,
   type HomeLayoutPalette,
   type HomeSectionVariant,
@@ -11,8 +12,52 @@ type HeroProps = Readonly<{
   backgroundStyle?: "none" | "foco" | "fill";
   backgroundToken?: HomeLayoutColorToken;
   colorPalette?: HomeLayoutPalette;
+  dividerStyle?: HomeHeroDividerStyle;
   variant?: HomeSectionVariant;
 }>;
+
+function getHeroDividerClasses(
+  dividerStyle: HomeHeroDividerStyle,
+  isEditorialVariant: boolean,
+) {
+  const baseFloatingWrapper = isEditorialVariant
+    ? "relative mx-auto mt-4 w-[calc(100%-32px)] max-w-[1180px] sm:w-[min(100%-48px,1180px)]"
+    : "absolute bottom-0 left-1/2 w-[calc(100%-32px)] max-w-[920px] -translate-x-1/2 translate-y-1/2 sm:w-[min(100%-48px,920px)]";
+
+  switch (dividerStyle) {
+    case "highlight-cards-split":
+      return {
+        wrapper: `${baseFloatingWrapper} z-20 grid gap-px overflow-hidden border border-[rgba(160,128,93,0.24)] bg-[rgba(160,128,93,0.16)] md:grid-cols-3`,
+        item: "flex min-h-[108px] items-center justify-center bg-[#efe4d5] px-7 py-6 text-center",
+        text: "type-hero-highlight text-[var(--color-trust)]",
+      };
+    case "highlight-cards-outline":
+      return {
+        wrapper: `${baseFloatingWrapper} z-20 grid gap-4 md:grid-cols-3`,
+        item: "flex min-h-[108px] items-center justify-center border border-[rgba(160,128,93,0.36)] bg-[rgba(247,241,232,0.72)] px-7 py-6 text-center backdrop-blur-[2px]",
+        text: "type-hero-highlight text-[var(--color-trust)]",
+      };
+    case "highlight-band-dark":
+      return {
+        wrapper: `${baseFloatingWrapper} z-20 grid overflow-hidden border border-[rgba(247,244,239,0.12)] bg-[var(--color-trust)] shadow-[0_18px_40px_rgba(36,68,62,0.18)] md:grid-cols-3`,
+        item: "flex min-h-[108px] items-center justify-center border-b border-[rgba(247,244,239,0.12)] px-7 py-6 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0",
+        text: "type-hero-highlight text-[var(--color-transparency)]",
+      };
+    case "highlight-list-minimal":
+      return {
+        wrapper: `${baseFloatingWrapper} z-20 grid border-y border-[rgba(160,128,93,0.32)] bg-[rgba(247,241,232,0.84)] md:grid-cols-3`,
+        item: "flex min-h-[84px] items-center justify-center px-6 py-5 text-center border-b border-[rgba(160,128,93,0.22)] last:border-b-0 md:min-h-[92px] md:border-b-0 md:border-r md:last:border-r-0",
+        text: "type-action-label text-[var(--color-trust)]",
+      };
+    case "highlight-cards":
+    default:
+      return {
+        wrapper: `card-surface-warm ${baseFloatingWrapper} z-20 grid overflow-hidden md:grid-cols-3`,
+        item: "relative flex min-h-[108px] flex-col justify-center border-b border-[rgba(36,68,62,0.08)] px-7 py-6 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0",
+        text: "type-hero-highlight text-[var(--color-trust)]",
+      };
+  }
+}
 
 function hexToRgbTriplet(value: string) {
   const normalizedValue = value.replace("#", "");
@@ -39,11 +84,13 @@ export default function Hero({
   backgroundStyle = "fill",
   backgroundToken = "trust",
   colorPalette = DEFAULT_HOME_LAYOUT_PALETTE,
+  dividerStyle = "highlight-cards",
   variant = "default",
 }: HeroProps) {
   const content = siteContent.pages.home.hero;
   const isEditorialVariant = variant === "v1";
   const isImageFocusVariant = variant === "v2";
+  const heroDividerClasses = getHeroDividerClasses(dividerStyle, isEditorialVariant);
   const backgroundHex =
     colorPalette[backgroundToken] ?? DEFAULT_HOME_LAYOUT_PALETTE.trust;
   const backgroundRgb = hexToRgbTriplet(backgroundHex);
@@ -154,24 +201,15 @@ export default function Hero({
         </div>
       </div>
 
-      <div
-        className={`card-surface-warm z-20 grid overflow-hidden md:grid-cols-3 ${
-          isEditorialVariant
-            ? "relative mx-auto mt-4 w-[calc(100%-32px)] max-w-[1180px] sm:w-[min(100%-48px,1180px)]"
-            : "absolute bottom-0 left-1/2 w-[calc(100%-32px)] max-w-[920px] -translate-x-1/2 translate-y-1/2 sm:w-[min(100%-48px,920px)]"
-        }`}
-      >
-        {content.highlights.map((highlight) => (
-          <div
-            key={highlight}
-            className="relative flex min-h-[108px] flex-col justify-center border-b border-[rgba(36,68,62,0.08)] px-7 py-6 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
-          >
-            <p className="type-hero-highlight text-[var(--color-trust)]">
-              {highlight}
-            </p>
-          </div>
-        ))}
-      </div>
+      {dividerStyle !== "none" ? (
+        <div className={heroDividerClasses.wrapper}>
+          {content.highlights.map((highlight) => (
+            <div key={highlight} className={heroDividerClasses.item}>
+              <p className={heroDividerClasses.text}>{highlight}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }

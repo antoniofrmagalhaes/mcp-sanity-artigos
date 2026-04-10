@@ -25,6 +25,7 @@ export const homeSectionRegistry = {
         variant={section.variant}
         backgroundStyle={pagePreset.hero.backgroundStyle}
         backgroundToken={pagePreset.hero.backgroundToken}
+        dividerStyle={pagePreset.hero.dividerStyle}
         colorPalette={globalPreset.colorPalette}
       />
     ),

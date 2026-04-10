@@ -51,6 +51,14 @@ export const HOME_LAYOUT_COLOR_TOKENS = [
   "background",
   "cardWarm",
 ] as const;
+export const HOME_HERO_DIVIDER_STYLES = [
+  "none",
+  "highlight-cards",
+  "highlight-cards-split",
+  "highlight-cards-outline",
+  "highlight-band-dark",
+  "highlight-list-minimal",
+] as const;
 
 export type SitePageKey = (typeof SITE_PAGE_KEYS)[number];
 export type HomeSectionKey = (typeof HOME_SECTION_KEYS)[number];
@@ -71,6 +79,7 @@ export type StyleSectionVariant = HomeSectionVariant | "default";
 export type HomeLayoutPattern = (typeof HOME_LAYOUT_PATTERNS)[number];
 export type HomeLayoutColorToken = (typeof HOME_LAYOUT_COLOR_TOKENS)[number];
 export type HomeLayoutPalette = Record<HomeLayoutColorToken, string>;
+export type HomeHeroDividerStyle = (typeof HOME_HERO_DIVIDER_STYLES)[number];
 
 export type StyleSectionLayoutConfig = {
   backgroundStyle: "none" | "foco";
@@ -102,6 +111,7 @@ export type SiteGlobalStyleConfig = {
 export type PageHeroStyleConfig = {
   backgroundStyle: "none" | "foco" | "fill";
   backgroundToken: HomeLayoutColorToken;
+  dividerStyle: HomeHeroDividerStyle;
 };
 
 export type HomePageStylePreset = {
@@ -202,6 +212,18 @@ export const DEFAULT_HOME_LAYOUT_PALETTE: HomeLayoutPalette = {
   background: "#f7f1e8",
   cardWarm: "#e8dccb",
 };
+
+export const HOME_HERO_DIVIDER_STYLE_OPTIONS: Array<{
+  label: string;
+  value: HomeHeroDividerStyle;
+}> = [
+  { value: "none", label: "Sem" },
+  { value: "highlight-cards", label: "Painel de destaques" },
+  { value: "highlight-cards-split", label: "Cards destacados" },
+  { value: "highlight-cards-outline", label: "Cards em contorno" },
+  { value: "highlight-band-dark", label: "Faixa escura" },
+  { value: "highlight-list-minimal", label: "Lista minimalista" },
+];
 
 export type StyleSectionConfigDefinition = {
   key: StyleSectionKey;

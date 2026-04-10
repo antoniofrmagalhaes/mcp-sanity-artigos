@@ -14,7 +14,8 @@
   },
   "hero": {
     "backgroundStyle": "fill",
-    "backgroundToken": "background"
+    "backgroundToken": "background",
+    "dividerStyle": "highlight-cards"
   },
   "header": {
     "type": "normal"

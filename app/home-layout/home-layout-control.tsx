@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, Copy, RotateCcw, X } from "lucide-react";
 import {
+  HOME_HERO_DIVIDER_STYLE_OPTIONS,
   HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
   HOME_LAYOUT_PATTERN_OPTIONS,
   getSectionDefinitionsForPage,
@@ -274,6 +275,7 @@ export default function HomeLayoutControl() {
     setColorPaletteValue,
     setHeroBackgroundStyle,
     setHeroBackgroundToken,
+    setHeroDividerStyle,
     setHeaderType,
     setBottomBackgroundStyle,
     setSectionBackgroundStyle,
@@ -694,6 +696,26 @@ export default function HomeLayoutControl() {
                                 {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((colorOption) => (
                                   <option key={colorOption.value} value={colorOption.value}>
                                     {colorOption.label}
+                                  </option>
+                                ))}
+                              </select>
+
+                              <label className={`mt-4 ${labelClassName}`}>Divider</label>
+                              <select
+                                value={homePagePreset.hero.dividerStyle}
+                                onChange={(event) =>
+                                  setHeroDividerStyle(
+                                    event.target.value as typeof homePagePreset.hero.dividerStyle,
+                                  )
+                                }
+                                className={selectClassName}
+                              >
+                                {HOME_HERO_DIVIDER_STYLE_OPTIONS.map((dividerStyleOption) => (
+                                  <option
+                                    key={dividerStyleOption.value}
+                                    value={dividerStyleOption.value}
+                                  >
+                                    {dividerStyleOption.label}
                                   </option>
                                 ))}
                               </select>

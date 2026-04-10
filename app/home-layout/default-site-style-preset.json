@@ -25,7 +25,8 @@
       "page": "home",
       "hero": {
         "backgroundStyle": "fill",
-        "backgroundToken": "background"
+        "backgroundToken": "background",
+        "dividerStyle": "highlight-cards"
       },
       "sections": [
         { "key": "hero", "enabled": true, "order": 0, "variant": "v1", "backgroundStyle": "none", "showDivider": false },

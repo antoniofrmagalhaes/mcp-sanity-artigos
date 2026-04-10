@@ -3,6 +3,7 @@ import defaultHomeLayoutPresetJson from "./default-home-layout-preset.json";
 import defaultSiteStylePresetJson from "./default-site-style-preset.json";
 import {
   DEFAULT_HOME_LAYOUT_PALETTE,
+  HOME_HERO_DIVIDER_STYLES,
   HOME_LAYOUT_COLOR_TOKENS,
   HOME_LAYOUT_PATTERNS,
   HOME_SECTION_DEFINITIONS,
@@ -35,6 +36,7 @@ const siteSectionLayoutConfigSchema = z.object({
 const heroSchema = z.object({
   backgroundStyle: z.enum(["none", "foco", "fill"]),
   backgroundToken: z.enum(HOME_LAYOUT_COLOR_TOKENS),
+  dividerStyle: z.enum(HOME_HERO_DIVIDER_STYLES).optional(),
 });
 
 const pagePresetSchema = z.object({
@@ -212,7 +214,10 @@ function normalizePagePreset(
   if (pagePreset.page === "home") {
     return {
       page: "home",
-      hero: pagePreset.hero,
+      hero: {
+        ...pagePreset.hero,
+        dividerStyle: pagePreset.hero.dividerStyle ?? "highlight-cards",
+      },
       sections: normalizedSections as HomeSectionLayoutConfig[],
     };
   }
@@ -324,7 +329,10 @@ function migrateLegacyHomeLayoutPreset(
       ...defaultSiteStylePresetParsed.pages,
       home: {
         page: "home",
-        hero: legacyPreset.hero,
+        hero: {
+          ...legacyPreset.hero,
+          dividerStyle: legacyPreset.hero.dividerStyle ?? "highlight-cards",
+        },
         sections: normalizedHomeSections,
       },
     },

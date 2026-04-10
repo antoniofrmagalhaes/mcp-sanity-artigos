@@ -12,6 +12,7 @@ import {
   DEFAULT_HOME_LAYOUT_PALETTE,
   HOME_LAYOUT_PATTERN_OPTIONS,
   getPageDefinition,
+  type HomeHeroDividerStyle,
   type HomeLayoutColorToken,
   type HomeLayoutPattern,
   type SitePageKey,
@@ -51,6 +52,7 @@ type HomeLayoutContextValue = {
   setColorPaletteValue: (token: HomeLayoutColorToken, hex: string) => void;
   setHeroBackgroundStyle: (backgroundStyle: "none" | "foco" | "fill") => void;
   setHeroBackgroundToken: (backgroundToken: HomeLayoutColorToken) => void;
+  setHeroDividerStyle: (dividerStyle: HomeHeroDividerStyle) => void;
   setHeaderType: (type: SiteStylePreset["global"]["header"]["type"]) => void;
   setBottomBackgroundStyle: (
     backgroundStyle: SiteStylePreset["global"]["bottom"]["backgroundStyle"],
@@ -188,6 +190,7 @@ function buildPresetFromLegacyStorage(currentPreset: SiteStylePreset) {
           ...currentPreset.pages.home.hero,
           backgroundStyle:
             parsedLegacyHeroBackgroundStyle ?? currentPreset.pages.home.hero.backgroundStyle,
+          dividerStyle: currentPreset.pages.home.hero.dividerStyle ?? "highlight-cards",
         },
         sections: currentPreset.pages.home.sections.map((section) => ({
           ...section,
@@ -338,6 +341,26 @@ export function HomeLayoutProvider({
     }));
   };
 
+  const setHeroDividerStyle = (dividerStyle: HomeHeroDividerStyle) => {
+    if (editingPageKey !== "home") {
+      return;
+    }
+
+    setPreset((currentPreset) => ({
+      ...currentPreset,
+      pages: {
+        ...currentPreset.pages,
+        home: {
+          ...currentPreset.pages.home,
+          hero: {
+            ...currentPreset.pages.home.hero,
+            dividerStyle,
+          },
+        },
+      },
+    }));
+  };
+
   const setHeaderType = (type: SiteStylePreset["global"]["header"]["type"]) => {
     setPreset((currentPreset) => ({
       ...currentPreset,
@@ -473,6 +496,7 @@ export function HomeLayoutProvider({
       setColorPaletteValue,
       setHeroBackgroundStyle,
       setHeroBackgroundToken,
+      setHeroDividerStyle,
       setHeaderType,
       setBottomBackgroundStyle,
       setSectionBackgroundStyle,
