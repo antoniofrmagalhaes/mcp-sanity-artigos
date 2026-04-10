@@ -52,14 +52,6 @@ export default function BackgroundCtaSection({
               {content.title}
             </h2>
 
-            <p
-              className={`type-section-body mt-6 text-[#f1ebe2] ${
-                isCardVariant ? "max-w-[460px]" : "mx-auto max-w-[720px]"
-              }`}
-            >
-              {content.description}
-            </p>
-
             <div className={`mt-10 flex ${isCardVariant ? "justify-start" : "justify-center"}`}>
               <CtaButton href={content.cta.href}>
                 {content.cta.label}
