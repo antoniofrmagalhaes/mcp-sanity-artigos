@@ -329,9 +329,9 @@ export const siteContent = {
           href: "/agendar-consulta",
         },
         highlights: [
-          "Atendimento Humanizado",
+          "Experiência consolidada",
           "Estratégia Patrimonial",
-          "Segurança Jurídica",
+          "Rigor Técnico",
         ],
       },
       featureCards: {
