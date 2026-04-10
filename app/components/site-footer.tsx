@@ -122,7 +122,7 @@ function FooterColumn({
 }>) {
   return (
     <div>
-      <h2 className="mb-3 font-serif text-[38px] leading-none text-[#f7f1e8]">
+      <h2 className="mb-3 font-serif text-[32px] leading-none text-[#f7f1e8]">
         {title}
       </h2>
       <div className="mb-6 h-[3px] w-8 bg-[var(--color-elegance)]" />
