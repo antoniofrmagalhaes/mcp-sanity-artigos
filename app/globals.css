@@ -554,6 +554,29 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before,
   object-position: bottom center;
 }
 
+[data-config-hero][data-hero-style="estilo_3"] {
+  background-color: transparent;
+}
+
+[data-config-hero][data-hero-style="estilo_3"] .hero-stage {
+  min-height: 760px;
+  background: none;
+}
+
+[data-config-hero][data-hero-style="estilo_3"] .hero-content-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 760px;
+}
+
+[data-config-hero][data-hero-style="estilo_3"] .hero-video-background {
+  filter: saturate(0.9) contrast(0.94);
+}
+
+[data-config-hero][data-hero-style="estilo_3"] .hero-video-overlay {
+  backdrop-filter: blur(1px);
+}
+
 [data-divider-style="largo"] .config-divider-line {
   height: 2px;
 }

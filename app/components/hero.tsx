@@ -200,7 +200,9 @@ export default function Hero({
   const content = siteContent.pages.home.hero;
   const isEditorialVariant = variant === "v1";
   const isImageFocusVariant = variant === "v2";
-  const heroDividerClasses = getHeroDividerClasses(dividerStyle, isEditorialVariant);
+  const isVideoBackgroundVariant = variant === "v3";
+  const usesEditorialLayout = isEditorialVariant || isVideoBackgroundVariant;
+  const heroDividerClasses = getHeroDividerClasses(dividerStyle, usesEditorialLayout);
   const usesFloatingDivider = isFloatingHeroDivider(dividerStyle);
   const backgroundHex =
     colorPalette[backgroundToken] ?? DEFAULT_HOME_LAYOUT_PALETTE.trust;
@@ -212,7 +214,13 @@ export default function Hero({
       data-config-label="Hero"
       data-default-hero-style="padrao"
       data-default-hero-background-style="fill"
-      data-hero-style={isImageFocusVariant ? "estilo_2" : "padrao"}
+      data-hero-style={
+        isImageFocusVariant
+          ? "estilo_2"
+          : isVideoBackgroundVariant
+            ? "estilo_3"
+            : "padrao"
+      }
       data-hero-background-style={backgroundStyle}
       data-layout-variant={variant}
       style={
@@ -231,9 +239,25 @@ export default function Hero({
       }`.trim()}
     >
       <div className="hero-stage relative overflow-hidden">
+        {isVideoBackgroundVariant ? (
+          <>
+            <video
+              className="hero-video-background absolute inset-0 h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-hidden="true"
+            >
+              <source src="/hero_bg.mp4" type="video/mp4" />
+            </video>
+            <div className="hero-video-overlay absolute inset-0 bg-[rgba(247,241,232,0.64)]" />
+          </>
+        ) : null}
+
         <div
           className={`hero-content-shell mx-auto grid min-h-[680px] w-full max-w-[1280px] items-center gap-10 px-6 pb-24 pt-18 lg:px-10 lg:pt-24 ${
-            isEditorialVariant
+            usesEditorialLayout
               ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.8fr)] lg:pb-20"
               : isImageFocusVariant
                 ? "lg:grid-cols-[minmax(340px,0.82fr)_minmax(0,1.08fr)] lg:pb-18"
@@ -244,7 +268,7 @@ export default function Hero({
         >
           <div
             className={`hero-content relative z-10 ${
-              isEditorialVariant ? "max-w-[720px]" : "max-w-[840px]"
+              usesEditorialLayout ? "max-w-[720px]" : "max-w-[840px]"
             }`}
           >
             <div className="hero-kicker section-kicker-inline">
@@ -256,7 +280,7 @@ export default function Hero({
             <h1
               className="hero-title type-section-title mt-5 max-w-[880px] text-[var(--color-trust)]"
               style={
-                isEditorialVariant
+                usesEditorialLayout
                   ? ({
                       fontFamily: "var(--font-family-sans)",
                       fontWeight: "500",
@@ -290,7 +314,7 @@ export default function Hero({
           >
             <div
               className={`hero-visual-frame relative ${
-                isEditorialVariant
+                usesEditorialLayout
                   ? "max-w-[420px]"
                   : isImageFocusVariant
                     ? "max-w-[520px]"
