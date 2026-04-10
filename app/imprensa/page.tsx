@@ -13,7 +13,7 @@ export default function MediaAppearancesPage() {
         className="relative overflow-hidden bg-[var(--color-trust)]"
       >
         <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_top_left,rgba(247,244,239,0.08),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
-        <div className="mx-auto w-full max-w-[1280px] px-6 py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto w-full max-w-[1310px] px-6 py-20 lg:px-10 lg:py-24">
           <div className="relative max-w-[790px]">
             <p className="text-[14px] font-medium uppercase tracking-[0.32em] text-[#d8b68a]">
               {content.eyebrow}
@@ -25,6 +25,7 @@ export default function MediaAppearancesPage() {
               {content.description}
             </p>
           </div>
+          <div className="mt-16 h-px w-full bg-[linear-gradient(90deg,rgba(216,182,138,0.95),rgba(216,182,138,0))]" />
         </div>
       </section>
 
