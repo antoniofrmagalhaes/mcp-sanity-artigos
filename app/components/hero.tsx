@@ -208,7 +208,8 @@ export default function Hero({
   const content = siteContent.pages.home.hero;
   const isEditorialVariant = variant === "v1";
   const isImageFocusVariant = variant === "v2";
-  const isVideoBackgroundVariant = variant === "v3";
+  const isVideoBackgroundVariant = variant === "v3" || variant === "v4";
+  const heroVideoSource = variant === "v4" ? "/hero-15mb-bg.mp4" : "/hero_bg.mp4";
   const usesEditorialLayout = isEditorialVariant || isVideoBackgroundVariant;
   const heroDividerClasses = getHeroDividerClasses(dividerStyle, usesEditorialLayout);
   const usesFloatingDivider = isFloatingHeroDivider(dividerStyle);
@@ -257,7 +258,7 @@ export default function Hero({
               playsInline
               aria-hidden="true"
             >
-              <source src="/hero_bg.mp4" type="video/mp4" />
+              <source src={heroVideoSource} type="video/mp4" />
             </video>
             <div className="hero-video-overlay absolute inset-0 bg-[rgba(247,241,232,0.64)]" />
           </>

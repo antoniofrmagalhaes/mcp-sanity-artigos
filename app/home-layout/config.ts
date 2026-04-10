@@ -314,6 +314,7 @@ export const HOME_SECTION_DEFINITIONS: StyleSectionConfigDefinition[] = [
       { value: "v1", label: "Editorial" },
       { value: "v2", label: "Editorial com imagem em destaque" },
       { value: "v3", label: "Editorial com video de fundo" },
+      { value: "v4", label: "Editorial com video de fundo 15mb" },
     ],
   },
   {
