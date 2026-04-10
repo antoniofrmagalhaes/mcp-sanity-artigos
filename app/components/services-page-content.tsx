@@ -70,16 +70,13 @@ export function ServicesMainSection({
       className="py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <div className="max-w-[980px]">
+        <div className="max-w-[860px]">
           <div className="section-kicker-inline">
             <p className="section-kicker-inline-label">{content.eyebrow}</p>
           </div>
 
           <h1 className="type-section-title mt-4 text-[var(--color-trust)]">
-            <span className="block whitespace-nowrap">
-              {content.title.replace(" com visão integral", "")}
-            </span>
-            <span className="block whitespace-nowrap">com visão integral</span>
+            {content.title}
           </h1>
 
           <p className="type-section-body mt-6 max-w-[760px] text-[rgba(36,68,62,0.72)]">
