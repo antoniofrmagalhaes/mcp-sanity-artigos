@@ -70,7 +70,7 @@ export function ServicesMainSection({
       className="py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <div className="max-w-[860px]">
+        <div className="max-w-[980px]">
           <div className="section-kicker-inline">
             <p className="section-kicker-inline-label">{content.eyebrow}</p>
           </div>
