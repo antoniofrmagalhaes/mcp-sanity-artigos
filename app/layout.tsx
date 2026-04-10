@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Sora } from "next/font/google";
+import { Roboto, Sora } from "next/font/google";
 // import AnnouncementBar from "./components/announcement-bar";
 import HomeLayoutChrome from "./home-layout/home-layout-chrome";
 import { siteContent } from "./content/site-content";
 import "./globals.css";
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+});
 
 const sora = Sora({
   subsets: ["latin"],
@@ -50,7 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${sora.variable} ${arponaSans.variable} ${royalCastle.variable}`}
+      className={`${roboto.variable} ${sora.variable} ${arponaSans.variable} ${royalCastle.variable}`}
     >
       <body className="min-h-screen">
         <HomeLayoutChrome>{children}</HomeLayoutChrome>
