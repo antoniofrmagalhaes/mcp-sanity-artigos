@@ -35,7 +35,7 @@ export default function ArticlesIndexClient() {
             <p className="type-kicker-centered text-[#d8b68a]">
               Conteúdo editorial
             </p>
-            <h1 className="mt-4 font-serif text-[54px] leading-[0.92] tracking-[-0.05em] text-[#f7f4ef]">
+            <h1 className="mt-4 font-serif text-[48px] leading-[0.92] tracking-[-0.05em] text-[#f7f4ef]">
               Artigos jurídicos para informar e aprofundar com clareza
             </h1>
             <p className="mt-6 max-w-[620px] text-[18px] leading-[1.7] text-[rgba(247,244,239,0.78)]">
