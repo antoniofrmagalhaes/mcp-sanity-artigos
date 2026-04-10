@@ -1,0 +1,308 @@
+import Image from "next/image";
+import Link from "next/link";
+import { BookOpenText, Landmark, Scale, ShieldCheck } from "lucide-react";
+import CtaButton from "./cta-button";
+import { siteContent } from "../content/site-content";
+
+const credentials = [
+  "Atuação focada em Direito de Família e Sucessões",
+  "Atendimento individualizado e estratégico",
+  "Condução técnica de casos patrimoniais sensíveis",
+  "Autora do livro Famílias Coparentais",
+] as const;
+
+const principles = [
+  {
+    icon: ShieldCheck,
+    title: "Clareza para decidir",
+    description:
+      "Cada caso é conduzido com leitura estratégica, comunicação objetiva e orientação compatível com a sensibilidade do contexto.",
+  },
+  {
+    icon: Scale,
+    title: "Firmeza técnica",
+    description:
+      "A atuação combina rigor jurídico, organização do caso e definição criteriosa das medidas mais adequadas para cada etapa.",
+  },
+  {
+    icon: Landmark,
+    title: "Proteção do que importa",
+    description:
+      "O foco está em preservar relações quando possível, reduzir desgaste e proteger patrimônio, vontade e segurança jurídica.",
+  },
+] as const;
+
+const processSteps = [
+  {
+    label: "Diagnóstico",
+    title: "Leitura cuidadosa do cenário e definição das prioridades",
+    description:
+      "O primeiro passo é entender os fatos, os pontos sensíveis e os riscos envolvidos para organizar uma direção juridicamente segura.",
+  },
+  {
+    label: "Estratégia",
+    title: "Escolha do caminho mais consistente para o caso",
+    description:
+      "Negociação, organização preventiva ou medida judicial: a estratégia é construída de acordo com o contexto real da família e do patrimônio.",
+  },
+  {
+    label: "Condução",
+    title: "Acompanhamento próximo durante as decisões relevantes",
+    description:
+      "Cada etapa é tratada com alinhamento claro sobre próximos passos, implicações práticas e proteção dos interesses envolvidos.",
+  },
+] as const;
+
+export default function AboutPageContent() {
+  const profile = siteContent.pages.home.profileSplit;
+  const featureCards = siteContent.pages.home.featureCards;
+  const cta = siteContent.pages.home.backgroundCta;
+
+  return (
+    <div className="overflow-hidden">
+      <section className="relative overflow-hidden border-b border-[rgba(160,128,93,0.18)] bg-[linear-gradient(180deg,#f6f0e7_0%,#fbf8f2_100%)]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(255,255,255,0.38),rgba(255,255,255,0))]" />
+        <div className="pointer-events-none absolute right-[-6rem] top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.2),rgba(203,170,139,0))] blur-3xl" />
+
+        <div className="mx-auto grid w-full max-w-[1280px] items-center gap-14 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:px-10 lg:py-24">
+          <div className="relative z-10 max-w-[720px]">
+            <div className="section-kicker-inline">
+              <p className="section-kicker-inline-label">Sobre a advogada</p>
+            </div>
+
+            <h1 className="type-section-title mt-6 max-w-[760px] text-[var(--color-trust)]">
+              Atuação jurídica em família e sucessões com direção clara e presença próxima.
+            </h1>
+
+            <p className="type-section-body mt-6 max-w-[620px] text-[rgba(36,68,62,0.76)]">
+              {profile.summary}
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-4">
+              <CtaButton href="/agendar-consulta">Agendar consulta</CtaButton>
+              <Link
+                href="/servicos"
+                className="action-base type-action-label cta-outline-light px-6"
+              >
+                Ver serviços
+              </Link>
+            </div>
+
+            <div className="mt-12 grid gap-4 sm:grid-cols-2">
+              {credentials.map((credential) => (
+                <div key={credential} className="card-surface-warm px-5 py-5">
+                  <p className="text-[15px] leading-[1.7] text-[var(--color-trust)]">
+                    {credential}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative z-10 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[420px]">
+              <div className="absolute -left-6 top-10 hidden h-[72%] w-px bg-[linear-gradient(180deg,rgba(160,128,93,0),rgba(160,128,93,0.5),rgba(160,128,93,0))] lg:block" />
+              <div className="absolute right-[-2rem] top-[-2rem] hidden h-32 w-32 rounded-full border border-[rgba(160,128,93,0.22)] lg:block" />
+
+              <div className="relative overflow-hidden border border-[rgba(36,68,62,0.08)] bg-[linear-gradient(180deg,#efe4d8_0%,#f7f4ef_100%)] p-5 shadow-[0_22px_50px_rgba(36,68,62,0.14)]">
+                <div className="absolute inset-x-12 top-0 h-28 bg-[radial-gradient(circle,rgba(255,255,255,0.52),rgba(255,255,255,0))] blur-2xl" />
+
+                <div className="relative overflow-hidden bg-[#d7dde1]">
+                  <div className="absolute inset-x-0 top-0 z-10 h-16 bg-[linear-gradient(180deg,rgba(255,255,255,0.22),rgba(255,255,255,0))]" />
+                  <div className="absolute bottom-0 left-1/2 z-10 h-24 w-3/4 -translate-x-1/2 bg-[radial-gradient(circle,rgba(36,68,62,0.14),rgba(36,68,62,0))]" />
+
+                  <Image
+                    src="/profile_image.jpeg"
+                    alt={profile.imageAlt}
+                    width={1042}
+                    height={1600}
+                    sizes="(max-width: 768px) 92vw, (max-width: 1280px) 34vw, 420px"
+                    className="relative z-0 h-auto w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="card-surface-warm relative -mt-10 ml-auto max-w-[320px] px-5 py-5">
+                <div className="flex items-start gap-4">
+                  <div className="card-accent-frame flex h-11 w-11 items-center justify-center">
+                    <BookOpenText className="h-5 w-5 text-[var(--color-elegance)]" strokeWidth={1.8} />
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+                      Publicação
+                    </p>
+                    <p className="mt-2 text-[16px] leading-[1.6] text-[var(--color-trust)]">
+                      Autora do livro <span className="font-medium">Famílias Coparentais</span>,
+                      publicado pela Juruá em 10 de maio de 2022.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[var(--color-trust)] py-18 text-[var(--color-transparency)] lg:py-24">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+          <div className="max-w-[760px]">
+            <p className="type-kicker-centered text-[var(--color-humanity)]">Forma de atuação</p>
+            <h2 className="type-section-title mt-6 max-w-[760px] text-[var(--color-transparency)]">
+              Condução segura para momentos que exigem lucidez, estratégia e cuidado.
+            </h2>
+          </div>
+
+          <div className="mt-12 grid gap-px overflow-hidden border border-[rgba(247,244,239,0.12)] bg-[rgba(247,244,239,0.1)] lg:grid-cols-3">
+            {principles.map((principle) => {
+              const Icon = principle.icon;
+
+              return (
+                <article
+                  key={principle.title}
+                  className="bg-[rgba(15,26,24,0.24)] px-7 py-8 lg:px-8 lg:py-10"
+                >
+                  <div className="card-accent-frame flex h-12 w-12 items-center justify-center bg-[rgba(247,244,239,0.08)]">
+                    <Icon className="h-5 w-5 text-[var(--color-humanity)]" strokeWidth={1.8} />
+                  </div>
+
+                  <h3 className="mt-6 text-[28px] leading-[1.02] tracking-[-0.04em] text-[var(--color-transparency)]">
+                    {principle.title}
+                  </h3>
+                  <p className="mt-4 text-[15px] leading-[1.8] text-[rgba(247,244,239,0.76)]">
+                    {principle.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-18 lg:py-24">
+        <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.9fr)] lg:px-10">
+          <div className="max-w-[640px]">
+            <div className="section-kicker-inline">
+              <p className="section-kicker-inline-label">Como o trabalho acontece</p>
+            </div>
+
+            <h2 className="type-section-title mt-6 text-[var(--color-trust)]">
+              Atendimento estruturado para reduzir ruído e aumentar segurança.
+            </h2>
+
+            <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(36,68,62,0.72)]">
+              {profile.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-4">
+            {processSteps.map((step, index) => (
+              <article key={step.title} className="card-surface-warm px-6 py-6 lg:px-7">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+                  {String(index + 1).padStart(2, "0")} · {step.label}
+                </p>
+                <h3 className="mt-3 text-[26px] leading-[1.04] tracking-[-0.04em] text-[var(--color-trust)]">
+                  {step.title}
+                </h3>
+                <p className="mt-4 text-[15px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
+                  {step.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[rgba(160,128,93,0.16)] bg-[rgba(247,241,232,0.72)] py-18 lg:py-24">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+          <div className="mx-auto max-w-[760px] text-center">
+            <p className="type-kicker-centered text-[var(--color-humanity)]">
+              Frentes de atuação
+            </p>
+            <h2 className="type-section-title mt-6 text-[var(--color-trust)]">
+              {featureCards.title}
+            </h2>
+            <p className="type-section-body mt-6 text-[rgba(36,68,62,0.74)]">
+              Atuação pensada para cenários familiares e sucessórios que pedem sensibilidade,
+              organização e consistência técnica.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {featureCards.items.map((item) => (
+              <article key={item.title} className="card-surface-warm px-6 py-7">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--color-humanity)]">
+                  Atuação
+                </p>
+                <h3 className="mt-4 text-[28px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)]">
+                  {item.title}
+                </h3>
+                <p className="mt-4 text-[15px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-18 lg:py-24">
+        <div className="mx-auto grid w-full max-w-[1280px] gap-6 px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.72fr)] lg:px-10">
+          <div className="bg-[var(--color-trust)] px-8 py-10 text-[var(--color-transparency)] lg:px-10 lg:py-12">
+            <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
+              Direção institucional
+            </p>
+            <h2 className="type-section-title mt-6 max-w-[620px] text-[var(--color-transparency)]">
+              “Decisões familiares e patrimoniais pedem estratégia sem perder humanidade.”
+            </h2>
+            <p className="mt-6 max-w-[620px] text-[16px] leading-[1.9] text-[rgba(247,244,239,0.76)]">
+              A proposta da atuação é oferecer clareza para situações complexas, reduzir
+              desgaste desnecessário e sustentar escolhas juridicamente consistentes desde o
+              primeiro movimento do caso.
+            </p>
+          </div>
+
+          <div className="card-surface-warm px-6 py-8 lg:px-7">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--color-humanity)]">
+              Perfil profissional
+            </p>
+            <h3 className="mt-4 text-[30px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)]">
+              {profile.name}
+            </h3>
+            <p className="mt-3 text-[13px] uppercase tracking-[0.26em] text-[rgba(36,68,62,0.54)]">
+              {profile.role}
+            </p>
+            <p className="mt-6 text-[15px] leading-[1.8] text-[rgba(36,68,62,0.74)]">
+              Atendimento próximo para orientar decisões delicadas com leitura jurídica
+              aprofundada, organização prática e comunicação clara ao longo de toda a
+              condução.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-18 lg:pb-24">
+        <div className="mx-auto w-full max-w-[1180px] px-6 lg:px-10">
+          <div className="card-surface-warm px-7 py-10 text-center lg:px-12 lg:py-12">
+            <p className="type-kicker-centered text-[var(--color-humanity)]">Próximo passo</p>
+            <h2 className="type-section-title mt-6 text-[var(--color-trust)]">{cta.title}</h2>
+            <p className="type-section-body mx-auto mt-6 max-w-[720px] text-[rgba(36,68,62,0.74)]">
+              {cta.description}
+            </p>
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <CtaButton href={cta.cta.href}>{cta.cta.label}</CtaButton>
+              <Link
+                href="/contato"
+                className="action-base type-action-label cta-outline-light px-6"
+              >
+                Entrar em contato
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

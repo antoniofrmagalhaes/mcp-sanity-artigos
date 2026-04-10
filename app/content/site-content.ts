@@ -281,7 +281,7 @@ export const siteContent = {
       logoAlt: "Nathália Valadares Advocacia",
       navItems: [
         { href: "/", label: "Início" },
-        { href: "/#sobre", label: "Sobre" },
+        { href: "/sobre", label: "Sobre" },
         { href: "/servicos", label: "Serviços" },
         {
           href: "/imprensa",
