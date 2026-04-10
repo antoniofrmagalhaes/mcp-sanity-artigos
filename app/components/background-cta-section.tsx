@@ -28,7 +28,7 @@ export default function BackgroundCtaSection({
       className="relative overflow-hidden"
     >
       <div
-        className="relative min-h-[530px] bg-cover bg-center bg-no-repeat"
+        className="relative min-h-[440px] bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: "url('/image_3.png')",
           backgroundPosition: "center 80%",
@@ -37,7 +37,7 @@ export default function BackgroundCtaSection({
         <div className="absolute inset-0 bg-[rgba(14,52,58,0.78)]" />
 
         <div
-          className={`relative mx-auto flex min-h-[440px] w-full max-w-[1280px] items-center px-6 py-16 lg:px-10 ${
+          className={`relative mx-auto flex min-h-[440px] w-full max-w-[1280px] items-center px-6 py-12 lg:px-10 ${
             isCardVariant ? "justify-start text-left" : "justify-center text-center"
           }`}
         >
