@@ -615,7 +615,7 @@ function SegmentedLightFaq() {
         </p>
       </div>
 
-      <div className="mx-auto mt-12 max-w-[980px] overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-humanity)]">
+      <div className="mx-auto mt-12 max-w-[980px] overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--card-bg-warm)]">
         {content.items.map((item, index) => (
           <details
             key={item.question}
