@@ -1,5 +1,5 @@
 import { Clock3, Mail, Phone } from "lucide-react";
-import { IoLogoInstagram, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
+import { IoLogoInstagram, IoLogoLinkedin, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
 import { siteContent } from "../content/site-content";
 import { useHomeLayout } from "@/app/home-layout/context";
 
@@ -32,6 +32,12 @@ export default function SiteFooter() {
               ariaLabel="Instagram"
               href="#"
               icon={<IoLogoInstagram className="h-4 w-4" />}
+            />
+            <SocialIconLink
+              ariaLabel="LinkedIn"
+              href="https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/"
+              icon={<IoLogoLinkedin className="h-4 w-4" />}
+              newTab
             />
             <SocialIconLink
               ariaLabel="WhatsApp"
