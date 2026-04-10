@@ -546,7 +546,7 @@ export const siteContent = {
         ],
       },
       backgroundCta: {
-        title: "Você merece orientação segura em decisões que afetam sua família",
+        title: "Você merece orientação qualificada em decisões que afetam sua família, seu patrimônio e seu negócio",
         description:
           "Atuação estratégica para conduzir conflitos familiares e questões sucessórias com firmeza e sensibilidade.",
         cta: {
