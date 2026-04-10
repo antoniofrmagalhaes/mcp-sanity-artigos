@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpenText, ExternalLink, Landmark, Scale, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, BookOpenText, Landmark, Scale, ShieldCheck } from "lucide-react";
 import CtaButton from "./cta-button";
 import { siteContent } from "../content/site-content";
 
@@ -285,20 +285,26 @@ export default function AboutPageContent() {
                 href="https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/"
                 target="_blank"
                 rel="noreferrer"
-                className="action-base type-action-label action-text-warm justify-start"
+                className="action-base type-action-label action-text-warm group justify-start"
               >
                 LinkedIn
-                <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  strokeWidth={1.8}
+                />
               </a>
 
               <a
                 href="http://lattes.cnpq.br/2654924105669407"
                 target="_blank"
                 rel="noreferrer"
-                className="action-base type-action-label action-text-warm justify-start"
+                className="action-base type-action-label action-text-warm group justify-start"
               >
                 Currículo Lattes
-                <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  strokeWidth={1.8}
+                />
               </a>
             </div>
           </div>
