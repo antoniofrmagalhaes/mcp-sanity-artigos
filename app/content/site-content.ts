@@ -199,11 +199,6 @@ export type SiteContent = {
       eyebrow: string;
       title: string;
       description: string;
-      featured: {
-        label: string;
-        title: string;
-        description: string;
-      };
       listTitle: string;
       items: MediaAppearanceItem[];
     };
