@@ -661,36 +661,6 @@ html[data-pattern-preview="identidade-visual"] .pattern-preview-main::before,
   text-transform: uppercase;
 }
 
-.faq-animated-segmented-card .faq-edge-top,
-.faq-animated-segmented-card .faq-edge-bottom {
-  transition: width 300ms ease-out;
-}
-
-.faq-animated-segmented-card .faq-edge-left,
-.faq-animated-segmented-card .faq-edge-right {
-  transition: height 300ms ease-out;
-}
-
-.faq-animated-segmented-card:not([open]):hover .faq-edge-top,
-.faq-animated-segmented-card:not([open]):hover .faq-edge-bottom {
-  width: 100%;
-}
-
-.faq-animated-segmented-card:not([open]):hover .faq-edge-left,
-.faq-animated-segmented-card:not([open]):hover .faq-edge-right {
-  height: 100%;
-}
-
-.faq-animated-segmented-card[open] .faq-edge-top,
-.faq-animated-segmented-card[open] .faq-edge-bottom {
-  width: 0;
-}
-
-.faq-animated-segmented-card[open] .faq-edge-left,
-.faq-animated-segmented-card[open] .faq-edge-right {
-  height: 0;
-}
-
 @media (min-width: 640px) {
   :root {
     --type-section-title-size: 46px;
