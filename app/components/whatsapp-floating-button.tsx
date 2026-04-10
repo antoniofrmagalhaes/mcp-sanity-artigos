@@ -45,7 +45,7 @@ export default function WhatsAppFloatingButton() {
         aria-hidden="true"
         className="absolute h-14 w-14 rounded-full bg-[#6ee7a0]/40 animate-[ping_1.85s_ease-out_infinite]"
       />
-      <span className="absolute -right-1 top-0 z-20 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#e14b5a] px-1.5 text-[11px] font-semibold leading-none text-white shadow-[0_8px_18px_rgba(225,75,90,0.34)]">
+      <span className="absolute -right-1 top-0 z-20 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#ff3b30] px-1.5 text-[11px] font-semibold leading-none text-white shadow-[0_8px_18px_rgba(255,59,48,0.34)]">
         {badgeCount}
       </span>
       <IoLogoWhatsapp className="relative z-10 h-[2.1rem] w-[2.1rem] text-white" />
