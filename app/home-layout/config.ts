@@ -31,7 +31,21 @@ export const ARTICLES_SECTION_KEYS = ["articlesHero", "articlesList"] as const;
 export const CONTACT_SECTION_KEYS = ["contact"] as const;
 export const BOOKING_SECTION_KEYS = ["bookingMain"] as const;
 
-export const HOME_SECTION_VARIANTS = ["default", "v1", "v2", "v3", "v4"] as const;
+export const HOME_SECTION_VARIANTS = [
+  "default",
+  "v1",
+  "v2",
+  "v3",
+  "v4",
+  "v5",
+  "v6",
+  "v7",
+  "v8",
+  "v9",
+  "v10",
+  "v11",
+  "v12",
+] as const;
 export const DEFAULT_SECTION_VARIANTS = ["default"] as const;
 export const HOME_LAYOUT_PATTERNS = [
   "none",
@@ -392,6 +406,17 @@ export const HOME_SECTION_DEFINITIONS: StyleSectionConfigDefinition[] = [
     variants: [
       { value: "default", label: "Lista" },
       { value: "v1", label: "Cartoes quentes" },
+      { value: "v2", label: "Painel escuro" },
+      { value: "v3", label: "Lista numerada" },
+      { value: "v4", label: "Grid premium" },
+      { value: "v5", label: "Editorial centralizado" },
+      { value: "v6", label: "Split com cards" },
+      { value: "v7", label: "Grid escuro" },
+      { value: "v8", label: "Cards minimalistas" },
+      { value: "v9", label: "Lista alternada" },
+      { value: "v10", label: "Primeiro destaque" },
+      { value: "v11", label: "Faixas centralizadas" },
+      { value: "v12", label: "Sidebar com cards" },
     ],
     divider: { visibleByDefault: false },
   },
