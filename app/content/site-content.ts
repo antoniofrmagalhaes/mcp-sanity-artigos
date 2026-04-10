@@ -314,7 +314,7 @@ export const siteContent = {
           "Tribunais",
           "União Estável",
         ],
-        explore: ["Sobre", "Como atuamos", "Artigos", "Contato"],
+        explore: ["Sobre", "Serviços", "Artigos", "Mídia"],
       },
       contactItems: [
         { label: "Horário", value: "Seg-Sex 08:00-18:00" },

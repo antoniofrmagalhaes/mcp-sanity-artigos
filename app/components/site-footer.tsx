@@ -63,7 +63,7 @@ export default function SiteFooter() {
           {content.columns.explore.map((item) => (
             <a
               key={item}
-              href="#"
+              href={toExploreHref(item)}
               className="block text-[15px] text-[#f1e7db] transition-opacity duration-200 hover:opacity-80"
             >
               {item}
@@ -111,6 +111,17 @@ function toWhatsAppHref(phone?: string) {
 
   const sanitizedPhone = phone.replace(/\D/g, "");
   return `https://wa.me/${sanitizedPhone}`;
+}
+
+function toExploreHref(label: string) {
+  const hrefByLabel: Record<string, string> = {
+    Sobre: "/sobre",
+    Serviços: "/servicos",
+    Artigos: "/artigos",
+    Mídia: "/imprensa",
+  };
+
+  return hrefByLabel[label] ?? "#";
 }
 
 function FooterColumn({
