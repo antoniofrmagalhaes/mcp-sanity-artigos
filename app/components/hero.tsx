@@ -59,6 +59,116 @@ function getHeroDividerClasses(
   }
 }
 
+function isFloatingHeroDivider(dividerStyle: HomeHeroDividerStyle) {
+  return (
+    dividerStyle === "highlight-cards" ||
+    dividerStyle === "highlight-cards-split" ||
+    dividerStyle === "highlight-cards-outline" ||
+    dividerStyle === "highlight-band-dark" ||
+    dividerStyle === "highlight-list-minimal"
+  );
+}
+
+function renderNonFloatingHeroDivider(
+  dividerStyle: HomeHeroDividerStyle,
+  highlights: string[],
+) {
+  if (dividerStyle === "icon-repeat-band") {
+    return (
+      <div
+        className="hero-icon-repeat-band relative z-20 mt-2 border-y border-[rgba(36,68,62,0.18)] bg-[rgba(247,241,232,0.72)]"
+        aria-hidden="true"
+      >
+        <div
+          className="h-[84px] w-full bg-repeat-x bg-center opacity-70 sm:h-[96px]"
+          style={{
+            backgroundImage: "url('/icon.svg')",
+            backgroundSize: "auto 54px",
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (dividerStyle === "icon-repeat-band-dark") {
+    return (
+      <div
+        className="relative z-20 mt-2 border-y border-[rgba(247,244,239,0.2)] bg-[var(--color-trust)]"
+        aria-hidden="true"
+      >
+        <div
+          className="h-[86px] w-full bg-repeat-x bg-center opacity-35 sm:h-[98px]"
+          style={{
+            backgroundImage: "url('/icon.svg')",
+            backgroundSize: "auto 56px",
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (dividerStyle === "icon-repeat-strip-thin") {
+    return (
+      <div
+        className="relative z-20 mt-3 border-y border-[rgba(160,128,93,0.34)] bg-[rgba(232,220,203,0.56)]"
+        aria-hidden="true"
+      >
+        <div
+          className="h-[52px] w-full bg-repeat-x bg-center opacity-45"
+          style={{
+            backgroundImage: "url('/icon.svg')",
+            backgroundSize: "auto 26px",
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (dividerStyle === "editorial-triptych") {
+    return (
+      <div className="relative z-20 mt-5 border-y border-[rgba(160,128,93,0.28)] bg-[rgba(247,241,232,0.68)]">
+        <div className="mx-auto grid w-full max-w-[1280px] md:grid-cols-3">
+          {highlights.map((highlight) => (
+            <div
+              key={highlight}
+              className="flex min-h-[108px] items-center justify-center border-b border-[rgba(160,128,93,0.18)] px-8 py-7 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
+            >
+              <p className="type-hero-highlight text-[var(--color-trust)]">{highlight}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (dividerStyle === "asymmetric-highlight-panel") {
+    const [firstHighlight, secondHighlight, thirdHighlight] = highlights;
+
+    return (
+      <div className="relative z-20 mt-6 px-6 sm:px-8 lg:px-10">
+        <div className="mx-auto grid w-full max-w-[1280px] overflow-hidden border border-[rgba(160,128,93,0.26)] bg-[rgba(247,241,232,0.74)] md:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)]">
+          <div className="flex min-h-[168px] items-center border-b border-[rgba(160,128,93,0.18)] px-8 py-8 md:min-h-[196px] md:border-b-0 md:border-r">
+            <p className="font-serif text-[28px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] sm:text-[34px]">
+              {firstHighlight}
+            </p>
+          </div>
+
+          <div className="grid">
+            <div className="flex min-h-[84px] items-center border-b border-[rgba(160,128,93,0.18)] px-8 py-6">
+              <p className="type-hero-highlight text-[var(--color-trust)]">{secondHighlight}</p>
+            </div>
+            <div className="flex min-h-[84px] items-center px-8 py-6">
+              <p className="type-hero-highlight text-[var(--color-trust)]">{thirdHighlight}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
+
 function hexToRgbTriplet(value: string) {
   const normalizedValue = value.replace("#", "");
   const isShortHex = normalizedValue.length === 3;
@@ -91,6 +201,7 @@ export default function Hero({
   const isEditorialVariant = variant === "v1";
   const isImageFocusVariant = variant === "v2";
   const heroDividerClasses = getHeroDividerClasses(dividerStyle, isEditorialVariant);
+  const usesFloatingDivider = isFloatingHeroDivider(dividerStyle);
   const backgroundHex =
     colorPalette[backgroundToken] ?? DEFAULT_HOME_LAYOUT_PALETTE.trust;
   const backgroundRgb = hexToRgbTriplet(backgroundHex);
@@ -126,7 +237,9 @@ export default function Hero({
               ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.8fr)] lg:pb-20"
               : isImageFocusVariant
                 ? "lg:grid-cols-[minmax(340px,0.82fr)_minmax(0,1.08fr)] lg:pb-18"
-                : "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-32"
+                : usesFloatingDivider
+                  ? "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-32"
+                  : "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-18"
           }`}
         >
           <div
@@ -201,7 +314,7 @@ export default function Hero({
         </div>
       </div>
 
-      {dividerStyle !== "none" ? (
+      {dividerStyle !== "none" && usesFloatingDivider ? (
         <div className={heroDividerClasses.wrapper}>
           {content.highlights.map((highlight) => (
             <div key={highlight} className={heroDividerClasses.item}>
@@ -210,6 +323,8 @@ export default function Hero({
           ))}
         </div>
       ) : null}
+
+      {!usesFloatingDivider ? renderNonFloatingHeroDivider(dividerStyle, content.highlights) : null}
     </section>
   );
 }

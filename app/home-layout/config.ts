@@ -58,6 +58,11 @@ export const HOME_HERO_DIVIDER_STYLES = [
   "highlight-cards-outline",
   "highlight-band-dark",
   "highlight-list-minimal",
+  "icon-repeat-band",
+  "icon-repeat-band-dark",
+  "icon-repeat-strip-thin",
+  "editorial-triptych",
+  "asymmetric-highlight-panel",
 ] as const;
 
 export type SitePageKey = (typeof SITE_PAGE_KEYS)[number];
@@ -223,6 +228,11 @@ export const HOME_HERO_DIVIDER_STYLE_OPTIONS: Array<{
   { value: "highlight-cards-outline", label: "Cards em contorno" },
   { value: "highlight-band-dark", label: "Faixa escura" },
   { value: "highlight-list-minimal", label: "Lista minimalista" },
+  { value: "icon-repeat-band", label: "Faixa com icone repetido" },
+  { value: "icon-repeat-band-dark", label: "Faixa escura com icone repetido" },
+  { value: "icon-repeat-strip-thin", label: "Faixa ornamental fina" },
+  { value: "editorial-triptych", label: "Triptico editorial" },
+  { value: "asymmetric-highlight-panel", label: "Painel assimetrico" },
 ];
 
 export type StyleSectionConfigDefinition = {
