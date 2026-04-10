@@ -47,7 +47,7 @@ export default function FeatureCardsSection({
                   strokeWidth={1.5}
                 />
 
-                <h3 className="type-card-title mt-9 max-w-[210px] text-[var(--color-trust)] [--type-card-title-size:20px]">
+                <h3 className="type-card-title mt-9 max-w-[210px] text-[var(--color-trust)] [--type-card-title-size:24px]">
                   {title}
                 </h3>
 
