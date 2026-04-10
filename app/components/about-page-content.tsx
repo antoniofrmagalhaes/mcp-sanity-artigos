@@ -56,7 +56,7 @@ const processSteps = [
 export default function AboutPageContent() {
   const profile = siteContent.pages.home.profileSplit;
   const featureCards = siteContent.pages.home.featureCards;
-  const cta = siteContent.pages.home.backgroundCta;
+  const cta = siteContent.pages.home.aboutClosingCta;
 
   return (
     <div className="overflow-hidden">

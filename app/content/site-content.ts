@@ -162,6 +162,14 @@ export type SiteContent = {
           href: string;
         };
       };
+      aboutClosingCta: {
+        eyebrow: string;
+        title: string;
+        cta: {
+          label: string;
+          href: string;
+        };
+      };
       contact: {
         eyebrow: string;
         title: string;
@@ -555,6 +563,14 @@ export const siteContent = {
         title: "Você merece orientação qualificada em decisões que afetam sua família, seu patrimônio e seu negócio",
         description:
           "Atuação estratégica para conduzir conflitos familiares e questões sucessórias com firmeza e sensibilidade.",
+        cta: {
+          label: "Agendar Consulta",
+          href: "/agendar-consulta",
+        },
+      },
+      aboutClosingCta: {
+        eyebrow: "Cada caso exige estratégia.",
+        title: "Agende uma conversa inicial para compreender o seu cenário.",
         cta: {
           label: "Agendar Consulta",
           href: "/agendar-consulta",
