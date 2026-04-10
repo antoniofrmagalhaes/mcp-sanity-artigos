@@ -636,6 +636,40 @@ function SegmentedLightFaq() {
   );
 }
 
+function SegmentedLightAnimatedFaq() {
+  const content = siteContent.pages.home.faq;
+
+  return (
+    <div className="bg-[rgba(247,241,232,0.72)] px-5 py-14 text-[var(--color-trust)] md:px-8 lg:px-12 lg:py-18">
+      <div className="mx-auto max-w-[860px] text-center">
+        <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
+        <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{content.title}</h2>
+        <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(36,68,62,0.72)]">
+          {content.description}
+        </p>
+      </div>
+
+      <div className="mx-auto mt-12 grid max-w-[980px] gap-5">
+        {content.items.map((item) => (
+          <details
+            key={item.question}
+            className="group relative overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-surface)] before:absolute before:left-0 before:top-0 before:h-px before:w-0 before:bg-[rgba(160,128,93,0.6)] before:transition-[width] before:duration-300 before:ease-out after:absolute after:right-0 after:top-0 after:h-0 after:w-px after:bg-[rgba(160,128,93,0.6)] after:transition-[height] after:duration-300 after:ease-out hover:before:w-full hover:after:h-full open:before:w-0 open:after:h-0"
+          >
+            <FaqItem
+              item={item}
+              summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 md:px-8"
+              questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-trust)] transition-colors duration-200 group-hover:text-[var(--color-lightness)]"
+              iconClassName="h-8 w-8 border-transparent text-[var(--color-elegance)] transition-colors duration-200 group-hover:text-[var(--color-trust)]"
+              answerWrapperClassName="relative z-10 border-t border-[rgba(36,68,62,0.08)] px-5 py-6 md:px-8"
+              answerClassName="text-[16px] leading-[1.9] text-[rgba(36,68,62,0.74)]"
+            />
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function FaqSection({
   variant = "default",
   backgroundStyle = "none",
@@ -667,6 +701,7 @@ export default function FaqSection({
         {variant === "v12" ? <SidebarCardsFaq /> : null}
         {variant === "v13" ? <SegmentedDarkFaq /> : null}
         {variant === "v14" ? <SegmentedLightFaq /> : null}
+        {variant === "v15" ? <SegmentedLightAnimatedFaq /> : null}
         {isDefaultVariant ? <DefaultFaq /> : null}
       </div>
     </ConfigurableSection>
