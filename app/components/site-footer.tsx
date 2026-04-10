@@ -115,10 +115,12 @@ function toWhatsAppHref(phone?: string) {
 
 function toExploreHref(label: string) {
   const hrefByLabel: Record<string, string> = {
+    Início: "/",
     Sobre: "/sobre",
     Serviços: "/servicos",
+    Imprensa: "/imprensa",
     Artigos: "/artigos",
-    Mídia: "/imprensa",
+    Contato: "/contato",
   };
 
   return hrefByLabel[label] ?? "#";
