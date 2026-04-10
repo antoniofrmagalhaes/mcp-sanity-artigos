@@ -604,12 +604,6 @@ export const siteContent = {
       title: "Participações na imprensa sobre questões jurídicas.",
       description:
         "Entrevistas, reportagens e participações em vídeo sobre temas jurídicos.",
-      featured: {
-        label: "Presença editorial",
-        title: "Conteúdos publicados para ampliar o acesso à informação jurídica.",
-        description:
-          "Uma seleção de entrevistas, reportagens e participações em vídeo publicadas em veículos e canais de comunicação.",
-      },
       listTitle: "Publicações e participações",
       items: [
         {
