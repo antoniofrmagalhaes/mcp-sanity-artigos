@@ -134,7 +134,7 @@ function renderNonFloatingHeroDivider(
 
   if (dividerStyle === "editorial-triptych") {
     return (
-      <div className="relative z-20 mt-5 border-y border-[rgba(160,128,93,0.28)] bg-[rgba(247,241,232,0.68)]">
+      <div className="relative z-20 mt-5 border-y border-[rgba(160,128,93,0.28)] bg-[var(--card-bg-warm)]">
         <div className="mx-auto grid w-full max-w-[1280px] md:grid-cols-3">
           {highlights.map((highlight) => (
             <div
