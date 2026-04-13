@@ -606,7 +606,7 @@ function SegmentedLightFaq() {
   const content = siteContent.pages.home.faq;
 
   return (
-    <div className="bg-[rgba(247,241,232,0.72)] px-5 py-14 text-[var(--color-trust)] md:px-8 lg:px-12 lg:py-18">
+    <div className="bg-[rgba(247,241,232,0.72)] px-5 py-14 text-[var(--color-trust)] md:px-8 lg:px-2 lg:py-6">
       <div className="mx-auto max-w-[860px] text-center">
         <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
         <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{content.title}</h2>
@@ -640,7 +640,7 @@ function SegmentedLightAnimatedFaq() {
   const content = siteContent.pages.home.faq;
 
   return (
-    <div className="bg-[rgba(247,241,232,0.72)] px-5 py-14 text-[var(--color-trust)] md:px-8 lg:px-12 lg:py-18">
+    <div className="bg-[rgba(247,241,232,0.72)] px-5 py-14 text-[var(--color-trust)] md:px-8 lg:px-2 lg:py-6">
       <div className="mx-auto max-w-[860px] text-center">
         <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
         <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{content.title}</h2>

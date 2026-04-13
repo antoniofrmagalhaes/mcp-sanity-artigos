@@ -28,7 +28,7 @@ export default function ProfileSplitSection({
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
       data-layout-variant={variant}
-      className="overflow-hidden py-20 lg:py-24"
+      className="overflow-hidden py-8 lg:pb-12 lg:py-24"
     >
       <div
         className={`mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:gap-14 lg:px-10 ${
@@ -37,14 +37,14 @@ export default function ProfileSplitSection({
             : "lg:grid-cols-[minmax(0,1.18fr)_minmax(320px,0.72fr)]"
         }`}
       >
-        <div className="relative max-w-[680px]">
+        <div className="relative max-w-[720px]">
           <div className="section-kicker-inline mb-8">
             <p className="section-kicker-inline-label">
               Sobre
             </p>
           </div>
 
-          <h2 className="type-section-title max-w-[560px] text-[var(--color-trust)]">
+          <h2 className="type-section-title max-w-[680px] text-[var(--color-trust)]">
             {content.name}
           </h2>
 
@@ -53,7 +53,7 @@ export default function ProfileSplitSection({
           </p>
 
           <div className="mt-8 max-w-[620px] border-l border-[rgba(160,128,93,0.28)] pl-5">
-            <p className="text-[22px] leading-[1.42] text-[rgba(36,68,62,0.88)] sm:text-[25px]">
+            <p className="text-[18px] leading-[1.42] text-[rgba(36,68,62,0.88)] sm:text-[20px]">
               {content.summary}
             </p>
           </div>

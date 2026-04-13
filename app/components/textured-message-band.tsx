@@ -18,7 +18,7 @@ export default function TexturedMessageBand({
       configLabel="Faixa institucional"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
-      className="relative overflow-hidden bg-[var(--color-trust)] py-28"
+      className="relative overflow-hidden bg-[var(--color-trust)] py-22"
     >
       <div className="absolute inset-0 opacity-35">
         <div

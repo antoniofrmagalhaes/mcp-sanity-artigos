@@ -302,8 +302,8 @@ export const siteContent = {
           "Curatela",
           "Divórcio",
           "Guarda e Convivência",
+          "Holding",
           "Inventários",
-          "Negociação",
           "Planejamento Patrimonial",
           "Pensão Alimentícia",
           "Tribunais",
@@ -362,11 +362,11 @@ export const siteContent = {
       },
       profileSplit: {
         name: "Nathália de Campos Valadares",
-        role: "Advogada | Professora | Mestra",
+        role: "Advogada | Professora | MESTRA EM DIREITO",
         summary:
           "Com atuação dedicada ao Direito de Família e Sucessões, possui formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.",
         paragraphs: [
-          "A trajetória reúne sólida formação acadêmica, produção jurídica relevante e experiência prática na condução de demandas complexas, tanto no âmbito consultivo quanto contencioso. É autora da obra Famílias Coparentais, reconhecida como a primeira no país a tratar do tema e hoje referência nacional na área, além de participação recorrente na mídia em discussões jurídicas envolvendo Direito de Família e Sucessões.",
+          "A trajetória reúne sólida formação acadêmica, produção jurídica relevante e experiência prática na condução de demandas complexas, tanto no âmbito consultivo quanto contencioso. É autora do livro Famílias Coparentais, o primeiro no país a tratar do tema e referência nacional no assunto, além de participação recorrente na mídia em discussões jurídicas envolvendo Direito de Família e Sucessões.",
           "Integra comissões nacionais do Instituto Brasileiro de Direito de Família (IBDFAM) e atua também no planejamento patrimonial, incluindo a estruturação de holdings familiares, com foco na organização, proteção e continuidade do patrimônio.",
           "A atuação é pautada por estratégia, rigor técnico e compreensão aprofundada das dinâmicas familiares, com condução de casos que envolvem divórcio, pensão alimentícia, adoção, curatela, inventário, testamento e planejamento sucessório, sempre com atenção às particularidades de cada contexto.",
         ],
@@ -405,9 +405,9 @@ export const siteContent = {
       },
       testimonials: {
         eyebrow: "Depoimentos",
-        title: "Confiança construída em demandas jurídicas complexas",
+        title: "Confiança construída por quem já foi atendido",
         description:
-          "Relatos de clientes que buscaram orientação em Direito de Família, Sucessões e Planejamento Patrimonial, com atuação técnica, estratégica e direcionada a soluções consistentes.",
+          "Relatos de clientes que confiaram na condução jurídica de seus casos em Direito de Família, Sucessões e Planejamento Patrimonial.",
         items: [
           {
             name: "Mariana T.",
@@ -449,9 +449,9 @@ export const siteContent = {
       },
       faq: {
         eyebrow: "Perguntas frequentes",
-        title: "Esclarecimentos iniciais para decisões que pedem mais segurança.",
+        title: "Esclarecimentos iniciais.",
         description:
-          "Respostas objetivas para dúvidas recorrentes antes do primeiro atendimento, sem perder a clareza e o cuidado que o tema exige.",
+          "Respostas objetivas para dúvidas recorrentes antes do primeiro atendimento.",
         items: [
           {
             question: "O atendimento pode ser feito de forma online?",
@@ -489,7 +489,7 @@ export const siteContent = {
         eyebrow: "Artigos",
         title: "Conteúdos para orientar decisões em família e sucessões",
         description:
-          "Leituras objetivas sobre divórcio, guarda, inventário, partilha e planejamento sucessório.",
+          "Leituras objetivas sobre divórcio, curatela, inventário, testamento e planejamento patrimonial.",
         viewAll: {
           label: "Ver todos",
           href: "/artigos",
