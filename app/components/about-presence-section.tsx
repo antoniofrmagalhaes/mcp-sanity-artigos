@@ -166,22 +166,43 @@ function V3SplitVerticalGallery() {
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.92fr)] lg:items-center">
       <SectionIntro centered={false} />
 
-      <div className="about-presence-viewport-y group relative h-[560px] overflow-hidden">
-        <div className="about-presence-edge-y about-presence-edge-top" />
-        <div className="about-presence-edge-y about-presence-edge-bottom" />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="about-presence-viewport-y group relative h-[560px] overflow-hidden">
+          <div className="about-presence-edge-y about-presence-edge-top" />
+          <div className="about-presence-edge-y about-presence-edge-bottom" />
 
-        <div
-          className="about-marquee-track-y grid gap-4"
-          style={{ ["--about-marquee-duration" as string]: "34s" }}
-        >
-          {repeatedPresenceItems.map((item, index) => (
-            <PresenceImageCard
-              key={`vertical-${item.src}-${index}`}
-              item={item}
-              className="w-full"
-              sizes="(max-width: 1024px) 88vw, 42vw"
-            />
-          ))}
+          <div
+            className="about-marquee-track-y grid gap-4"
+            style={{ ["--about-marquee-duration" as string]: "34s" }}
+          >
+            {repeatedPresenceItems.map((item, index) => (
+              <PresenceImageCard
+                key={`vertical-left-${item.src}-${index}`}
+                item={item}
+                className={`w-full ${index % 2 === 0 ? "translate-y-0" : "translate-y-4"}`}
+                sizes="(max-width: 768px) 88vw, (max-width: 1280px) 32vw, 24vw"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="about-presence-viewport-y group relative hidden h-[560px] overflow-hidden sm:block">
+          <div className="about-presence-edge-y about-presence-edge-top" />
+          <div className="about-presence-edge-y about-presence-edge-bottom" />
+
+          <div
+            className="about-marquee-track-y-reverse grid gap-4"
+            style={{ ["--about-marquee-duration" as string]: "39s" }}
+          >
+            {repeatedPresenceItems.map((item, index) => (
+              <PresenceImageCard
+                key={`vertical-right-${item.src}-${index}`}
+                item={item}
+                className={`w-full ${index % 2 === 0 ? "translate-y-6" : "translate-y-0"}`}
+                sizes="(max-width: 1280px) 32vw, 24vw"
+              />
+            ))}
+          </div>
         </div>
       </div>
     </div>
