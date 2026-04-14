@@ -1,13 +1,44 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+## Context Loading Policy
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+Use on-demand reading only. Do not preload documentation unless the task scope requires it.
 
-# Commit after implementation
+```yaml
+read_nextjs_docs: false
+read_style_guideline: false
+read_docs_index: false
+read_domain_guideline: false
+read_runbook: false
+read_skill_docs: false
+read_report_docs: false
+```
+
+### Flip Rules
+- `read_nextjs_docs: true` when the task changes Next.js code, routing, file structure, server/client boundaries, or framework-specific APIs.
+- `read_style_guideline: true` when the task creates, edits, or reviews visual UI work.
+- `read_docs_index: true` when the task is documentation-related and you need navigation across `docs/`.
+- `read_domain_guideline: true` when the task touches domain organization, `src/domains/`, or cross-domain import boundaries.
+- `read_runbook: true` when the task is an execution flow that should follow a repeatable operational sequence.
+- `read_skill_docs: true` when the task depends on a documented skill workflow such as planning, reporting, GitHub, or Jira operations.
+- `read_report_docs: true` when the task is to assess, compare, or extend an existing report.
+
+### Reading Discipline
+- Start with the smallest document set that satisfies the current scope.
+- Read only the relevant guide or skill for the task at hand.
+- Do not open unrelated docs just because they exist.
+- Expand context only if a blocker appears.
+
+## Next.js Rule
+
+This is not the Next.js you know. When `read_nextjs_docs: true`, read only the relevant guide in `node_modules/next/dist/docs/` for the exact API or convention being changed. Do not scan the full documentation tree.
+
+## Visual Work Rule
+
+If the task involves UI visuals, set `read_style_guideline: true` and load [`docs/guidelines/style-guideline/GUIDELINE.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/style-guideline/GUIDELINE.md) before editing the interface.
+
+## Documentation Work Rule
+
+If the task is documentation work, set `read_docs_index: true` first and then load only the specific doc area needed for the request.
+
+## Commit Rule
 
 Sempre que terminar uma implementação, crie um commit com as alterações realizadas antes de encerrar o trabalho.
-
-# Visual changes require style guideline
-
-Se a tarefa envolver criar, editar ou alterar o visual da interface, carregue antes a guideline de styles em `docs/guidelines/style-guideline/GUIDELINE.md`.
