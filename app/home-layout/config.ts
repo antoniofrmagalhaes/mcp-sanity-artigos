@@ -135,7 +135,7 @@ export type SiteGlobalStyleConfig = {
   colorPalette: HomeLayoutPalette;
   header: {
     type: "normal" | "sticky";
-    vector: "logo_branco_coruja_dourada.svg" | "logo.svg" | "custom_logo.svg";
+    vector: "logo_branco_coruja_dourada.svg" | "logo.svg" | "logo_custom.svg";
   };
   bottom: {
     style: "default";
