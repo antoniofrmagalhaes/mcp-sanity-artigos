@@ -1,12 +1,9 @@
 'use client';
 
 import Link from "next/link";
-import { ArrowUpRight, LayoutGrid, List, Search } from "lucide-react";
+import { LayoutGrid, List, Search } from "lucide-react";
 import { useDeferredValue, useState } from "react";
 import { useArticles } from "../hooks/use-articles";
-
-const articleCtaHref = "/servicos";
-const articleCtaLabel = "Saiba mais";
 
 export default function ArticlesIndexClient() {
   const [query, setQuery] = useState("");
@@ -111,14 +108,10 @@ export default function ArticlesIndexClient() {
                 </div>
 
                 <Link
-                  href={articleCtaHref}
-                  className="action-base type-action-label cta-outline-light group mt-10"
+                  href={`/artigos/${featuredArticle.slug}`}
+                  className="action-base type-action-label cta-outline-light mt-10"
                 >
-                  {articleCtaLabel}
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                    strokeWidth={1.8}
-                  />
+                  Ler artigo completo
                 </Link>
               </div>
 
@@ -203,11 +196,9 @@ export default function ArticlesIndexClient() {
               {viewMode === "cards" ? (
                 <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                   {articles.map((article) => (
-                    <Link
+                    <article
                       key={article.slug}
-                      href={articleCtaHref}
-                      aria-label={`${articleCtaLabel} sobre ${article.title}`}
-                      className="card-surface-warm-interactive group flex min-h-[320px] flex-col p-7"
+                      className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
                     >
                       <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                         <span>{article.category}</span>
@@ -226,25 +217,22 @@ export default function ArticlesIndexClient() {
                         <span className="type-action-label text-[var(--color-lightness)]">
                           {article.readTime}
                         </span>
-                        <span className="action-base type-action-label action-text-warm">
-                          {articleCtaLabel}
-                          <ArrowUpRight
-                            className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                            strokeWidth={1.8}
-                          />
-                        </span>
+                        <Link
+                          href={`/artigos/${article.slug}`}
+                          className="action-base type-action-label action-text-warm"
+                        >
+                          Ler artigo
+                        </Link>
                       </div>
-                    </Link>
+                    </article>
                   ))}
                 </div>
               ) : (
                 <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
                   {articles.map((article) => (
-                    <Link
+                    <article
                       key={article.slug}
-                      href={articleCtaHref}
-                      aria-label={`${articleCtaLabel} sobre ${article.title}`}
-                      className="group grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_180px] lg:items-end"
+                      className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_180px] lg:items-end"
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
@@ -265,15 +253,14 @@ export default function ArticlesIndexClient() {
                         <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
                           {article.readTime}
                         </span>
-                        <span className="action-base type-action-label action-text-warm">
-                          {articleCtaLabel}
-                          <ArrowUpRight
-                            className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                            strokeWidth={1.8}
-                          />
-                        </span>
+                        <Link
+                          href={`/artigos/${article.slug}`}
+                          className="action-base type-action-label action-text-warm"
+                        >
+                          Ler artigo
+                        </Link>
                       </div>
-                    </Link>
+                    </article>
                   ))}
                 </div>
               )}
