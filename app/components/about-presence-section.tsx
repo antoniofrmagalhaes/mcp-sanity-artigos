@@ -75,7 +75,7 @@ function PresenceImageCard({
     <button
       type="button"
       onClick={() => onOpen(item)}
-      className={`group block cursor-pointer overflow-hidden border border-[rgba(160,128,93,0.22)] bg-[rgba(255,255,255,0.34)] text-left shadow-[0_16px_30px_rgba(36,68,62,0.06)] transition-transform duration-200 hover:-translate-y-0.5 ${className}`.trim()}
+      className={`group block cursor-pointer overflow-hidden border border-[rgba(160,128,93,0.22)] bg-[rgba(255,255,255,0.34)] text-left shadow-[0_16px_30px_rgba(36,68,62,0.06)] ${className}`.trim()}
       aria-label={`Ampliar imagem: ${item.alt}`}
     >
       <div className="h-full overflow-hidden">
