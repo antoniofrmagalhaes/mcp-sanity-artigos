@@ -27,7 +27,14 @@ export const SERVICES_SECTION_KEYS = [
   "contact",
 ] as const;
 
-export const ABOUT_SECTION_KEYS = ["aboutPresence"] as const;
+export const ABOUT_SECTION_KEYS = [
+  "aboutHero",
+  "aboutPrinciples",
+  "aboutProcess",
+  "aboutPresence",
+  "aboutInstitutional",
+  "aboutCta",
+] as const;
 export const MEDIA_APPEARANCES_SECTION_KEYS = ["mediaHero", "mediaList"] as const;
 export const ARTICLES_SECTION_KEYS = ["articlesHero", "articlesList"] as const;
 export const CONTACT_SECTION_KEYS = ["contact"] as const;
@@ -469,6 +476,27 @@ export const PAGE_SECTION_DEFINITIONS: Record<SitePageKey, StyleSectionConfigDef
   ],
   about: [
     {
+      key: "aboutHero",
+      label: "Sobre abertura",
+      configKey: "about-hero",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+    {
+      key: "aboutPrinciples",
+      label: "Forma de atuacao",
+      configKey: "about-principles",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+    {
+      key: "aboutProcess",
+      label: "Como o trabalho acontece",
+      configKey: "about-process",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+    {
       key: "aboutPresence",
       label: "Atuacao para alem do processo",
       configKey: "about-presence",
@@ -480,6 +508,20 @@ export const PAGE_SECTION_DEFINITIONS: Record<SitePageKey, StyleSectionConfigDef
         { value: "v4", label: "Mosaico editorial" },
         { value: "v5", label: "Timeline institucional" },
       ],
+      divider: { visibleByDefault: false },
+    },
+    {
+      key: "aboutInstitutional",
+      label: "Direcao institucional",
+      configKey: "about-institutional",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+    {
+      key: "aboutCta",
+      label: "Sobre chamada final",
+      configKey: "about-cta",
+      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
       divider: { visibleByDefault: false },
     },
   ],

@@ -1,7 +1,6 @@
 'use client';
 
 import Image from "next/image";
-import { useHomeLayout } from "@/app/home-layout/context";
 import type {
   StyleSectionLayoutConfig,
   StyleSectionVariant,
@@ -272,21 +271,13 @@ function V5InstitutionalTimeline() {
   );
 }
 
-export default function AboutPresenceSection() {
-  const { activePagePreset } = useHomeLayout();
-  const sectionConfig =
-    activePagePreset.page === "about"
-      ? activePagePreset.sections.find((section) => section.key === "aboutPresence")
-      : undefined;
-
-  const backgroundStyle: StyleSectionLayoutConfig["backgroundStyle"] =
-    sectionConfig?.backgroundStyle ?? "none";
-  const variant: StyleSectionVariant = sectionConfig?.variant ?? "default";
-
-  if (sectionConfig?.enabled === false) {
-    return null;
-  }
-
+export default function AboutPresenceSection({
+  backgroundStyle = "none",
+  variant = "default",
+}: Readonly<{
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  variant?: StyleSectionVariant;
+}>) {
   return (
     <ConfigurableSection
       configSection="about-presence"

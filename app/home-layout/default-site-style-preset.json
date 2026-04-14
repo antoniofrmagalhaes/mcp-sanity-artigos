@@ -52,7 +52,12 @@
     "about": {
       "page": "about",
       "sections": [
-        { "key": "aboutPresence", "enabled": true, "order": 0, "variant": "default", "backgroundStyle": "none", "showDivider": false }
+        { "key": "aboutHero", "enabled": true, "order": 0, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "aboutPrinciples", "enabled": true, "order": 1, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "aboutProcess", "enabled": true, "order": 2, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "aboutPresence", "enabled": true, "order": 3, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "aboutInstitutional", "enabled": true, "order": 4, "variant": "default", "backgroundStyle": "none", "showDivider": false },
+        { "key": "aboutCta", "enabled": true, "order": 5, "variant": "default", "backgroundStyle": "none", "showDivider": false }
       ]
     },
     "mediaAppearances": {
