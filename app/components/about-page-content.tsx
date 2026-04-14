@@ -119,7 +119,7 @@ export default function AboutPageContent() {
                   <div className="absolute bottom-0 left-1/2 z-10 h-24 w-3/4 -translate-x-1/2 bg-[radial-gradient(circle,rgba(36,68,62,0.14),rgba(36,68,62,0))]" />
 
                   <Image
-                    src="/profile_image.jpeg"
+                    src="/about_pic_2.jpg"
                     alt={profile.imageAlt}
                     width={1042}
                     height={1600}
