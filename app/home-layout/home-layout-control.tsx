@@ -358,19 +358,6 @@ export default function HomeLayoutControl() {
 
   useEffect(() => {
     const handleKeydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        if (activeModal) {
-          setActiveModal(null);
-          return;
-        }
-
-        if (isOpen) {
-          setIsOpen(false);
-        }
-
-        return;
-      }
-
       if (event.key !== "F1") {
         return;
       }
@@ -388,6 +375,12 @@ export default function HomeLayoutControl() {
       }
 
       event.preventDefault();
+      if (activeModal || isOpen) {
+        setActiveModal(null);
+        setIsOpen(false);
+        return;
+      }
+
       setIsOpen(true);
     };
 
