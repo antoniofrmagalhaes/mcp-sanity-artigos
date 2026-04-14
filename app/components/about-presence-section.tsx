@@ -11,8 +11,10 @@ import ConfigurableSection from "./configurable-section";
 
 type PresenceItem = {
   alt: string;
+  height: number;
   label: string;
   src: string;
+  width: number;
 };
 
 const presenceTitle = "Atuação para além do processo";
@@ -20,16 +22,16 @@ const presenceDescription =
   "Presença e contribuição no cenário jurídico, acadêmico e institucional";
 
 const presenceItems: PresenceItem[] = [
-  { src: "/imp1.png", alt: "Participação em conteúdo institucional", label: "Institucional" },
-  { src: "/imp2.png", alt: "Atuação em contexto acadêmico", label: "Acadêmico" },
-  { src: "/imp3.png", alt: "Participação em mídia jurídica", label: "Mídia" },
-  { src: "/imp4.png", alt: "Contribuição em evento da área jurídica", label: "Eventos" },
-  { src: "/imp5.png", alt: "Presença em atividade profissional pública", label: "Presença pública" },
-  { src: "/imp6.png", alt: "Registro de atuação docente", label: "Docência" },
-  { src: "/imp7.png", alt: "Participação institucional em direito de família", label: "IBDFAM" },
-  { src: "/imp8.png", alt: "Contribuição em produção e debate jurídico", label: "Debate jurídico" },
-  { src: "/imp9.png", alt: "Atuação em publicação e imprensa", label: "Publicação" },
-  { src: "/imp10.png", alt: "Registro institucional da trajetória profissional", label: "Trajetória" },
+  { src: "/imp1.png", alt: "Participação em conteúdo institucional", label: "Institucional", width: 1920, height: 1080 },
+  { src: "/imp2.png", alt: "Atuação em contexto acadêmico", label: "Acadêmico", width: 1398, height: 866 },
+  { src: "/imp3.png", alt: "Participação em mídia jurídica", label: "Mídia", width: 1292, height: 791 },
+  { src: "/imp4.png", alt: "Contribuição em evento da área jurídica", label: "Eventos", width: 1500, height: 844 },
+  { src: "/imp5.png", alt: "Presença em atividade profissional pública", label: "Presença pública", width: 1500, height: 844 },
+  { src: "/imp6.png", alt: "Registro de atuação docente", label: "Docência", width: 1500, height: 844 },
+  { src: "/imp7.png", alt: "Participação institucional em direito de família", label: "IBDFAM", width: 1500, height: 844 },
+  { src: "/imp8.png", alt: "Contribuição em produção e debate jurídico", label: "Debate jurídico", width: 1398, height: 866 },
+  { src: "/imp9.png", alt: "Atuação em publicação e imprensa", label: "Publicação", width: 1332, height: 836 },
+  { src: "/imp10.png", alt: "Registro institucional da trajetória profissional", label: "Trajetória", width: 1500, height: 844 },
 ];
 
 const repeatedPresenceItems = [...presenceItems, ...presenceItems];
@@ -76,13 +78,14 @@ function PresenceImageCard({
       className={`card-surface-warm group block cursor-pointer overflow-hidden text-left ${className}`.trim()}
       aria-label={`Ampliar imagem: ${item.alt}`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="overflow-hidden">
         <Image
           src={item.src}
           alt={item.alt}
-          fill
+          width={item.width}
+          height={item.height}
           sizes={sizes}
-          className={`object-cover transition-transform duration-300 group-hover:scale-[1.02] ${imageClassName}`.trim()}
+          className={`block h-auto w-full transition-transform duration-300 group-hover:scale-[1.02] ${imageClassName}`.trim()}
         />
       </div>
 
