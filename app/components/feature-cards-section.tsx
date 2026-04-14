@@ -1,9 +1,12 @@
-import { CircleAlert, HandCoins, HousePlus, Link2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, CircleAlert, HandCoins, HousePlus, Link2 } from "lucide-react";
 import type { StyleSectionLayoutConfig } from "@/app/home-layout/config";
 import ConfigurableSection from "./configurable-section";
 import { siteContent } from "../content/site-content";
 
 const icons = [CircleAlert, Link2, HandCoins, HousePlus];
+const featureCardsHref = "/servicos";
+const featureCardsCtaLabel = "Saiba mais";
 
 type FeatureCardsSectionProps = Readonly<{
   backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
@@ -38,23 +41,35 @@ export default function FeatureCardsSection({
             const Icon = icons[index];
 
             return (
-              <article
+              <Link
                 key={title}
-                className="card-surface-warm min-h-[250px] px-5 py-6"
+                href={featureCardsHref}
+                aria-label={`${featureCardsCtaLabel} sobre ${title}`}
+                className="card-surface-warm-interactive group min-h-[250px] px-5 py-6"
               >
-                <Icon
-                  className="h-11 w-11 text-[var(--color-humanity)]"
-                  strokeWidth={1.5}
-                />
+                <div className="flex h-full flex-col">
+                  <Icon
+                    className="h-11 w-11 text-[var(--color-humanity)]"
+                    strokeWidth={1.5}
+                  />
 
-                <h3 className="type-card-title mt-9 max-w-[210px] text-[var(--color-trust)] [--type-card-title-size:24px]">
-                  {title}
-                </h3>
+                  <h3 className="type-card-title mt-9 max-w-[210px] text-[var(--color-trust)] [--type-card-title-size:24px]">
+                    {title}
+                  </h3>
 
-                <p className="type-card-body mt-3 max-w-[220px] text-[14px] leading-[1.45] text-[var(--color-lightness)]">
-                  {description}
-                </p>
-              </article>
+                  <p className="type-card-body mt-3 max-w-[220px] flex-1 text-[14px] leading-[1.45] text-[var(--color-lightness)]">
+                    {description}
+                  </p>
+
+                  <span className="action-base type-action-label action-text-warm mt-6 self-end">
+                    {featureCardsCtaLabel}
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                      strokeWidth={1.8}
+                    />
+                  </span>
+                </div>
+              </Link>
             );
           })}
         </div>
