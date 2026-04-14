@@ -637,6 +637,7 @@ export default function HomeLayoutControl() {
                               logo_branco_coruja_dourada.svg
                             </option>
                             <option value="logo.svg">logo.svg</option>
+                            <option value="custom_logo.svg">custom_logo.svg</option>
                           </select>
                         </ControlPanelSection>
                       </div>

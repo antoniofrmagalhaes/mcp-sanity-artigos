@@ -51,7 +51,9 @@ const siteStylePresetSchema = z.object({
     colorPalette: z.record(z.enum(HOME_LAYOUT_COLOR_TOKENS), z.string()),
     header: z.object({
       type: z.enum(["normal", "sticky"]),
-      vector: z.enum(["logo_branco_coruja_dourada.svg", "logo.svg"]).optional(),
+      vector: z
+        .enum(["logo_branco_coruja_dourada.svg", "logo.svg", "custom_logo.svg"])
+        .optional(),
     }),
     bottom: z.object({
       style: z.literal("default"),
@@ -104,7 +106,9 @@ const legacyHomeLayoutPresetSchema = z.object({
   hero: heroSchema,
   header: z.object({
     type: z.enum(["normal", "sticky"]),
-    vector: z.enum(["logo_branco_coruja_dourada.svg", "logo.svg"]).optional(),
+    vector: z
+      .enum(["logo_branco_coruja_dourada.svg", "logo.svg", "custom_logo.svg"])
+      .optional(),
   }),
   bottom: z.object({
     style: z.literal("default"),
