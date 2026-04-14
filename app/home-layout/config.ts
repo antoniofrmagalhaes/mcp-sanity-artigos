@@ -1,6 +1,7 @@
 export const SITE_PAGE_KEYS = [
   "home",
   "services",
+  "about",
   "mediaAppearances",
   "articles",
   "contact",
@@ -26,6 +27,7 @@ export const SERVICES_SECTION_KEYS = [
   "contact",
 ] as const;
 
+export const ABOUT_SECTION_KEYS = ["aboutPresence"] as const;
 export const MEDIA_APPEARANCES_SECTION_KEYS = ["mediaHero", "mediaList"] as const;
 export const ARTICLES_SECTION_KEYS = ["articlesHero", "articlesList"] as const;
 export const CONTACT_SECTION_KEYS = ["contact"] as const;
@@ -86,6 +88,7 @@ export const HOME_HERO_DIVIDER_STYLES = [
 export type SitePageKey = (typeof SITE_PAGE_KEYS)[number];
 export type HomeSectionKey = (typeof HOME_SECTION_KEYS)[number];
 export type ServicesSectionKey = (typeof SERVICES_SECTION_KEYS)[number];
+export type AboutSectionKey = (typeof ABOUT_SECTION_KEYS)[number];
 export type MediaAppearancesSectionKey = (typeof MEDIA_APPEARANCES_SECTION_KEYS)[number];
 export type ArticlesSectionKey = (typeof ARTICLES_SECTION_KEYS)[number];
 export type ContactSectionKey = (typeof CONTACT_SECTION_KEYS)[number];
@@ -93,6 +96,7 @@ export type BookingSectionKey = (typeof BOOKING_SECTION_KEYS)[number];
 export type StyleSectionKey =
   | HomeSectionKey
   | ServicesSectionKey
+  | AboutSectionKey
   | MediaAppearancesSectionKey
   | ArticlesSectionKey
   | ContactSectionKey
@@ -154,6 +158,7 @@ export type SiteStylePreset = {
   pages: {
     home: HomePageStylePreset;
     services: GenericPageStylePreset & { page: "services" };
+    about: GenericPageStylePreset & { page: "about" };
     mediaAppearances: GenericPageStylePreset & { page: "mediaAppearances" };
     articles: GenericPageStylePreset & { page: "articles" };
     contact: GenericPageStylePreset & { page: "contact" };
@@ -290,6 +295,13 @@ export const SITE_PAGE_DEFINITIONS: SitePageDefinition[] = [
     pathname: "/servicos",
     title: "Preset de servicos",
     description: "Controle ordem, variacoes e superfices da pagina de servicos.",
+  },
+  {
+    key: "about",
+    label: "Sobre",
+    pathname: "/sobre",
+    title: "Preset da pagina sobre",
+    description: "Controle variacoes e superfices da pagina sobre.",
   },
   {
     key: "mediaAppearances",
@@ -452,6 +464,22 @@ export const PAGE_SECTION_DEFINITIONS: Record<SitePageKey, StyleSectionConfigDef
       label: "Contato",
       configKey: "home-contact",
       variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+  ],
+  about: [
+    {
+      key: "aboutPresence",
+      label: "Atuacao para alem do processo",
+      configKey: "about-presence",
+      variants: [
+        { value: "default", label: "Padrao" },
+        { value: "v1", label: "Filmstrip editorial" },
+        { value: "v2", label: "Galeria parallax dupla" },
+        { value: "v3", label: "Split com galeria vertical" },
+        { value: "v4", label: "Mosaico editorial" },
+        { value: "v5", label: "Timeline institucional" },
+      ],
       divider: { visibleByDefault: false },
     },
   ],

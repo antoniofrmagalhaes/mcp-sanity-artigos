@@ -493,7 +493,11 @@ export default function HomeLayoutControl() {
                           onClick={() => {
                             setSelectedTab(tab.key as PanelTabKey);
 
-                            if (tab.key === "home" || tab.key === "services") {
+                            if (
+                              tab.key === "home" ||
+                              tab.key === "services" ||
+                              tab.key === "about"
+                            ) {
                               setEditingPageKey(tab.key);
                             }
                           }}
@@ -744,7 +748,7 @@ export default function HomeLayoutControl() {
                         </div>
                       </div>
                     </div>
-                  ) : selectedTab === "services" ? (
+                  ) : selectedTab === "services" || selectedTab === "about" ? (
                     <div className={panelClassName}>
                       <div className="grid gap-6 xl:grid-cols-3 xl:items-start">
                         <div className="space-y-6 xl:col-span-1" />

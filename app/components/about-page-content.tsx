@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BookOpenText, Landmark, Scale, ShieldCheck } from "lucide-react";
 import CtaButton from "./cta-button";
+import AboutPresenceSection from "./about-presence-section";
 import { siteContent } from "../content/site-content";
 
 const credentials = [
@@ -62,7 +63,6 @@ const processSteps = [
 
 export default function AboutPageContent() {
   const profile = siteContent.pages.home.profileSplit;
-  const featureCards = siteContent.pages.home.featureCards;
   const cta = siteContent.pages.home.backgroundCta;
 
   return (
@@ -231,38 +231,7 @@ export default function AboutPageContent() {
         </div>
       </section>
 
-      <section className="border-y border-[rgba(160,128,93,0.16)] bg-[rgba(247,241,232,0.72)] py-18 lg:py-24">
-        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-          <div className="mx-auto max-w-[760px] text-center">
-            <p className="type-kicker-centered text-[var(--color-humanity)]">
-              Frentes de atuação
-            </p>
-            <h2 className="type-section-title mt-6 text-[var(--color-trust)]">
-              {featureCards.title}
-            </h2>
-            <p className="type-section-body mt-6 text-[rgba(36,68,62,0.74)]">
-              Atuação pensada para cenários familiares e sucessórios que pedem sensibilidade,
-              organização e consistência técnica.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {featureCards.items.map((item) => (
-              <article key={item.title} className="card-surface-warm px-6 py-7">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-                  Atuação
-                </p>
-                <h3 className="mt-4 text-[28px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)]">
-                  {item.title}
-                </h3>
-                <p className="mt-4 text-[15px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
-                  {item.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <AboutPresenceSection />
 
       <section className="py-18 lg:py-24">
         <div className="mx-auto grid w-full max-w-[1280px] gap-6 px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.72fr)] lg:px-10">

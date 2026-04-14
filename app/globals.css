@@ -290,6 +290,156 @@ button {
   background: var(--card-icon-bg-soft);
 }
 
+@keyframes about-marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes about-marquee-x-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes about-marquee-y {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes about-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes about-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes about-float-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.about-presence-viewport,
+.about-presence-viewport-y {
+  position: relative;
+}
+
+.about-presence-edge,
+.about-presence-edge-y {
+  pointer-events: none;
+  position: absolute;
+  z-index: 20;
+}
+
+.about-presence-edge {
+  top: 0;
+  bottom: 0;
+  width: 5rem;
+}
+
+.about-presence-edge-left {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-background), rgba(247, 241, 232, 0));
+}
+
+.about-presence-edge-right {
+  right: 0;
+  background: linear-gradient(270deg, var(--color-background), rgba(247, 241, 232, 0));
+}
+
+.about-presence-edge-y {
+  left: 0;
+  right: 0;
+  height: 4rem;
+}
+
+.about-presence-edge-top {
+  top: 0;
+  background: linear-gradient(180deg, rgba(247, 241, 232, 0.96), rgba(247, 241, 232, 0));
+}
+
+.about-presence-edge-bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(247, 241, 232, 0.96), rgba(247, 241, 232, 0));
+}
+
+.about-marquee-track,
+.about-marquee-track-reverse,
+.about-marquee-track-y {
+  width: max-content;
+  will-change: transform;
+}
+
+.about-marquee-track {
+  animation: about-marquee-x var(--about-marquee-duration, 40s) linear infinite;
+}
+
+.about-marquee-track-reverse {
+  animation: about-marquee-x-reverse var(--about-marquee-duration, 40s) linear infinite;
+}
+
+.about-marquee-track-y {
+  animation: about-marquee-y var(--about-marquee-duration, 32s) linear infinite;
+}
+
+.about-presence-viewport:hover .about-marquee-track,
+.about-presence-viewport:hover .about-marquee-track-reverse,
+.about-presence-viewport-y:hover .about-marquee-track-y {
+  animation-play-state: paused;
+}
+
+.about-float-a {
+  animation: about-float-a 8s ease-in-out infinite;
+}
+
+.about-float-b {
+  animation: about-float-b 9s ease-in-out infinite;
+}
+
+.about-float-c {
+  animation: about-float-c 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-marquee-track,
+  .about-marquee-track-reverse,
+  .about-marquee-track-y,
+  .about-float-a,
+  .about-float-b,
+  .about-float-c {
+    animation: none;
+    transform: none;
+  }
+}
+
 .pattern-preview-main,
 .pattern-surface {
   position: relative;

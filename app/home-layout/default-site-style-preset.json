@@ -49,6 +49,12 @@
         { "key": "contact", "enabled": true, "order": 2, "variant": "default", "backgroundStyle": "none", "showDivider": false }
       ]
     },
+    "about": {
+      "page": "about",
+      "sections": [
+        { "key": "aboutPresence", "enabled": true, "order": 0, "variant": "default", "backgroundStyle": "none", "showDivider": false }
+      ]
+    },
     "mediaAppearances": {
       "page": "mediaAppearances",
       "sections": [

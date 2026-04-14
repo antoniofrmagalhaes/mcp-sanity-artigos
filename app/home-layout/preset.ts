@@ -6,7 +6,6 @@ import {
   HOME_HERO_DIVIDER_STYLES,
   HOME_LAYOUT_COLOR_TOKENS,
   HOME_LAYOUT_PATTERNS,
-  HOME_SECTION_DEFINITIONS,
   HOME_SECTION_KEYS,
   HOME_SECTION_VARIANTS,
   PAGE_SECTION_DEFINITIONS,
@@ -66,6 +65,11 @@ const siteStylePresetSchema = z.object({
     services: pagePresetSchema.extend({
       page: z.literal("services"),
     }),
+    about: pagePresetSchema
+      .extend({
+        page: z.literal("about"),
+      })
+      .optional(),
     mediaAppearances: pagePresetSchema.extend({
       page: z.literal("mediaAppearances"),
     }),
@@ -207,16 +211,21 @@ function normalizeSections(
 
 function normalizePagePreset(
   pageKey: SitePageKey,
-  pagePreset: SiteStylePresetInput["pages"][SitePageKey],
+  pagePreset: SiteStylePresetInput["pages"][SitePageKey] | undefined,
 ): SitePagePreset {
-  const normalizedSections = normalizeSections(pageKey, pagePreset.sections);
+  const fallbackPagePreset = defaultSiteStylePresetParsed.pages[pageKey];
+  const resolvedPagePreset = pagePreset ?? fallbackPagePreset;
+  const normalizedSections = normalizeSections(pageKey, resolvedPagePreset.sections);
 
-  if (pagePreset.page === "home") {
+  if (pageKey === "home") {
+    const homePagePreset =
+      resolvedPagePreset.page === "home" ? resolvedPagePreset : defaultSiteStylePresetParsed.pages.home;
+
     return {
       page: "home",
       hero: {
-        ...pagePreset.hero,
-        dividerStyle: pagePreset.hero.dividerStyle ?? "highlight-cards",
+        ...homePagePreset.hero,
+        dividerStyle: homePagePreset.hero.dividerStyle ?? "highlight-cards",
       },
       sections: normalizedSections as HomeSectionLayoutConfig[],
     };
@@ -270,6 +279,10 @@ export function normalizeSiteStylePreset(preset: SiteStylePresetInput): SiteStyl
     pages: {
       home: normalizePagePreset("home", preset.pages.home) as HomePageStylePreset,
       services: normalizePagePreset("services", preset.pages.services) as SiteStylePreset["pages"]["services"],
+      about: normalizePagePreset(
+        "about",
+        preset.pages.about ?? defaultSiteStylePresetParsed.pages.about,
+      ) as SiteStylePreset["pages"]["about"],
       mediaAppearances: normalizePagePreset(
         "mediaAppearances",
         preset.pages.mediaAppearances,
