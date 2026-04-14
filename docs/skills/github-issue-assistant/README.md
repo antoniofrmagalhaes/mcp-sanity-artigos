@@ -2,6 +2,9 @@
 
 Standalone skill for GitHub Issue lifecycle operations with strict quality and compliance controls.
 
+## Source Of Truth
+- [`SKILL.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/skills/github-issue-assistant/SKILL.md)
+
 ## What this skill does
 - Creates, reads, searches, updates, comments, closes, reopens, and audits issue history.
 - Applies issue quality guideline before MCP execution.
@@ -19,7 +22,7 @@ Standalone skill for GitHub Issue lifecycle operations with strict quality and c
 - `github.issue.listEvents`
 
 ## Quality baseline
-- Guideline: `docs/guidelines/github-issue-companion-quality.md`
+- Guideline: [`docs/guidelines/github-issue-companion-quality/GUIDELINE.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/github-issue-companion-quality/GUIDELINE.md)
 - Template: `templates/specific/quality-template.md`
 
 ## Examples

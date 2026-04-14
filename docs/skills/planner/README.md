@@ -2,6 +2,9 @@
 
 Standalone planning skill for implementation, bug-fix, and refactor workflows.
 
+## Source Of Truth
+- [`SKILL.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/skills/planner/SKILL.md)
+
 ## What this skill does
 - Converts request context into an execution-ready plan.
 - Structures scope, sequence, risks, mitigations, and validations.
@@ -20,6 +23,10 @@ Standalone planning skill for implementation, bug-fix, and refactor workflows.
 5. Validation criteria (by phase)
 6. Risks and mitigations
 7. Traceability
+
+## File Roles
+- `README.md` gives the quick orientation and recommended structure.
+- `SKILL.md` defines the execution contract, gates, and output expectations.
 
 ## Quality expectations
 - Objective and scope must be unambiguous.

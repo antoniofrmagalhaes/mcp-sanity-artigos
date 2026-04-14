@@ -8,6 +8,10 @@ description: Execute non-issue GitHub operations in standalone mode via MCP. Use
 ## Objective
 Execute non-issue GitHub workflow operations via MCP with clear evidence and fail-fast gates.
 
+## File Roles
+- `SKILL.md` is the operational contract and source of truth for gates, flow, and output.
+- `README.md` is the orientation layer with a compact overview and examples.
+
 ## Scope
 Supported tools:
 - `github.preflight.check`
@@ -22,7 +26,7 @@ Out of scope:
 - `github.issue.*`
 
 ## Lock 0 (mandatory)
-- Read `docs/guidelines/github-pr-quality.md` before PR create/approve/merge.
+- Read [`docs/guidelines/github-pr-quality/GUIDELINE.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/github-pr-quality/GUIDELINE.md) before PR create/approve/merge.
 
 ## Delegation Rule
 - If request is about GitHub Issues, stop and delegate to `docs/skills/github-issue-assistant/SKILL.md`.

@@ -8,6 +8,10 @@ description: Manage GitHub Issue lifecycle in standalone mode via MCP. Use for c
 ## Objective
 Execute GitHub Issue lifecycle actions via MCP with mandatory quality and compliance checks.
 
+## File Roles
+- `SKILL.md` is the operational contract and source of truth for gates, flow, and output.
+- `README.md` is the orientation layer with a compact overview and examples.
+
 ## Scope
 Supported tools:
 - `github.issue.create`
@@ -21,7 +25,7 @@ Supported tools:
 - `github.issue.listEvents`
 
 ## Lock 0 (mandatory)
-- Read `docs/guidelines/github-issue-companion-quality.md` before create/update/close.
+- Read [`docs/guidelines/github-issue-companion-quality/GUIDELINE.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/github-issue-companion-quality/GUIDELINE.md) before create/update/close.
 
 ## Gates (hard stop)
 1. `issueAction` is explicit and mapped in MCP.

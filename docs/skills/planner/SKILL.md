@@ -8,6 +8,10 @@ description: Build execution plans in standalone mode from approved context (spe
 ## Objective
 Produce an execution-ready plan with clear scope, ordered steps, risks, mitigations, and validation criteria.
 
+## File Roles
+- `SKILL.md` is the operational contract and source of truth for planning output.
+- `README.md` is the orientation layer with a compact overview and example structure.
+
 ## Scope
 Use for planning:
 - implementation

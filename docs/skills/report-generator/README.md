@@ -2,6 +2,9 @@
 
 Standalone report skill for robust technical documentation and audit-style outputs.
 
+## Source Of Truth
+- [`SKILL.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/skills/report-generator/SKILL.md)
+
 ## What this skill does
 - Produces technical reports tailored to pilot requests.
 - Supports audit, diagnosis, status, and planning-support reports.
@@ -25,6 +28,10 @@ Standalone report skill for robust technical documentation and audit-style outpu
 5. Risks and mitigations
 6. Recommendations
 7. Traceability references
+
+## File Roles
+- `README.md` is the quick orientation layer and example index.
+- `SKILL.md` is the execution contract and output specification.
 
 ## Findings table pattern (HTML in markdown)
 Use HTML table for dense findings (severity, impact, evidence, recommendation), for example:

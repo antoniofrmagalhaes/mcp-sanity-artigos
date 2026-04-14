@@ -8,6 +8,10 @@ description: Generate standalone technical reports from pilot requests (audit, q
 ## Objective
 Produce robust, traceable technical reports tailored to the pilot request.
 
+## File Roles
+- `SKILL.md` is the operational contract and source of truth for report generation.
+- `README.md` is the orientation layer with examples and a recommended skeleton.
+
 ## Scope
 Supported report intents:
 - quality audit
@@ -49,6 +53,16 @@ Report must include:
 - findings (HTML table in markdown when suitable)
 - risks and mitigations
 - recommendations / next actions
+
+## Standard Skeleton
+Use this structure unless the pilot explicitly requests a different one:
+1. Objective
+2. Scope
+3. Method / evidence sources
+4. Findings
+5. Risks and mitigations
+6. Recommendations
+7. Traceability references
 
 ## Definition of Done
 - Report matches pilot intent and requested format.

@@ -2,6 +2,9 @@
 
 Standalone skill for non-issue GitHub operations using repository MCP tools.
 
+## Source Of Truth
+- [`SKILL.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/skills/github-assistant/SKILL.md)
+
 ## What this skill does
 - Handles branch lifecycle, commits, PR lifecycle, merges, tags, and release finalize.
 - Applies fail-fast gates for preflight and PR quality.
@@ -22,7 +25,7 @@ If the request is about `github.issue.*`, use:
 - `github.repo.setDefaultBranch`
 
 ## Quality baseline
-- Follow `docs/guidelines/github-pr-quality.md` for PR operations.
+- Follow [`docs/guidelines/github-pr-quality/GUIDELINE.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/github-pr-quality/GUIDELINE.md) for PR operations.
 - Use template at `templates/specific/quality-template.md` for PR body composition.
 
 ## Examples
