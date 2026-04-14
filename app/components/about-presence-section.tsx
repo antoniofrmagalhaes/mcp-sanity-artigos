@@ -1,6 +1,8 @@
 'use client';
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { X } from "lucide-react";
 import type {
   StyleSectionLayoutConfig,
   StyleSectionVariant,
@@ -57,23 +59,30 @@ function PresenceImageCard({
   className = "",
   imageClassName = "",
   label = false,
+  onOpen,
   sizes,
 }: Readonly<{
   item: PresenceItem;
   className?: string;
   imageClassName?: string;
   label?: boolean;
+  onOpen: (item: PresenceItem) => void;
   sizes: string;
 }>) {
   return (
-    <article className={`card-surface-warm overflow-hidden ${className}`.trim()}>
+    <button
+      type="button"
+      onClick={() => onOpen(item)}
+      className={`card-surface-warm group block cursor-pointer overflow-hidden text-left ${className}`.trim()}
+      aria-label={`Ampliar imagem: ${item.alt}`}
+    >
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={item.src}
           alt={item.alt}
           fill
           sizes={sizes}
-          className={`object-cover ${imageClassName}`.trim()}
+          className={`object-cover transition-transform duration-300 group-hover:scale-[1.02] ${imageClassName}`.trim()}
         />
       </div>
 
@@ -82,11 +91,15 @@ function PresenceImageCard({
           <p className="type-action-label text-[var(--color-elegance)]">{item.label}</p>
         </div>
       ) : null}
-    </article>
+    </button>
   );
 }
 
-function V1EditorialFilmstrip() {
+function V1EditorialFilmstrip({
+  onOpen,
+}: Readonly<{
+  onOpen: (item: PresenceItem) => void;
+}>) {
   return (
     <>
       <SectionIntro />
@@ -104,6 +117,7 @@ function V1EditorialFilmstrip() {
               key={`${item.src}-${index}`}
               item={item}
               className={`w-[270px] shrink-0 ${index % 3 === 0 ? "md:w-[340px]" : "md:w-[300px]"}`}
+              onOpen={onOpen}
               sizes="(max-width: 768px) 72vw, 320px"
             />
           ))}
@@ -113,7 +127,11 @@ function V1EditorialFilmstrip() {
   );
 }
 
-function V2DualParallaxGallery() {
+function V2DualParallaxGallery({
+  onOpen,
+}: Readonly<{
+  onOpen: (item: PresenceItem) => void;
+}>) {
   return (
     <>
       <SectionIntro />
@@ -132,6 +150,7 @@ function V2DualParallaxGallery() {
                 key={`top-${item.src}-${index}`}
                 item={item}
                 className={`w-[250px] shrink-0 md:w-[320px] ${index % 2 === 0 ? "mt-0" : "mt-8"}`}
+                onOpen={onOpen}
                 sizes="(max-width: 768px) 68vw, 300px"
               />
             ))}
@@ -151,6 +170,7 @@ function V2DualParallaxGallery() {
                 key={`bottom-${item.src}-${index}`}
                 item={item}
                 className={`w-[220px] shrink-0 md:w-[280px] ${index % 2 === 0 ? "mt-6" : "mt-0"}`}
+                onOpen={onOpen}
                 sizes="(max-width: 768px) 62vw, 260px"
               />
             ))}
@@ -161,7 +181,11 @@ function V2DualParallaxGallery() {
   );
 }
 
-function V3SplitVerticalGallery() {
+function V3SplitVerticalGallery({
+  onOpen,
+}: Readonly<{
+  onOpen: (item: PresenceItem) => void;
+}>) {
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.92fr)] lg:items-center">
       <SectionIntro centered={false} />
@@ -180,6 +204,7 @@ function V3SplitVerticalGallery() {
                 key={`vertical-left-${item.src}-${index}`}
                 item={item}
                 className={`w-full ${index % 2 === 0 ? "translate-y-0" : "translate-y-4"}`}
+                onOpen={onOpen}
                 sizes="(max-width: 768px) 88vw, (max-width: 1280px) 32vw, 24vw"
               />
             ))}
@@ -199,6 +224,7 @@ function V3SplitVerticalGallery() {
                 key={`vertical-right-${item.src}-${index}`}
                 item={item}
                 className={`w-full ${index % 2 === 0 ? "translate-y-6" : "translate-y-0"}`}
+                onOpen={onOpen}
                 sizes="(max-width: 1280px) 32vw, 24vw"
               />
             ))}
@@ -209,7 +235,11 @@ function V3SplitVerticalGallery() {
   );
 }
 
-function V4EditorialMosaic() {
+function V4EditorialMosaic({
+  onOpen,
+}: Readonly<{
+  onOpen: (item: PresenceItem) => void;
+}>) {
   return (
     <>
       <SectionIntro />
@@ -219,6 +249,7 @@ function V4EditorialMosaic() {
           <PresenceImageCard
             item={presenceItems[0]}
             className="about-float-a"
+            onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 38vw"
           />
         </div>
@@ -226,6 +257,7 @@ function V4EditorialMosaic() {
           <PresenceImageCard
             item={presenceItems[1]}
             className="about-float-b"
+            onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 24vw"
           />
         </div>
@@ -233,6 +265,7 @@ function V4EditorialMosaic() {
           <PresenceImageCard
             item={presenceItems[2]}
             className="about-float-c"
+            onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 30vw"
           />
         </div>
@@ -240,6 +273,7 @@ function V4EditorialMosaic() {
           <PresenceImageCard
             item={presenceItems[3]}
             className="about-float-c"
+            onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 30vw"
           />
         </div>
@@ -247,6 +281,7 @@ function V4EditorialMosaic() {
           <PresenceImageCard
             item={presenceItems[4]}
             className="about-float-a"
+            onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 38vw"
           />
         </div>
@@ -254,6 +289,7 @@ function V4EditorialMosaic() {
           <PresenceImageCard
             item={presenceItems[5]}
             className="about-float-b"
+            onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 24vw"
           />
         </div>
@@ -262,7 +298,11 @@ function V4EditorialMosaic() {
   );
 }
 
-function V5InstitutionalTimeline() {
+function V5InstitutionalTimeline({
+  onOpen,
+}: Readonly<{
+  onOpen: (item: PresenceItem) => void;
+}>) {
   return (
     <>
       <SectionIntro />
@@ -282,6 +322,7 @@ function V5InstitutionalTimeline() {
               <PresenceImageCard
                 item={item}
                 label
+                onOpen={onOpen}
                 sizes="(max-width: 768px) 70vw, 300px"
               />
             </div>
@@ -299,22 +340,87 @@ export default function AboutPresenceSection({
   backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
   variant?: StyleSectionVariant;
 }>) {
+  const [activeItem, setActiveItem] = useState<PresenceItem | null>(null);
+
+  useEffect(() => {
+    if (!activeItem) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveItem(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeItem]);
+
   return (
-    <ConfigurableSection
-      configSection="about-presence"
-      configLabel="Atuacao para alem do processo"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
-      data-layout-variant={variant}
-      className="border-y border-[rgba(160,128,93,0.16)] bg-[rgba(247,241,232,0.72)] py-18 lg:py-24"
-    >
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        {(variant === "default" || variant === "v1") && <V1EditorialFilmstrip />}
-        {variant === "v2" && <V2DualParallaxGallery />}
-        {variant === "v3" && <V3SplitVerticalGallery />}
-        {variant === "v4" && <V4EditorialMosaic />}
-        {variant === "v5" && <V5InstitutionalTimeline />}
-      </div>
-    </ConfigurableSection>
+    <>
+      <ConfigurableSection
+        configSection="about-presence"
+        configLabel="Atuacao para alem do processo"
+        defaultBackgroundStyle="none"
+        backgroundStyle={backgroundStyle}
+        data-layout-variant={variant}
+        className="border-y border-[rgba(160,128,93,0.16)] bg-[rgba(247,241,232,0.72)] py-18 lg:py-24"
+      >
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+          {(variant === "default" || variant === "v1") && (
+            <V1EditorialFilmstrip onOpen={setActiveItem} />
+          )}
+          {variant === "v2" && <V2DualParallaxGallery onOpen={setActiveItem} />}
+          {variant === "v3" && <V3SplitVerticalGallery onOpen={setActiveItem} />}
+          {variant === "v4" && <V4EditorialMosaic onOpen={setActiveItem} />}
+          {variant === "v5" && <V5InstitutionalTimeline onOpen={setActiveItem} />}
+        </div>
+      </ConfigurableSection>
+
+      {activeItem ? (
+        <div
+          className="fixed inset-0 z-[120] bg-[rgba(8,14,13,0.82)] px-6 py-8 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeItem.alt}
+          onClick={() => setActiveItem(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setActiveItem(null)}
+            className="absolute right-6 top-6 inline-flex h-11 w-11 items-center justify-center border border-white/16 bg-white/8 text-white transition-colors duration-200 hover:bg-white/14"
+            aria-label="Fechar imagem ampliada"
+          >
+            <X className="h-5 w-5" strokeWidth={1.8} />
+          </button>
+
+          <div className="mx-auto flex h-full w-full max-w-[1200px] items-center justify-center">
+            <div
+              className="relative w-full max-w-[920px] overflow-hidden border border-white/10 bg-[rgba(247,244,239,0.04)] shadow-[0_24px_80px_rgba(0,0,0,0.34)]"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="relative aspect-[4/3] max-h-[82vh] min-h-[280px] w-full">
+                <Image
+                  src={activeItem.src}
+                  alt={activeItem.alt}
+                  fill
+                  sizes="92vw"
+                  className="object-contain"
+                  priority
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }
