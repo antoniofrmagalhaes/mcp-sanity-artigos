@@ -42,3 +42,7 @@ If the task is documentation work, set `read_docs_index: true` first and then lo
 ## Commit Rule
 
 Sempre que terminar uma implementação, crie um commit com as alterações realizadas antes de encerrar o trabalho.
+
+## Build Rule
+
+Em hipótese alguma rode `build` sem que o piloto peça explicitamente.
