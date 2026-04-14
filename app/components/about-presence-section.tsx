@@ -107,7 +107,7 @@ function V1EditorialFilmstrip({
     <>
       <SectionIntro />
 
-      <div className="about-presence-viewport group relative mt-14 overflow-hidden">
+      <div className="about-presence-viewport relative mt-14 overflow-hidden">
         <div className="about-presence-edge about-presence-edge-left" />
         <div className="about-presence-edge about-presence-edge-right" />
 
@@ -140,7 +140,7 @@ function V2DualParallaxGallery({
       <SectionIntro />
 
       <div className="mt-14 space-y-4">
-        <div className="about-presence-viewport group relative overflow-hidden">
+        <div className="about-presence-viewport relative overflow-hidden">
           <div className="about-presence-edge about-presence-edge-left" />
           <div className="about-presence-edge about-presence-edge-right" />
 
@@ -160,7 +160,7 @@ function V2DualParallaxGallery({
           </div>
         </div>
 
-        <div className="about-presence-viewport group relative overflow-hidden">
+        <div className="about-presence-viewport relative overflow-hidden">
           <div className="about-presence-edge about-presence-edge-left" />
           <div className="about-presence-edge about-presence-edge-right" />
 
@@ -199,7 +199,7 @@ function V3SplitVerticalGallery({
       <SectionIntro centered={false} />
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="about-presence-viewport-y group relative h-[560px] overflow-hidden">
+        <div className="about-presence-viewport-y relative h-[560px] overflow-hidden">
           <div className="about-presence-edge-y about-presence-edge-top" />
           <div className="about-presence-edge-y about-presence-edge-bottom" />
 
@@ -219,7 +219,7 @@ function V3SplitVerticalGallery({
           </div>
         </div>
 
-        <div className="about-presence-viewport-y group relative hidden h-[560px] overflow-hidden sm:block">
+        <div className="about-presence-viewport-y relative hidden h-[560px] overflow-hidden sm:block">
           <div className="about-presence-edge-y about-presence-edge-top" />
           <div className="about-presence-edge-y about-presence-edge-bottom" />
 
@@ -321,7 +321,7 @@ function V5InstitutionalTimeline({
     <>
       <SectionIntro />
 
-      <div className="about-presence-viewport group relative mt-14 overflow-hidden">
+      <div className="about-presence-viewport relative mt-14 overflow-hidden">
         <div className="pointer-events-none absolute left-0 right-0 top-[7.25rem] z-0 hidden h-px bg-[rgba(160,128,93,0.32)] md:block" />
         <div className="about-presence-edge about-presence-edge-left" />
         <div className="about-presence-edge about-presence-edge-right" />
@@ -401,7 +401,7 @@ export default function AboutPresenceSection({
 
       {activeItem ? (
         <div
-          className="fixed inset-x-0 bottom-0 top-[82px] z-[120] bg-[rgba(8,14,13,0.82)] px-6 py-8 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[200] bg-[rgba(8,14,13,0.82)] px-6 py-8 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.alt}
