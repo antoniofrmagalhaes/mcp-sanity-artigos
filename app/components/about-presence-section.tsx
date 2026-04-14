@@ -78,7 +78,7 @@ function PresenceImageCard({
       className={`group block cursor-pointer overflow-hidden border border-[rgba(160,128,93,0.22)] bg-[rgba(255,255,255,0.34)] text-left shadow-[0_16px_30px_rgba(36,68,62,0.06)] transition-transform duration-200 hover:-translate-y-0.5 ${className}`.trim()}
       aria-label={`Ampliar imagem: ${item.alt}`}
     >
-      <div className="overflow-hidden">
+      <div className="h-full overflow-hidden">
         <Image
           src={item.src}
           alt={item.alt}
@@ -247,11 +247,12 @@ function V4EditorialMosaic({
     <>
       <SectionIntro />
 
-      <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-12">
-        <div className="xl:col-span-5">
+      <div className="mt-14 grid auto-rows-[220px] gap-4 md:grid-cols-2 xl:grid-cols-12 xl:auto-rows-[260px]">
+        <div className="xl:col-span-5 xl:row-span-2">
           <PresenceImageCard
             item={presenceItems[0]}
-            className="about-float-a"
+            className="h-full"
+            imageClassName="h-full w-full object-cover"
             onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 38vw"
           />
@@ -259,7 +260,8 @@ function V4EditorialMosaic({
         <div className="xl:col-span-3">
           <PresenceImageCard
             item={presenceItems[1]}
-            className="about-float-b"
+            className="h-full"
+            imageClassName="h-full w-full object-cover"
             onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 24vw"
           />
@@ -267,7 +269,8 @@ function V4EditorialMosaic({
         <div className="xl:col-span-4">
           <PresenceImageCard
             item={presenceItems[2]}
-            className="about-float-c"
+            className="h-full"
+            imageClassName="h-full w-full object-cover"
             onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 30vw"
           />
@@ -275,15 +278,17 @@ function V4EditorialMosaic({
         <div className="xl:col-span-4">
           <PresenceImageCard
             item={presenceItems[3]}
-            className="about-float-c"
+            className="h-full"
+            imageClassName="h-full w-full object-cover"
             onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 30vw"
           />
         </div>
-        <div className="xl:col-span-5">
+        <div className="xl:col-span-5 xl:row-span-2">
           <PresenceImageCard
             item={presenceItems[4]}
-            className="about-float-a"
+            className="h-full"
+            imageClassName="h-full w-full object-cover"
             onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 38vw"
           />
@@ -291,7 +296,8 @@ function V4EditorialMosaic({
         <div className="xl:col-span-3">
           <PresenceImageCard
             item={presenceItems[5]}
-            className="about-float-b"
+            className="h-full"
+            imageClassName="h-full w-full object-cover"
             onOpen={onOpen}
             sizes="(max-width: 1280px) 100vw, 24vw"
           />
