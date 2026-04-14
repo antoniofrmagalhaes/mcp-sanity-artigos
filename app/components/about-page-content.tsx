@@ -131,15 +131,12 @@ export default function AboutPageContent() {
 
               <div className="card-surface-warm relative -mt-10 ml-auto max-w-[320px] px-5 py-5">
                 <div className="flex items-start gap-4">
-                  <div className="card-accent-frame flex h-11 w-11 items-center justify-center">
-                    <BookOpenText className="h-5 w-5 text-[var(--color-elegance)]" strokeWidth={1.8} />
+                  <div className="card-accent-frame flex h-13 w-13 shrink-0 items-center justify-center self-start">
+                    <BookOpenText className="h-6 w-6 text-[var(--color-elegance)]" strokeWidth={1.7} />
                   </div>
 
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-                      Publicação
-                    </p>
-                    <p className="mt-2 text-[16px] leading-[1.6] text-[var(--color-trust)]">
+                    <p className="text-[16px] leading-[1.6] text-[var(--color-trust)]">
                       Autora do livro <span className="font-medium">Famílias Coparentais</span>,
                       que pode ser adquirido no link da editora.
                     </p>
