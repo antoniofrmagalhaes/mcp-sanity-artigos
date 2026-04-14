@@ -75,10 +75,10 @@ function PresenceImageCard({
     <button
       type="button"
       onClick={() => onOpen(item)}
-      className={`card-surface-warm group block cursor-pointer overflow-hidden p-2 text-left ${className}`.trim()}
+      className={`group block cursor-pointer overflow-hidden border border-[rgba(160,128,93,0.22)] bg-[rgba(255,255,255,0.34)] text-left shadow-[0_16px_30px_rgba(36,68,62,0.06)] transition-transform duration-200 hover:-translate-y-0.5 ${className}`.trim()}
       aria-label={`Ampliar imagem: ${item.alt}`}
     >
-      <div className="overflow-hidden bg-white">
+      <div className="overflow-hidden">
         <Image
           src={item.src}
           alt={item.alt}
@@ -90,7 +90,7 @@ function PresenceImageCard({
       </div>
 
       {label ? (
-        <div className="border-t border-[rgba(36,68,62,0.08)] px-2 pt-3 pb-1">
+        <div className="border-t border-[rgba(160,128,93,0.18)] px-4 py-3">
           <p className="type-action-label text-[var(--color-elegance)]">{item.label}</p>
         </div>
       ) : null}
