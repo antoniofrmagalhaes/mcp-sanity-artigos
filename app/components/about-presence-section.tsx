@@ -401,7 +401,7 @@ export default function AboutPresenceSection({
 
       {activeItem ? (
         <div
-          className="fixed inset-0 z-[200] bg-[rgba(8,14,13,0.82)] px-6 py-8 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[999] bg-[rgba(8,14,13,0.82)] px-6 py-8 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.alt}
