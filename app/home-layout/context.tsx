@@ -54,6 +54,7 @@ type HomeLayoutContextValue = {
   setHeroBackgroundToken: (backgroundToken: HomeLayoutColorToken) => void;
   setHeroDividerStyle: (dividerStyle: HomeHeroDividerStyle) => void;
   setHeaderType: (type: SiteStylePreset["global"]["header"]["type"]) => void;
+  setHeaderVector: (vector: SiteStylePreset["global"]["header"]["vector"]) => void;
   setBottomBackgroundStyle: (
     backgroundStyle: SiteStylePreset["global"]["bottom"]["backgroundStyle"],
   ) => void;
@@ -175,6 +176,7 @@ function buildPresetFromLegacyStorage(currentPreset: SiteStylePreset) {
       colorPalette: currentPreset.global.colorPalette ?? DEFAULT_HOME_LAYOUT_PALETTE,
       header: {
         type: parsedLegacyHeaderType ?? currentPreset.global.header.type,
+        vector: currentPreset.global.header.vector,
       },
       bottom: {
         style: parsedLegacyBottomStyle ?? currentPreset.global.bottom.style,
@@ -374,6 +376,19 @@ export function HomeLayoutProvider({
     }));
   };
 
+  const setHeaderVector = (vector: SiteStylePreset["global"]["header"]["vector"]) => {
+    setPreset((currentPreset) => ({
+      ...currentPreset,
+      global: {
+        ...currentPreset.global,
+        header: {
+          ...currentPreset.global.header,
+          vector,
+        },
+      },
+    }));
+  };
+
   const setBottomBackgroundStyle = (
     backgroundStyle: SiteStylePreset["global"]["bottom"]["backgroundStyle"],
   ) => {
@@ -498,6 +513,7 @@ export function HomeLayoutProvider({
       setHeroBackgroundToken,
       setHeroDividerStyle,
       setHeaderType,
+      setHeaderVector,
       setBottomBackgroundStyle,
       setSectionBackgroundStyle,
       setSectionEnabled,

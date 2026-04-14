@@ -277,6 +277,7 @@ export default function HomeLayoutControl() {
     setHeroBackgroundToken,
     setHeroDividerStyle,
     setHeaderType,
+    setHeaderVector,
     setBottomBackgroundStyle,
     setSectionBackgroundStyle,
     setSectionEnabled,
@@ -620,6 +621,22 @@ export default function HomeLayoutControl() {
                           >
                             <option value="normal">Normal</option>
                             <option value="sticky">Sticky</option>
+                          </select>
+
+                          <label className={`mt-4 ${labelClassName}`}>Vetor</label>
+                          <select
+                            value={preset.global.header.vector}
+                            onChange={(event) =>
+                              setHeaderVector(
+                                event.target.value as typeof preset.global.header.vector,
+                              )
+                            }
+                            className={selectClassName}
+                          >
+                            <option value="logo_branco_coruja_dourada.svg">
+                              logo_branco_coruja_dourada.svg
+                            </option>
+                            <option value="logo.svg">logo.svg</option>
                           </select>
                         </ControlPanelSection>
                       </div>

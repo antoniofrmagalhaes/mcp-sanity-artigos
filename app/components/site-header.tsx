@@ -10,6 +10,7 @@ export default function SiteHeader() {
   const content = siteContent.layout.header;
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const { preset } = useHomeLayout();
+  const headerLogoSrc = `/${preset.global.header.vector}`;
 
   return (
     <header
@@ -22,7 +23,7 @@ export default function SiteHeader() {
       <div className="mx-auto flex h-[82px] w-full max-w-[1280px] items-center justify-between gap-8 px-6 lg:px-10">
         <Link href="/" className="flex items-center text-[var(--color-elegance)]">
           <img
-            src="/logo.svg"
+            src={headerLogoSrc}
             alt="Nathália de Campos Valadares"
             className="h-16 w-auto"
           />
@@ -67,7 +68,7 @@ export default function SiteHeader() {
           >
             <div className="mb-8 flex items-center justify-between">
               <img
-                src="/logo.svg"
+                src={headerLogoSrc}
                 alt="Nathália de Campos Valadares"
                 className="h-14 w-auto"
               />

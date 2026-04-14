@@ -18,7 +18,8 @@
     "dividerStyle": "highlight-cards"
   },
   "header": {
-    "type": "normal"
+    "type": "normal",
+    "vector": "logo_branco_coruja_dourada.svg"
   },
   "bottom": {
     "style": "default",

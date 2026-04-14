@@ -51,6 +51,7 @@ const siteStylePresetSchema = z.object({
     colorPalette: z.record(z.enum(HOME_LAYOUT_COLOR_TOKENS), z.string()),
     header: z.object({
       type: z.enum(["normal", "sticky"]),
+      vector: z.enum(["logo_branco_coruja_dourada.svg", "logo.svg"]).optional(),
     }),
     bottom: z.object({
       style: z.literal("default"),
@@ -103,6 +104,7 @@ const legacyHomeLayoutPresetSchema = z.object({
   hero: heroSchema,
   header: z.object({
     type: z.enum(["normal", "sticky"]),
+    vector: z.enum(["logo_branco_coruja_dourada.svg", "logo.svg"]).optional(),
   }),
   bottom: z.object({
     style: z.literal("default"),
@@ -273,7 +275,12 @@ export function normalizeSiteStylePreset(preset: SiteStylePresetInput): SiteStyl
           DEFAULT_HOME_LAYOUT_PALETTE.cardWarm,
         ),
       },
-      header: preset.global.header,
+      header: {
+        ...preset.global.header,
+        vector:
+          preset.global.header.vector ??
+          defaultSiteStylePresetParsed.global.header.vector,
+      },
       bottom: preset.global.bottom,
     },
     pages: {
@@ -335,7 +342,12 @@ function migrateLegacyHomeLayoutPreset(
           DEFAULT_HOME_LAYOUT_PALETTE.cardWarm,
         ),
       },
-      header: legacyPreset.header,
+      header: {
+        ...legacyPreset.header,
+        vector:
+          legacyPreset.header.vector ??
+          defaultSiteStylePresetParsed.global.header.vector,
+      },
       bottom: legacyPreset.bottom,
     },
     pages: {
