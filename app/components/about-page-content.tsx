@@ -5,11 +5,18 @@ import CtaButton from "./cta-button";
 import { siteContent } from "../content/site-content";
 
 const credentials = [
-  "Atuação focada em Direito de Família e Sucessões",
-  "Atendimento individualizado e estratégico",
-  "Condução técnica de casos patrimoniais sensíveis",
-  "Autora do livro Famílias Coparentais",
+  "Atuação especializada em Direito de Família e Sucessões",
+  "Condução estratégica em demandas complexas",
+  "Experiência em estruturação e proteção patrimonial",
+  "Autora de obra jurídica de referência nacional",
 ] as const;
+
+const aboutHeroTitle = "Atuação qualificada em Direito de Família e Sucessões";
+
+const aboutHeroSummary =
+  "É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.";
+
+const bookPublisherUrl = "https://www.jurua.com.br/shop_item.asp?id=29706";
 
 const principles = [
   {
@@ -71,11 +78,11 @@ export default function AboutPageContent() {
             </div>
 
             <h1 className="type-section-title mt-6 max-w-[760px] text-[var(--color-trust)]">
-              Atuação jurídica em família e sucessões com direção clara e presença próxima.
+              {aboutHeroTitle}
             </h1>
 
             <p className="type-section-body mt-6 max-w-[620px] text-[rgba(36,68,62,0.76)]">
-              {profile.summary}
+              {aboutHeroSummary}
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
@@ -134,8 +141,20 @@ export default function AboutPageContent() {
                     </p>
                     <p className="mt-2 text-[16px] leading-[1.6] text-[var(--color-trust)]">
                       Autora do livro <span className="font-medium">Famílias Coparentais</span>,
-                      publicado pela Juruá em 10 de maio de 2022.
+                      que pode ser adquirido no link da editora.
                     </p>
+                    <a
+                      href={bookPublisherUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="action-base type-action-label action-text-warm group mt-3 justify-start"
+                    >
+                      Link da editora
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                        strokeWidth={1.8}
+                      />
+                    </a>
                   </div>
                 </div>
               </div>
