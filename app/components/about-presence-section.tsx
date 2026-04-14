@@ -403,21 +403,16 @@ export default function AboutPresenceSection({
           </button>
 
           <div className="mx-auto flex h-full w-full max-w-[1200px] items-center justify-center">
-            <div
-              className="relative w-full max-w-[920px] overflow-hidden border border-white/10 bg-[rgba(247,244,239,0.04)] shadow-[0_24px_80px_rgba(0,0,0,0.34)]"
+            <Image
+              src={activeItem.src}
+              alt={activeItem.alt}
+              width={1600}
+              height={1200}
+              sizes="92vw"
+              className="max-h-[82vh] w-auto max-w-[92vw] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.34)]"
+              priority
               onClick={(event) => event.stopPropagation()}
-            >
-              <div className="relative aspect-[4/3] max-h-[82vh] min-h-[280px] w-full">
-                <Image
-                  src={activeItem.src}
-                  alt={activeItem.alt}
-                  fill
-                  sizes="92vw"
-                  className="object-contain"
-                  priority
-                />
-              </div>
-            </div>
+            />
           </div>
         </div>
       ) : null}
