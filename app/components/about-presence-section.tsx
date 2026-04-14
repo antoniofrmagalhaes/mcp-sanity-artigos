@@ -22,16 +22,15 @@ const presenceDescription =
   "Presença e contribuição no cenário jurídico, acadêmico e institucional";
 
 const presenceItems: PresenceItem[] = [
-  { src: "/imp1.png", alt: "Participação em conteúdo institucional", label: "Institucional", width: 1920, height: 1080 },
-  { src: "/imp2.png", alt: "Atuação em contexto acadêmico", label: "Acadêmico", width: 1398, height: 866 },
-  { src: "/imp3.png", alt: "Participação em mídia jurídica", label: "Mídia", width: 1292, height: 791 },
-  { src: "/imp4.png", alt: "Contribuição em evento da área jurídica", label: "Eventos", width: 1500, height: 844 },
-  { src: "/imp5.png", alt: "Presença em atividade profissional pública", label: "Presença pública", width: 1500, height: 844 },
-  { src: "/imp6.png", alt: "Registro de atuação docente", label: "Docência", width: 1500, height: 844 },
-  { src: "/imp7.png", alt: "Participação institucional em direito de família", label: "IBDFAM", width: 1500, height: 844 },
-  { src: "/imp8.png", alt: "Contribuição em produção e debate jurídico", label: "Debate jurídico", width: 1398, height: 866 },
-  { src: "/imp9.png", alt: "Atuação em publicação e imprensa", label: "Publicação", width: 1332, height: 836 },
-  { src: "/imp10.png", alt: "Registro institucional da trajetória profissional", label: "Trajetória", width: 1500, height: 844 },
+  { src: "/atua1.png", alt: "Participação em conteúdo institucional", label: "Institucional", width: 406, height: 724 },
+  { src: "/atua2.png", alt: "Atuação em contexto acadêmico", label: "Acadêmico", width: 610, height: 618 },
+  { src: "/atua3.png", alt: "Participação em mídia jurídica", label: "Mídia", width: 376, height: 670 },
+  { src: "/atua4.png", alt: "Contribuição em evento da área jurídica", label: "Eventos", width: 405, height: 475 },
+  { src: "/atua5.png", alt: "Presença em atividade profissional pública", label: "Presença pública", width: 385, height: 672 },
+  { src: "/atua6.png", alt: "Registro de atuação docente", label: "Docência", width: 404, height: 394 },
+  { src: "/atua7.png", alt: "Participação institucional em direito de família", label: "IBDFAM", width: 406, height: 543 },
+  { src: "/atua8.png", alt: "Contribuição em produção e debate jurídico", label: "Debate jurídico", width: 407, height: 544 },
+  { src: "/atua9.png", alt: "Atuação em publicação e imprensa", label: "Publicação", width: 408, height: 548 },
 ];
 
 const repeatedPresenceItems = [...presenceItems, ...presenceItems];
@@ -190,7 +189,7 @@ function V3SplitVerticalGallery({
   onOpen: (item: PresenceItem) => void;
 }>) {
   const leftColumnItems = presenceItems.slice(0, 5);
-  const rightColumnItems = presenceItems.slice(5, 10);
+  const rightColumnItems = presenceItems.slice(5);
   const repeatedLeftColumnItems = [...leftColumnItems, ...leftColumnItems];
   const repeatedRightColumnItems = [...rightColumnItems, ...rightColumnItems];
 
