@@ -352,30 +352,50 @@ function PrivacyPolicyBusinessLayout({
 }: Readonly<{
   backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
 }>) {
-  return (
-    <ConfigurableSection
-      configSection="privacy-main"
-      configLabel="Privacidade principal"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
-      className="bg-[#070b0b] text-[var(--color-transparency)]"
-    >
-      <section className="relative border-b border-[rgba(247,244,239,0.14)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(247,244,239,0.08),transparent_34%)]" />
+  const isFillBackground = backgroundStyle === "fill";
+  const isFocusBackground = backgroundStyle === "foco";
+  const rootClassName = isFillBackground
+    ? "bg-[#070b0b] text-[var(--color-transparency)]"
+    : "text-[var(--color-trust)]";
+
+  const businessContent = (
+    <>
+      <section
+        className={`relative border-b ${
+          isFillBackground
+            ? "border-[rgba(247,244,239,0.14)]"
+            : "border-[rgba(36,68,62,0.12)]"
+        }`}
+      >
+        {isFillBackground ? (
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(247,244,239,0.08),transparent_34%)]" />
+        ) : null}
         <div className="mx-auto w-full max-w-[1280px] px-6 py-16 lg:px-10 lg:py-20">
           <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
             Termos e privacidade
           </p>
-          <h1 className="mt-5 max-w-[960px] text-[46px] leading-[0.94] tracking-[-0.04em] text-[var(--color-transparency)] lg:text-[60px]">
+          <h1
+            className={`mt-5 max-w-[960px] text-[46px] leading-[0.94] tracking-[-0.04em] lg:text-[60px] ${
+              isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
+            }`}
+          >
             Política de privacidade e tratamento de dados
           </h1>
-          <p className="mt-6 max-w-[900px] text-[17px] leading-[1.78] text-[rgba(247,244,239,0.78)]">
+          <p
+            className={`mt-6 max-w-[900px] text-[17px] leading-[1.78] ${
+              isFillBackground ? "text-[rgba(247,244,239,0.78)]" : "text-[rgba(36,68,62,0.82)]"
+            }`}
+          >
             Este documento descreve, de forma direta e transparente, como dados
             pessoais são coletados e utilizados em {placeholders.websiteUrl},
             incluindo interações de formulários, comunicações de atendimento e
             uso técnico do site.
           </p>
-          <p className="mt-4 text-[12px] uppercase tracking-[0.16em] text-[rgba(247,244,239,0.56)]">
+          <p
+            className={`mt-4 text-[12px] uppercase tracking-[0.16em] ${
+              isFillBackground ? "text-[rgba(247,244,239,0.56)]" : "text-[rgba(36,68,62,0.62)]"
+            }`}
+          >
             Última atualização: {lastUpdated}
           </p>
         </div>
@@ -388,20 +408,38 @@ function PrivacyPolicyBusinessLayout({
               <article
                 id={section.id}
                 key={section.id}
-                className="border-b border-[rgba(247,244,239,0.1)] pb-10 last:border-b-0 last:pb-0"
+                className={`pb-10 last:border-b-0 last:pb-0 ${
+                  isFillBackground
+                    ? "border-b border-[rgba(247,244,239,0.1)]"
+                    : "border-b border-[rgba(36,68,62,0.1)]"
+                }`}
               >
-                <h2 className="text-[34px] leading-[1.02] tracking-[-0.03em] text-[var(--color-transparency)] lg:text-[40px]">
+                <h2
+                  className={`text-[34px] leading-[1.02] tracking-[-0.03em] lg:text-[40px] ${
+                    isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
+                  }`}
+                >
                   {section.title}
                 </h2>
 
-                <div className="mt-5 space-y-4 text-[16px] leading-[1.9] text-[rgba(247,244,239,0.8)]">
+                <div
+                  className={`mt-5 space-y-4 text-[16px] leading-[1.9] ${
+                    isFillBackground ? "text-[rgba(247,244,239,0.8)]" : "text-[rgba(36,68,62,0.82)]"
+                  }`}
+                >
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
 
                 {section.listItems ? (
-                  <ul className="mt-6 space-y-3 text-[15px] leading-[1.9] text-[rgba(247,244,239,0.76)]">
+                  <ul
+                    className={`mt-6 space-y-3 text-[15px] leading-[1.9] ${
+                      isFillBackground
+                        ? "text-[rgba(247,244,239,0.76)]"
+                        : "text-[rgba(36,68,62,0.82)]"
+                    }`}
+                  >
                     {section.listItems.map((item) => (
                       <li key={item}>- {item}</li>
                     ))}
@@ -411,17 +449,35 @@ function PrivacyPolicyBusinessLayout({
             ))}
           </div>
 
-          <div className="mt-14 border border-[rgba(247,244,239,0.12)] bg-[rgba(247,244,239,0.04)] px-6 py-6 lg:px-7">
+          <div
+            className={`mt-14 border px-6 py-6 lg:px-7 ${
+              isFillBackground
+                ? "border-[rgba(247,244,239,0.12)] bg-[rgba(247,244,239,0.04)]"
+                : "border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)]"
+            }`}
+          >
             <p className="text-[12px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
               Canal para direitos do titular
             </p>
-            <p className="mt-4 text-[16px] leading-[1.75] text-[rgba(247,244,239,0.82)]">
+            <p
+              className={`mt-4 text-[16px] leading-[1.75] ${
+                isFillBackground ? "text-[rgba(247,244,239,0.82)]" : "text-[rgba(36,68,62,0.82)]"
+              }`}
+            >
               Solicitações relacionadas a dados pessoais podem ser enviadas para{" "}
-              <span className="font-medium text-[var(--color-transparency)]">
+              <span
+                className={`font-medium ${
+                  isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
+                }`}
+              >
                 {placeholders.contactEmail}
               </span>{" "}
               ou pelo canal{" "}
-              <span className="font-medium text-[var(--color-transparency)]">
+              <span
+                className={`font-medium ${
+                  isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
+                }`}
+              >
                 {placeholders.supportChannel}
               </span>
               .
@@ -429,6 +485,24 @@ function PrivacyPolicyBusinessLayout({
           </div>
         </div>
       </section>
+    </>
+  );
+
+  return (
+    <ConfigurableSection
+      configSection="privacy-main"
+      configLabel="Privacidade principal"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
+      className={rootClassName}
+    >
+      {isFocusBackground ? (
+        <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
+          {businessContent}
+        </div>
+      ) : (
+        businessContent
+      )}
     </ConfigurableSection>
   );
 }
