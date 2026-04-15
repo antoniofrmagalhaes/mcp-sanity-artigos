@@ -507,8 +507,38 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before,
 }
 
 [data-config-section][data-section-background-style="fill"] {
-  background-color: var(--color-trust);
+  background-color: var(--color-background);
   background-image: none;
+}
+
+[data-config-section="privacy-main"][data-section-background-style="foco"] {
+  background-color: transparent;
+}
+
+.privacy-focus-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.privacy-focus-shell::before,
+.privacy-focus-shell::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4rem;
+  z-index: 10;
+}
+
+.privacy-focus-shell::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-background), rgba(247, 241, 232, 0));
+}
+
+.privacy-focus-shell::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--color-background), rgba(247, 241, 232, 0));
 }
 
 .hero-visual {

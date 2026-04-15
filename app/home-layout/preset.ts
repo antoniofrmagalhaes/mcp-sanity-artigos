@@ -2,6 +2,7 @@ import { z } from "zod";
 import defaultHomeLayoutPresetJson from "./default-home-layout-preset.json";
 import defaultSiteStylePresetJson from "./default-site-style-preset.json";
 import {
+  DEFAULT_SECTION_BACKGROUND_STYLE_OPTIONS,
   DEFAULT_HOME_LAYOUT_PALETTE,
   HOME_HERO_DIVIDER_STYLES,
   HOME_LAYOUT_COLOR_TOKENS,
@@ -18,6 +19,7 @@ import {
   type SitePagePreset,
   type SiteStylePreset,
   type StyleSectionConfigDefinition,
+  type StyleSectionBackgroundStyle,
   type StyleSectionKey,
   type StyleSectionLayoutConfig,
   type StyleSectionVariant,
@@ -217,9 +219,17 @@ function normalizeSections(
     const isVariantSupported = sectionDefinition.variants.some(
       (variant) => variant.value === section.variant,
     );
+    const supportedBackgroundStyles =
+      sectionDefinition.backgroundStyles ?? DEFAULT_SECTION_BACKGROUND_STYLE_OPTIONS;
+    const isBackgroundStyleSupported = supportedBackgroundStyles.some(
+      (backgroundStyleOption) => backgroundStyleOption.value === section.backgroundStyle,
+    );
 
     sectionsMap.set(sectionKey, {
-      backgroundStyle: section.backgroundStyle ?? defaultSection.backgroundStyle,
+      backgroundStyle:
+        section.backgroundStyle && isBackgroundStyleSupported
+          ? (section.backgroundStyle as StyleSectionBackgroundStyle)
+          : defaultSection.backgroundStyle,
       key: sectionKey,
       enabled: section.enabled,
       order: Number.isFinite(section.order) ? section.order : defaultSection.order,

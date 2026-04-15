@@ -197,15 +197,17 @@ const privacySectionDefinitionByKey = new Map(
 );
 
 function PrivacyPolicyDefaultLayout({
-  backgroundStyle = "none",
+  backgroundStyle = "background",
 }: Readonly<{
   backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
 }>) {
+  const isFocusBackground = backgroundStyle === "foco";
+
   return (
     <ConfigurableSection
       configSection="privacy-main"
       configLabel="Privacidade principal"
-      defaultBackgroundStyle="none"
+      defaultBackgroundStyle="background"
       backgroundStyle={backgroundStyle}
     >
       <section className="relative overflow-hidden bg-[var(--color-trust)]">
@@ -245,94 +247,102 @@ function PrivacyPolicyDefaultLayout({
         </div>
       </section>
 
-      <section className="py-16 lg:py-20">
-        <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10 lg:px-10">
-          <div className="card-surface-warm px-6 py-7 lg:px-8">
-            <h2 className="type-card-title text-[var(--color-trust)]">
-              Índice da política
-            </h2>
-            <ul className="mt-5 grid gap-3 text-[15px] leading-[1.65] text-[rgba(36,68,62,0.8)] md:grid-cols-2">
-              {policySections.map((section) => (
-                <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    className="transition-opacity duration-200 hover:opacity-80"
-                  >
-                    {section.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div
+        className={
+          isFocusBackground
+            ? "privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]"
+            : ""
+        }
+      >
+        <section className="py-16 lg:py-20">
+          <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10 lg:px-10">
+            <div className="card-surface-warm px-6 py-7 lg:px-8">
+              <h2 className="type-card-title text-[var(--color-trust)]">
+                Índice da política
+              </h2>
+              <ul className="mt-5 grid gap-3 text-[15px] leading-[1.65] text-[rgba(36,68,62,0.8)] md:grid-cols-2">
+                {policySections.map((section) => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      className="transition-opacity duration-200 hover:opacity-80"
+                    >
+                      {section.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="border border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)] px-6 py-7">
-            <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-              Canal de contato
-            </p>
-            <p className="mt-4 text-[16px] leading-[1.7] text-[rgba(36,68,62,0.78)]">
-              Para dúvidas sobre dados pessoais ou para exercer seus direitos
-              de titular, utilize:
-            </p>
-            <p className="mt-5 text-[15px] font-medium leading-[1.6] text-[var(--color-trust)]">
-              {placeholders.contactEmail}
-            </p>
-            <p className="mt-2 text-[15px] font-medium leading-[1.6] text-[var(--color-trust)]">
-              {placeholders.supportChannel}
-            </p>
-            <Link
-              href="/contato"
-              className="action-base type-action-label action-text-dark group mt-6 justify-start"
-            >
-              Ir para página de contato
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                strokeWidth={1.8}
-              />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-20 lg:pb-24">
-        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-          <div className="mx-auto max-w-[860px] space-y-6">
-            {policySections.map((section) => (
-              <article
-                id={section.id}
-                key={section.id}
-                className="border border-[rgba(36,68,62,0.08)] bg-[#f9f5ee] px-6 py-8 lg:px-8"
+            <div className="border border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)] px-6 py-7">
+              <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+                Canal de contato
+              </p>
+              <p className="mt-4 text-[16px] leading-[1.7] text-[rgba(36,68,62,0.78)]">
+                Para dúvidas sobre dados pessoais ou para exercer seus direitos
+                de titular, utilize:
+              </p>
+              <p className="mt-5 text-[15px] font-medium leading-[1.6] text-[var(--color-trust)]">
+                {placeholders.contactEmail}
+              </p>
+              <p className="mt-2 text-[15px] font-medium leading-[1.6] text-[var(--color-trust)]">
+                {placeholders.supportChannel}
+              </p>
+              <Link
+                href="/contato"
+                className="action-base type-action-label action-text-dark group mt-6 justify-start"
               >
-                <h2 className="text-[32px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[36px]">
-                  {section.title}
-                </h2>
+                Ir para página de contato
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  strokeWidth={1.8}
+                />
+              </Link>
+            </div>
+          </div>
+        </section>
 
-                <div className="type-paragraph-body mt-5 space-y-4 text-[rgba(36,68,62,0.8)]">
-                  {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
+        <section className="pb-20 lg:pb-24">
+          <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+            <div className="mx-auto max-w-[860px] space-y-6">
+              {policySections.map((section) => (
+                <article
+                  id={section.id}
+                  key={section.id}
+                  className="border border-[rgba(36,68,62,0.08)] bg-[#f9f5ee] px-6 py-8 lg:px-8"
+                >
+                  <h2 className="text-[32px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[36px]">
+                    {section.title}
+                  </h2>
 
-                {section.listItems ? (
-                  <ul className="mt-5 space-y-3 border-l border-[rgba(160,128,93,0.32)] pl-5 text-[15px] leading-[1.75] text-[rgba(36,68,62,0.82)]">
-                    {section.listItems.map((item) => (
-                      <li key={item}>{item}</li>
+                  <div className="type-paragraph-body mt-5 space-y-4 text-[rgba(36,68,62,0.8)]">
+                    {section.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
                     ))}
-                  </ul>
-                ) : null}
-              </article>
-            ))}
-          </div>
+                  </div>
 
-          <div className="mx-auto mt-10 max-w-[860px] border-t border-[rgba(36,68,62,0.12)] pt-6">
-            <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-              15. Data da última atualização
-            </p>
-            <p className="mt-3 text-[16px] leading-[1.65] text-[rgba(36,68,62,0.82)]">
-              Esta política foi atualizada em {lastUpdated}.
-            </p>
+                  {section.listItems ? (
+                    <ul className="mt-5 space-y-3 border-l border-[rgba(160,128,93,0.32)] pl-5 text-[15px] leading-[1.75] text-[rgba(36,68,62,0.82)]">
+                      {section.listItems.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+
+            <div className="mx-auto mt-10 max-w-[860px] border-t border-[rgba(36,68,62,0.12)] pt-6">
+              <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+                15. Data da última atualização
+              </p>
+              <p className="mt-3 text-[16px] leading-[1.65] text-[rgba(36,68,62,0.82)]">
+                Esta política foi atualizada em {lastUpdated}.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </ConfigurableSection>
   );
 }

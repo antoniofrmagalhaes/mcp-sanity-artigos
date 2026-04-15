@@ -91,7 +91,7 @@
     "privacyPolicy": {
       "page": "privacyPolicy",
       "sections": [
-        { "key": "privacyMain", "enabled": true, "order": 0, "variant": "default", "backgroundStyle": "none", "showDivider": false }
+        { "key": "privacyMain", "enabled": true, "order": 0, "variant": "default", "backgroundStyle": "background", "showDivider": false }
       ]
     }
   }
