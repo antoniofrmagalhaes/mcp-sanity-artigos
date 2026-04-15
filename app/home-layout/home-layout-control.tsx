@@ -393,15 +393,7 @@ export default function HomeLayoutControl() {
   }, [activeModal, isOpen]);
 
   return (
-    <div className="fixed bottom-6 right-6 z-[60]">
-      <button
-        type="button"
-        onClick={() => setIsOpen((currentValue) => !currentValue)}
-        className="cursor-pointer border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#f7f4ef] shadow-[0_18px_40px_rgba(15,23,42,0.18)]"
-      >
-        {isOpen ? "Fechar layout" : "Abrir layout"}
-      </button>
-
+    <div className="z-[60]">
       {isOpen ? (
         <div className="fixed inset-0 z-[60] bg-[rgba(17,27,24,0.38)] backdrop-blur-[3px]">
           <div className="h-full overflow-y-auto">
@@ -418,6 +410,9 @@ export default function HomeLayoutControl() {
                       </h2>
                       <p className="mt-3 text-[13px] leading-[1.7] text-[rgba(36,68,62,0.7)] lg:text-[14px]">
                         Controle configuracoes globais e por pagina em uma estrutura unica de preview.
+                      </p>
+                      <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgba(36,68,62,0.52)]">
+                        F1 abre e fecha este painel
                       </p>
                     </div>
 
@@ -444,13 +439,6 @@ export default function HomeLayoutControl() {
                         className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
                       >
                         Importar JSON
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setIsOpen(false)}
-                        className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7f4ef]"
-                      >
-                        Fechar layout
                       </button>
                     </div>
                   </div>
