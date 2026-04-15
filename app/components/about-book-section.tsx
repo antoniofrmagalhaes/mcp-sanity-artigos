@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import type {
   StyleSectionLayoutConfig,
   StyleSectionVariant,
@@ -14,6 +15,9 @@ const aboutBookTopicParagraphs = [
   'No prefácio, o autor destaca o caráter inovador e inédito da obra no cenário jurídico brasileiro, ressaltando a relevância de um trabalho que se propõe a enfrentar paradigmas e dar visibilidade a novas configurações familiares ainda em consolidação no Direito.',
   'A apresentação evidencia não apenas a solidez da pesquisa desenvolvida, mas também a conexão direta com a prática jurídica, reconhecendo a contribuição para a construção de novas perspectivas no Direito de Família contemporâneo. Trata-se de um reconhecimento qualificado, vindo de uma das vozes mais influentes da área, que reforça o compromisso com a evolução do pensamento jurídico e com a abertura de novos caminhos na compreensão das relações familiares.',
 ] as const;
+
+const bookPurchaseUrl =
+  'https://www.jurua.com.br/shop_item.asp?id=29706&srsltid=AfmBOoqXHpfHVGwnZ75tilfWklttcLUOk6SJBeVSMLan5RFN1jCPGIYa';
 
 type AboutBookVariant =
   | 'default'
@@ -34,6 +38,23 @@ function normalizeAboutBookVariant(variant: StyleSectionVariant): AboutBookVaria
   }
 
   return 'default';
+}
+
+function BookPurchaseLink() {
+  return (
+    <a
+      href={bookPurchaseUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="action-base type-action-label action-text-warm group mt-7 justify-start"
+    >
+      Adquirir o livro
+      <ArrowUpRight
+        className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+        strokeWidth={1.8}
+      />
+    </a>
+  );
 }
 
 export default function AboutBookSection({
@@ -77,6 +98,7 @@ export default function AboutBookSection({
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
+                <BookPurchaseLink />
               </div>
 
               <div className="relative overflow-hidden border border-[rgba(247,244,239,0.24)] bg-[rgba(247,244,239,0.04)] p-3">
@@ -121,6 +143,7 @@ export default function AboutBookSection({
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
+                <BookPurchaseLink />
               </div>
             </div>
           ) : null}
@@ -149,6 +172,7 @@ export default function AboutBookSection({
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
+                <BookPurchaseLink />
               </article>
             </div>
           ) : null}
@@ -167,7 +191,8 @@ export default function AboutBookSection({
                     {aboutBookTopicParagraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
-                </div>
+                  </div>
+                  <BookPurchaseLink />
               </div>
               <div className="relative min-h-[300px] border-t border-[rgba(247,244,239,0.22)] lg:border-l lg:border-t-0">
                   <Image
@@ -227,6 +252,7 @@ export default function AboutBookSection({
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
+                <BookPurchaseLink />
               </article>
             </div>
           </div>
