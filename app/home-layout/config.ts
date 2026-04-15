@@ -527,7 +527,10 @@ export const PAGE_SECTION_DEFINITIONS: Record<SitePageKey, StyleSectionConfigDef
       key: "aboutHero",
       label: "Sobre abertura",
       configKey: "about-hero",
-      variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      variants: [
+        { value: "default", label: "Padrao" },
+        { value: "v1", label: "Simplificada" },
+      ],
       divider: { visibleByDefault: false },
     },
     {

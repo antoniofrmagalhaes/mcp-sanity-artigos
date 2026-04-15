@@ -317,7 +317,10 @@ export default function AboutPageContent() {
         return (
           <Fragment key={section.key}>
             {section.key === 'aboutHero' ? (
-              <AboutHeroSection backgroundStyle={section.backgroundStyle} />
+              <AboutHeroSection
+                backgroundStyle={section.backgroundStyle}
+                variant={section.variant}
+              />
             ) : null}
             {section.key === 'aboutPrinciples' ? (
               <AboutPrinciplesSection

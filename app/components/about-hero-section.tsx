@@ -3,7 +3,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpenText } from 'lucide-react';
-import type { StyleSectionLayoutConfig } from '@/app/home-layout/config';
+import type {
+  StyleSectionLayoutConfig,
+  StyleSectionVariant,
+} from '@/app/home-layout/config';
 import ConfigurableSection from './configurable-section';
 import CtaButton from './cta-button';
 import { siteContent } from '../content/site-content';
@@ -22,11 +25,25 @@ const aboutHeroSummary =
 
 const bookPublisherUrl = 'https://www.jurua.com.br/shop_item.asp?id=29706';
 
+type AboutHeroVariant = 'default' | 'v1';
+
+function normalizeAboutHeroVariant(variant: StyleSectionVariant): AboutHeroVariant {
+  if (variant === 'default' || variant === 'v1') {
+    return variant;
+  }
+
+  return 'default';
+}
+
 export default function AboutHeroSection({
   backgroundStyle = 'none',
+  variant = 'default',
 }: Readonly<{
   backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
+  variant?: StyleSectionVariant;
 }>) {
+  const safeVariant = normalizeAboutHeroVariant(variant);
+  const showCredentials = safeVariant === 'default';
   const profile = siteContent.pages.home.profileSplit;
 
   return (
@@ -35,6 +52,7 @@ export default function AboutHeroSection({
       configLabel="Sobre abertura"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
+      data-layout-variant={safeVariant}
       className="relative overflow-hidden border-b border-[rgba(160,128,93,0.18)] bg-[linear-gradient(180deg,#f6f0e7_0%,#fbf8f2_100%)]"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(255,255,255,0.38),rgba(255,255,255,0))]" />
@@ -64,15 +82,17 @@ export default function AboutHeroSection({
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            {credentials.map((credential) => (
-              <div key={credential} className="card-surface-warm px-5 py-5">
-                <p className="text-[15px] leading-[1.7] text-[var(--color-trust)]">
-                  {credential}
-                </p>
-              </div>
-            ))}
-          </div>
+          {showCredentials ? (
+            <div className="mt-12 grid gap-4 sm:grid-cols-2">
+              {credentials.map((credential) => (
+                <div key={credential} className="card-surface-warm px-5 py-5">
+                  <p className="text-[15px] leading-[1.7] text-[var(--color-trust)]">
+                    {credential}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         <div className="relative z-10 flex justify-center lg:justify-end">
