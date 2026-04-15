@@ -318,6 +318,7 @@ export const siteContent = {
           'Imprensa',
           'Artigos',
           'Contato',
+          'Política de Privacidade',
         ],
       },
       contactItems: [
