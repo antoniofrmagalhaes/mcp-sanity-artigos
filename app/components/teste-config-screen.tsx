@@ -134,22 +134,12 @@ export default function TesteConfigScreen() {
             className="fixed inset-0 z-40 bg-[rgba(17,27,24,0.34)]"
           />
 
-          <aside className="fixed right-0 top-0 z-50 flex h-dvh w-full max-w-[440px] flex-col border-l border-[rgba(36,68,62,0.1)] bg-[#fbfaf7] shadow-[-24px_0_60px_rgba(15,23,42,0.16)]">
+          <aside className="fixed right-0 top-0 z-50 flex h-dvh w-full max-w-[550px] flex-col border-l border-[rgba(36,68,62,0.1)] bg-[#fbfaf7] shadow-[-24px_0_60px_rgba(15,23,42,0.16)]">
             <div className="border-b border-[rgba(36,68,62,0.1)] px-5 py-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-                    editor contextual
-                  </p>
-                  <h1 className="mt-2 text-[24px] leading-[0.96] tracking-[-0.04em] text-[var(--color-trust)]">
-                    configuracoes
-                  </h1>
-                  <p className="mt-3 text-[13px] leading-[1.7] text-[rgba(36,68,62,0.7)]">
-                    A aba de pagina muda conforme a rota ativa. As abas globais ficam
-                    fixas e a pagina atual concentra as configuracoes locais.
-                  </p>
-                </div>
-
+              <div className="flex items-center justify-between gap-4">
+                <h1 className="text-[24px] leading-[0.96] tracking-[-0.04em] text-[var(--color-trust)]">
+                  Configuracoes
+                </h1>
                 <button
                   type="button"
                   aria-label="Fechar drawer"
