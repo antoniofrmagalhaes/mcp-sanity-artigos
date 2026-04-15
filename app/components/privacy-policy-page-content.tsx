@@ -215,7 +215,7 @@ function PrivacyPolicyDefaultLayout({
   const isFillBackground = backgroundStyle === "fill";
   const isFocusBackground = backgroundStyle === "foco";
   const introSectionClassName = isFillBackground
-    ? "relative overflow-hidden bg-[#070b0b]"
+    ? "relative overflow-hidden bg-[var(--color-trust)]"
     : "relative overflow-hidden bg-[var(--color-trust)]";
   const introBodyClassName = isFillBackground
     ? "type-section-body mt-6 max-w-[760px] text-[rgba(247,244,239,0.82)]"
@@ -244,7 +244,9 @@ function PrivacyPolicyDefaultLayout({
   const dateBodyClassName = isFillBackground
     ? "mt-3 text-[16px] leading-[1.65] text-[rgba(247,244,239,0.82)]"
     : "mt-3 text-[16px] leading-[1.65] text-[rgba(36,68,62,0.82)]";
-  const rootClassName = isFillBackground ? "bg-[#070b0b] text-[var(--color-transparency)]" : undefined;
+  const rootClassName = isFillBackground
+    ? "bg-[var(--color-trust)] text-[var(--color-transparency)]"
+    : undefined;
 
   return (
     <ConfigurableSection
@@ -400,7 +402,7 @@ function PrivacyPolicyColumnLayout({
       <section
         className={`relative border-b ${
           isFillBackground
-            ? "border-[rgba(247,244,239,0.14)] bg-[#070b0b]"
+            ? "border-[rgba(247,244,239,0.14)] bg-[var(--color-trust)]"
             : "border-[rgba(36,68,62,0.12)] bg-[var(--color-background)]"
         }`}
       >
@@ -513,7 +515,7 @@ function PrivacyPolicyColumnLayout({
       configLabel="Privacidade principal"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
-      className={isFillBackground ? "bg-[#070b0b]" : undefined}
+      className={isFillBackground ? "bg-[var(--color-trust)]" : undefined}
     >
       {isFocusBackground ? (
         <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
@@ -534,7 +536,7 @@ function PrivacyPolicyBusinessLayout({
   const isFillBackground = backgroundStyle === "fill";
   const isFocusBackground = backgroundStyle === "foco";
   const rootClassName = isFillBackground
-    ? "bg-[#070b0b] text-[var(--color-transparency)]"
+    ? "bg-[var(--color-trust)] text-[var(--color-transparency)]"
     : "text-[var(--color-trust)]";
 
   const businessContent = (
@@ -699,7 +701,7 @@ function PrivacyPolicyInstitutionalLayout({
       <section
         className={`relative border-b ${
           isFillBackground
-            ? "border-[rgba(247,244,239,0.14)] bg-[#070b0b]"
+            ? "border-[rgba(247,244,239,0.14)] bg-[var(--color-trust)]"
             : "border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)]"
         }`}
       >
@@ -804,7 +806,9 @@ function PrivacyPolicyInstitutionalLayout({
       configLabel="Privacidade principal"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
-      className={isFillBackground ? "bg-[#070b0b] text-[var(--color-transparency)]" : undefined}
+      className={
+        isFillBackground ? "bg-[var(--color-trust)] text-[var(--color-transparency)]" : undefined
+      }
     >
       {isFocusBackground ? (
         <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
@@ -830,7 +834,7 @@ function PrivacyPolicyGuideLayout({
       <section
         className={`relative border-b ${
           isFillBackground
-            ? "border-[rgba(247,244,239,0.14)] bg-[#070b0b]"
+            ? "border-[rgba(247,244,239,0.14)] bg-[var(--color-trust)]"
             : "border-[rgba(36,68,62,0.12)] bg-[var(--color-background)]"
         }`}
       >
@@ -960,7 +964,7 @@ function PrivacyPolicyGuideLayout({
       configLabel="Privacidade principal"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
-      className={isFillBackground ? "bg-[#070b0b]" : undefined}
+      className={isFillBackground ? "bg-[var(--color-trust)]" : undefined}
     >
       {isFocusBackground ? (
         <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
