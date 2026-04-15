@@ -21,7 +21,8 @@ function getYoutubeEmbedUrl(url: string) {
   }
 
   try {
-    const parsedUrl = new URL(normalized);
+    const hasProtocol = /^https?:\/\//i.test(normalized);
+    const parsedUrl = new URL(hasProtocol ? normalized : `https://${normalized}`);
     const hostname = parsedUrl.hostname.toLowerCase().replace(/^www\./, "");
 
     if (hostname === "youtu.be") {
@@ -31,7 +32,11 @@ function getYoutubeEmbedUrl(url: string) {
         : null;
     }
 
-    if (hostname === "youtube.com" || hostname === "m.youtube.com") {
+    if (
+      hostname === "youtube.com" ||
+      hostname === "m.youtube.com" ||
+      hostname === "youtube-nocookie.com"
+    ) {
       const watchId = parsedUrl.searchParams.get("v");
 
       if (watchId) {
@@ -49,6 +54,12 @@ function getYoutubeEmbedUrl(url: string) {
 
       if (embedIndex !== -1 && pathSegments[embedIndex + 1]) {
         return `https://www.youtube.com/embed/${pathSegments[embedIndex + 1]}?autoplay=1&rel=0&modestbranding=1`;
+      }
+
+      const liveIndex = pathSegments.indexOf("live");
+
+      if (liveIndex !== -1 && pathSegments[liveIndex + 1]) {
+        return `https://www.youtube.com/embed/${pathSegments[liveIndex + 1]}?autoplay=1&rel=0&modestbranding=1`;
       }
     }
   } catch {
