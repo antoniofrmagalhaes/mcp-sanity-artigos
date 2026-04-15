@@ -66,6 +66,7 @@ type HomeLayoutContextValue = {
   setSectionVariant: (key: StyleSectionKey, variant: StyleSectionVariant) => void;
   setSectionDividerVisibility: (key: StyleSectionKey, showDivider: boolean) => void;
   moveSection: (key: StyleSectionKey, direction: "up" | "down") => void;
+  reorderSections: (activeKey: StyleSectionKey, overKey: StyleSectionKey) => void;
   importPresetFromJson: (value: string) => { success: true } | { success: false; error: string };
   resetToDefaultPreset: () => void;
 };
@@ -478,6 +479,31 @@ export function HomeLayoutProvider({
     });
   };
 
+  const reorderSections = (activeKey: StyleSectionKey, overKey: StyleSectionKey) => {
+    if (activeKey === overKey) {
+      return;
+    }
+
+    updateActivePageSections((sections) => {
+      const sortedSections = [...sections].sort((left, right) => left.order - right.order);
+      const activeIndex = sortedSections.findIndex((section) => section.key === activeKey);
+      const overIndex = sortedSections.findIndex((section) => section.key === overKey);
+
+      if (activeIndex < 0 || overIndex < 0) {
+        return sections;
+      }
+
+      const reorderedSections = [...sortedSections];
+      const [movedSection] = reorderedSections.splice(activeIndex, 1);
+      reorderedSections.splice(overIndex, 0, movedSection);
+
+      return reorderedSections.map((section, index) => ({
+        ...section,
+        order: index,
+      }));
+    });
+  };
+
   const importPresetFromJson = (value: string) => {
     const parsedResult = parseSiteStylePresetJson(value);
 
@@ -498,33 +524,31 @@ export function HomeLayoutProvider({
     });
   };
 
-  const value = useMemo<HomeLayoutContextValue>(
-    () => ({
-      preset,
-      activePageKey,
-      activePagePreset,
-      editingPageKey,
-      editingPagePreset,
-      setEditingPageKey,
-      setPattern,
-      setParallaxEnabled,
-      setColorPaletteValue,
-      setHeroBackgroundStyle,
-      setHeroBackgroundToken,
-      setHeroDividerStyle,
-      setHeaderType,
-      setHeaderVector,
-      setBottomBackgroundStyle,
-      setSectionBackgroundStyle,
-      setSectionEnabled,
-      setSectionVariant,
-      setSectionDividerVisibility,
-      moveSection,
-      importPresetFromJson,
-      resetToDefaultPreset,
-    }),
-    [activePageKey, activePagePreset, editingPageKey, editingPagePreset, preset],
-  );
+  const value: HomeLayoutContextValue = {
+    preset,
+    activePageKey,
+    activePagePreset,
+    editingPageKey,
+    editingPagePreset,
+    setEditingPageKey,
+    setPattern,
+    setParallaxEnabled,
+    setColorPaletteValue,
+    setHeroBackgroundStyle,
+    setHeroBackgroundToken,
+    setHeroDividerStyle,
+    setHeaderType,
+    setHeaderVector,
+    setBottomBackgroundStyle,
+    setSectionBackgroundStyle,
+    setSectionEnabled,
+    setSectionVariant,
+    setSectionDividerVisibility,
+    moveSection,
+    reorderSections,
+    importPresetFromJson,
+    resetToDefaultPreset,
+  };
 
   return <HomeLayoutContext.Provider value={value}>{children}</HomeLayoutContext.Provider>;
 }
