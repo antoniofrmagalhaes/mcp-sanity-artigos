@@ -208,8 +208,15 @@ export default function Hero({
   const content = siteContent.pages.home.hero;
   const isEditorialVariant = variant === "v1";
   const isImageFocusVariant = variant === "v2";
-  const isVideoBackgroundVariant = variant === "v3" || variant === "v4";
-  const heroVideoSource = variant === "v4" ? "/hero-15mb-bg.mp4" : "/hero_bg.mp4";
+  const isVideoBackgroundVariant = variant === "v3" || variant === "v4" || variant === "v5";
+  const heroVideoSource =
+    variant === "v4"
+      ? "/hero-15mb-bg.mp4"
+      : variant === "v5"
+        ? "/C0113_compressed.mp4"
+        : "/hero_bg.mp4";
+  const videoOverlayClassName =
+    variant === "v5" ? "bg-[rgba(247,244,239,0.72)]" : "bg-[rgba(247,241,232,0.64)]";
   const usesEditorialLayout = isEditorialVariant || isVideoBackgroundVariant;
   const heroDividerClasses = getHeroDividerClasses(dividerStyle, usesEditorialLayout);
   const usesFloatingDivider = isFloatingHeroDivider(dividerStyle);
@@ -260,7 +267,7 @@ export default function Hero({
             >
               <source src={heroVideoSource} type="video/mp4" />
             </video>
-            <div className="hero-video-overlay absolute inset-0 bg-[rgba(247,241,232,0.64)]" />
+            <div className={`hero-video-overlay absolute inset-0 ${videoOverlayClassName}`} />
           </>
         ) : null}
 
