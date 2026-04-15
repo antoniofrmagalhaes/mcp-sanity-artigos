@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -38,7 +38,14 @@ const quickFacts = [
   },
 ] as const;
 
-const policySections = [
+type PrivacyPolicySection = {
+  id: string;
+  title: string;
+  paragraphs: readonly string[];
+  listItems?: readonly string[];
+};
+
+const policySections: readonly PrivacyPolicySection[] = [
   {
     id: "introducao",
     title: "1. Introdução",
@@ -179,14 +186,18 @@ const policySections = [
       "A versão vigente estará sempre disponível nesta página, com a indicação da data da última atualização.",
     ],
   },
-] as const;
+];
 
 const lastUpdated = "15 de abril de 2026";
 
-type PrivacyPolicyVariant = "default" | "business";
+type PrivacyPolicyVariant = "default" | "business" | "v1" | "v2" | "v3";
 
 function normalizePrivacyPolicyVariant(variant: StyleSectionVariant): PrivacyPolicyVariant {
-  return variant === "business" ? "business" : "default";
+  if (variant === "business" || variant === "v1" || variant === "v2" || variant === "v3") {
+    return variant;
+  }
+
+  return "default";
 }
 
 const privacySectionDefinitionByKey = new Map(
@@ -201,7 +212,39 @@ function PrivacyPolicyDefaultLayout({
 }: Readonly<{
   backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
 }>) {
+  const isFillBackground = backgroundStyle === "fill";
   const isFocusBackground = backgroundStyle === "foco";
+  const introSectionClassName = isFillBackground
+    ? "relative overflow-hidden bg-[#070b0b]"
+    : "relative overflow-hidden bg-[var(--color-trust)]";
+  const introBodyClassName = isFillBackground
+    ? "type-section-body mt-6 max-w-[760px] text-[rgba(247,244,239,0.82)]"
+    : "type-section-body mt-6 max-w-[760px] text-[rgba(247,244,239,0.82)]";
+  const indexPanelClassName = isFillBackground
+    ? "border border-[rgba(247,244,239,0.14)] bg-[rgba(247,244,239,0.04)] px-6 py-7"
+    : "card-surface-warm px-6 py-7 lg:px-8";
+  const sidePanelClassName = isFillBackground
+    ? "border border-[rgba(247,244,239,0.14)] bg-[rgba(247,244,239,0.04)] px-6 py-7"
+    : "border border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)] px-6 py-7";
+  const sectionCardClassName = isFillBackground
+    ? "border border-[rgba(247,244,239,0.12)] bg-[rgba(247,244,239,0.03)] px-6 py-8 lg:px-8"
+    : "border border-[rgba(36,68,62,0.08)] bg-[#f9f5ee] px-6 py-8 lg:px-8";
+  const sectionTitleClassName = isFillBackground
+    ? "text-[32px] leading-[1.02] tracking-[-0.04em] text-[var(--color-transparency)] lg:text-[36px]"
+    : "text-[32px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[36px]";
+  const paragraphClassName = isFillBackground
+    ? "type-paragraph-body mt-5 space-y-4 text-[rgba(247,244,239,0.82)]"
+    : "type-paragraph-body mt-5 space-y-4 text-[rgba(36,68,62,0.8)]";
+  const listClassName = isFillBackground
+    ? "mt-5 space-y-3 border-l border-[rgba(203,170,139,0.42)] pl-5 text-[15px] leading-[1.75] text-[rgba(247,244,239,0.8)]"
+    : "mt-5 space-y-3 border-l border-[rgba(160,128,93,0.32)] pl-5 text-[15px] leading-[1.75] text-[rgba(36,68,62,0.82)]";
+  const dateTitleClassName = isFillBackground
+    ? "text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]"
+    : "text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]";
+  const dateBodyClassName = isFillBackground
+    ? "mt-3 text-[16px] leading-[1.65] text-[rgba(247,244,239,0.82)]"
+    : "mt-3 text-[16px] leading-[1.65] text-[rgba(36,68,62,0.82)]";
+  const rootClassName = isFillBackground ? "bg-[#070b0b] text-[var(--color-transparency)]" : undefined;
 
   return (
     <ConfigurableSection
@@ -209,8 +252,9 @@ function PrivacyPolicyDefaultLayout({
       configLabel="Privacidade principal"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
+      className={rootClassName}
     >
-      <section className="relative overflow-hidden bg-[var(--color-trust)]">
+      <section className={introSectionClassName}>
         <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_top_left,rgba(247,244,239,0.08),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
         <div className="mx-auto w-full max-w-[1280px] px-6 py-18 lg:px-10 lg:py-22">
           <div className="max-w-[860px]">
@@ -222,7 +266,7 @@ function PrivacyPolicyDefaultLayout({
             <h1 className="type-section-title mt-6 text-[var(--color-transparency)]">
               Política de Privacidade
             </h1>
-            <p className="type-section-body mt-6 max-w-[760px] text-[rgba(247,244,239,0.82)]">
+            <p className={introBodyClassName}>
               Esta política descreve, de forma clara e objetiva, como tratamos
               dados pessoais em nosso site e nos canais de contato vinculados a
               ele.
@@ -256,7 +300,7 @@ function PrivacyPolicyDefaultLayout({
       >
         <section className="py-16 lg:py-20">
           <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10 lg:px-10">
-            <div className="card-surface-warm px-6 py-7 lg:px-8">
+            <div className={indexPanelClassName}>
               <h2 className="type-card-title text-[var(--color-trust)]">
                 Índice da política
               </h2>
@@ -274,7 +318,7 @@ function PrivacyPolicyDefaultLayout({
               </ul>
             </div>
 
-            <div className="border border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)] px-6 py-7">
+            <div className={sidePanelClassName}>
               <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
                 Canal de contato
               </p>
@@ -306,23 +350,19 @@ function PrivacyPolicyDefaultLayout({
           <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
             <div className="mx-auto max-w-[860px] space-y-6">
               {policySections.map((section) => (
-                <article
-                  id={section.id}
-                  key={section.id}
-                  className="border border-[rgba(36,68,62,0.08)] bg-[#f9f5ee] px-6 py-8 lg:px-8"
-                >
-                  <h2 className="text-[32px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[36px]">
+                <article id={section.id} key={section.id} className={sectionCardClassName}>
+                  <h2 className={sectionTitleClassName}>
                     {section.title}
                   </h2>
 
-                  <div className="type-paragraph-body mt-5 space-y-4 text-[rgba(36,68,62,0.8)]">
+                  <div className={paragraphClassName}>
                     {section.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
                   </div>
 
                   {section.listItems ? (
-                    <ul className="mt-5 space-y-3 border-l border-[rgba(160,128,93,0.32)] pl-5 text-[15px] leading-[1.75] text-[rgba(36,68,62,0.82)]">
+                    <ul className={listClassName}>
                       {section.listItems.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -333,16 +373,155 @@ function PrivacyPolicyDefaultLayout({
             </div>
 
             <div className="mx-auto mt-10 max-w-[860px] border-t border-[rgba(36,68,62,0.12)] pt-6">
-              <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+              <p className={dateTitleClassName}>
                 15. Data da última atualização
               </p>
-              <p className="mt-3 text-[16px] leading-[1.65] text-[rgba(36,68,62,0.82)]">
+              <p className={dateBodyClassName}>
                 Esta política foi atualizada em {lastUpdated}.
               </p>
             </div>
           </div>
         </section>
       </div>
+    </ConfigurableSection>
+  );
+}
+
+function PrivacyPolicyColumnLayout({
+  backgroundStyle = "none",
+}: Readonly<{
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+}>) {
+  const isFillBackground = backgroundStyle === "fill";
+  const isFocusBackground = backgroundStyle === "foco";
+
+  const content = (
+    <>
+      <section
+        className={`relative border-b ${
+          isFillBackground
+            ? "border-[rgba(247,244,239,0.14)] bg-[#070b0b]"
+            : "border-[rgba(36,68,62,0.12)] bg-[var(--color-background)]"
+        }`}
+      >
+        <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:px-10 lg:py-20">
+          <div>
+            <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+              Privacidade e transparência
+            </p>
+            <h1
+              className={`mt-5 max-w-[900px] text-[46px] leading-[0.94] tracking-[-0.04em] lg:text-[60px] ${
+                isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
+              }`}
+            >
+              Política de Privacidade
+            </h1>
+            <p
+              className={`mt-6 max-w-[840px] text-[17px] leading-[1.8] ${
+                isFillBackground ? "text-[rgba(247,244,239,0.8)]" : "text-[rgba(36,68,62,0.8)]"
+              }`}
+            >
+              As diretrizes abaixo detalham como coletamos, utilizamos,
+              armazenamos e protegemos dados pessoais ao longo da navegação e
+              dos canais de contato deste site.
+            </p>
+          </div>
+
+          <div
+            className={`border px-6 py-7 ${
+              isFillBackground
+                ? "border-[rgba(247,244,239,0.14)] bg-[rgba(247,244,239,0.04)]"
+                : "border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)]"
+            }`}
+          >
+            <p className="text-[12px] uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+              Informações rápidas
+            </p>
+            <div className="mt-5 space-y-4">
+              {quickFacts.map((item) => (
+                <div key={item.label}>
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                    {item.label}
+                  </p>
+                  <p
+                    className={`mt-1 text-[15px] leading-[1.65] ${
+                      isFillBackground ? "text-[rgba(247,244,239,0.86)]" : "text-[var(--color-trust)]"
+                    }`}
+                  >
+                    {item.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 lg:py-18">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+          <div className="grid gap-6 lg:grid-cols-2">
+            {policySections.map((section) => (
+              <article
+                id={section.id}
+                key={section.id}
+                className={`border p-6 lg:p-7 ${
+                  isFillBackground
+                    ? "border-[rgba(247,244,239,0.12)] bg-[rgba(247,244,239,0.03)]"
+                    : "border-[rgba(36,68,62,0.1)] bg-[#f9f5ee]"
+                }`}
+              >
+                <h2
+                  className={`text-[30px] leading-[1.02] tracking-[-0.03em] lg:text-[34px] ${
+                    isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
+                  }`}
+                >
+                  {section.title}
+                </h2>
+                <div
+                  className={`mt-5 space-y-4 text-[15px] leading-[1.78] ${
+                    isFillBackground ? "text-[rgba(247,244,239,0.8)]" : "text-[rgba(36,68,62,0.8)]"
+                  }`}
+                >
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+                {section.listItems ? (
+                  <ul
+                    className={`mt-5 space-y-2 pl-5 text-[15px] leading-[1.7] ${
+                      isFillBackground
+                        ? "list-disc text-[rgba(247,244,239,0.8)]"
+                        : "list-disc text-[rgba(36,68,62,0.82)]"
+                    }`}
+                  >
+                    {section.listItems.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+
+  return (
+    <ConfigurableSection
+      configSection="privacy-main"
+      configLabel="Privacidade principal"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
+      className={isFillBackground ? "bg-[#070b0b]" : undefined}
+    >
+      {isFocusBackground ? (
+        <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
+          {content}
+        </div>
+      ) : (
+        content
+      )}
     </ConfigurableSection>
   );
 }
@@ -507,6 +686,316 @@ function PrivacyPolicyBusinessLayout({
   );
 }
 
+function PrivacyPolicyInstitutionalLayout({
+  backgroundStyle = "none",
+}: Readonly<{
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+}>) {
+  const isFillBackground = backgroundStyle === "fill";
+  const isFocusBackground = backgroundStyle === "foco";
+
+  const content = (
+    <>
+      <section
+        className={`relative border-b ${
+          isFillBackground
+            ? "border-[rgba(247,244,239,0.14)] bg-[#070b0b]"
+            : "border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)]"
+        }`}
+      >
+        <div className="mx-auto w-full max-w-[1280px] px-6 py-16 lg:px-10 lg:py-20">
+          <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+            Governança de dados
+          </p>
+          <h1 className="mt-5 max-w-[900px] text-[46px] leading-[0.94] tracking-[-0.04em] text-[var(--color-transparency)] lg:text-[58px]">
+            Política de Privacidade e proteção de dados pessoais
+          </h1>
+          <p className="mt-6 max-w-[860px] text-[17px] leading-[1.8] text-[rgba(247,244,239,0.82)]">
+            Documento institucional com diretrizes de coleta, uso,
+            compartilhamento e retenção de dados pessoais em conformidade com a
+            LGPD e com os fluxos operacionais adotados no site.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-14 lg:py-18">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+          <div className="grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
+            <aside
+              className={`h-fit border px-5 py-6 ${
+                isFillBackground
+                  ? "border-[rgba(247,244,239,0.14)] bg-[rgba(247,244,239,0.04)]"
+                  : "border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)]"
+              }`}
+            >
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
+                Índice
+              </p>
+              <ul className="mt-4 space-y-3 text-[14px] leading-[1.6]">
+                {policySections.map((section) => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      className={`transition-opacity duration-200 hover:opacity-80 ${
+                        isFillBackground
+                          ? "text-[rgba(247,244,239,0.85)]"
+                          : "text-[rgba(36,68,62,0.82)]"
+                      }`}
+                    >
+                      {section.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+
+            <div className="space-y-5">
+              {policySections.map((section) => (
+                <article
+                  id={section.id}
+                  key={section.id}
+                  className={`border px-6 py-7 lg:px-7 ${
+                    isFillBackground
+                      ? "border-[rgba(247,244,239,0.12)] bg-[rgba(247,244,239,0.03)]"
+                      : "border-[rgba(36,68,62,0.08)] bg-[#f9f5ee]"
+                  }`}
+                >
+                  <h2
+                    className={`text-[31px] leading-[1.02] tracking-[-0.03em] lg:text-[36px] ${
+                      isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
+                    }`}
+                  >
+                    {section.title}
+                  </h2>
+                  <div
+                    className={`mt-5 space-y-4 text-[16px] leading-[1.82] ${
+                      isFillBackground ? "text-[rgba(247,244,239,0.82)]" : "text-[rgba(36,68,62,0.82)]"
+                    }`}
+                  >
+                    {section.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                  {section.listItems ? (
+                    <ul
+                      className={`mt-5 space-y-2 border-l pl-5 text-[15px] leading-[1.75] ${
+                        isFillBackground
+                          ? "border-[rgba(203,170,139,0.42)] text-[rgba(247,244,239,0.8)]"
+                          : "border-[rgba(160,128,93,0.32)] text-[rgba(36,68,62,0.82)]"
+                      }`}
+                    >
+                      {section.listItems.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+
+  return (
+    <ConfigurableSection
+      configSection="privacy-main"
+      configLabel="Privacidade principal"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
+      className={isFillBackground ? "bg-[#070b0b] text-[var(--color-transparency)]" : undefined}
+    >
+      {isFocusBackground ? (
+        <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
+          {content}
+        </div>
+      ) : (
+        content
+      )}
+    </ConfigurableSection>
+  );
+}
+
+function PrivacyPolicyGuideLayout({
+  backgroundStyle = "none",
+}: Readonly<{
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+}>) {
+  const isFillBackground = backgroundStyle === "fill";
+  const isFocusBackground = backgroundStyle === "foco";
+
+  const content = (
+    <>
+      <section
+        className={`relative border-b ${
+          isFillBackground
+            ? "border-[rgba(247,244,239,0.14)] bg-[#070b0b]"
+            : "border-[rgba(36,68,62,0.12)] bg-[var(--color-background)]"
+        }`}
+      >
+        <div className="mx-auto w-full max-w-[1280px] px-6 py-16 lg:px-10 lg:py-20">
+          <p className="text-[12px] uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+            Guia de privacidade
+          </p>
+          <h1
+            className={`mt-5 max-w-[900px] text-[48px] leading-[0.94] tracking-[-0.04em] lg:text-[62px] ${
+              isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
+            }`}
+          >
+            Política de Privacidade
+          </h1>
+          <p
+            className={`mt-6 max-w-[860px] text-[17px] leading-[1.8] ${
+              isFillBackground ? "text-[rgba(247,244,239,0.8)]" : "text-[rgba(36,68,62,0.8)]"
+            }`}
+          >
+            Este guia organiza os principais pontos de tratamento de dados em
+            uma leitura sequencial para facilitar consulta rápida e referência.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-14 lg:py-18">
+        <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-10">
+          <div className="space-y-4">
+            {policySections.map((section, index) => (
+              <article
+                id={section.id}
+                key={section.id}
+                className={`border px-6 py-7 lg:px-7 ${
+                  isFillBackground
+                    ? "border-[rgba(247,244,239,0.12)] bg-[rgba(247,244,239,0.03)]"
+                    : "border-[rgba(36,68,62,0.09)] bg-[#f9f5ee]"
+                }`}
+              >
+                <p className="text-[12px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
+                  Seção {index + 1}
+                </p>
+                <h2
+                  className={`mt-3 text-[30px] leading-[1.04] tracking-[-0.03em] lg:text-[34px] ${
+                    isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
+                  }`}
+                >
+                  {section.title}
+                </h2>
+                <div
+                  className={`mt-5 space-y-4 text-[15px] leading-[1.78] ${
+                    isFillBackground ? "text-[rgba(247,244,239,0.82)]" : "text-[rgba(36,68,62,0.82)]"
+                  }`}
+                >
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+                {section.listItems ? (
+                  <ul
+                    className={`mt-5 space-y-2 text-[15px] leading-[1.72] ${
+                      isFillBackground
+                        ? "text-[rgba(247,244,239,0.8)]"
+                        : "text-[rgba(36,68,62,0.82)]"
+                    }`}
+                  >
+                    {section.listItems.map((item) => (
+                      <li key={item}>• {item}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </article>
+            ))}
+          </div>
+
+          <aside
+            className={`h-fit border px-6 py-7 ${
+              isFillBackground
+                ? "border-[rgba(247,244,239,0.14)] bg-[rgba(247,244,239,0.04)]"
+                : "border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)]"
+            }`}
+          >
+            <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+              Navegação rápida
+            </p>
+            <ul className="mt-4 space-y-2 text-[14px] leading-[1.6]">
+              {policySections.map((section) => (
+                <li key={section.id}>
+                  <a
+                    href={`#${section.id}`}
+                    className={`transition-opacity duration-200 hover:opacity-80 ${
+                      isFillBackground
+                        ? "text-[rgba(247,244,239,0.84)]"
+                        : "text-[rgba(36,68,62,0.82)]"
+                    }`}
+                  >
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div
+              className={`mt-7 border-t pt-5 ${
+                isFillBackground ? "border-[rgba(247,244,239,0.12)]" : "border-[rgba(36,68,62,0.12)]"
+              }`}
+            >
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
+                Última atualização
+              </p>
+              <p
+                className={`mt-3 text-[15px] leading-[1.65] ${
+                  isFillBackground ? "text-[rgba(247,244,239,0.84)]" : "text-[rgba(36,68,62,0.82)]"
+                }`}
+              >
+                {lastUpdated}
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+
+  return (
+    <ConfigurableSection
+      configSection="privacy-main"
+      configLabel="Privacidade principal"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
+      className={isFillBackground ? "bg-[#070b0b]" : undefined}
+    >
+      {isFocusBackground ? (
+        <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
+          {content}
+        </div>
+      ) : (
+        content
+      )}
+    </ConfigurableSection>
+  );
+}
+
+function renderPrivacyVariant(
+  variant: PrivacyPolicyVariant,
+  backgroundStyle: StyleSectionLayoutConfig["backgroundStyle"] | undefined,
+): ReactNode {
+  if (variant === "business") {
+    return <PrivacyPolicyBusinessLayout backgroundStyle={backgroundStyle} />;
+  }
+
+  if (variant === "v1") {
+    return <PrivacyPolicyColumnLayout backgroundStyle={backgroundStyle} />;
+  }
+
+  if (variant === "v2") {
+    return <PrivacyPolicyInstitutionalLayout backgroundStyle={backgroundStyle} />;
+  }
+
+  if (variant === "v3") {
+    return <PrivacyPolicyGuideLayout backgroundStyle={backgroundStyle} />;
+  }
+
+  return <PrivacyPolicyDefaultLayout backgroundStyle={backgroundStyle} />;
+}
+
 export default function PrivacyPolicyPageContent() {
   const { preset } = useHomeLayout();
   const activeSections = [...preset.pages.privacyPolicy.sections]
@@ -526,12 +1015,9 @@ export default function PrivacyPolicyPageContent() {
 
         return (
           <Fragment key={section.key}>
-            {section.key === "privacyMain" && variant === "business" ? (
-              <PrivacyPolicyBusinessLayout backgroundStyle={section.backgroundStyle} />
-            ) : null}
-            {section.key === "privacyMain" && variant === "default" ? (
-              <PrivacyPolicyDefaultLayout backgroundStyle={section.backgroundStyle} />
-            ) : null}
+            {section.key === "privacyMain"
+              ? renderPrivacyVariant(variant, section.backgroundStyle)
+              : null}
             {sectionDefinition.divider && section.showDivider && hasNextSection ? (
               <SectionDivider
                 parentSectionKey={sectionDefinition.configKey}

@@ -649,6 +649,9 @@ export const PAGE_SECTION_DEFINITIONS: Record<SitePageKey, StyleSectionConfigDef
       variants: [
         { value: "default", label: "Padrao editorial" },
         { value: "business", label: "Business estruturado" },
+        { value: "v1", label: "Editorial em colunas" },
+        { value: "v2", label: "Painel institucional" },
+        { value: "v3", label: "Guia lateral" },
       ],
       backgroundStyles: [
         { value: "none", label: "Sem" },
