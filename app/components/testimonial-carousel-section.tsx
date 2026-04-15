@@ -11,6 +11,143 @@ import type {
 } from '@/app/home-layout/config';
 import ConfigurableSection from './configurable-section';
 
+type TestimonialItem = (typeof siteContent.pages.home.testimonials.items)[number];
+type WarmTestimonialLayout =
+  | 'editorial-badge'
+  | 'accent-column'
+  | 'quote-panel'
+  | 'statement-band'
+  | 'signature-footer';
+
+const warmLayouts: WarmTestimonialLayout[] = [
+  'editorial-badge',
+  'accent-column',
+  'quote-panel',
+  'statement-band',
+  'signature-footer',
+];
+
+function renderWarmTestimonialCard(
+  testimonial: TestimonialItem,
+  layout: WarmTestimonialLayout,
+) {
+  const hasName = Boolean(testimonial.name?.trim());
+  const hasRole = Boolean(testimonial.role?.trim());
+  const quoteClassName =
+    'text-[18px] leading-[1.85] text-[rgba(36,68,62,0.84)]';
+  const nameClassName =
+    'text-[15px] font-semibold leading-none text-[var(--color-trust)]';
+  const roleClassName =
+    'mt-2 text-[12px] uppercase tracking-[0.18em] text-[rgba(36,68,62,0.48)]';
+
+  const footer = (extraClassName?: string) =>
+    (hasName || hasRole) && (
+      <div
+        className={`relative z-[1] mt-8 border-t border-[rgba(36,68,62,0.10)] pt-5 ${extraClassName ?? ''}`}
+      >
+        {hasName && <p className={nameClassName}>{testimonial.name}</p>}
+        {hasRole && <p className={roleClassName}>{testimonial.role}</p>}
+      </div>
+    );
+
+  switch (layout) {
+    case 'editorial-badge':
+      return (
+        <>
+          <div className="relative z-[1] flex items-start justify-between gap-5">
+            <span className="type-kicker-centered text-[12px] text-[var(--color-elegance)]">
+              Relato
+            </span>
+
+            <div className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-[rgba(160,128,93,0.28)] bg-[rgba(160,128,93,0.08)] text-[26px] leading-none text-[var(--color-elegance)]">
+              ”
+            </div>
+          </div>
+
+          <div className="relative z-[1] mt-6 flex-1">
+            <p className={quoteClassName}>“{testimonial.content}”</p>
+          </div>
+
+          {footer()}
+        </>
+      );
+
+    case 'accent-column':
+      return (
+        <div className="relative z-[1] grid h-full grid-cols-[56px_minmax(0,1fr)] gap-5">
+          <div className="flex flex-col justify-between py-1">
+            <div className="h-14 w-px bg-[rgba(160,128,93,0.32)]" />
+            <div className="type-kicker-centered rotate-180 text-[11px] text-[var(--color-humanity)] [writing-mode:vertical-rl]">
+              Confiança
+            </div>
+            <div className="h-14 w-px bg-[rgba(160,128,93,0.32)]" />
+          </div>
+
+          <div className="flex min-h-0 flex-col justify-between">
+            <p className={quoteClassName}>“{testimonial.content}”</p>
+            {footer()}
+          </div>
+        </div>
+      );
+
+    case 'quote-panel':
+      return (
+        <>
+          <div className="relative z-[1] flex-1 rounded-[22px] border border-[rgba(160,128,93,0.22)] bg-[rgba(247,244,239,0.38)] px-5 py-5">
+            <span className="type-kicker-centered text-[12px] text-[var(--color-humanity)]">
+              Depoimento
+            </span>
+
+            <p className={`${quoteClassName} mt-4`}>“{testimonial.content}”</p>
+          </div>
+
+          {footer('mt-5')}
+        </>
+      );
+
+    case 'statement-band':
+      return (
+        <>
+          <div className="relative z-[1] flex items-center gap-3">
+            <div className="h-px flex-1 bg-[rgba(160,128,93,0.34)]" />
+            <span className="type-kicker-centered text-[12px] text-[var(--color-elegance)]">
+              Atendimento
+            </span>
+            <div className="h-px flex-1 bg-[rgba(160,128,93,0.34)]" />
+          </div>
+
+          <div className="relative z-[1] mt-6 flex-1">
+            <p className={quoteClassName}>“{testimonial.content}”</p>
+          </div>
+
+          {footer()}
+        </>
+      );
+
+    case 'signature-footer':
+      return (
+        <>
+          <div className="relative z-[1] flex-1">
+            <p className={quoteClassName}>“{testimonial.content}”</p>
+          </div>
+
+          {(hasName || hasRole) && (
+            <div className="relative z-[1] mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-[rgba(36,68,62,0.10)] pt-5">
+              <div>
+                {hasName && <p className={nameClassName}>{testimonial.name}</p>}
+                {hasRole && <p className={roleClassName}>{testimonial.role}</p>}
+              </div>
+
+              <div className="rounded-full border border-[rgba(160,128,93,0.24)] bg-[rgba(160,128,93,0.08)] px-3 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-elegance)]">
+                Cliente atendido
+              </div>
+            </div>
+          )}
+        </>
+      );
+  }
+}
+
 type TestimonialCarouselSectionProps = Readonly<{
   variant?: HomeSectionVariant;
   backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
@@ -85,6 +222,7 @@ export default function TestimonialCarouselSection({
             {content.items.map((testimonial, index) => {
               const hasName = Boolean(testimonial.name?.trim());
               const hasRole = Boolean(testimonial.role?.trim());
+              const warmLayout = warmLayouts[index % warmLayouts.length];
 
               return (
                 <SwiperSlide
@@ -116,19 +254,17 @@ export default function TestimonialCarouselSection({
                         }`}
                       />
 
-                      <div className="relative z-[1]">
-                        <p
-                          className={`text-[18px] leading-[1.85] ${
-                            isSplitVariant
-                              ? 'text-[#d6b287]'
-                              : 'text-[rgba(36,68,62,0.82)]'
-                          }`}
-                        >
-                          “{testimonial.content}”
-                        </p>
+                      <div className="relative z-[1] flex h-full flex-1 flex-col">
+                        {isSplitVariant ? (
+                          <p className="text-[18px] leading-[1.85] text-[#d6b287]">
+                            “{testimonial.content}”
+                          </p>
+                        ) : (
+                          renderWarmTestimonialCard(testimonial, warmLayout)
+                        )}
                       </div>
 
-                      {(hasName || hasRole) && (
+                      {isSplitVariant && (hasName || hasRole) && (
                         <div
                           className={`relative z-[1] mt-8 border-t pt-5 ${
                             isSplitVariant
