@@ -229,24 +229,18 @@ function PrivacyPolicyDefaultLayout({
   const sectionCardClassName = isFillBackground
     ? "border border-[rgba(247,244,239,0.12)] bg-[rgba(247,244,239,0.03)] px-6 py-8 lg:px-8"
     : "border border-[rgba(36,68,62,0.08)] bg-[#f9f5ee] px-6 py-8 lg:px-8";
-  const sectionTitleClassName = isFillBackground
-    ? "text-[32px] leading-[1.02] tracking-[-0.04em] text-[var(--color-transparency)] lg:text-[36px]"
-    : "text-[32px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[36px]";
-  const paragraphClassName = isFillBackground
-    ? "type-paragraph-body mt-5 space-y-4 text-[rgba(247,244,239,0.82)]"
-    : "type-paragraph-body mt-5 space-y-4 text-[rgba(36,68,62,0.8)]";
-  const listClassName = isFillBackground
-    ? "mt-5 space-y-3 border-l border-[rgba(203,170,139,0.42)] pl-5 text-[15px] leading-[1.75] text-[rgba(247,244,239,0.8)]"
-    : "mt-5 space-y-3 border-l border-[rgba(160,128,93,0.32)] pl-5 text-[15px] leading-[1.75] text-[rgba(36,68,62,0.82)]";
+  const sectionTitleClassName =
+    "text-[32px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[36px]";
+  const paragraphClassName =
+    "type-paragraph-body mt-5 space-y-4 text-[rgba(36,68,62,0.8)]";
+  const listClassName =
+    "mt-5 space-y-3 border-l border-[rgba(160,128,93,0.32)] pl-5 text-[15px] leading-[1.75] text-[rgba(36,68,62,0.82)]";
   const dateTitleClassName = isFillBackground
     ? "text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]"
     : "text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]";
-  const dateBodyClassName = isFillBackground
-    ? "mt-3 text-[16px] leading-[1.65] text-[rgba(247,244,239,0.82)]"
-    : "mt-3 text-[16px] leading-[1.65] text-[rgba(36,68,62,0.82)]";
-  const rootClassName = isFillBackground
-    ? "bg-[var(--color-trust)] text-[var(--color-transparency)]"
-    : undefined;
+  const dateBodyClassName =
+    "mt-3 text-[16px] leading-[1.65] text-[rgba(36,68,62,0.82)]";
+  const rootClassName = undefined;
 
   return (
     <ConfigurableSection
@@ -472,30 +466,16 @@ function PrivacyPolicyColumnLayout({
                     : "border-[rgba(36,68,62,0.1)] bg-[#f9f5ee]"
                 }`}
               >
-                <h2
-                  className={`text-[30px] leading-[1.02] tracking-[-0.03em] lg:text-[34px] ${
-                    isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
-                  }`}
-                >
+                <h2 className="text-[30px] leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)] lg:text-[34px]">
                   {section.title}
                 </h2>
-                <div
-                  className={`mt-5 space-y-4 text-[15px] leading-[1.78] ${
-                    isFillBackground ? "text-[rgba(247,244,239,0.8)]" : "text-[rgba(36,68,62,0.8)]"
-                  }`}
-                >
+                <div className="mt-5 space-y-4 text-[15px] leading-[1.78] text-[rgba(36,68,62,0.8)]">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
                 {section.listItems ? (
-                  <ul
-                    className={`mt-5 space-y-2 pl-5 text-[15px] leading-[1.7] ${
-                      isFillBackground
-                        ? "list-disc text-[rgba(247,244,239,0.8)]"
-                        : "list-disc text-[rgba(36,68,62,0.82)]"
-                    }`}
-                  >
+                  <ul className="mt-5 list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-[rgba(36,68,62,0.82)]">
                     {section.listItems.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -515,7 +495,7 @@ function PrivacyPolicyColumnLayout({
       configLabel="Privacidade principal"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
-      className={isFillBackground ? "bg-[var(--color-trust)]" : undefined}
+      className={undefined}
     >
       {isFocusBackground ? (
         <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
@@ -535,16 +515,14 @@ function PrivacyPolicyBusinessLayout({
 }>) {
   const isFillBackground = backgroundStyle === "fill";
   const isFocusBackground = backgroundStyle === "foco";
-  const rootClassName = isFillBackground
-    ? "bg-[var(--color-trust)] text-[var(--color-transparency)]"
-    : "text-[var(--color-trust)]";
+  const rootClassName = "text-[var(--color-trust)]";
 
   const businessContent = (
     <>
       <section
         className={`relative border-b ${
           isFillBackground
-            ? "border-[rgba(247,244,239,0.14)]"
+            ? "border-[rgba(247,244,239,0.14)] bg-[var(--color-trust)]"
             : "border-[rgba(36,68,62,0.12)]"
         }`}
       >
@@ -595,32 +573,18 @@ function PrivacyPolicyBusinessLayout({
                     : "border-b border-[rgba(36,68,62,0.1)]"
                 }`}
               >
-                <h2
-                  className={`text-[34px] leading-[1.02] tracking-[-0.03em] lg:text-[40px] ${
-                    isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
-                  }`}
-                >
+                <h2 className="text-[34px] leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)] lg:text-[40px]">
                   {section.title}
                 </h2>
 
-                <div
-                  className={`mt-5 space-y-4 text-[16px] leading-[1.9] ${
-                    isFillBackground ? "text-[rgba(247,244,239,0.8)]" : "text-[rgba(36,68,62,0.82)]"
-                  }`}
-                >
+                <div className="mt-5 space-y-4 text-[16px] leading-[1.9] text-[rgba(36,68,62,0.82)]">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
 
                 {section.listItems ? (
-                  <ul
-                    className={`mt-6 space-y-3 text-[15px] leading-[1.9] ${
-                      isFillBackground
-                        ? "text-[rgba(247,244,239,0.76)]"
-                        : "text-[rgba(36,68,62,0.82)]"
-                    }`}
-                  >
+                  <ul className="mt-6 space-y-3 text-[15px] leading-[1.9] text-[rgba(36,68,62,0.82)]">
                     {section.listItems.map((item) => (
                       <li key={item}>- {item}</li>
                     ))}
@@ -631,34 +595,18 @@ function PrivacyPolicyBusinessLayout({
           </div>
 
           <div
-            className={`mt-14 border px-6 py-6 lg:px-7 ${
-              isFillBackground
-                ? "border-[rgba(247,244,239,0.12)] bg-[rgba(247,244,239,0.04)]"
-                : "border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)]"
-            }`}
+            className="mt-14 border border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)] px-6 py-6 lg:px-7"
           >
             <p className="text-[12px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
               Canal para direitos do titular
             </p>
-            <p
-              className={`mt-4 text-[16px] leading-[1.75] ${
-                isFillBackground ? "text-[rgba(247,244,239,0.82)]" : "text-[rgba(36,68,62,0.82)]"
-              }`}
-            >
+            <p className="mt-4 text-[16px] leading-[1.75] text-[rgba(36,68,62,0.82)]">
               Solicitações relacionadas a dados pessoais podem ser enviadas para{" "}
-              <span
-                className={`font-medium ${
-                  isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
-                }`}
-              >
+              <span className="font-medium text-[var(--color-trust)]">
                 {placeholders.contactEmail}
               </span>{" "}
               ou pelo canal{" "}
-              <span
-                className={`font-medium ${
-                  isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
-                }`}
-              >
+              <span className="font-medium text-[var(--color-trust)]">
                 {placeholders.supportChannel}
               </span>
               .
@@ -738,11 +686,7 @@ function PrivacyPolicyInstitutionalLayout({
                   <li key={section.id}>
                     <a
                       href={`#${section.id}`}
-                      className={`transition-opacity duration-200 hover:opacity-80 ${
-                        isFillBackground
-                          ? "text-[rgba(247,244,239,0.85)]"
-                          : "text-[rgba(36,68,62,0.82)]"
-                      }`}
+                      className="text-[rgba(36,68,62,0.82)] transition-opacity duration-200 hover:opacity-80"
                     >
                       {section.title}
                     </a>
@@ -762,30 +706,16 @@ function PrivacyPolicyInstitutionalLayout({
                       : "border-[rgba(36,68,62,0.08)] bg-[#f9f5ee]"
                   }`}
                 >
-                  <h2
-                    className={`text-[31px] leading-[1.02] tracking-[-0.03em] lg:text-[36px] ${
-                      isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
-                    }`}
-                  >
+                  <h2 className="text-[31px] leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)] lg:text-[36px]">
                     {section.title}
                   </h2>
-                  <div
-                    className={`mt-5 space-y-4 text-[16px] leading-[1.82] ${
-                      isFillBackground ? "text-[rgba(247,244,239,0.82)]" : "text-[rgba(36,68,62,0.82)]"
-                    }`}
-                  >
+                  <div className="mt-5 space-y-4 text-[16px] leading-[1.82] text-[rgba(36,68,62,0.82)]">
                     {section.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
                   </div>
                   {section.listItems ? (
-                    <ul
-                      className={`mt-5 space-y-2 border-l pl-5 text-[15px] leading-[1.75] ${
-                        isFillBackground
-                          ? "border-[rgba(203,170,139,0.42)] text-[rgba(247,244,239,0.8)]"
-                          : "border-[rgba(160,128,93,0.32)] text-[rgba(36,68,62,0.82)]"
-                      }`}
-                    >
+                    <ul className="mt-5 space-y-2 border-l border-[rgba(160,128,93,0.32)] pl-5 text-[15px] leading-[1.75] text-[rgba(36,68,62,0.82)]">
                       {section.listItems.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -806,9 +736,7 @@ function PrivacyPolicyInstitutionalLayout({
       configLabel="Privacidade principal"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
-      className={
-        isFillBackground ? "bg-[var(--color-trust)] text-[var(--color-transparency)]" : undefined
-      }
+      className={undefined}
     >
       {isFocusBackground ? (
         <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
@@ -876,30 +804,16 @@ function PrivacyPolicyGuideLayout({
                 <p className="text-[12px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
                   Seção {index + 1}
                 </p>
-                <h2
-                  className={`mt-3 text-[30px] leading-[1.04] tracking-[-0.03em] lg:text-[34px] ${
-                    isFillBackground ? "text-[var(--color-transparency)]" : "text-[var(--color-trust)]"
-                  }`}
-                >
+                <h2 className="mt-3 text-[30px] leading-[1.04] tracking-[-0.03em] text-[var(--color-trust)] lg:text-[34px]">
                   {section.title}
                 </h2>
-                <div
-                  className={`mt-5 space-y-4 text-[15px] leading-[1.78] ${
-                    isFillBackground ? "text-[rgba(247,244,239,0.82)]" : "text-[rgba(36,68,62,0.82)]"
-                  }`}
-                >
+                <div className="mt-5 space-y-4 text-[15px] leading-[1.78] text-[rgba(36,68,62,0.82)]">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
                 {section.listItems ? (
-                  <ul
-                    className={`mt-5 space-y-2 text-[15px] leading-[1.72] ${
-                      isFillBackground
-                        ? "text-[rgba(247,244,239,0.8)]"
-                        : "text-[rgba(36,68,62,0.82)]"
-                    }`}
-                  >
+                  <ul className="mt-5 space-y-2 text-[15px] leading-[1.72] text-[rgba(36,68,62,0.82)]">
                     {section.listItems.map((item) => (
                       <li key={item}>• {item}</li>
                     ))}
@@ -924,11 +838,7 @@ function PrivacyPolicyGuideLayout({
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className={`transition-opacity duration-200 hover:opacity-80 ${
-                      isFillBackground
-                        ? "text-[rgba(247,244,239,0.84)]"
-                        : "text-[rgba(36,68,62,0.82)]"
-                    }`}
+                    className="text-[rgba(36,68,62,0.82)] transition-opacity duration-200 hover:opacity-80"
                   >
                     {section.title}
                   </a>
@@ -944,11 +854,7 @@ function PrivacyPolicyGuideLayout({
               <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
                 Última atualização
               </p>
-              <p
-                className={`mt-3 text-[15px] leading-[1.65] ${
-                  isFillBackground ? "text-[rgba(247,244,239,0.84)]" : "text-[rgba(36,68,62,0.82)]"
-                }`}
-              >
+              <p className="mt-3 text-[15px] leading-[1.65] text-[rgba(36,68,62,0.82)]">
                 {lastUpdated}
               </p>
             </div>
@@ -964,7 +870,7 @@ function PrivacyPolicyGuideLayout({
       configLabel="Privacidade principal"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
-      className={isFillBackground ? "bg-[var(--color-trust)]" : undefined}
+      className={undefined}
     >
       {isFocusBackground ? (
         <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
