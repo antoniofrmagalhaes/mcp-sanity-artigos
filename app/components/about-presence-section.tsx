@@ -17,6 +17,8 @@ type PresenceItem = {
   width: number;
 };
 
+type AboutPresenceVariant = "default" | "v3" | "v5";
+
 const presenceTitle = "Atuação para além do processo";
 const presenceDescription =
   "Presença e contribuição no cenário jurídico, acadêmico e institucional";
@@ -33,6 +35,16 @@ const presenceItems: PresenceItem[] = [
 ];
 
 const repeatedPresenceItems = [...presenceItems, ...presenceItems];
+
+function normalizeAboutPresenceVariant(
+  variant: StyleSectionVariant,
+): AboutPresenceVariant {
+  if (variant === "v3" || variant === "v5") {
+    return variant;
+  }
+
+  return "default";
+}
 
 function SectionIntro({ centered = true }: Readonly<{ centered?: boolean }>) {
   return (
@@ -93,38 +105,6 @@ function PresenceImageCard({
         </div>
       ) : null}
     </button>
-  );
-}
-
-function V1EditorialFilmstrip({
-  onOpen,
-}: Readonly<{
-  onOpen: (item: PresenceItem) => void;
-}>) {
-  return (
-    <>
-      <SectionIntro />
-
-      <div className="about-presence-viewport relative mt-14 overflow-hidden">
-        <div className="about-presence-edge about-presence-edge-left" />
-        <div className="about-presence-edge about-presence-edge-right" />
-
-        <div
-          className="about-marquee-track flex gap-4"
-          style={{ ["--about-marquee-duration" as string]: "42s" }}
-        >
-          {repeatedPresenceItems.map((item, index) => (
-            <PresenceImageCard
-              key={`${item.src}-${index}`}
-              item={item}
-              className={`w-[270px] shrink-0 ${index % 3 === 0 ? "md:w-[340px]" : "md:w-[300px]"}`}
-              onOpen={onOpen}
-              sizes="(max-width: 768px) 72vw, 320px"
-            />
-          ))}
-        </div>
-      </div>
-    </>
   );
 }
 
@@ -241,75 +221,6 @@ function V3SplitVerticalGallery({
   );
 }
 
-function V4EditorialMosaic({
-  onOpen,
-}: Readonly<{
-  onOpen: (item: PresenceItem) => void;
-}>) {
-  return (
-    <>
-      <SectionIntro />
-
-      <div className="mt-14 grid auto-rows-[220px] gap-4 md:grid-cols-2 xl:grid-cols-12 xl:auto-rows-[260px]">
-        <div className="xl:col-span-5 xl:row-span-2">
-          <PresenceImageCard
-            item={presenceItems[0]}
-            className="h-full"
-            imageClassName="h-full w-full object-cover"
-            onOpen={onOpen}
-            sizes="(max-width: 1280px) 100vw, 38vw"
-          />
-        </div>
-        <div className="xl:col-span-3">
-          <PresenceImageCard
-            item={presenceItems[1]}
-            className="h-full"
-            imageClassName="h-full w-full object-cover"
-            onOpen={onOpen}
-            sizes="(max-width: 1280px) 100vw, 24vw"
-          />
-        </div>
-        <div className="xl:col-span-4">
-          <PresenceImageCard
-            item={presenceItems[2]}
-            className="h-full"
-            imageClassName="h-full w-full object-cover"
-            onOpen={onOpen}
-            sizes="(max-width: 1280px) 100vw, 30vw"
-          />
-        </div>
-        <div className="xl:col-span-4">
-          <PresenceImageCard
-            item={presenceItems[3]}
-            className="h-full"
-            imageClassName="h-full w-full object-cover"
-            onOpen={onOpen}
-            sizes="(max-width: 1280px) 100vw, 30vw"
-          />
-        </div>
-        <div className="xl:col-span-5 xl:row-span-2">
-          <PresenceImageCard
-            item={presenceItems[4]}
-            className="h-full"
-            imageClassName="h-full w-full object-cover"
-            onOpen={onOpen}
-            sizes="(max-width: 1280px) 100vw, 38vw"
-          />
-        </div>
-        <div className="xl:col-span-3">
-          <PresenceImageCard
-            item={presenceItems[5]}
-            className="h-full"
-            imageClassName="h-full w-full object-cover"
-            onOpen={onOpen}
-            sizes="(max-width: 1280px) 100vw, 24vw"
-          />
-        </div>
-      </div>
-    </>
-  );
-}
-
 function V5InstitutionalTimeline({
   onOpen,
 }: Readonly<{
@@ -352,6 +263,7 @@ export default function AboutPresenceSection({
   backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
   variant?: StyleSectionVariant;
 }>) {
+  const safeVariant = normalizeAboutPresenceVariant(variant);
   const [activeItem, setActiveItem] = useState<PresenceItem | null>(null);
 
   useEffect(() => {
@@ -383,17 +295,15 @@ export default function AboutPresenceSection({
         configLabel="Atuacao para alem do processo"
         defaultBackgroundStyle="none"
         backgroundStyle={backgroundStyle}
-        data-layout-variant={variant}
+        data-layout-variant={safeVariant}
         className="border-y border-[rgba(160,128,93,0.16)] bg-[rgba(247,241,232,0.72)] py-18 lg:py-24"
       >
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-          {(variant === "default" || variant === "v1") && (
-            <V1EditorialFilmstrip onOpen={setActiveItem} />
+          {safeVariant === "default" && (
+            <V2DualParallaxGallery onOpen={setActiveItem} />
           )}
-          {variant === "v2" && <V2DualParallaxGallery onOpen={setActiveItem} />}
-          {variant === "v3" && <V3SplitVerticalGallery onOpen={setActiveItem} />}
-          {variant === "v4" && <V4EditorialMosaic onOpen={setActiveItem} />}
-          {variant === "v5" && <V5InstitutionalTimeline onOpen={setActiveItem} />}
+          {safeVariant === "v3" && <V3SplitVerticalGallery onOpen={setActiveItem} />}
+          {safeVariant === "v5" && <V5InstitutionalTimeline onOpen={setActiveItem} />}
         </div>
       </ConfigurableSection>
 

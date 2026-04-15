@@ -552,11 +552,8 @@ export const PAGE_SECTION_DEFINITIONS: Record<SitePageKey, StyleSectionConfigDef
       label: "Atuacao para alem do processo",
       configKey: "about-presence",
       variants: [
-        { value: "default", label: "Padrao" },
-        { value: "v1", label: "Filmstrip editorial" },
-        { value: "v2", label: "Galeria parallax dupla" },
+        { value: "default", label: "Galeria parallax dupla" },
         { value: "v3", label: "Split com galeria vertical" },
-        { value: "v4", label: "Mosaico editorial" },
         { value: "v5", label: "Timeline institucional" },
       ],
       divider: { visibleByDefault: false },
