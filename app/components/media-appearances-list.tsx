@@ -17,10 +17,17 @@ function getYoutubeEmbedUrl(url: string) {
     return null;
   }
 
+  if (/^[a-zA-Z0-9_-]{11}$/.test(normalized)) {
+    return `https://www.youtube.com/embed/${normalized}?autoplay=1&rel=0&modestbranding=1`;
+  }
+
   try {
     const hasProtocol = /^https?:\/\//i.test(normalized);
     const parsedUrl = new URL(hasProtocol ? normalized : `https://${normalized}`);
-    const hostname = parsedUrl.hostname.toLowerCase().replace(/^www\./, "");
+    const hostname = parsedUrl.hostname
+      .toLowerCase()
+      .replace(/^www\./, "")
+      .replace(/^m\./, "");
 
     if (hostname === "youtu.be") {
       const videoId = parsedUrl.pathname.split("/").filter(Boolean)[0];
@@ -31,10 +38,9 @@ function getYoutubeEmbedUrl(url: string) {
 
     if (
       hostname === "youtube.com" ||
-      hostname === "m.youtube.com" ||
       hostname === "youtube-nocookie.com"
     ) {
-      const watchId = parsedUrl.searchParams.get("v");
+      const watchId = parsedUrl.searchParams.get("v") ?? parsedUrl.searchParams.get("vi");
 
       if (watchId) {
         return `https://www.youtube.com/embed/${watchId}?autoplay=1&rel=0&modestbranding=1`;
@@ -58,6 +64,12 @@ function getYoutubeEmbedUrl(url: string) {
       if (liveIndex !== -1 && pathSegments[liveIndex + 1]) {
         return `https://www.youtube.com/embed/${pathSegments[liveIndex + 1]}?autoplay=1&rel=0&modestbranding=1`;
       }
+
+      const lastSegment = pathSegments[pathSegments.length - 1];
+
+      if (lastSegment && /^[a-zA-Z0-9_-]{6,}$/.test(lastSegment)) {
+        return `https://www.youtube.com/embed/${lastSegment}?autoplay=1&rel=0&modestbranding=1`;
+      }
     }
   } catch {
     return null;
@@ -72,11 +84,7 @@ export default function MediaAppearancesList() {
   const [activeVideo, setActiveVideo] = useState<ActiveVideoOverlay | null>(null);
 
   const openVideoOverlay = (item: MediaAppearanceItem) => {
-    const embedUrl = getYoutubeEmbedUrl(item.href);
-
-    if (!embedUrl) {
-      return;
-    }
+    const embedUrl = getYoutubeEmbedUrl(item.href) ?? item.href;
 
     setActiveVideo({
       title: item.title,
