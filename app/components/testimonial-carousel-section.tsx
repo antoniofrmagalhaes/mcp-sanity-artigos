@@ -103,7 +103,9 @@ function renderWarmTestimonialCard(
           type="button"
           aria-expanded={quoteConfig.isExpanded}
           onClick={quoteConfig.onToggle}
-          className="testimonial-no-swipe type-action-label w-fit cursor-pointer text-[11px] leading-none text-[var(--color-elegance)] transition-opacity hover:opacity-80"
+          className={`testimonial-no-swipe type-action-label w-fit cursor-pointer self-end text-right text-[10px] leading-none text-[var(--color-elegance)] transition-opacity hover:opacity-80 ${
+            quoteConfig.isExpanded ? 'mt-5 pt-1' : 'mt-3'
+          }`}
         >
           {quoteConfig.isExpanded ? 'Ver menos' : 'Ver mais'}
         </button>
