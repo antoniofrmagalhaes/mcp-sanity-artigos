@@ -45,7 +45,7 @@ export type ArticlePreviewItem = {
 };
 
 export type MediaAppearanceItem = {
-  category: "news" | "video";
+  category: 'news' | 'video';
   title: string;
   description: string;
   source: string;
@@ -207,57 +207,59 @@ export type SiteContent = {
 
 const serviceItems: ServiceItem[] = [
   {
-    slug: "conducao-de-conflitos-familiares",
-    title: "Condução de conflitos familiares",
+    slug: 'conducao-de-conflitos-familiares',
+    title: 'Condução de conflitos familiares',
     description:
-      "Atuação técnica e sensível para enfrentar disputas familiares com firmeza e responsabilidade.",
-    detailTitle: "Estratégia jurídica para conflitos que exigem direção segura",
+      'Atuação técnica e sensível para enfrentar disputas familiares com firmeza e responsabilidade.',
+    detailTitle: 'Estratégia jurídica para conflitos que exigem direção segura',
     detailDescription:
-      "Atuação voltada à organização do caso, definição da melhor via de solução e condução firme de disputas familiares sem perder a clareza na comunicação. O foco está em reduzir desgaste desnecessário, preservar direitos e sustentar decisões juridicamente consistentes.",
+      'Atuação voltada à organização do caso, definição da melhor via de solução e condução firme de disputas familiares sem perder a clareza na comunicação. O foco está em reduzir desgaste desnecessário, preservar direitos e sustentar decisões juridicamente consistentes.',
     highlights: [
-      "Análise inicial do conflito e do contexto familiar para definir a estratégia adequada.",
-      "Condução de negociações, acordos ou medidas judiciais com comunicação objetiva.",
-      "Atuação em situações delicadas envolvendo dissolução, guarda, convivência e alimentos.",
+      'Análise inicial do conflito e do contexto familiar para definir a estratégia adequada.',
+      'Condução de negociações, acordos ou medidas judiciais com comunicação objetiva.',
+      'Atuação em situações delicadas envolvendo dissolução, guarda, convivência e alimentos.',
     ],
     cta: {
-      label: "Solicitar orientação sobre este serviço",
-      href: "/#contato",
+      label: 'Solicitar orientação sobre este serviço',
+      href: '/#contato',
     },
   },
   {
-    slug: "planejamento-sucessorio",
-    title: "Planejamento sucessório",
+    slug: 'planejamento-sucessorio',
+    title: 'Planejamento sucessório',
     description:
-      "Estruturamos medidas preventivas para organizar patrimônio e sucessão com mais clareza.",
-    detailTitle: "Organização patrimonial para proteger vontades e reduzir conflitos",
+      'Estruturamos medidas preventivas para organizar patrimônio e sucessão com mais clareza.',
+    detailTitle:
+      'Organização patrimonial para proteger vontades e reduzir conflitos',
     detailDescription:
-      "Planejamento sucessório pensado para famílias que desejam previsibilidade, proteção patrimonial e decisões alinhadas ao futuro. O trabalho envolve avaliação do cenário atual, escolha dos instrumentos jurídicos adequados e construção de uma estratégia compreensível para todos os envolvidos.",
+      'Planejamento sucessório pensado para famílias que desejam previsibilidade, proteção patrimonial e decisões alinhadas ao futuro. O trabalho envolve avaliação do cenário atual, escolha dos instrumentos jurídicos adequados e construção de uma estratégia compreensível para todos os envolvidos.',
     highlights: [
-      "Mapeamento de riscos e oportunidades na sucessão patrimonial da família.",
-      "Definição de instrumentos compatíveis com os objetivos, bens e dinâmica familiar.",
-      "Estruturação preventiva para evitar litígios e facilitar a transição patrimonial.",
+      'Mapeamento de riscos e oportunidades na sucessão patrimonial da família.',
+      'Definição de instrumentos compatíveis com os objetivos, bens e dinâmica familiar.',
+      'Estruturação preventiva para evitar litígios e facilitar a transição patrimonial.',
     ],
     cta: {
-      label: "Conversar sobre planejamento sucessório",
-      href: "/#contato",
+      label: 'Conversar sobre planejamento sucessório',
+      href: '/#contato',
     },
   },
   {
-    slug: "acompanhamento-integral",
-    title: "Acompanhamento integral",
+    slug: 'acompanhamento-integral',
+    title: 'Acompanhamento integral',
     description:
-      "Do diagnóstico inicial à execução das medidas necessárias, o atendimento acompanha cada etapa com consistência.",
-    detailTitle: "Presença contínua do início ao desdobramento das medidas necessárias",
+      'Do diagnóstico inicial à execução das medidas necessárias, o atendimento acompanha cada etapa com consistência.',
+    detailTitle:
+      'Presença contínua do início ao desdobramento das medidas necessárias',
     detailDescription:
-      "Atendimento próximo para quem precisa de acompanhamento consistente ao longo de todo o caso. A proposta é oferecer continuidade: diagnóstico, priorização de medidas, esclarecimento das etapas e condução coordenada das decisões que surgem durante o processo.",
+      'Atendimento próximo para quem precisa de acompanhamento consistente ao longo de todo o caso. A proposta é oferecer continuidade: diagnóstico, priorização de medidas, esclarecimento das etapas e condução coordenada das decisões que surgem durante o processo.',
     highlights: [
-      "Leitura completa do cenário para definir prioridades jurídicas e práticas.",
-      "Acompanhamento das etapas com alinhamento constante sobre riscos e próximos passos.",
-      "Atuação integrada para dar continuidade ao caso com previsibilidade e organização.",
+      'Leitura completa do cenário para definir prioridades jurídicas e práticas.',
+      'Acompanhamento das etapas com alinhamento constante sobre riscos e próximos passos.',
+      'Atuação integrada para dar continuidade ao caso com previsibilidade e organização.',
     ],
     cta: {
-      label: "Falar sobre acompanhamento integral",
-      href: "/#contato",
+      label: 'Falar sobre acompanhamento integral',
+      href: '/#contato',
     },
   },
 ];
@@ -265,464 +267,486 @@ const serviceItems: ServiceItem[] = [
 export const siteContent = {
   layout: {
     metadata: {
-      title: "Nathália Valadares | Família e Sucessões",
+      title: 'Nathália Valadares | Família e Sucessões',
       description:
-        "Atuação jurídica em Direito de Família e Sucessões com condução clara, humana e estratégica.",
+        'Atuação jurídica em Direito de Família e Sucessões com condução clara, humana e estratégica.',
     },
     announcementBar: {
-      phone: "+55 67 99127-8331",
-      email: "contato@nathaliavaladares.adv.br",
+      phone: '+55 67 99127-8331',
+      email: 'contato@nathaliavaladares.adv.br',
     },
     header: {
-      logoAlt: "Nathália Valadares Advocacia",
+      logoAlt: 'Nathália Valadares Advocacia',
       navItems: [
-        { href: "/", label: "Início" },
-        { href: "/sobre", label: "Sobre" },
-        { href: "/servicos", label: "Serviços" },
+        { href: '/', label: 'Início' },
+        { href: '/sobre', label: 'Sobre' },
+        { href: '/servicos', label: 'Serviços' },
         {
-          href: "/imprensa",
-          label: "Imprensa",
+          href: '/imprensa',
+          label: 'Imprensa',
         },
-        { href: "/artigos", label: "Artigos" },
-        { href: "/contato", label: "Contato" },
+        { href: '/artigos', label: 'Artigos' },
+        { href: '/contato', label: 'Contato' },
       ],
       cta: {
-        label: "Agendar Consulta",
-        href: "/agendar-consulta",
+        label: 'Agendar Consulta',
+        href: '/agendar-consulta',
       },
     },
     footer: {
-      logoAlt: "Nathália Valadares Advocacia",
+      logoAlt: 'Nathália Valadares Advocacia',
       description:
-        "Atuação jurídica dedicada à proteção das relações familiares, do patrimônio e da organização sucessória com sensibilidade e firmeza técnica.",
-      socialItems: ["ig", "wa", "✉"],
+        'Atuação jurídica dedicada à proteção das relações familiares, do patrimônio e da organização sucessória com sensibilidade e firmeza técnica.',
+      socialItems: ['ig', 'wa', '✉'],
       columns: {
         services: [
-          "Adoção",
-          "Curatela",
-          "Divórcio",
-          "Guarda e Convivência",
-          "Holding",
-          "Inventários",
-          "Planejamento Patrimonial",
-          "Pensão Alimentícia",
-          "Tribunais",
-          "União Estável",
+          'Adoção',
+          'Curatela',
+          'Divórcio',
+          'Guarda e Convivência',
+          'Holding',
+          'Inventários',
+          'Planejamento Patrimonial',
+          'Pensão Alimentícia',
+          'Tribunais',
+          'União Estável',
         ],
-        explore: ["Início", "Sobre", "Serviços", "Imprensa", "Artigos", "Contato"],
+        explore: [
+          'Início',
+          'Sobre',
+          'Serviços',
+          'Imprensa',
+          'Artigos',
+          'Contato',
+        ],
       },
       contactItems: [
-        { label: "Horário", value: "Seg-Sex 08:00-18:00" },
-        { label: "Telefone", value: "+55 67 99127-8331" },
-        { label: "Email", value: "contato@nathaliavaladares.adv.br" },
+        { label: 'Horário', value: 'Seg-Sex 08:00-18:00' },
+        { label: 'Telefone', value: '+55 67 99127-8331' },
+        { label: 'Email', value: 'contato@nathaliavaladares.adv.br' },
       ],
     },
   },
   pages: {
     home: {
       hero: {
-        title: "Família e sucessões tratadas com firmeza, cuidado e clareza.",
+        title: 'Família e sucessões tratadas com firmeza, cuidado e clareza.',
         description:
-          "Condução jurídica estratégica para momentos sensíveis da vida familiar e da organização patrimonial.",
+          'Condução jurídica estratégica para momentos sensíveis da vida familiar e da organização patrimonial.',
         cta: {
-          label: "Agendar Consulta",
-          href: "/agendar-consulta",
+          label: 'Agendar Consulta',
+          href: '/agendar-consulta',
         },
         highlights: [
-          "Experiência consolidada",
-          "Estratégia Patrimonial",
-          "Rigor Técnico",
+          'Experiência consolidada',
+          'Estratégia Patrimonial',
+          'Rigor Técnico',
         ],
       },
       featureCards: {
-        eyebrow: "Como podemos ajudar",
-        title: "Direito de Família e Sucessões com atuação ampla e qualificada",
+        eyebrow: 'Como podemos ajudar',
+        title: 'Direito de Família e Sucessões com atuação ampla e qualificada',
         items: [
           {
-            title: "Dinâmicas familiares conduzidas com precisão jurídica",
+            title: 'Dinâmicas familiares conduzidas com precisão jurídica',
             description:
-              "Divórcio, guarda, convivência e alimentos tratados com rigor técnico e sensibilidade estratégica.",
+              'Divórcio, guarda, convivência e alimentos tratados com rigor técnico e sensibilidade estratégica.',
           },
           {
-            title: "Sucessão patrimonial com previsibilidade e estrutura",
+            title: 'Sucessão patrimonial com previsibilidade e estrutura',
             description:
-              "Organização jurídica voltada à redução de conflitos, à preservação do patrimônio e continuidade dos negócios.",
+              'Organização jurídica voltada à redução de conflitos, à preservação do patrimônio e continuidade dos negócios.',
           },
           {
-            title: "Definição de estratégias em cenários de alta complexidade",
+            title: 'Definição de estratégias em cenários de alta complexidade',
             description:
-              "Condução de casos que exigem conhecimento aprofundado e tomada de decisão qualificada.",
+              'Condução de casos que exigem conhecimento aprofundado e tomada de decisão qualificada.',
           },
           {
-            title: "Planejamento patrimonial para continuidade e proteção",
+            title: 'Planejamento patrimonial para continuidade e proteção',
             description:
-              "Estruturação jurídica orientada à proteção do patrimônio e à perpetuidade da empresa.",
+              'Estruturação jurídica orientada à proteção do patrimônio e à perpetuidade da empresa.',
           },
         ],
       },
       profileSplit: {
-        name: "Nathália de Campos Valadares",
-        role: "Advogada | Professora | MESTRA EM DIREITO",
+        name: 'Nathália de Campos Valadares',
+        role: 'Advogada | Professora | MESTRA EM DIREITO',
         summary:
-          "Com atuação dedicada ao Direito de Família e Sucessões, possui formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.",
+          'Com atuação dedicada ao Direito de Família e Sucessões, possui formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.',
         paragraphs: [
-          "A trajetória reúne sólida formação acadêmica, produção jurídica relevante e experiência prática na condução de demandas complexas, tanto no âmbito consultivo quanto contencioso. É autora do livro Famílias Coparentais, o primeiro no país a tratar do tema e referência nacional no assunto, além de participação recorrente na mídia em discussões jurídicas envolvendo Direito de Família e Sucessões.",
-          "Integra comissões nacionais do Instituto Brasileiro de Direito de Família (IBDFAM) e atua também no planejamento patrimonial, incluindo a estruturação de holdings familiares, com foco na organização, proteção e continuidade do patrimônio.",
-          "A atuação é pautada por estratégia, rigor técnico e compreensão aprofundada das dinâmicas familiares, com condução de casos que envolvem divórcio, pensão alimentícia, adoção, curatela, inventário, testamento e planejamento sucessório, sempre com atenção às particularidades de cada contexto.",
+          'A atuação em Direito de Família, Sucessões e Planejamento Patrimonial é conduzida a partir de uma leitura cuidadosa de cada cenário, com foco na identificação dos pontos sensíveis, dos riscos envolvidos e das prioridades jurídicas de cada caso.',
+          'A partir desse diagnóstico, a estratégia é definida de forma técnica e individualizada, considerando as alternativas possíveis,  negociação, organização preventiva ou atuação judicial, alinhada à realidade da família e à estrutura patrimonial envolvida.',
+          'A condução do caso ocorre com acompanhamento próximo ao longo de todas as etapas, garantindo clareza nas decisões, previsibilidade nos próximos passos e proteção dos interesses envolvidos, seja em demandas como divórcio, guarda, pensão alimentícia, inventário, partilha de bens ou planejamento sucessório.',
+          'A atuação também se estende ao planejamento patrimonial, com estruturação de soluções jurídicas voltadas à organização (como holdings), proteção e continuidade do patrimônio, especialmente em contextos que exigem definição estratégica e segurança jurídica.'
         ],
-        imageAlt: "Retrato profissional de Nathália Valadares",
+        imageAlt: 'Retrato profissional de Nathália Valadares',
       },
       asymmetricServiceGrid: {
         topLeft: {
-          title: "Disponibilidade e escuta atenta",
+          title: 'Disponibilidade e escuta atenta',
           description:
-            "Atendimento personalizado, com análise cuidadosa do contexto familiar e orientação jurídica compatível com a urgência e a sensibilidade do caso.",
+            'Atendimento personalizado, com análise cuidadosa do contexto familiar e orientação jurídica compatível com a urgência e a sensibilidade do caso.',
         },
         topRight: {
-          eyebrow: "O que oferecemos?",
+          eyebrow: 'O que oferecemos?',
           title:
-            "Serviços jurídicos em família e sucessões pensados para decisões seguras",
+            'Serviços jurídicos em família e sucessões pensados para decisões seguras',
         },
         bottomCards: serviceItems,
-        viewAllLabel: "Ver todos os serviços",
+        viewAllLabel: 'Ver todos os serviços',
       },
       services: {
-        eyebrow: "Atuação",
-        title: "Serviços jurídicos organizados em uma única jornada de decisão",
+        eyebrow: 'Atuação',
+        title: 'Serviços jurídicos organizados em uma única jornada de decisão',
         description:
-          "Aqui você encontra, de forma organizada, as principais frentes de atuação em família e sucessões, com explicações objetivas para entender qual caminho faz mais sentido para o seu caso.",
-        detailEyebrow: "Detalhamento do serviço",
-        detailTitlePrefix: "Serviço selecionado",
-        detailFallbackLabel: "Selecione um serviço",
-        ctaTitle: "Precisa entender qual serviço faz mais sentido para o seu caso?",
+          'Aqui você encontra, de forma organizada, as principais frentes de atuação em família e sucessões, com explicações objetivas para entender qual caminho faz mais sentido para o seu caso.',
+        detailEyebrow: 'Detalhamento do serviço',
+        detailTitlePrefix: 'Serviço selecionado',
+        detailFallbackLabel: 'Selecione um serviço',
+        ctaTitle:
+          'Precisa entender qual serviço faz mais sentido para o seu caso?',
         ctaDescription:
-          "A avaliação inicial ajuda a identificar a frente adequada, definir prioridades e orientar os próximos passos com clareza.",
+          'A avaliação inicial ajuda a identificar a frente adequada, definir prioridades e orientar os próximos passos com clareza.',
       },
       texturedMessageBand: {
-        eyebrow: "Cada caso exige estratégia.",
-        title: "Agende uma conversa inicial para compreender o seu cenário.",
-        description: "",
+        eyebrow: 'Cada caso exige estratégia.',
+        title: 'Agende uma conversa inicial para compreender o seu cenário.',
+        description: '',
       },
       testimonials: {
-        eyebrow: "Depoimentos",
-        title: "Confiança construída por quem já foi atendido",
+        eyebrow: 'Depoimentos',
+        title: 'Confiança construída por quem já foi atendido',
         description:
-          "Relatos de clientes que confiaram na condução jurídica de seus casos em Direito de Família, Sucessões e Planejamento Patrimonial.",
+          'Relatos de clientes que confiaram na condução jurídica de seus casos em Direito de Família, Sucessões e Planejamento Patrimonial.',
         items: [
           {
-            name: "Paula V.",
-            role: "Direito de Família",
+            name: 'Paula V.',
+            role: 'Direito de Família',
             content:
-              "A Natália é excelente advogada de família! Confio e recomendo de olhos fechados!",
+              'A Natália é excelente advogada de família! Confio e recomendo de olhos fechados!',
           },
           {
-            name: "Cliente atendida",
-            role: "Inventário",
+            name: 'Cliente atendida',
+            role: 'Inventário',
             content:
-              "Gostaria de te agradecer demais e falar que fui muitíssimo bem recomendada. Parabéns pelo profissionalismo!!",
+              'Gostaria de te agradecer demais e falar que fui muitíssimo bem recomendada. Parabéns pelo profissionalismo!!',
           },
           {
-            name: "Cliente atendida",
-            role: "Curatela e dissolução de união estável",
+            name: 'Cliente atendida',
+            role: 'Curatela e dissolução de união estável',
             content:
-              "Bom!!! Que vc tenha muito sucesso e vai ter! Comprometimento com que se faz! Ética, etc, etc... parabéns!!! Sempre precisamos de pessoas competentes como você!!!!",
+              'Bom!!! Que vc tenha muito sucesso e vai ter! Comprometimento com que se faz! Ética, etc, etc... parabéns!!! Sempre precisamos de pessoas competentes como você!!!!',
           },
           {
-            name: "Cliente atendida",
-            role: "Inventário, anulatória de testamento, exigir contas e curatela",
+            name: 'Cliente atendida',
+            role: 'Inventário, anulatória de testamento, exigir contas e curatela',
             content:
-              "Bom dia Dra Nathalia. Gostaria de dizer que sou muito agradecida a Deus por ter tido você na condução dos processos todos que enfrentei com minhas irmãs, e gostaria de te agradecer todo seu empenho, sabedoria e diligência. Para mim você é um exemplo de excelente profissional.",
+              'Bom dia Dra Nathalia. Gostaria de dizer que sou muito agradecida a Deus por ter tido você na condução dos processos todos que enfrentei com minhas irmãs, e gostaria de te agradecer todo seu empenho, sabedoria e diligência. Para mim você é um exemplo de excelente profissional.',
           },
           {
-            name: "Cliente atendida",
-            role: "Planejamento sucessório",
+            name: 'Cliente atendida',
+            role: 'Planejamento sucessório',
             content:
-              "Boa noite Nathalia!! Muito obrigada pelas felicitações e pelo carinho. Obrigada por todo o cuidado em nossa parceria e pela sensibilidade com a minha história. Sou muito grata pelas conversas sinceras que tivemos e pela escuta atenta que sempre me dedicaram. São em espaços assim que me sinto mais forte para continuar nos meus propósitos.",
+              'Boa noite Nathalia!! Muito obrigada pelas felicitações e pelo carinho. Obrigada por todo o cuidado em nossa parceria e pela sensibilidade com a minha história. Sou muito grata pelas conversas sinceras que tivemos e pela escuta atenta que sempre me dedicaram. São em espaços assim que me sinto mais forte para continuar nos meus propósitos.',
           },
           {
-            name: "Cliente atendida",
-            role: "Pensão alimentícia, guarda e convivência",
+            name: 'Cliente atendida',
+            role: 'Pensão alimentícia, guarda e convivência',
             content:
-              "Nathália, muitíssimo obrigada por tudo. Foram três anos de caminhada e vocês sempre firmes no nosso propósito. Conseguimos questões difíceis de obter, como a guarda unilateral, por exemplo, entre outras tantas.",
+              'Nathália, muitíssimo obrigada por tudo. Foram três anos de caminhada e vocês sempre firmes no nosso propósito. Conseguimos questões difíceis de obter, como a guarda unilateral, por exemplo, entre outras tantas.',
           },
           {
-            name: "Cliente atendida",
-            role: "Negociação de acordo",
+            name: 'Cliente atendida',
+            role: 'Negociação de acordo',
             content:
-              "Aproveito pra agradecer vc e toda sua equipe pelo bom trabalho e porque não dizer, pela paciência em conduzir as negociações.",
+              'Aproveito pra agradecer vc e toda sua equipe pelo bom trabalho e porque não dizer, pela paciência em conduzir as negociações.',
           },
           {
-            name: "Cliente atendida",
-            role: "Revisão de pensão alimentícia",
+            name: 'Cliente atendida',
+            role: 'Revisão de pensão alimentícia',
             content:
-              "Boa tarde, Doutora! Que notícia boa! Deus é maravilhoso! Vou conseguir pagar tranquilamente a faculdade e custear minhas outras necessidades.",
+              'Boa tarde, Doutora! Que notícia boa! Deus é maravilhoso! Vou conseguir pagar tranquilamente a faculdade e custear minhas outras necessidades.',
           },
           {
-            name: "Cliente atendido",
-            role: "Divórcio, partilha de bens, guarda e pensão alimentícia",
-            content: "Dra Nathalia, muito obrigado por tudo.",
+            name: 'Cliente atendido',
+            role: 'Divórcio, partilha de bens, guarda e pensão alimentícia',
+            content: 'Dra Nathalia, muito obrigado por tudo.',
           },
           {
-            name: "Cliente atendida",
-            role: "Inventário",
+            name: 'Cliente atendida',
+            role: 'Inventário',
             content:
-              "Da minha parte, ficou perfeito Dra Nathalia. Abraços e uma boa noite!!",
+              'Da minha parte, ficou perfeito Dra Nathalia. Abraços e uma boa noite!!',
           },
         ],
       },
       faq: {
-        eyebrow: "Perguntas frequentes",
-        title: "Esclarecimentos iniciais.",
+        eyebrow: 'Perguntas frequentes',
+        title: 'Esclarecimentos iniciais.',
         description:
-          "Respostas objetivas para dúvidas recorrentes antes do primeiro atendimento.",
+          'Respostas objetivas para dúvidas recorrentes antes do primeiro atendimento.',
         items: [
           {
-            question: "O atendimento pode ser feito de forma online?",
+            question: 'O atendimento pode ser feito de forma online?',
             answer:
-              "Sim, as consultas e reuniões podem acontecer remotamente ou presencial na cidade de Belo Horizonte/MG.",
+              'Sim, as consultas e reuniões podem acontecer remotamente ou presencial na cidade de Belo Horizonte/MG.',
           },
           {
-            question: "A atuação jurídica do escritório abrange todo o território nacional?",
+            question:
+              'A atuação jurídica do escritório abrange todo o território nacional?',
             answer:
-              "Sim. É possível conduzir demandas em diferentes estados, inclusive de forma digital, o que permite atendimento próximo, estratégico e eficiente, independentemente da localização do cliente.",
+              'Sim. É possível conduzir demandas em diferentes estados, inclusive de forma digital, o que permite atendimento próximo, estratégico e eficiente, independentemente da localização do cliente.',
           },
           {
-            question: "É possível agendar uma conversa inicial para entender o cenário?",
+            question:
+              'É possível agendar uma conversa inicial para entender o cenário?',
             answer:
-              "Sim. A consulta inicial é primordial para compreender o contexto, identificar os pontos mais sensíveis e indicar os próximos passos com clareza, segurança e direção prática, permitindo uma análise técnica adequada desde o início.",
+              'Sim. A consulta inicial é primordial para compreender o contexto, identificar os pontos mais sensíveis e indicar os próximos passos com clareza, segurança e direção prática, permitindo uma análise técnica adequada desde o início.',
           },
           {
-            question: "O atendimento serve apenas para processos judiciais?",
+            question: 'O atendimento serve apenas para processos judiciais?',
             answer:
-              "O atendimento envolve análise estratégica, organização preventiva, negociação e definição da melhor forma de conduzir o caso antes de eventual judicialização.\n\nTambém abrange a elaboração de instrumentos como pactos antenupciais e testamentos, bem como a organização do patrimônio por meio de planejamento patrimonial e sucessório, incluindo a estruturação de holdings, sempre com foco na proteção das relações familiares e de bens e negócios.",
+              'O atendimento envolve análise estratégica, organização preventiva, negociação e definição da melhor forma de conduzir o caso antes de eventual judicialização.\n\nTambém abrange a elaboração de instrumentos como pactos antenupciais e testamentos, bem como a organização do patrimônio por meio de planejamento patrimonial e sucessório, incluindo a estruturação de holdings, sempre com foco na proteção das relações familiares e de bens e negócios.',
           },
           {
-            question: "Como é a comunicação durante o caso?",
+            question: 'Como é a comunicação durante o caso?',
             answer:
-              "A comunicação é próxima e contínua, com acompanhamento cuidadoso nas etapas do caso. As atualizações são feitas de forma clara e objetiva, e o cliente tem acesso direto para tratar dos pontos relevantes sempre que necessário, garantindo alinhamento ao longo de todo o processo.",
+              'A comunicação é próxima e contínua, com acompanhamento cuidadoso nas etapas do caso. As atualizações são feitas de forma clara e objetiva, e o cliente tem acesso direto para tratar dos pontos relevantes sempre que necessário, garantindo alinhamento ao longo de todo o processo.',
           },
           {
-            question: "A atuação pode ser direcionada apenas às instâncias superiores?",
+            question:
+              'A atuação pode ser direcionada apenas às instâncias superiores?',
             answer:
-              "Sim. A atuação pode ser voltada exclusivamente para os tribunais, incluindo a realização de sustentações orais, despachos com Desembargadores e Ministros, bem como o acompanhamento estratégico de recursos, quando essa for a necessidade do caso.",
+              'Sim. A atuação pode ser voltada exclusivamente para os tribunais, incluindo a realização de sustentações orais, despachos com Desembargadores e Ministros, bem como o acompanhamento estratégico de recursos, quando essa for a necessidade do caso.',
           },
         ],
       },
       articlePreviewCarousel: {
-        eyebrow: "Artigos",
-        title: "Conteúdos para orientar decisões em família e sucessões",
+        eyebrow: 'Artigos',
+        title: 'Conteúdos para orientar decisões em família e sucessões',
         description:
-          "Leituras objetivas sobre divórcio, curatela, inventário, testamento e planejamento patrimonial.",
+          'Leituras objetivas sobre divórcio, curatela, inventário, testamento e planejamento patrimonial.',
         viewAll: {
-          label: "Ver todos",
-          href: "/artigos",
+          label: 'Ver todos',
+          href: '/artigos',
         },
-        readMoreLabel: "Leia mais",
+        readMoreLabel: 'Leia mais',
         items: [
           {
-            slug: "inventario-judicial-ou-extrajudicial",
-            category: "Inventário",
+            slug: 'inventario-judicial-ou-extrajudicial',
+            category: 'Inventário',
             title:
-              "Inventário judicial ou extrajudicial: quando cada caminho é indicado",
+              'Inventário judicial ou extrajudicial: quando cada caminho é indicado',
             excerpt:
-              "Entenda os fatores que influenciam a escolha do procedimento e como reduzir desgaste na regularização da sucessão.",
+              'Entenda os fatores que influenciam a escolha do procedimento e como reduzir desgaste na regularização da sucessão.',
           },
           {
-            slug: "como-funciona-a-guarda-dos-filhos",
-            category: "Guarda e convivência",
+            slug: 'como-funciona-a-guarda-dos-filhos',
+            category: 'Guarda e convivência',
             title:
-              "Como funciona a guarda dos filhos e o que o Judiciário observa",
+              'Como funciona a guarda dos filhos e o que o Judiciário observa',
             excerpt:
-              "Aspectos práticos sobre guarda, convivência e os critérios usados para proteger o melhor interesse da criança.",
+              'Aspectos práticos sobre guarda, convivência e os critérios usados para proteger o melhor interesse da criança.',
           },
           {
-            slug: "planejamento-sucessorio-para-familias",
-            category: "Planejamento sucessório",
+            slug: 'planejamento-sucessorio-para-familias',
+            category: 'Planejamento sucessório',
             title:
-              "Planejamento sucessório para famílias que desejam mais previsibilidade",
+              'Planejamento sucessório para famílias que desejam mais previsibilidade',
             excerpt:
-              "Estratégias jurídicas que ajudam a organizar patrimônio, reduzir conflitos e dar segurança às próximas gerações.",
+              'Estratégias jurídicas que ajudam a organizar patrimônio, reduzir conflitos e dar segurança às próximas gerações.',
           },
           {
-            slug: "partilha-de-bens-no-divorcio",
-            category: "Divórcio",
-            title: "Partilha de bens no divórcio: o que precisa ser analisado",
+            slug: 'partilha-de-bens-no-divorcio',
+            category: 'Divórcio',
+            title: 'Partilha de bens no divórcio: o que precisa ser analisado',
             excerpt:
-              "Regime de bens, patrimônio comum e particular e os principais pontos que influenciam a divisão patrimonial.",
+              'Regime de bens, patrimônio comum e particular e os principais pontos que influenciam a divisão patrimonial.',
           },
           {
-            slug: "pensao-alimenticia-como-e-definida",
-            category: "Alimentos",
-            title: "Pensão alimentícia: como é definida e o que pode ser revisto",
-            excerpt:
-              "Entenda os critérios para fixação, revisão e execução de alimentos em diferentes contextos familiares.",
-          },
-          {
-            slug: "testamento-e-organizacao-da-sucessao",
-            category: "Sucessões",
+            slug: 'pensao-alimenticia-como-e-definida',
+            category: 'Alimentos',
             title:
-              "Testamento e organização da sucessão: quando vale a pena planejar",
+              'Pensão alimentícia: como é definida e o que pode ser revisto',
             excerpt:
-              "Planejar com antecedência pode evitar disputas, preservar vontade e facilitar a transição patrimonial.",
+              'Entenda os critérios para fixação, revisão e execução de alimentos em diferentes contextos familiares.',
+          },
+          {
+            slug: 'testamento-e-organizacao-da-sucessao',
+            category: 'Sucessões',
+            title:
+              'Testamento e organização da sucessão: quando vale a pena planejar',
+            excerpt:
+              'Planejar com antecedência pode evitar disputas, preservar vontade e facilitar a transição patrimonial.',
           },
         ],
       },
       backgroundCta: {
-        eyebrow: "Cada caso exige estratégia",
-        title: "Você merece orientação qualificada em decisões que afetam sua família, seu patrimônio e seu negócio",
+        eyebrow: 'Cada caso exige estratégia',
+        title:
+          'Uma decisão bem conduzida começa com orientação jurídica precisa',
         description:
-          "Atuação estratégica para conduzir conflitos familiares e questões sucessórias com firmeza e sensibilidade.",
+          'Casos que envolvem família, patrimônio e sucessão exigem análise cuidadosa e definição estratégica desde o início.',
         cta: {
-          label: "Agendar Consulta",
-          href: "/agendar-consulta",
+          label: 'Agendar Consulta',
+          href: '/agendar-consulta',
         },
       },
       contact: {
-        eyebrow: "Entre em contato",
+        eyebrow: 'Entre em contato',
         title:
-          "Receba orientação jurídica em família e sucessões com clareza e estratégia",
+          'Receba orientação jurídica em família e sucessões com clareza e estratégia',
         description:
-          "Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato.",
+          'Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato.',
         infoItems: [
-          { label: "Telefone", value: "+55 67 99127-8331" },
-          { label: "E-mail", value: "contato@nathaliavaladares.adv.br" },
-          { label: "Atendimento", value: "Segunda a sexta, 08h às 18h" },
-          { label: "Resposta", value: "Retorno inicial em até 1 dia útil" },
+          { label: 'Telefone', value: '+55 67 99127-8331' },
+          { label: 'E-mail', value: 'contato@nathaliavaladares.adv.br' },
+          { label: 'Atendimento', value: 'Segunda a sexta, 08h às 18h' },
+          { label: 'Resposta', value: 'Retorno inicial em até 1 dia útil' },
         ],
         form: {
           fields: {
-            fullName: "Nome completo",
-            phone: "Telefone",
-            email: "E-mail",
-            subject: "Assunto",
-            message: "Mensagem",
+            fullName: 'Nome completo',
+            phone: 'Telefone',
+            email: 'E-mail',
+            subject: 'Assunto',
+            message: 'Mensagem',
           },
           placeholders: {
-            fullName: "Seu nome",
-            phone: "(00) 00000-0000",
-            email: "voce@exemplo.com",
-            subject: "Como podemos ajudar?",
-            message: "Descreva brevemente sua necessidade.",
+            fullName: 'Seu nome',
+            phone: '(00) 00000-0000',
+            email: 'voce@exemplo.com',
+            subject: 'Como podemos ajudar?',
+            message: 'Descreva brevemente sua necessidade.',
           },
-          submitLabel: "Enviar mensagem",
+          submitLabel: 'Enviar mensagem',
         },
       },
     },
     article: {
       dummy: {
-        eyebrow: "Artigo",
-        title: "Conteúdo em preparação",
-        descriptionPrefix: "Esta é uma rota dummy para o artigo",
-        backLabel: "Voltar para a home",
-        backHref: "/",
+        eyebrow: 'Artigo',
+        title: 'Conteúdo em preparação',
+        descriptionPrefix: 'Esta é uma rota dummy para o artigo',
+        backLabel: 'Voltar para a home',
+        backHref: '/',
       },
     },
     mediaAppearances: {
-      eyebrow: "Imprensa",
-      title: "Presença na mídia como referência em temas jurídicos",
+      eyebrow: 'Imprensa',
+      title: 'Presença na mídia como referência em temas jurídicos',
       description:
-        "Entrevistas, reportagens e conteúdos em vídeo com análises qualificadas sobre questões relevantes do Direito de Família, Sucessório e Patrimonial.",
-      listTitle: "Publicações e participações",
+        'Entrevistas, reportagens e conteúdos em vídeo com análises qualificadas sobre questões relevantes do Direito de Família, Sucessório e Patrimonial.',
+      listTitle: 'Publicações e participações',
       items: [
         {
-          category: "news",
-          title: "Como organizar decisões patrimoniais antes de um inventário",
+          category: 'news',
+          title: 'Como organizar decisões patrimoniais antes de um inventário',
           description:
-            "Comentário sobre os cuidados prévios que ajudam a reduzir conflitos familiares e dar mais previsibilidade à condução sucessória.",
-          source: "Jornal Online Exemplo",
-          thumbnail: "/imp1.png",
-          href: "https://g1.com.br",
-          ctaLabel: "Acessar publicação",
+            'Comentário sobre os cuidados prévios que ajudam a reduzir conflitos familiares e dar mais previsibilidade à condução sucessória.',
+          source: 'Jornal Online Exemplo',
+          thumbnail: '/imp1.png',
+          href: 'https://g1.com.br',
+          ctaLabel: 'Acessar publicação',
         },
         {
-          category: "video",
-          title: "Guarda, convivência e acordos possíveis após a separação",
+          category: 'video',
+          title: 'Guarda, convivência e acordos possíveis após a separação',
           description:
-            "Participação em vídeo sobre os critérios mais relevantes para estruturar convivência e guarda com foco em estabilidade para a família.",
-          source: "Canal Jurídico Exemplo",
-          thumbnail: "/imp2.png",
-          href: "https://www.youtube.com/watch?v=entrevista-guarda-convivencia",
-          ctaLabel: "Assistir",
+            'Participação em vídeo sobre os critérios mais relevantes para estruturar convivência e guarda com foco em estabilidade para a família.',
+          source: 'Canal Jurídico Exemplo',
+          thumbnail: '/imp2.png',
+          href: 'https://www.youtube.com/watch?v=entrevista-guarda-convivencia',
+          ctaLabel: 'Assistir',
         },
         {
-          category: "news",
-          title: "Planejamento sucessório para famílias empresárias e patrimônio sensível",
+          category: 'news',
+          title:
+            'Planejamento sucessório para famílias empresárias e patrimônio sensível',
           description:
-            "Análise sobre organização patrimonial, prevenção de litígios e decisões estratégicas voltadas à continuidade familiar.",
-          source: "Portal de Negócios Exemplo",
-          thumbnail: "/imp3.png",
-          href: "https://exemplo.com/entrevista/planejamento-sucessorio-familias-empresarias",
-          ctaLabel: "Acessar publicação",
+            'Análise sobre organização patrimonial, prevenção de litígios e decisões estratégicas voltadas à continuidade familiar.',
+          source: 'Portal de Negócios Exemplo',
+          thumbnail: '/imp3.png',
+          href: 'https://exemplo.com/entrevista/planejamento-sucessorio-familias-empresarias',
+          ctaLabel: 'Acessar publicação',
         },
         {
-          category: "video",
-          title: "Quando o inventário extrajudicial é viável e o que costuma travar o processo",
+          category: 'video',
+          title:
+            'Quando o inventário extrajudicial é viável e o que costuma travar o processo',
           description:
-            "Explicação objetiva sobre requisitos, documentos e pontos que exigem atenção para evitar atrasos desnecessários.",
-          source: "Canal Atualidades do Direito",
-          thumbnail: "/imp4.png",
-          href: "https://www.youtube.com/watch?v=inventario-extrajudicial-viabilidade",
-          ctaLabel: "Assistir",
+            'Explicação objetiva sobre requisitos, documentos e pontos que exigem atenção para evitar atrasos desnecessários.',
+          source: 'Canal Atualidades do Direito',
+          thumbnail: '/imp4.png',
+          href: 'https://www.youtube.com/watch?v=inventario-extrajudicial-viabilidade',
+          ctaLabel: 'Assistir',
         },
         {
-          category: "news",
-          title: "Partilha de bens no divórcio: o que costuma gerar mais conflito",
+          category: 'news',
+          title:
+            'Partilha de bens no divórcio: o que costuma gerar mais conflito',
           description:
-            "Contribuição editorial sobre regime de bens, ativos ocultos e pontos que merecem leitura jurídica estratégica desde o início.",
-          source: "Revista Jurídica Exemplo",
-          thumbnail: "/imp5.png",
-          href: "https://g1.com.br",
-          ctaLabel: "Acessar publicação",
+            'Contribuição editorial sobre regime de bens, ativos ocultos e pontos que merecem leitura jurídica estratégica desde o início.',
+          source: 'Revista Jurídica Exemplo',
+          thumbnail: '/imp5.png',
+          href: 'https://g1.com.br',
+          ctaLabel: 'Acessar publicação',
         },
         {
-          category: "video",
-          title: "Pensão alimentícia: revisão, provas e critérios que realmente importam",
+          category: 'video',
+          title:
+            'Pensão alimentícia: revisão, provas e critérios que realmente importam',
           description:
-            "Conteúdo em vídeo com foco em revisão de alimentos, capacidade contributiva e leitura técnica dos casos mais frequentes.",
-          source: "Canal Família em Debate",
-          thumbnail: "/imp6.png",
-          href: "https://www.youtube.com/watch?v=pensao-alimenticia-revisao-criterios",
-          ctaLabel: "Assistir",
+            'Conteúdo em vídeo com foco em revisão de alimentos, capacidade contributiva e leitura técnica dos casos mais frequentes.',
+          source: 'Canal Família em Debate',
+          thumbnail: '/imp6.png',
+          href: 'https://www.youtube.com/watch?v=pensao-alimenticia-revisao-criterios',
+          ctaLabel: 'Assistir',
         },
         {
-          category: "news",
-          title: "Acordos familiares bem conduzidos evitam desgaste e litígio prolongado",
+          category: 'news',
+          title:
+            'Acordos familiares bem conduzidos evitam desgaste e litígio prolongado',
           description:
-            "Publicação sobre o papel da negociação jurídica estruturada em disputas familiares que exigem firmeza, previsibilidade e comunicação clara.",
-          source: "Portal Atual Exemplo",
-          thumbnail: "/imp7.png",
-          href: "https://exemplo.com/entrevista/acordos-familiares-e-prevencao-de-litigio",
-          ctaLabel: "Acessar publicação",
+            'Publicação sobre o papel da negociação jurídica estruturada em disputas familiares que exigem firmeza, previsibilidade e comunicação clara.',
+          source: 'Portal Atual Exemplo',
+          thumbnail: '/imp7.png',
+          href: 'https://exemplo.com/entrevista/acordos-familiares-e-prevencao-de-litigio',
+          ctaLabel: 'Acessar publicação',
         },
         {
-          category: "video",
-          title: "Divórcio com patrimônio relevante: como organizar prioridades jurídicas",
+          category: 'video',
+          title:
+            'Divórcio com patrimônio relevante: como organizar prioridades jurídicas',
           description:
-            "Participação em vídeo sobre etapas críticas do divórcio com discussão patrimonial, definição de estratégia e redução de ruído decisório.",
-          source: "Canal Estratégia na Prática",
-          thumbnail: "/imp8.png",
-          href: "https://www.youtube.com/watch?v=divorcio-patrimonio-prioridades",
-          ctaLabel: "Assistir",
+            'Participação em vídeo sobre etapas críticas do divórcio com discussão patrimonial, definição de estratégia e redução de ruído decisório.',
+          source: 'Canal Estratégia na Prática',
+          thumbnail: '/imp8.png',
+          href: 'https://www.youtube.com/watch?v=divorcio-patrimonio-prioridades',
+          ctaLabel: 'Assistir',
         },
         {
-          category: "news",
-          title: "Testamento, doações e sucessão: onde começam os conflitos evitáveis",
+          category: 'news',
+          title:
+            'Testamento, doações e sucessão: onde começam os conflitos evitáveis',
           description:
-            "Comentário sobre os pontos de atenção que costumam gerar disputa entre herdeiros e como antecipar decisões de forma juridicamente segura.",
-          source: "Caderno Patrimonial Exemplo",
-          thumbnail: "/imp9.png",
-          href: "https://g1.com.br",
-          ctaLabel: "Acessar publicação",
+            'Comentário sobre os pontos de atenção que costumam gerar disputa entre herdeiros e como antecipar decisões de forma juridicamente segura.',
+          source: 'Caderno Patrimonial Exemplo',
+          thumbnail: '/imp9.png',
+          href: 'https://g1.com.br',
+          ctaLabel: 'Acessar publicação',
         },
         {
-          category: "video",
-          title: "Inventário com herdeiros em desacordo: quais caminhos destravam o caso",
+          category: 'video',
+          title:
+            'Inventário com herdeiros em desacordo: quais caminhos destravam o caso',
           description:
-            "Vídeo com explicação sobre impasses frequentes, documentação estratégica e medidas úteis quando o consenso não acontece no tempo esperado.",
-          source: "Canal Panorama Jurídico",
-          thumbnail: "/imp10.png",
-          href: "https://www.youtube.com/watch?v=inventario-herdeiros-em-desacordo",
-          ctaLabel: "Assistir",
+            'Vídeo com explicação sobre impasses frequentes, documentação estratégica e medidas úteis quando o consenso não acontece no tempo esperado.',
+          source: 'Canal Panorama Jurídico',
+          thumbnail: '/imp10.png',
+          href: 'https://www.youtube.com/watch?v=inventario-herdeiros-em-desacordo',
+          ctaLabel: 'Assistir',
         },
       ],
     },

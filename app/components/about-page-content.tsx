@@ -1,84 +1,93 @@
 'use client';
 
-import { Fragment } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, BookOpenText, Landmark, Scale, ShieldCheck } from "lucide-react";
-import { getSectionDefinitionsForPage, type StyleSectionLayoutConfig } from "@/app/home-layout/config";
-import { useHomeLayout } from "@/app/home-layout/context";
-import AboutPresenceSection from "./about-presence-section";
-import ConfigurableSection from "./configurable-section";
-import CtaButton from "./cta-button";
-import SectionDivider from "./section-divider";
-import { siteContent } from "../content/site-content";
+import { Fragment } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  ArrowUpRight,
+  BookOpenText,
+  Landmark,
+  Scale,
+  ShieldCheck,
+} from 'lucide-react';
+import {
+  getSectionDefinitionsForPage,
+  type StyleSectionLayoutConfig,
+} from '@/app/home-layout/config';
+import { useHomeLayout } from '@/app/home-layout/context';
+import AboutPresenceSection from './about-presence-section';
+import ConfigurableSection from './configurable-section';
+import CtaButton from './cta-button';
+import SectionDivider from './section-divider';
+import { siteContent } from '../content/site-content';
 
 const credentials = [
-  "Atuação especializada em Direito de Família e Sucessões",
-  "Condução estratégica em demandas complexas",
-  "Experiência em estruturação e proteção patrimonial",
-  "Autora de obra jurídica de referência nacional",
+  'Atuação especializada em Direito de Família e Sucessões',
+  'Condução estratégica em demandas complexas',
+  'Experiência em estruturação e proteção patrimonial',
+  'Autora de obra jurídica de referência nacional',
 ] as const;
 
-const aboutHeroTitle = "Atuação qualificada em Direito de Família e Sucessões";
+const aboutHeroTitle = 'Atuação qualificada em Direito de Família e Sucessões';
 
 const aboutHeroSummary =
-  "É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.";
+  'É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.';
 
-const bookPublisherUrl = "https://www.jurua.com.br/shop_item.asp?id=29706";
+const bookPublisherUrl = 'https://www.jurua.com.br/shop_item.asp?id=29706';
 
 const principles = [
   {
     icon: ShieldCheck,
-    title: "Clareza para decidir",
+    title: 'Clareza para decidir',
     description:
-      "Cada caso é conduzido com leitura estratégica, comunicação objetiva e orientação compatível com a sensibilidade do contexto.",
+      'Cada caso é conduzido com leitura estratégica, comunicação objetiva e orientação compatível com a sensibilidade do contexto.',
   },
   {
     icon: Scale,
-    title: "Firmeza técnica",
+    title: 'Firmeza técnica',
     description:
-      "A atuação combina rigor jurídico, organização do caso e definição criteriosa das medidas mais adequadas para cada etapa.",
+      'A atuação combina rigor jurídico, organização do caso e definição criteriosa das medidas mais adequadas para cada etapa.',
   },
   {
     icon: Landmark,
-    title: "Proteção do que importa",
+    title: 'Proteção do que importa',
     description:
-      "O foco está em preservar relações quando possível, reduzir desgaste e proteger patrimônio, vontade e segurança jurídica.",
+      'Atuação orientada à preservação de vínculos quando possível, à redução de desgastes e à proteção do patrimônio, da autonomia e da segurança jurídica.',
   },
 ] as const;
 
 const processSteps = [
   {
-    label: "Diagnóstico",
-    title: "Leitura cuidadosa do cenário e definição das prioridades",
+    label: 'Diagnóstico',
+    title: 'Leitura cuidadosa do cenário e definição das prioridades',
     description:
-      "O primeiro passo é entender os fatos, os pontos sensíveis e os riscos envolvidos para organizar uma direção juridicamente segura.",
+      'O primeiro passo é entender os fatos, os pontos sensíveis e os riscos envolvidos para organizar uma direção juridicamente segura.',
   },
   {
-    label: "Estratégia",
-    title: "Escolha do caminho mais consistente para o caso",
+    label: 'Estratégia',
+    title: 'Escolha do caminho mais consistente para o caso',
     description:
-      "Negociação, organização preventiva ou medida judicial: a estratégia é construída de acordo com o contexto real da família e do patrimônio.",
+      'Negociação, organização preventiva ou medida judicial: a estratégia é construída de acordo com o contexto real da família e do patrimônio.',
   },
   {
-    label: "Condução",
-    title: "Acompanhamento próximo durante as decisões relevantes",
+    label: 'Condução',
+    title: 'Acompanhamento próximo durante as decisões relevantes',
     description:
-      "Cada etapa é tratada com alinhamento claro sobre próximos passos, implicações práticas e proteção dos interesses envolvidos.",
+      'Cada etapa é tratada com alinhamento claro sobre próximos passos, implicações práticas e proteção dos interesses envolvidos.',
   },
 ] as const;
 
 const aboutSectionDefinitionByKey = new Map(
-  getSectionDefinitionsForPage("about").map((sectionDefinition) => [
+  getSectionDefinitionsForPage('about').map((sectionDefinition) => [
     sectionDefinition.key,
     sectionDefinition,
   ]),
 );
 
 function AboutHeroSection({
-  backgroundStyle = "none",
+  backgroundStyle = 'none',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
 }>) {
   const profile = siteContent.pages.home.profileSplit;
 
@@ -154,12 +163,16 @@ function AboutHeroSection({
             <div className="card-surface-warm relative -mt-10 ml-auto max-w-[320px] px-5 py-5">
               <div className="flex items-start gap-4">
                 <div className="card-accent-frame flex h-13 w-13 shrink-0 items-center justify-center self-start">
-                  <BookOpenText className="h-6 w-6 text-[var(--color-elegance)]" strokeWidth={1.7} />
+                  <BookOpenText
+                    className="h-6 w-6 text-[var(--color-elegance)]"
+                    strokeWidth={1.7}
+                  />
                 </div>
 
                 <div>
                   <p className="text-[16px] leading-[1.6] text-[var(--color-trust)]">
-                    Autora do livro <span className="font-medium">Famílias Coparentais</span>,
+                    Autora do livro{' '}
+                    <span className="font-medium">Famílias Coparentais</span>,
                     que pode ser adquirido no link da editora.
                   </p>
                   <a
@@ -185,9 +198,9 @@ function AboutHeroSection({
 }
 
 function AboutPrinciplesSection({
-  backgroundStyle = "none",
+  backgroundStyle = 'none',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
 }>) {
   return (
     <ConfigurableSection
@@ -199,9 +212,12 @@ function AboutPrinciplesSection({
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="max-w-[760px]">
-          <p className="type-kicker-centered text-[var(--color-humanity)]">Forma de atuação</p>
+          <p className="type-kicker-centered text-[var(--color-humanity)]">
+            Forma de atuação
+          </p>
           <h2 className="type-section-title mt-6 max-w-[760px] text-[var(--color-transparency)]">
-            Condução segura para momentos que exigem lucidez, estratégia e cuidado.
+            Condução segura para momentos que exigem lucidez, estratégia e
+            cuidado.
           </h2>
         </div>
 
@@ -215,7 +231,10 @@ function AboutPrinciplesSection({
                 className="bg-[rgba(15,26,24,0.24)] px-7 py-8 lg:px-8 lg:py-10"
               >
                 <div className="card-accent-frame flex h-12 w-12 items-center justify-center bg-[rgba(247,244,239,0.08)]">
-                  <Icon className="h-5 w-5 text-[var(--color-humanity)]" strokeWidth={1.8} />
+                  <Icon
+                    className="h-5 w-5 text-[var(--color-humanity)]"
+                    strokeWidth={1.8}
+                  />
                 </div>
 
                 <h3 className="mt-6 text-[28px] leading-[1.02] tracking-[-0.04em] text-[var(--color-transparency)]">
@@ -234,9 +253,9 @@ function AboutPrinciplesSection({
 }
 
 function AboutProcessSection({
-  backgroundStyle = "none",
+  backgroundStyle = 'none',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
 }>) {
   const profile = siteContent.pages.home.profileSplit;
 
@@ -251,7 +270,9 @@ function AboutProcessSection({
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.9fr)] lg:px-10">
         <div className="max-w-[640px]">
           <div className="section-kicker-inline">
-            <p className="section-kicker-inline-label">Como o trabalho acontece</p>
+            <p className="section-kicker-inline-label">
+              Como o trabalho acontece
+            </p>
           </div>
 
           <h2 className="type-section-title mt-6 text-[var(--color-trust)]">
@@ -267,9 +288,12 @@ function AboutProcessSection({
 
         <div className="grid gap-4">
           {processSteps.map((step, index) => (
-            <article key={step.title} className="card-surface-warm px-6 py-6 lg:px-7">
+            <article
+              key={step.title}
+              className="card-surface-warm px-6 py-6 lg:px-7"
+            >
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-                {String(index + 1).padStart(2, "0")} · {step.label}
+                {String(index + 1).padStart(2, '0')} · {step.label}
               </p>
               <h3 className="mt-3 text-[26px] leading-[1.04] tracking-[-0.04em] text-[var(--color-trust)]">
                 {step.title}
@@ -286,9 +310,9 @@ function AboutProcessSection({
 }
 
 function AboutInstitutionalSection({
-  backgroundStyle = "none",
+  backgroundStyle = 'none',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
 }>) {
   const profile = siteContent.pages.home.profileSplit;
 
@@ -306,12 +330,13 @@ function AboutInstitutionalSection({
             Direção institucional
           </p>
           <h2 className="type-section-title mt-6 max-w-[620px] text-[var(--color-transparency)]">
-            “Decisões familiares e patrimoniais pedem estratégia sem perder humanidade.”
+            “Decisões familiares e patrimoniais pedem estratégia sem perder
+            humanidade.”
           </h2>
           <p className="mt-6 max-w-[620px] text-[16px] leading-[1.9] text-[rgba(247,244,239,0.76)]">
-            A proposta da atuação é oferecer clareza para situações complexas, reduzir
-            desgaste desnecessário e sustentar escolhas juridicamente consistentes desde o
-            primeiro movimento do caso.
+            A proposta da atuação é oferecer clareza para situações complexas,
+            reduzir desgaste desnecessário e sustentar escolhas juridicamente
+            consistentes desde o primeiro movimento do caso.
           </p>
         </div>
 
@@ -326,9 +351,9 @@ function AboutInstitutionalSection({
             {profile.role}
           </p>
           <p className="mt-6 text-[15px] leading-[1.8] text-[rgba(36,68,62,0.74)]">
-            Atendimento próximo para orientar decisões delicadas com leitura jurídica
-            aprofundada, organização prática e comunicação clara ao longo de toda a
-            condução.
+            Atendimento próximo para orientar decisões delicadas com leitura
+            jurídica aprofundada, organização prática e comunicação clara ao
+            longo de toda a condução.
           </p>
 
           <div className="mt-8 space-y-3 border-t border-[rgba(160,128,93,0.18)] pt-5">
@@ -365,9 +390,9 @@ function AboutInstitutionalSection({
 }
 
 function AboutCtaSection({
-  backgroundStyle = "none",
+  backgroundStyle = 'none',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
 }>) {
   const cta = siteContent.pages.home.backgroundCta;
 
@@ -381,8 +406,12 @@ function AboutCtaSection({
     >
       <div className="mx-auto w-full max-w-[1180px] px-6 lg:px-10">
         <div className="card-surface-warm px-7 py-10 text-center lg:px-12 lg:py-12">
-          <p className="type-kicker-centered text-[var(--color-humanity)]">Próximo passo</p>
-          <h2 className="type-section-title mt-6 text-[var(--color-trust)]">{cta.title}</h2>
+          <p className="type-kicker-centered text-[var(--color-humanity)]">
+            Próximo passo
+          </p>
+          <h2 className="type-section-title mt-6 text-[var(--color-trust)]">
+            {cta.title}
+          </h2>
           <p className="type-section-body mx-auto mt-6 max-w-[720px] text-[rgba(36,68,62,0.74)]">
             {cta.description}
           </p>
@@ -419,28 +448,34 @@ export default function AboutPageContent() {
 
         return (
           <Fragment key={section.key}>
-            {section.key === "aboutHero" ? (
+            {section.key === 'aboutHero' ? (
               <AboutHeroSection backgroundStyle={section.backgroundStyle} />
             ) : null}
-            {section.key === "aboutPrinciples" ? (
-              <AboutPrinciplesSection backgroundStyle={section.backgroundStyle} />
+            {section.key === 'aboutPrinciples' ? (
+              <AboutPrinciplesSection
+                backgroundStyle={section.backgroundStyle}
+              />
             ) : null}
-            {section.key === "aboutProcess" ? (
+            {section.key === 'aboutProcess' ? (
               <AboutProcessSection backgroundStyle={section.backgroundStyle} />
             ) : null}
-            {section.key === "aboutPresence" ? (
+            {section.key === 'aboutPresence' ? (
               <AboutPresenceSection
                 backgroundStyle={section.backgroundStyle}
                 variant={section.variant}
               />
             ) : null}
-            {section.key === "aboutInstitutional" ? (
-              <AboutInstitutionalSection backgroundStyle={section.backgroundStyle} />
+            {section.key === 'aboutInstitutional' ? (
+              <AboutInstitutionalSection
+                backgroundStyle={section.backgroundStyle}
+              />
             ) : null}
-            {section.key === "aboutCta" ? (
+            {section.key === 'aboutCta' ? (
               <AboutCtaSection backgroundStyle={section.backgroundStyle} />
             ) : null}
-            {sectionDefinition.divider && section.showDivider && hasNextSection ? (
+            {sectionDefinition.divider &&
+            section.showDivider &&
+            hasNextSection ? (
               <SectionDivider
                 parentSectionKey={sectionDefinition.configKey}
                 visibleByDefault={section.showDivider}
