@@ -55,6 +55,18 @@ type PanelTabKey =
   | "mediaAppearances"
   | "articles";
 
+const PANEL_TAB_OPTIONS: Array<{ key: PanelTabKey; label: string }> = [
+  { key: "appearance", label: "Aparencia" },
+  { key: "layout", label: "Layout" },
+  { key: "home", label: "Home" },
+  { key: "services", label: "Servicos" },
+  { key: "about", label: "Sobre" },
+  { key: "privacyPolicy", label: "Privacidade" },
+  { key: "contact", label: "Contato" },
+  { key: "mediaAppearances", label: "Imprensa" },
+  { key: "articles", label: "Artigos" },
+];
+
 type ManagedSection = {
   backgroundStyle: StyleSectionBackgroundStyle;
   enableFixedHeightTruncation?: boolean;
@@ -431,17 +443,7 @@ export default function HomeLayoutControl() {
     : undefined;
   const exportValue = stringifySiteStylePreset(preset);
   const selectedTabLabel =
-    {
-      appearance: "Aparencia",
-      layout: "Layout",
-      home: "Home",
-      services: "Servicos",
-      about: "Sobre",
-      privacyPolicy: "Privacidade",
-      contact: "Contato",
-      mediaAppearances: "Imprensa",
-      articles: "Artigos",
-    }[selectedTab] ?? "Pagina";
+    PANEL_TAB_OPTIONS.find((tabOption) => tabOption.key === selectedTab)?.label ?? "Pagina";
 
   const handleImport = () => {
     const result = importPresetFromJson(importValue);
@@ -574,30 +576,42 @@ export default function HomeLayoutControl() {
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-trust)]"
-                >
-                  <RotateCcw className="h-3 w-3" strokeWidth={1.9} />
-                  Default
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveModal("export")}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-trust)]"
-                >
-                  <Copy className="h-3 w-3" strokeWidth={1.9} />
-                  Exportar JSON
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveModal("import")}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-trust)]"
-                >
-                  Importar JSON
-                </button>
+              <div className="mt-4">
+                <details className="group relative w-fit">
+                  <summary className="inline-flex list-none cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-trust)] [&::-webkit-details-marker]:hidden">
+                    Acoes
+                    <ChevronDown
+                      className="h-3 w-3 text-[var(--color-elegance)] transition-transform group-open:rotate-180"
+                      strokeWidth={1.9}
+                    />
+                  </summary>
+
+                  <div className="absolute left-0 z-10 mt-2 min-w-[210px] border border-[rgba(36,68,62,0.12)] bg-white p-1 shadow-[0_10px_26px_rgba(15,23,42,0.12)]">
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="flex w-full cursor-pointer items-center gap-2 px-2 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
+                    >
+                      <RotateCcw className="h-3 w-3" strokeWidth={1.9} />
+                      Default
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal("export")}
+                      className="flex w-full cursor-pointer items-center gap-2 px-2 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
+                    >
+                      <Copy className="h-3 w-3" strokeWidth={1.9} />
+                      Exportar JSON
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal("import")}
+                      className="flex w-full cursor-pointer items-center gap-2 px-2 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
+                    >
+                      Importar JSON
+                    </button>
+                  </div>
+                </details>
               </div>
 
               {feedbackMessage ? (
@@ -616,46 +630,31 @@ export default function HomeLayoutControl() {
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 py-5 lg:px-8 lg:py-8">
-              <div className="mb-6 flex flex-wrap gap-2">
-                {[
-                  { key: "appearance", label: "Aparencia" },
-                  { key: "layout", label: "Layout" },
-                  { key: "home", label: "Home" },
-                  { key: "services", label: "Servicos" },
-                  { key: "about", label: "Sobre" },
-                  { key: "privacyPolicy", label: "Privacidade" },
-                  { key: "contact", label: "Contato" },
-                  { key: "mediaAppearances", label: "Imprensa" },
-                  { key: "articles", label: "Artigos" },
-                ].map((tab) => {
-                  const isActive = selectedTab === tab.key;
+              <div className="mb-6">
+                <label className={labelClassName}>Menu</label>
+                <select
+                  value={selectedTab}
+                  onChange={(event) => {
+                    const nextTab = event.target.value as PanelTabKey;
+                    setSelectedTab(nextTab);
 
-                  return (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      onClick={() => {
-                        setSelectedTab(tab.key as PanelTabKey);
-
-                        if (
-                          tab.key === "home" ||
-                          tab.key === "services" ||
-                          tab.key === "about" ||
-                          tab.key === "privacyPolicy"
-                        ) {
-                          setEditingPageKey(tab.key);
-                        }
-                      }}
-                      className={`inline-flex cursor-pointer items-center justify-center border px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] ${
-                        isActive
-                          ? "border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] text-[#f7f4ef]"
-                          : "border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
+                    if (
+                      nextTab === "home" ||
+                      nextTab === "services" ||
+                      nextTab === "about" ||
+                      nextTab === "privacyPolicy"
+                    ) {
+                      setEditingPageKey(nextTab);
+                    }
+                  }}
+                  className={selectClassName}
+                >
+                  {PANEL_TAB_OPTIONS.map((tabOption) => (
+                    <option key={tabOption.key} value={tabOption.key}>
+                      {tabOption.label}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {selectedTab === "appearance" ? (
