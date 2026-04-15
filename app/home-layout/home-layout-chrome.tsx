@@ -56,16 +56,21 @@ export default function HomeLayoutChrome({
   }, []);
 
   const activePageKey = getPageKeyFromPathname(clientPathname);
+  const isStandalonePreviewRoute = clientPathname === "/teste-config";
 
   return (
     <HomeLayoutProvider activePageKey={activePageKey}>
-      <div className="flex min-h-screen flex-col">
-        <SiteHeader />
-        <main className="pattern-preview-main flex-1">{children}</main>
-        <SiteFooter />
-        {isLayoutPreviewEnabled ? <HomeLayoutControl /> : null}
-        <WhatsAppFloatingButton />
-      </div>
+      {isStandalonePreviewRoute ? (
+        <main className="pattern-preview-main">{children}</main>
+      ) : (
+        <div className="flex min-h-screen flex-col">
+          <SiteHeader />
+          <main className="pattern-preview-main flex-1">{children}</main>
+          <SiteFooter />
+          {isLayoutPreviewEnabled ? <HomeLayoutControl /> : null}
+          <WhatsAppFloatingButton />
+        </div>
+      )}
     </HomeLayoutProvider>
   );
 }
