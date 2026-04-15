@@ -393,7 +393,7 @@ export default function HomeLayoutControl() {
   }, [activeModal, isOpen]);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-6 right-6 z-[60]">
       <button
         type="button"
         onClick={() => setIsOpen((currentValue) => !currentValue)}
@@ -403,7 +403,7 @@ export default function HomeLayoutControl() {
       </button>
 
       {isOpen ? (
-        <div className="fixed inset-0 z-50 bg-[rgba(17,27,24,0.38)] backdrop-blur-[3px]">
+        <div className="fixed inset-0 z-[60] bg-[rgba(17,27,24,0.38)] backdrop-blur-[3px]">
           <div className="h-full overflow-y-auto">
             <div className="flex h-screen w-screen flex-col">
               <div className="flex min-h-full flex-1 flex-col bg-[#fbfaf7] shadow-[0_24px_70px_rgba(15,23,42,0.18)]">
