@@ -345,6 +345,7 @@ function SortableSectionItem({
   index: number;
   section: StyleSectionConfigDefinition;
 }>) {
+  const [isVisible, setIsVisible] = useState(true);
   const {
     attributes,
     isDragging,
@@ -393,9 +394,18 @@ function SortableSectionItem({
               </p>
             </div>
 
-            <div className="border border-[rgba(160,128,93,0.18)] px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--color-elegance)]">
-              ativa
-            </div>
+            <button
+              type="button"
+              onClick={() => setIsVisible((currentValue) => !currentValue)}
+              aria-pressed={isVisible}
+              className={`cursor-pointer border px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] transition-colors ${
+                isVisible
+                  ? "border-[rgba(160,128,93,0.24)] bg-[rgba(160,128,93,0.08)] text-[var(--color-elegance)]"
+                  : "border-[rgba(36,68,62,0.12)] bg-white text-[rgba(36,68,62,0.62)]"
+              }`}
+            >
+              {isVisible ? "esconder" : "mostrar"}
+            </button>
           </div>
 
           {isDragging ? (
