@@ -33,6 +33,8 @@ import {
   HOME_HERO_DIVIDER_STYLE_OPTIONS,
   HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
   HOME_LAYOUT_PATTERN_OPTIONS,
+  type HomeLayoutColorToken,
+  type HomeLayoutPattern,
   getPageDefinition,
   getSectionDefinitionsForPage,
   type StyleSectionConfigDefinition,
@@ -44,6 +46,18 @@ type DrawerTabKey = "global" | "layout" | "page";
 export default function TesteConfigScreen() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [selectedTab, setSelectedTab] = useState<DrawerTabKey>("page");
+  const [selectedPattern, setSelectedPattern] = useState<HomeLayoutPattern>(
+    HOME_LAYOUT_PATTERN_OPTIONS[0]?.value ?? "none",
+  );
+  const [globalPalette, setGlobalPalette] = useState<Record<HomeLayoutColorToken, string>>({
+    trust: "#24443e",
+    lightness: "#365650",
+    elegance: "#a0805d",
+    humanity: "#cbaa8b",
+    transparency: "#f7f4ef",
+    background: "#f7f1e8",
+    cardWarm: "#e8dccb",
+  });
   const { activePageKey } = useHomeLayout();
   const activePageDefinition = getPageDefinition(activePageKey);
   const [sectionsByPage, setSectionsByPage] = useState(() => ({
@@ -113,6 +127,13 @@ export default function TesteConfigScreen() {
         [activePageKey]: arrayMove(currentSections, oldIndex, newIndex),
       };
     });
+  };
+
+  const handleGlobalColorChange = (token: HomeLayoutColorToken, value: string) => {
+    setGlobalPalette((currentPalette) => ({
+      ...currentPalette,
+      [token]: value,
+    }));
   };
 
   return (
@@ -193,28 +214,46 @@ export default function TesteConfigScreen() {
                     description="Paleta, pattern e tokens compartilhados pelas paginas."
                     icon={<Settings2 className="h-4 w-4" strokeWidth={1.9} />}
                   >
-                    <div className="grid gap-3">
-                      <FakeSelect
-                        label="Pattern"
-                        value={HOME_LAYOUT_PATTERN_OPTIONS[0]?.label ?? "Sem padrao"}
-                      />
-                    </div>
-
-                    <div className="mt-4 grid grid-cols-2 gap-2">
-                      {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.slice(0, 4).map((token) => (
-                        <div
-                          key={token.value}
-                          className="border border-[rgba(36,68,62,0.08)] bg-white p-3"
+                    <InnerPanel
+                      eyebrow="pattern"
+                      title="Pattern"
+                      description="Define a textura base aplicada ao preview do site."
+                    >
+                      <label className="block">
+                        <span className="sr-only">Selecionar pattern global</span>
+                        <select
+                          value={selectedPattern}
+                          onChange={(event) =>
+                            setSelectedPattern(event.target.value as HomeLayoutPattern)
+                          }
+                          className="mt-2 h-12 w-full cursor-pointer border border-[rgba(36,68,62,0.08)] bg-white px-4 text-[13px] text-[var(--color-trust)] outline-none"
                         >
-                          <div
-                            className="h-8 border border-[rgba(36,68,62,0.08)]"
-                            style={{ backgroundColor: token.defaultHex }}
-                          />
-                          <p className="mt-2 text-[11px] font-medium text-[var(--color-trust)]">
-                            {token.label}
-                          </p>
+                          {HOME_LAYOUT_PATTERN_OPTIONS.map((patternOption) => (
+                            <option key={patternOption.value} value={patternOption.value}>
+                              {patternOption.label}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    </InnerPanel>
+
+                    <div className="mt-4">
+                      <InnerPanel
+                        eyebrow="color palette"
+                        title="Color palette"
+                        description="Seletores de cor funcionais para a paleta global do preset."
+                      >
+                        <div className="grid gap-2">
+                          {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.map((token) => (
+                            <ColorTokenRow
+                              key={token.value}
+                              hex={globalPalette[token.value]}
+                              label={token.label}
+                              onChange={(value) => handleGlobalColorChange(token.value, value)}
+                            />
+                          ))}
                         </div>
-                      ))}
+                      </InnerPanel>
                     </div>
                   </DrawerCard>
                 </div>
@@ -328,6 +367,35 @@ export default function TesteConfigScreen() {
   );
 }
 
+function ColorTokenRow({
+  hex,
+  label,
+  onChange,
+}: Readonly<{
+  hex: string;
+  label: string;
+  onChange: (value: string) => void;
+}>) {
+  return (
+    <label className="flex cursor-pointer items-center gap-3 border border-[rgba(36,68,62,0.08)] bg-white px-3 py-3">
+      <input
+        type="color"
+        value={hex}
+        onChange={(event) => onChange(event.target.value)}
+        className="h-8 w-8 cursor-pointer border border-[rgba(36,68,62,0.14)] bg-transparent p-0"
+        aria-label={`Selecionar cor para ${label}`}
+      />
+
+      <span className="min-w-0 flex-1">
+        <span className="block text-[13px] font-medium text-[var(--color-trust)]">{label}</span>
+        <span className="mt-1 block text-[11px] uppercase tracking-[0.14em] text-[rgba(36,68,62,0.52)]">
+          {hex}
+        </span>
+      </span>
+    </label>
+  );
+}
+
 function SortableSectionItem({
   index,
   section,
@@ -436,6 +504,33 @@ function DrawerCard({
       </p>
       <div className="mt-4">{children}</div>
     </section>
+  );
+}
+
+function InnerPanel({
+  children,
+  description,
+  eyebrow,
+  title,
+}: Readonly<{
+  children: React.ReactNode;
+  description: string;
+  eyebrow: string;
+  title: string;
+}>) {
+  return (
+    <div className="border border-[rgba(36,68,62,0.08)] bg-[#fdfcf9] p-4">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+        {eyebrow}
+      </p>
+      <h3 className="mt-3 text-[18px] leading-[1.04] tracking-[-0.03em] text-[var(--color-trust)]">
+        {title}
+      </h3>
+      <p className="mt-2 text-[13px] leading-[1.7] text-[rgba(36,68,62,0.68)]">
+        {description}
+      </p>
+      <div className="mt-4">{children}</div>
+    </div>
   );
 }
 
