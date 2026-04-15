@@ -22,15 +22,14 @@ const presenceDescription =
   "Presença e contribuição no cenário jurídico, acadêmico e institucional";
 
 const presenceItems: PresenceItem[] = [
-  { src: "/atua1.png", alt: "Participação em conteúdo institucional", label: "Institucional", width: 406, height: 724 },
-  { src: "/atua2.png", alt: "Atuação em contexto acadêmico", label: "Acadêmico", width: 610, height: 618 },
-  { src: "/atua3.png", alt: "Participação em mídia jurídica", label: "Mídia", width: 376, height: 670 },
-  { src: "/atua4.png", alt: "Contribuição em evento da área jurídica", label: "Eventos", width: 405, height: 475 },
-  { src: "/atua5.png", alt: "Presença em atividade profissional pública", label: "Presença pública", width: 385, height: 672 },
-  { src: "/atua6.png", alt: "Registro de atuação docente", label: "Docência", width: 404, height: 394 },
-  { src: "/atua7.png", alt: "Participação institucional em direito de família", label: "IBDFAM", width: 406, height: 543 },
-  { src: "/atua8.png", alt: "Contribuição em produção e debate jurídico", label: "Debate jurídico", width: 407, height: 544 },
-  { src: "/atua9.png", alt: "Atuação em publicação e imprensa", label: "Publicação", width: 408, height: 548 },
+  { src: "/atua1.jpeg", alt: "Participação em conteúdo institucional", label: "Institucional", width: 1080, height: 1920 },
+  { src: "/atua2.jpeg", alt: "Atuação em contexto acadêmico", label: "Acadêmico", width: 1080, height: 1920 },
+  { src: "/atua3.jpeg", alt: "Participação em mídia jurídica", label: "Mídia", width: 1080, height: 1920 },
+  { src: "/atua4.jpeg", alt: "Contribuição em evento da área jurídica", label: "Eventos", width: 736, height: 1280 },
+  { src: "/atua5.jpeg", alt: "Presença em atividade profissional pública", label: "Presença pública", width: 1200, height: 1600 },
+  { src: "/atua6.jpeg", alt: "Registro de atuação docente", label: "Docência", width: 810, height: 1080 },
+  { src: "/atua7.jpeg", alt: "Participação institucional em direito de família", label: "IBDFAM", width: 960, height: 1280 },
+  { src: "/atua8.jpeg", alt: "Contribuição em produção e debate jurídico", label: "Debate jurídico", width: 894, height: 1114 },
 ];
 
 const repeatedPresenceItems = [...presenceItems, ...presenceItems];
