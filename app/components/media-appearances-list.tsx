@@ -8,9 +8,27 @@ import type { MediaAppearanceItem } from "../content/site-content";
 import { useMediaAppearances } from "../hooks/use-media-appearances";
 import SharedOverlay from "./shared-overlay";
 
-type ActiveVideoOverlay = { title: string; embedUrl: string };
+type ActiveVideoOverlay = {
+  title: string;
+  embedUrl: string | null;
+  originalHref: string;
+};
 
-function getYoutubeEmbedUrl(url: string) {
+function normalizeExternalHref(url: string) {
+  const normalized = url.trim();
+
+  if (!normalized) {
+    return "";
+  }
+
+  if (/^https?:\/\//i.test(normalized)) {
+    return normalized;
+  }
+
+  return `https://${normalized}`;
+}
+
+function getYoutubeVideoId(url: string) {
   const normalized = url.trim();
 
   if (!normalized) {
@@ -18,7 +36,7 @@ function getYoutubeEmbedUrl(url: string) {
   }
 
   if (/^[a-zA-Z0-9_-]{11}$/.test(normalized)) {
-    return `https://www.youtube.com/embed/${normalized}?autoplay=1&rel=0&modestbranding=1`;
+    return normalized;
   }
 
   try {
@@ -31,9 +49,7 @@ function getYoutubeEmbedUrl(url: string) {
 
     if (hostname === "youtu.be") {
       const videoId = parsedUrl.pathname.split("/").filter(Boolean)[0];
-      return videoId
-        ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`
-        : null;
+      return videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId) ? videoId : null;
     }
 
     if (
@@ -42,33 +58,30 @@ function getYoutubeEmbedUrl(url: string) {
     ) {
       const watchId = parsedUrl.searchParams.get("v") ?? parsedUrl.searchParams.get("vi");
 
-      if (watchId) {
-        return `https://www.youtube.com/embed/${watchId}?autoplay=1&rel=0&modestbranding=1`;
+      if (watchId && /^[a-zA-Z0-9_-]{11}$/.test(watchId)) {
+        return watchId;
       }
 
       const pathSegments = parsedUrl.pathname.split("/").filter(Boolean);
       const shortsIndex = pathSegments.indexOf("shorts");
+      const shortsId = shortsIndex !== -1 ? pathSegments[shortsIndex + 1] : null;
 
-      if (shortsIndex !== -1 && pathSegments[shortsIndex + 1]) {
-        return `https://www.youtube.com/embed/${pathSegments[shortsIndex + 1]}?autoplay=1&rel=0&modestbranding=1`;
+      if (shortsId && /^[a-zA-Z0-9_-]{11}$/.test(shortsId)) {
+        return shortsId;
       }
 
       const embedIndex = pathSegments.indexOf("embed");
+      const embedId = embedIndex !== -1 ? pathSegments[embedIndex + 1] : null;
 
-      if (embedIndex !== -1 && pathSegments[embedIndex + 1]) {
-        return `https://www.youtube.com/embed/${pathSegments[embedIndex + 1]}?autoplay=1&rel=0&modestbranding=1`;
+      if (embedId && /^[a-zA-Z0-9_-]{11}$/.test(embedId)) {
+        return embedId;
       }
 
       const liveIndex = pathSegments.indexOf("live");
+      const liveId = liveIndex !== -1 ? pathSegments[liveIndex + 1] : null;
 
-      if (liveIndex !== -1 && pathSegments[liveIndex + 1]) {
-        return `https://www.youtube.com/embed/${pathSegments[liveIndex + 1]}?autoplay=1&rel=0&modestbranding=1`;
-      }
-
-      const lastSegment = pathSegments[pathSegments.length - 1];
-
-      if (lastSegment && /^[a-zA-Z0-9_-]{6,}$/.test(lastSegment)) {
-        return `https://www.youtube.com/embed/${lastSegment}?autoplay=1&rel=0&modestbranding=1`;
+      if (liveId && /^[a-zA-Z0-9_-]{11}$/.test(liveId)) {
+        return liveId;
       }
     }
   } catch {
@@ -84,11 +97,15 @@ export default function MediaAppearancesList() {
   const [activeVideo, setActiveVideo] = useState<ActiveVideoOverlay | null>(null);
 
   const openVideoOverlay = (item: MediaAppearanceItem) => {
-    const embedUrl = getYoutubeEmbedUrl(item.href) ?? item.href;
+    const videoId = getYoutubeVideoId(item.href);
+    const embedUrl = videoId
+      ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`
+      : null;
 
     setActiveVideo({
       title: item.title,
       embedUrl,
+      originalHref: normalizeExternalHref(item.href),
     });
   };
 
@@ -243,17 +260,40 @@ export default function MediaAppearancesList() {
         panelClassName="w-full max-w-[980px] border border-[rgba(247,244,239,0.16)] bg-black/40 shadow-[0_24px_80px_rgba(0,0,0,0.34)]"
       >
         {activeVideo ? (
-          <div className="relative aspect-video w-full bg-black">
-            <iframe
-              src={activeVideo.embedUrl}
-              title={activeVideo.title}
-              className="absolute inset-0 h-full w-full"
-              loading="eager"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </div>
+          activeVideo.embedUrl ? (
+            <div className="relative aspect-video w-full bg-black">
+              <iframe
+                src={activeVideo.embedUrl}
+                title={activeVideo.title}
+                className="absolute inset-0 h-full w-full"
+                loading="eager"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          ) : (
+            <div className="flex min-h-[300px] flex-col items-center justify-center gap-5 px-6 py-10 text-center text-[var(--color-transparency)]">
+              <p className="type-section-body max-w-[680px] text-[var(--color-transparency)]">
+                Esta URL nao e um link direto de video do YouTube para incorporacao.
+              </p>
+              {activeVideo.originalHref ? (
+                <a
+                  href={activeVideo.originalHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="action-base type-action-label cta-outline-light"
+                >
+                  Abrir no YouTube
+                  <ExternalLink
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0"
+                    strokeWidth={1.8}
+                  />
+                </a>
+              ) : null}
+            </div>
+          )
         ) : null}
       </SharedOverlay>
     </>
