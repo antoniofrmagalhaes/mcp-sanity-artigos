@@ -723,6 +723,15 @@ export default function HomeLayoutControl() {
                       <option value="logo_letras_branco_coruja_dourada.svg">
                         logo_letras_branco_coruja_dourada.svg
                       </option>
+                      <option value="logo_letras_brancas_coruja_dourado_fosco.svg">
+                        logo_letras_brancas_coruja_dourado_fosco.svg
+                      </option>
+                      <option value="logo_letras_f7f4ef_coruja_dourada.svg">
+                        logo_letras_f7f4ef_coruja_dourada.svg
+                      </option>
+                      <option value="logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg">
+                        logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg
+                      </option>
                       <option value="logo.svg">logo.svg</option>
                       <option value="logo_letras_custom_coruja_custom.svg">logo_letras_custom_coruja_custom.svg</option>
                     </select>

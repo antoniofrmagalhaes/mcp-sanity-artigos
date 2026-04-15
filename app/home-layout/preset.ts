@@ -52,7 +52,14 @@ const siteStylePresetSchema = z.object({
     header: z.object({
       type: z.enum(["normal", "sticky"]),
       vector: z
-        .enum(["logo_letras_branco_coruja_dourada.svg", "logo.svg", "logo_letras_custom_coruja_custom.svg"])
+        .enum([
+          "logo_letras_branco_coruja_dourada.svg",
+          "logo_letras_brancas_coruja_dourado_fosco.svg",
+          "logo_letras_f7f4ef_coruja_dourada.svg",
+          "logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg",
+          "logo.svg",
+          "logo_letras_custom_coruja_custom.svg",
+        ])
         .optional(),
     }),
     bottom: z.object({
@@ -107,7 +114,14 @@ const legacyHomeLayoutPresetSchema = z.object({
   header: z.object({
     type: z.enum(["normal", "sticky"]),
     vector: z
-      .enum(["logo_letras_branco_coruja_dourada.svg", "logo.svg", "logo_letras_custom_coruja_custom.svg"])
+      .enum([
+        "logo_letras_branco_coruja_dourada.svg",
+        "logo_letras_brancas_coruja_dourado_fosco.svg",
+        "logo_letras_f7f4ef_coruja_dourada.svg",
+        "logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg",
+        "logo.svg",
+        "logo_letras_custom_coruja_custom.svg",
+      ])
       .optional(),
   }),
   bottom: z.object({
