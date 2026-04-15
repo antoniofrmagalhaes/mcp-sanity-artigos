@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { X } from "lucide-react";
 import type {
   StyleSectionLayoutConfig,
   StyleSectionVariant,
 } from "@/app/home-layout/config";
 import ConfigurableSection from "./configurable-section";
+import SharedOverlay from "./shared-overlay";
 
 type PresenceItem = {
   alt: string;
@@ -272,28 +272,6 @@ export default function AboutPresenceSection({
   const safeVariant = normalizeAboutPresenceVariant(variant);
   const [activeItem, setActiveItem] = useState<PresenceItem | null>(null);
 
-  useEffect(() => {
-    if (!activeItem) {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && event.ctrlKey) {
-        setActiveItem(null);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeItem]);
-
   return (
     <>
       <ConfigurableSection
@@ -313,37 +291,25 @@ export default function AboutPresenceSection({
         </div>
       </ConfigurableSection>
 
-      {activeItem ? (
-        <div
-          className="fixed inset-0 z-[999] bg-[rgba(8,14,13,0.82)] px-6 py-8 backdrop-blur-[2px]"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeItem.alt}
-          onClick={() => setActiveItem(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setActiveItem(null)}
-            className="absolute right-6 top-6 inline-flex h-11 w-11 items-center justify-center border border-white/16 bg-white/8 text-white transition-colors duration-200 hover:bg-white/14"
-            aria-label="Fechar imagem ampliada"
-          >
-            <X className="h-5 w-5" strokeWidth={1.8} />
-          </button>
-
-          <div className="mx-auto flex h-full w-full max-w-[1200px] items-center justify-center">
-            <Image
-              src={activeItem.src}
-              alt={activeItem.alt}
-              width={1600}
-              height={1200}
-              sizes="92vw"
-              className="max-h-[82vh] w-auto max-w-[92vw] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.34)]"
-              priority
-              onClick={(event) => event.stopPropagation()}
-            />
-          </div>
-        </div>
-      ) : null}
+      <SharedOverlay
+        isOpen={Boolean(activeItem)}
+        onClose={() => setActiveItem(null)}
+        ariaLabel={activeItem?.alt ?? "Imagem ampliada"}
+        closeButtonLabel="Fechar imagem ampliada"
+        containerClassName="max-w-[1200px]"
+      >
+        {activeItem ? (
+          <Image
+            src={activeItem.src}
+            alt={activeItem.alt}
+            width={1600}
+            height={1200}
+            sizes="92vw"
+            className="max-h-[82vh] w-auto max-w-[92vw] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.34)]"
+            priority
+          />
+        ) : null}
+      </SharedOverlay>
     </>
   );
 }

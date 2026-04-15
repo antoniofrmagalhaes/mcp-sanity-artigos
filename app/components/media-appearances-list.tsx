@@ -2,16 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, Play, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ExternalLink, Play } from "lucide-react";
+import { useState } from "react";
 import type { MediaAppearanceItem } from "../content/site-content";
 import { useMediaAppearances } from "../hooks/use-media-appearances";
+import SharedOverlay from "./shared-overlay";
 
-type ActiveVideoOverlay = {
-  title: string;
-  source: string;
-  embedUrl: string;
-};
+type ActiveVideoOverlay = { title: string; embedUrl: string };
 
 function getYoutubeEmbedUrl(url: string) {
   const normalized = url.trim();
@@ -74,39 +71,15 @@ export default function MediaAppearancesList() {
     useMediaAppearances();
   const [activeVideo, setActiveVideo] = useState<ActiveVideoOverlay | null>(null);
 
-  useEffect(() => {
-    if (!activeVideo) {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setActiveVideo(null);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeVideo]);
-
   const openVideoOverlay = (item: MediaAppearanceItem) => {
     const embedUrl = getYoutubeEmbedUrl(item.href);
 
     if (!embedUrl) {
-      window.open(item.href, "_blank", "noopener,noreferrer");
       return;
     }
 
     setActiveVideo({
       title: item.title,
-      source: item.source,
       embedUrl,
     });
   };
@@ -253,43 +226,28 @@ export default function MediaAppearancesList() {
         )}
       </div>
 
-      {activeVideo ? (
-        <div
-          className="fixed inset-0 z-[999] bg-[rgba(8,14,13,0.82)] px-6 py-8 backdrop-blur-[2px]"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeVideo.title}
-          onClick={() => setActiveVideo(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setActiveVideo(null)}
-            className="absolute right-6 top-6 inline-flex h-11 w-11 items-center justify-center border border-white/16 bg-white/8 text-white transition-colors duration-200 hover:bg-white/14"
-            aria-label="Fechar video"
-          >
-            <X className="h-5 w-5" strokeWidth={1.8} />
-          </button>
-
-          <div className="mx-auto flex h-full w-full max-w-[1120px] items-center justify-center">
-            <div
-              className="w-full max-w-[980px] border border-[rgba(247,244,239,0.16)] bg-black/40 shadow-[0_24px_80px_rgba(0,0,0,0.34)]"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <div className="relative aspect-video w-full bg-black">
-                <iframe
-                  src={activeVideo.embedUrl}
-                  title={`${activeVideo.source}: ${activeVideo.title}`}
-                  className="absolute inset-0 h-full w-full"
-                  loading="eager"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              </div>
-            </div>
+      <SharedOverlay
+        isOpen={Boolean(activeVideo)}
+        onClose={() => setActiveVideo(null)}
+        ariaLabel={activeVideo?.title ?? "Video"}
+        closeButtonLabel="Fechar video"
+        containerClassName="max-w-[1120px]"
+        panelClassName="w-full max-w-[980px] border border-[rgba(247,244,239,0.16)] bg-black/40 shadow-[0_24px_80px_rgba(0,0,0,0.34)]"
+      >
+        {activeVideo ? (
+          <div className="relative aspect-video w-full bg-black">
+            <iframe
+              src={activeVideo.embedUrl}
+              title={activeVideo.title}
+              className="absolute inset-0 h-full w-full"
+              loading="eager"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </SharedOverlay>
     </>
   );
 }
