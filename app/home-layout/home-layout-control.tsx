@@ -517,11 +517,11 @@ export default function HomeLayoutControl() {
               type="button"
               aria-label="Fechar configuracoes"
               onClick={() => setIsOpen(false)}
-              className="absolute inset-0 bg-[rgba(17,27,24,0.38)] backdrop-blur-[3px]"
+              className="absolute inset-0 bg-[rgba(17,27,24,0.38)] backdrop-blur-[3px] motion-safe:animate-[home-layout-overlay-in_220ms_ease-out_both] motion-reduce:animate-none"
             />
           ) : null}
 
-          <aside className="absolute right-0 top-0 flex h-dvh w-full max-w-[760px] flex-col border-l border-[rgba(36,68,62,0.12)] bg-[#fbfaf7] shadow-[-24px_0_70px_rgba(15,23,42,0.18)]">
+          <aside className="absolute right-0 top-0 flex h-dvh w-full max-w-[760px] flex-col border-l border-[rgba(36,68,62,0.12)] bg-[#fbfaf7] shadow-[-24px_0_70px_rgba(15,23,42,0.18)] motion-safe:animate-[home-layout-drawer-in_320ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
             <div className="border-b border-[rgba(36,68,62,0.12)] px-5 py-5 lg:px-8">
               <div className="flex items-start justify-between gap-4">
                 <div className="max-w-[560px]">
