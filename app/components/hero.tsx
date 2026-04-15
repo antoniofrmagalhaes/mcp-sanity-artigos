@@ -207,16 +207,9 @@ export default function Hero({
 }: HeroProps) {
   const content = siteContent.pages.home.hero;
   const isEditorialVariant = variant === "v1";
-  const isImageFocusVariant = variant === "v2";
-  const isVideoBackgroundVariant = variant === "v3" || variant === "v4" || variant === "v5";
-  const heroVideoSource =
-    variant === "v4"
-      ? "/hero-15mb-bg.mp4"
-      : variant === "v5"
-        ? "/C0113_compressed.mp4"
-        : "/hero_bg.mp4";
-  const videoOverlayClassName =
-    variant === "v5" ? "bg-[rgba(247,244,239,0.72)]" : "bg-[rgba(247,241,232,0.64)]";
+  const isVideoBackgroundVariant = variant === "v5";
+  const heroVideoSource = "/C0113_compressed.mp4";
+  const videoOverlayClassName = "bg-[rgba(247,244,239,0.72)]";
   const usesEditorialLayout = isEditorialVariant || isVideoBackgroundVariant;
   const heroDividerClasses = getHeroDividerClasses(dividerStyle, usesEditorialLayout);
   const usesFloatingDivider = isFloatingHeroDivider(dividerStyle);
@@ -230,13 +223,7 @@ export default function Hero({
       data-config-label="Hero"
       data-default-hero-style="padrao"
       data-default-hero-background-style="fill"
-      data-hero-style={
-        isImageFocusVariant
-          ? "estilo_2"
-          : isVideoBackgroundVariant
-            ? "estilo_3"
-            : "padrao"
-      }
+      data-hero-style={isVideoBackgroundVariant ? "estilo_3" : "padrao"}
       data-hero-background-style={backgroundStyle}
       data-layout-variant={variant}
       style={
@@ -248,11 +235,7 @@ export default function Hero({
           "--hero-background-none": backgroundHex,
         } as React.CSSProperties
       }
-      className={`hero-root relative ${
-        isImageFocusVariant
-          ? "bg-[linear-gradient(180deg,#f3ede4_0%,#fbf8f2_100%)]"
-          : ""
-      }`.trim()}
+      className="hero-root relative"
     >
       <div className="hero-stage relative overflow-hidden">
         {isVideoBackgroundVariant ? (
@@ -277,11 +260,9 @@ export default function Hero({
               ? usesFloatingDivider
                 ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.8fr)] lg:pb-32"
                 : "lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.8fr)] lg:pb-20"
-              : isImageFocusVariant
-                ? "lg:grid-cols-[minmax(340px,0.82fr)_minmax(0,1.08fr)] lg:pb-18"
-                : usesFloatingDivider
-                  ? "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-32"
-                  : "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-18"
+              : usesFloatingDivider
+                ? "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-32"
+                : "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-18"
           }`}
         >
           <div
@@ -325,31 +306,13 @@ export default function Hero({
             <div className="mt-10 h-px w-28 bg-[linear-gradient(90deg,var(--color-humanity),rgba(203,170,139,0))]" />
           </div>
 
-          <div
-            className={`hero-visual relative z-10 hidden shrink-0 lg:flex ${
-              isImageFocusVariant ? "justify-start" : "justify-end"
-            }`}
-          >
-            <div
-              className={`hero-visual-frame relative ${
-                usesEditorialLayout
-                  ? "max-w-[420px]"
-                  : isImageFocusVariant
-                    ? "max-w-[520px]"
-                    : "max-w-[420px]"
-              }`}
-            >
-              {isImageFocusVariant ? (
-                <div className="absolute -left-6 -top-6 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(214,178,135,0.26),rgba(214,178,135,0))] blur-2xl" />
-              ) : null}
-
+          <div className="hero-visual relative z-10 hidden shrink-0 justify-end lg:flex">
+            <div className="hero-visual-frame relative max-w-[420px]">
               <img
                 src="/hero_no_bg.png"
                 alt=""
                 aria-hidden="true"
-                className={`hero-visual-image h-full w-auto object-contain ${
-                  isImageFocusVariant ? "max-h-[620px]" : ""
-                }`}
+                className="hero-visual-image h-full w-auto object-contain"
               />
             </div>
           </div>
