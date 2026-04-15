@@ -69,6 +69,7 @@ function SectionIntro({ centered = true }: Readonly<{ centered?: boolean }>) {
 function PresenceImageCard({
   item,
   className = "",
+  centerImageVertically = false,
   imageClassName = "",
   label = false,
   onOpen,
@@ -76,6 +77,7 @@ function PresenceImageCard({
 }: Readonly<{
   item: PresenceItem;
   className?: string;
+  centerImageVertically?: boolean;
   imageClassName?: string;
   label?: boolean;
   onOpen: (item: PresenceItem) => void;
@@ -88,7 +90,9 @@ function PresenceImageCard({
       className={`group block cursor-pointer overflow-hidden border border-[rgba(160,128,93,0.22)] bg-[rgba(255,255,255,0.34)] text-left shadow-[0_16px_30px_rgba(36,68,62,0.06)] ${className}`.trim()}
       aria-label={`Ampliar imagem: ${item.alt}`}
     >
-      <div className="h-full overflow-hidden">
+      <div
+        className={`h-full overflow-hidden ${centerImageVertically ? "flex items-center" : ""}`.trim()}
+      >
         <Image
           src={item.src}
           alt={item.alt}
@@ -130,6 +134,7 @@ function V2DualParallaxGallery({
               <PresenceImageCard
                 key={`top-${item.src}-${index}`}
                 item={item}
+                centerImageVertically
                 className={`w-[250px] shrink-0 md:w-[320px] ${index % 2 === 0 ? "mt-0" : "mt-8"}`}
                 onOpen={onOpen}
                 sizes="(max-width: 768px) 68vw, 300px"
@@ -150,6 +155,7 @@ function V2DualParallaxGallery({
               <PresenceImageCard
                 key={`bottom-${item.src}-${index}`}
                 item={item}
+                centerImageVertically
                 className={`w-[220px] shrink-0 md:w-[280px] ${index % 2 === 0 ? "mt-6" : "mt-0"}`}
                 onOpen={onOpen}
                 sizes="(max-width: 768px) 62vw, 260px"
