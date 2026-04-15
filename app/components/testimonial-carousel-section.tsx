@@ -87,24 +87,26 @@ function renderWarmTestimonialCard(
     <div
       className={
         quoteConfig.isTruncationEnabled
-          ? 'testimonial-no-swipe flex min-h-[165.43px] flex-col justify-between'
+          ? 'flex min-h-[165.43px] flex-col justify-between'
           : undefined
       }
     >
       <p
-        className={`${quoteClassName}${extraClassName ? ` ${extraClassName}` : ''}${
-          canToggleQuote ? ' cursor-pointer' : ''
-        }`}
+        className={`${quoteClassName}${extraClassName ? ` ${extraClassName}` : ''}`}
         style={truncatedQuoteStyle}
-        onClick={canToggleQuote ? quoteConfig.onToggle : undefined}
       >
         “{testimonial.content}”
       </p>
 
       {canToggleQuote ? (
-        <p className="type-action-label text-[11px] leading-none text-[var(--color-elegance)]">
+        <button
+          type="button"
+          aria-expanded={quoteConfig.isExpanded}
+          onClick={quoteConfig.onToggle}
+          className="testimonial-no-swipe type-action-label w-fit cursor-pointer text-[11px] leading-none text-[var(--color-elegance)] transition-opacity hover:opacity-80"
+        >
           {quoteConfig.isExpanded ? 'Ver menos' : 'Ver mais'}
-        </p>
+        </button>
       ) : null}
     </div>
   );
