@@ -65,8 +65,9 @@ function renderWarmTestimonialCard(
     'text-[18px] leading-[1.85] text-[rgba(36,68,62,0.84)]';
   const nameClassName =
     'text-[15px] font-semibold leading-none text-[var(--color-trust)]';
-  const roleClassName =
-    'mt-2 text-[12px] uppercase tracking-[0.18em] text-[rgba(36,68,62,0.48)]';
+  const roleClassName = `mt-2 text-[12px] uppercase tracking-[0.18em] text-[rgba(36,68,62,0.48)]${
+    quoteConfig.isTruncationEnabled ? ' h-[36px] overflow-hidden' : ''
+  }`;
   const shouldTruncateQuote =
     quoteConfig.isTruncationEnabled && !quoteConfig.isExpanded;
   const truncatedQuoteStyle: CSSProperties | undefined = shouldTruncateQuote
@@ -514,13 +515,7 @@ export default function TestimonialCarouselSection({
                       className="absolute bottom-0 right-6 h-8 w-12 bg-[var(--card-bg-warm)]"
                     />
 
-                    <div
-                      className={`relative z-[1] flex h-full flex-1 flex-col ${
-                        enableFixedHeightTruncation
-                          ? 'min-h-[465.867px]'
-                          : ''
-                      }`}
-                    >
+                    <div className="relative z-[1] flex h-full flex-1 flex-col">
                       {renderWarmTestimonialCard(
                         testimonial,
                         selectedWarmLayout,
