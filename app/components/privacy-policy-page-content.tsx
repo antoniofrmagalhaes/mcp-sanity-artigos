@@ -207,7 +207,6 @@ function PrivacyPolicyDefaultLayout({
       configLabel="Privacidade principal"
       defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
-      className="bg-[var(--color-background)]"
     >
       <section className="relative overflow-hidden bg-[var(--color-trust)]">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_top_left,rgba(247,244,239,0.08),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
