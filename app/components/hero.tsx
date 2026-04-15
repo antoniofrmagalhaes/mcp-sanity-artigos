@@ -52,7 +52,7 @@ function getHeroDividerClasses(
     case "editorial-triptych":
       return {
         wrapper:
-          `${baseFloatingWrapper} z-20 grid overflow-hidden border-y border-[rgba(160,128,93,0.28)] bg-[var(--card-bg-warm)] md:grid-cols-3`,
+          "absolute bottom-0 left-0 z-20 grid w-full translate-y-1/2 overflow-hidden border-y border-[rgba(160,128,93,0.28)] bg-[var(--card-bg-warm)] md:grid-cols-3",
         item: "flex min-h-[108px] items-center justify-center border-b border-[rgba(160,128,93,0.18)] px-8 py-7 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0",
         text: "type-hero-highlight text-[var(--color-trust)]",
       };
