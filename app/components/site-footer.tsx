@@ -17,8 +17,8 @@ export default function SiteFooter() {
       data-bottom-background-style={preset.global.bottom.backgroundStyle}
       className="site-bottom-root bg-[var(--color-trust)] text-[#f2ebe2]"
     >
-      <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_200px_180px_291px] lg:px-10">
-        <div className="max-w-[250px]">
+      <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_200px_180px_291px] lg:px-10">
+        <div className="max-w-[450px] md:col-span-2 lg:col-span-1 lg:max-w-[250px]">
           <img
             src="/logo.svg"
             alt={content.logoAlt}
@@ -77,26 +77,28 @@ export default function SiteFooter() {
           ))}
         </FooterColumn>
 
-        <FooterColumn title="Contato">
-          <div className="space-y-5">
-            {content.contactItems.map((item) => (
-              <ContactItem
-                key={item.label}
-                icon={
-                  item.label === "Horário" ? (
-                    <Clock3 className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                  ) : item.label === "Telefone" ? (
-                    <Phone className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                  ) : (
-                    <Mail className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                  )
-                }
-                label={item.label}
-                value={item.value}
-              />
-            ))}
-          </div>
-        </FooterColumn>
+        <div className="md:col-span-2 lg:col-span-1">
+          <FooterColumn title="Contato">
+            <div className="space-y-5">
+              {content.contactItems.map((item) => (
+                <ContactItem
+                  key={item.label}
+                  icon={
+                    item.label === "Horário" ? (
+                      <Clock3 className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                    ) : item.label === "Telefone" ? (
+                      <Phone className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                    ) : (
+                      <Mail className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                    )
+                  }
+                  label={item.label}
+                  value={item.value}
+                />
+              ))}
+            </div>
+          </FooterColumn>
+        </div>
       </div>
 
       <div className="border-t border-white/10">
