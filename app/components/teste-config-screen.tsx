@@ -24,7 +24,6 @@ import {
   Copy,
   Eye,
   GripVertical,
-  Palette,
   Settings2,
   Upload,
   X,
@@ -137,7 +136,7 @@ export default function TesteConfigScreen() {
   };
 
   return (
-    <section className="flex min-h-dvh w-full items-center justify-center bg-[var(--color-background)]">
+    <section className="flex min-h-dvh w-full items-center justify-center">
       <button
         type="button"
         onClick={() => setIsDrawerOpen(true)}
@@ -196,18 +195,6 @@ export default function TesteConfigScreen() {
             <div className="flex-1 overflow-y-auto px-5 py-5">
               {selectedTab === "global" ? (
                 <div className="grid gap-4">
-                  <DrawerCard
-                    eyebrow="global"
-                    title="Config globais"
-                    description="Tudo que afeta o site inteiro e independe da pagina atual."
-                    icon={<Palette className="h-4 w-4" strokeWidth={1.9} />}
-                  >
-                    <div className="grid gap-2">
-                      <StaticRow label="Escopo" value="Preset do site" />
-                      <StaticRow label="Pagina ativa" value={activePageDefinition?.label ?? "Pagina"} />
-                    </div>
-                  </DrawerCard>
-
                   <DrawerCard
                     eyebrow="aparencia"
                     title="Aparencia global"
