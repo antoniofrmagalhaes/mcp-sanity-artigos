@@ -49,6 +49,13 @@ function getHeroDividerClasses(
         item: "flex min-h-[84px] items-center justify-center px-6 py-5 text-center border-b border-[rgba(160,128,93,0.22)] last:border-b-0 md:min-h-[92px] md:border-b-0 md:border-r md:last:border-r-0",
         text: "type-action-label text-[var(--color-trust)]",
       };
+    case "editorial-triptych":
+      return {
+        wrapper:
+          `${baseFloatingWrapper} z-20 grid overflow-hidden border-y border-[rgba(160,128,93,0.28)] bg-[var(--card-bg-warm)] md:grid-cols-3`,
+        item: "flex min-h-[108px] items-center justify-center border-b border-[rgba(160,128,93,0.18)] px-8 py-7 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0",
+        text: "type-hero-highlight text-[var(--color-trust)]",
+      };
     case "highlight-cards":
     default:
       return {
@@ -65,7 +72,8 @@ function isFloatingHeroDivider(dividerStyle: HomeHeroDividerStyle) {
     dividerStyle === "highlight-cards-split" ||
     dividerStyle === "highlight-cards-outline" ||
     dividerStyle === "highlight-band-dark" ||
-    dividerStyle === "highlight-list-minimal"
+    dividerStyle === "highlight-list-minimal" ||
+    dividerStyle === "editorial-triptych"
   );
 }
 
@@ -128,23 +136,6 @@ function renderNonFloatingHeroDivider(
             backgroundSize: "auto 26px",
           }}
         />
-      </div>
-    );
-  }
-
-  if (dividerStyle === "editorial-triptych") {
-    return (
-      <div className="relative z-20 mt-5 border-y border-[rgba(160,128,93,0.28)] bg-[var(--card-bg-warm)]">
-        <div className="mx-auto grid w-full max-w-[1280px] md:grid-cols-3">
-          {highlights.map((highlight) => (
-            <div
-              key={highlight}
-              className="flex min-h-[108px] items-center justify-center border-b border-[rgba(160,128,93,0.18)] px-8 py-7 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
-            >
-              <p className="type-hero-highlight text-[var(--color-trust)]">{highlight}</p>
-            </div>
-          ))}
-        </div>
       </div>
     );
   }
