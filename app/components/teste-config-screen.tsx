@@ -24,9 +24,8 @@ import {
   Copy,
   Eye,
   GripVertical,
-  Layers3,
   Palette,
-  PanelsTopLeft,
+  Settings2,
   Upload,
   X,
 } from "lucide-react";
@@ -34,15 +33,29 @@ import {
   HOME_HERO_DIVIDER_STYLE_OPTIONS,
   HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
   HOME_LAYOUT_PATTERN_OPTIONS,
-  PAGE_SECTION_DEFINITIONS,
-  SITE_PAGE_DEFINITIONS,
+  getPageDefinition,
+  getSectionDefinitionsForPage,
   type StyleSectionConfigDefinition,
 } from "@/app/home-layout/config";
+import { useHomeLayout } from "@/app/home-layout/context";
+
+type DrawerTabKey = "global" | "layout" | "page";
 
 export default function TesteConfigScreen() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const selectedPage = SITE_PAGE_DEFINITIONS[0];
-  const [selectedSections, setSelectedSections] = useState(PAGE_SECTION_DEFINITIONS.home);
+  const [selectedTab, setSelectedTab] = useState<DrawerTabKey>("page");
+  const { activePageKey } = useHomeLayout();
+  const activePageDefinition = getPageDefinition(activePageKey);
+  const [sectionsByPage, setSectionsByPage] = useState(() => ({
+    home: getSectionDefinitionsForPage("home"),
+    services: getSectionDefinitionsForPage("services"),
+    about: getSectionDefinitionsForPage("about"),
+    mediaAppearances: getSectionDefinitionsForPage("mediaAppearances"),
+    articles: getSectionDefinitionsForPage("articles"),
+    contact: getSectionDefinitionsForPage("contact"),
+    booking: getSectionDefinitionsForPage("booking"),
+  }));
+  const selectedSections = sectionsByPage[activePageKey];
   const visibleSections = selectedSections.length;
   const hiddenSections = 0;
   const sensors = useSensors(
@@ -86,15 +99,19 @@ export default function TesteConfigScreen() {
       return;
     }
 
-    setSelectedSections((currentSections) => {
+    setSectionsByPage((currentSectionsByPage) => {
+      const currentSections = currentSectionsByPage[activePageKey];
       const oldIndex = currentSections.findIndex((section) => section.key === active.id);
       const newIndex = currentSections.findIndex((section) => section.key === over.id);
 
       if (oldIndex < 0 || newIndex < 0) {
-        return currentSections;
+        return currentSectionsByPage;
       }
 
-      return arrayMove(currentSections, oldIndex, newIndex);
+      return {
+        ...currentSectionsByPage,
+        [activePageKey]: arrayMove(currentSections, oldIndex, newIndex),
+      };
     });
   };
 
@@ -122,14 +139,14 @@ export default function TesteConfigScreen() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-                    etapa 1
+                    editor contextual
                   </p>
                   <h1 className="mt-2 text-[24px] leading-[0.96] tracking-[-0.04em] text-[var(--color-trust)]">
                     configuracoes
                   </h1>
                   <p className="mt-3 text-[13px] leading-[1.7] text-[rgba(36,68,62,0.7)]">
-                    Planejamento dummy da view do drawer com base na estrutura atual e
-                    nos proximos grupos de configuracao.
+                    A aba de pagina muda conforme a rota ativa. As abas globais ficam
+                    fixas e a pagina atual concentra as configuracoes locais.
                   </p>
                 </div>
 
@@ -143,168 +160,176 @@ export default function TesteConfigScreen() {
                 </button>
               </div>
 
-              <div className="mt-4 grid grid-cols-4 gap-2">
+              <div className="mt-4 grid grid-cols-3 gap-2">
                 {[
-                  { label: "Global", active: true },
-                  { label: "Pagina", active: true },
-                  { label: "Secoes", active: true },
-                  { label: "Preset", active: false },
+                  { key: "global", label: "Config globais" },
+                  { key: "layout", label: "Layout" },
+                  { key: "page", label: activePageDefinition?.label ?? "Pagina" },
                 ].map((item) => (
-                  <div
-                    key={item.label}
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => setSelectedTab(item.key as DrawerTabKey)}
                     className={`border px-3 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.18em] ${
-                      item.active
+                      selectedTab === item.key
                         ? "border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] text-[var(--color-transparency)]"
                         : "border-[rgba(36,68,62,0.1)] bg-white text-[rgba(36,68,62,0.58)]"
                     }`}
                   >
                     {item.label}
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 py-5">
-              <div className="grid gap-4">
-                <DrawerCard
-                  eyebrow="escopo"
-                  title="Contexto de edicao"
-                  description="A view precisa separar o que e global, o que pertence a pagina atual e o que pertence a cada secao."
-                  icon={<PanelsTopLeft className="h-4 w-4" strokeWidth={1.9} />}
-                >
-                  <div className="grid gap-2">
-                    <StaticRow label="Escopo atual" value="Preset do site" />
-                    <StaticRow label="Pagina em foco" value={selectedPage.label} />
-                    <StaticRow
-                      label="Estrutura da pagina"
-                      value={`${visibleSections} secoes visiveis`}
-                    />
-                    <StaticRow label="Itens ocultos" value={`${hiddenSections} ocultas`} />
-                  </div>
-                </DrawerCard>
-
-                <DrawerCard
-                  eyebrow="paginas"
-                  title="Troca rapida de pagina"
-                  description="Hoje a config trabalha por pagina. O drawer precisa expor isso sem virar uma navegacao pesada."
-                  icon={<Layers3 className="h-4 w-4" strokeWidth={1.9} />}
-                >
-                  <div className="flex flex-wrap gap-2">
-                    {SITE_PAGE_DEFINITIONS.map((page) => {
-                      const isActive = page.key === selectedPage.key;
-
-                      return (
-                        <div
-                          key={page.key}
-                          className={`border px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${
-                            isActive
-                              ? "border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] text-[var(--color-transparency)]"
-                              : "border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
-                          }`}
-                        >
-                          {page.label}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </DrawerCard>
-
-                <DrawerCard
-                  eyebrow="global"
-                  title="Aparencia global"
-                  description="Agrupa o que se repete em todas as paginas: pattern, paleta, header e rodape."
-                  icon={<Palette className="h-4 w-4" strokeWidth={1.9} />}
-                >
-                  <div className="grid gap-3">
-                    <FakeSelect
-                      label="Pattern"
-                      value={HOME_LAYOUT_PATTERN_OPTIONS[0]?.label ?? "Sem padrao"}
-                    />
-                    <FakeSelect label="Header" value="Normal · logo principal" />
-                    <FakeSelect label="Rodape" value="Default · background foco" />
-                  </div>
-
-                  <div className="mt-4 grid grid-cols-2 gap-2">
-                    {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.slice(0, 4).map((token) => (
-                      <div
-                        key={token.value}
-                        className="border border-[rgba(36,68,62,0.08)] bg-white p-3"
-                      >
-                        <div
-                          className="h-8 border border-[rgba(36,68,62,0.08)]"
-                          style={{ backgroundColor: token.defaultHex }}
-                        />
-                        <p className="mt-2 text-[11px] font-medium text-[var(--color-trust)]">
-                          {token.label}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </DrawerCard>
-
-                <DrawerCard
-                  eyebrow="pagina"
-                  title="Configuracao da home"
-                  description="A home tem um bloco proprio para hero e depois uma lista administravel de secoes."
-                  icon={<Eye className="h-4 w-4" strokeWidth={1.9} />}
-                >
-                  <div className="grid gap-3">
-                    <FakeSelect label="Hero style" value="Editorial com imagem em destaque" />
-                    <FakeSelect label="Hero background" value="Foco" />
-                    <FakeSelect
-                      label="Hero divider"
-                      value={HOME_HERO_DIVIDER_STYLE_OPTIONS[2]?.label ?? "Painel de destaques"}
-                    />
-                  </div>
-                </DrawerCard>
-
-                <DrawerCard
-                  eyebrow="secoes"
-                  title="Ordem, visibilidade e variacao"
-                  description="O grupo mais frequente de uso hoje e tende a crescer. Precisa ficar escaneavel e reordenavel."
-                  icon={<ArrowUpDown className="h-4 w-4" strokeWidth={1.9} />}
-                >
-                  <DndContext
-                    sensors={sensors}
-                    collisionDetection={closestCenter}
-                    onDragEnd={handleSectionDragEnd}
+              {selectedTab === "global" ? (
+                <div className="grid gap-4">
+                  <DrawerCard
+                    eyebrow="global"
+                    title="Config globais"
+                    description="Tudo que afeta o site inteiro e independe da pagina atual."
+                    icon={<Palette className="h-4 w-4" strokeWidth={1.9} />}
                   >
-                    <SortableContext items={sectionIds} strategy={verticalListSortingStrategy}>
-                      <div className="grid gap-2">
-                        {selectedSections.map((section, index) => (
-                          <SortableSectionItem
-                            key={section.key}
-                            index={index}
-                            section={section}
-                          />
-                        ))}
-                      </div>
-                    </SortableContext>
-                  </DndContext>
-                </DrawerCard>
+                    <div className="grid gap-2">
+                      <StaticRow label="Escopo" value="Preset do site" />
+                      <StaticRow label="Pagina ativa" value={activePageDefinition?.label ?? "Pagina"} />
+                    </div>
+                  </DrawerCard>
 
-                <DrawerCard
-                  eyebrow="preset"
-                  title="Persistencia e intercambio"
-                  description="Como a config atual salva draft local e importa/exporta JSON, essa area merece um bloco proprio no drawer."
-                  icon={<Copy className="h-4 w-4" strokeWidth={1.9} />}
-                >
-                  <div className="grid gap-2">
-                    <ActionRow
-                      icon={<Copy className="h-3.5 w-3.5" strokeWidth={1.9} />}
-                      label="Exportar JSON"
-                    />
-                    <ActionRow
-                      icon={<Upload className="h-3.5 w-3.5" strokeWidth={1.9} />}
-                      label="Importar preset"
-                    />
-                    <ActionRow
-                      icon={<ChevronDown className="h-3.5 w-3.5" strokeWidth={1.9} />}
-                      label="Restaurar default"
-                    />
-                  </div>
-                </DrawerCard>
-              </div>
+                  <DrawerCard
+                    eyebrow="aparencia"
+                    title="Aparencia global"
+                    description="Paleta, pattern e tokens compartilhados pelas paginas."
+                    icon={<Settings2 className="h-4 w-4" strokeWidth={1.9} />}
+                  >
+                    <div className="grid gap-3">
+                      <FakeSelect
+                        label="Pattern"
+                        value={HOME_LAYOUT_PATTERN_OPTIONS[0]?.label ?? "Sem padrao"}
+                      />
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-2 gap-2">
+                      {HOME_LAYOUT_COLOR_TOKEN_OPTIONS.slice(0, 4).map((token) => (
+                        <div
+                          key={token.value}
+                          className="border border-[rgba(36,68,62,0.08)] bg-white p-3"
+                        >
+                          <div
+                            className="h-8 border border-[rgba(36,68,62,0.08)]"
+                            style={{ backgroundColor: token.defaultHex }}
+                          />
+                          <p className="mt-2 text-[11px] font-medium text-[var(--color-trust)]">
+                            {token.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </DrawerCard>
+                </div>
+              ) : selectedTab === "layout" ? (
+                <div className="grid gap-4">
+                  <DrawerCard
+                    eyebrow="layout"
+                    title="Layout estrutural"
+                    description="Header, rodape e regras estruturais compartilhadas."
+                    icon={<Settings2 className="h-4 w-4" strokeWidth={1.9} />}
+                  >
+                    <div className="grid gap-3">
+                      <FakeSelect label="Header" value="Normal · logo principal" />
+                      <FakeSelect label="Rodape" value="Default · background foco" />
+                      <FakeSelect label="Comportamento" value="Preset local com draft" />
+                    </div>
+                  </DrawerCard>
+
+                  <DrawerCard
+                    eyebrow="preset"
+                    title="Persistencia e intercambio"
+                    description="Acoes globais do preset ficam aqui, fora da aba de pagina."
+                    icon={<Copy className="h-4 w-4" strokeWidth={1.9} />}
+                  >
+                    <div className="grid gap-2">
+                      <ActionRow
+                        icon={<Copy className="h-3.5 w-3.5" strokeWidth={1.9} />}
+                        label="Exportar JSON"
+                      />
+                      <ActionRow
+                        icon={<Upload className="h-3.5 w-3.5" strokeWidth={1.9} />}
+                        label="Importar preset"
+                      />
+                      <ActionRow
+                        icon={<ChevronDown className="h-3.5 w-3.5" strokeWidth={1.9} />}
+                        label="Restaurar default"
+                      />
+                    </div>
+                  </DrawerCard>
+                </div>
+              ) : (
+                <div className="grid gap-4">
+                  <DrawerCard
+                    eyebrow="pagina"
+                    title={activePageDefinition?.title ?? "Configuracao da pagina"}
+                    description={
+                      activePageDefinition?.description ??
+                      "Configuracoes especificas da pagina atual."
+                    }
+                    icon={<Eye className="h-4 w-4" strokeWidth={1.9} />}
+                  >
+                    <div className="grid gap-2">
+                      <StaticRow label="Pagina atual" value={activePageDefinition?.label ?? "Pagina"} />
+                      <StaticRow
+                        label="Secoes visiveis"
+                        value={`${visibleSections} secoes`}
+                      />
+                      <StaticRow label="Itens ocultos" value={`${hiddenSections} ocultas`} />
+                    </div>
+                  </DrawerCard>
+
+                  {activePageKey === "home" ? (
+                    <DrawerCard
+                      eyebrow="hero"
+                      title="Hero da home"
+                      description="A home continua com um grupo proprio para hero antes da lista geral de secoes."
+                      icon={<Eye className="h-4 w-4" strokeWidth={1.9} />}
+                    >
+                      <div className="grid gap-3">
+                        <FakeSelect label="Hero style" value="Editorial com imagem em destaque" />
+                        <FakeSelect label="Hero background" value="Foco" />
+                        <FakeSelect
+                          label="Hero divider"
+                          value={HOME_HERO_DIVIDER_STYLE_OPTIONS[2]?.label ?? "Painel de destaques"}
+                        />
+                      </div>
+                    </DrawerCard>
+                  ) : null}
+
+                  <DrawerCard
+                    eyebrow="secoes"
+                    title="Ordem, visibilidade e variacao"
+                    description="Lista local da pagina atual. O reorder fica contextual, sem misturar outras paginas."
+                    icon={<ArrowUpDown className="h-4 w-4" strokeWidth={1.9} />}
+                  >
+                    <DndContext
+                      sensors={sensors}
+                      collisionDetection={closestCenter}
+                      onDragEnd={handleSectionDragEnd}
+                    >
+                      <SortableContext items={sectionIds} strategy={verticalListSortingStrategy}>
+                        <div className="grid gap-2">
+                          {selectedSections.map((section, index) => (
+                            <SortableSectionItem
+                              key={section.key}
+                              index={index}
+                              section={section}
+                            />
+                          ))}
+                        </div>
+                      </SortableContext>
+                    </DndContext>
+                  </DrawerCard>
+                </div>
+              )}
             </div>
           </aside>
         </>
