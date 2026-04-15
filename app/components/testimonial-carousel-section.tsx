@@ -79,20 +79,29 @@ function renderWarmTestimonialCard(
     : undefined;
 
   const renderQuote = (extraClassName?: string) => (
-    <div className={quoteConfig.isTruncationEnabled ? 'space-y-4' : undefined}>
-      <p className={`${quoteClassName}${extraClassName ? ` ${extraClassName}` : ''}`} style={truncatedQuoteStyle}>
+    <div
+      className={
+        quoteConfig.isTruncationEnabled
+          ? 'testimonial-no-swipe space-y-4'
+          : undefined
+      }
+    >
+      <p
+        className={`${quoteClassName}${extraClassName ? ` ${extraClassName}` : ''}${
+          quoteConfig.isTruncationEnabled ? ' cursor-pointer' : ''
+        }`}
+        style={truncatedQuoteStyle}
+        onClick={
+          quoteConfig.isTruncationEnabled ? quoteConfig.onToggle : undefined
+        }
+      >
         “{testimonial.content}”
       </p>
 
       {quoteConfig.isTruncationEnabled ? (
-        <button
-          type="button"
-          aria-expanded={quoteConfig.isExpanded}
-          onClick={quoteConfig.onToggle}
-          className="type-action-label text-[11px] leading-none text-[var(--color-elegance)] transition-opacity hover:opacity-80"
-        >
+        <p className="type-action-label text-[11px] leading-none text-[var(--color-elegance)]">
           {quoteConfig.isExpanded ? 'Ver menos' : 'Ver mais'}
-        </button>
+        </p>
       ) : null}
     </div>
   );
@@ -467,7 +476,9 @@ export default function TestimonialCarouselSection({
             slidesPerView={1.08}
             allowTouchMove
             autoplay={{ delay: 4500, disableOnInteraction: false }}
-            grabCursor
+            grabCursor={!enableFixedHeightTruncation}
+            noSwiping={enableFixedHeightTruncation}
+            noSwipingClass="testimonial-no-swipe"
             pagination={{ clickable: true }}
             simulateTouch
             touchStartPreventDefault={false}
@@ -503,7 +514,13 @@ export default function TestimonialCarouselSection({
                       className="absolute bottom-0 right-6 h-8 w-12 bg-[var(--card-bg-warm)]"
                     />
 
-                    <div className="relative z-[1] flex h-full flex-1 flex-col">
+                    <div
+                      className={`relative z-[1] flex h-full flex-1 flex-col ${
+                        enableFixedHeightTruncation
+                          ? 'min-h-[465.867px]'
+                          : ''
+                      }`}
+                    >
                       {renderWarmTestimonialCard(
                         testimonial,
                         selectedWarmLayout,
