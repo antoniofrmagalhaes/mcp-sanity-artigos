@@ -17,7 +17,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ChevronDown, Copy, GripVertical, RotateCcw, X } from "lucide-react";
+import { ChevronDown, Copy, Eye, EyeOff, GripVertical, RotateCcw, X } from "lucide-react";
 import {
   HOME_HERO_DIVIDER_STYLE_OPTIONS,
   HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
@@ -382,6 +382,7 @@ export default function HomeLayoutControl() {
   } = useHomeLayout();
   const sectionDefinitions = getSectionDefinitionsForPage(editingPageKey);
   const [isOpen, setIsOpen] = useState(false);
+  const [isOverlayVisible, setIsOverlayVisible] = useState(true);
   const [selectedTab, setSelectedTab] = useState<PanelTabKey>("home");
   const [activeModal, setActiveModal] = useState<"export" | "import" | null>(null);
   const [exportFormat, setExportFormat] = useState<ExportFormat>("json");
@@ -491,12 +492,14 @@ export default function HomeLayoutControl() {
     <div className="z-[60]">
       {isOpen ? (
         <div className="fixed inset-0 z-[60]">
-          <button
-            type="button"
-            aria-label="Fechar configuracoes"
-            onClick={() => setIsOpen(false)}
-            className="absolute inset-0 bg-[rgba(17,27,24,0.38)] backdrop-blur-[3px]"
-          />
+          {isOverlayVisible ? (
+            <button
+              type="button"
+              aria-label="Fechar configuracoes"
+              onClick={() => setIsOpen(false)}
+              className="absolute inset-0 bg-[rgba(17,27,24,0.38)] backdrop-blur-[3px]"
+            />
+          ) : null}
 
           <aside className="absolute right-0 top-0 flex h-dvh w-full max-w-[760px] flex-col border-l border-[rgba(36,68,62,0.12)] bg-[#fbfaf7] shadow-[-24px_0_70px_rgba(15,23,42,0.18)]">
             <div className="border-b border-[rgba(36,68,62,0.12)] px-5 py-5 lg:px-8">
@@ -516,14 +519,29 @@ export default function HomeLayoutControl() {
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Fechar painel"
-                  className="inline-flex cursor-pointer items-center justify-center border border-[rgba(36,68,62,0.12)] bg-white p-3 text-[var(--color-trust)]"
-                >
-                  <X className="h-4 w-4" strokeWidth={1.9} />
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsOverlayVisible((currentValue) => !currentValue)}
+                    aria-label={isOverlayVisible ? "Ocultar overlay" : "Mostrar overlay"}
+                    className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
+                  >
+                    {isOverlayVisible ? (
+                      <Eye className="h-4 w-4" strokeWidth={1.9} />
+                    ) : (
+                      <EyeOff className="h-4 w-4" strokeWidth={1.9} />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    aria-label="Fechar painel"
+                    className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
+                  >
+                    <X className="h-4 w-4" strokeWidth={1.9} />
+                  </button>
+                </div>
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
