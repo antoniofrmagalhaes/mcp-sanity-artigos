@@ -119,9 +119,10 @@ export type HomeLayoutPattern = (typeof HOME_LAYOUT_PATTERNS)[number];
 export type HomeLayoutColorToken = (typeof HOME_LAYOUT_COLOR_TOKENS)[number];
 export type HomeLayoutPalette = Record<HomeLayoutColorToken, string>;
 export type HomeHeroDividerStyle = (typeof HOME_HERO_DIVIDER_STYLES)[number];
+export type StyleSectionBackgroundStyle = "none" | "foco" | "fill" | "background";
 
 export type StyleSectionLayoutConfig = {
-  backgroundStyle: "none" | "foco";
+  backgroundStyle: StyleSectionBackgroundStyle;
   key: StyleSectionKey;
   enabled: boolean;
   order: number;
@@ -280,6 +281,14 @@ export const HOME_HERO_DIVIDER_STYLE_OPTIONS: Array<{
   { value: "asymmetric-highlight-panel", label: "Painel assimetrico" },
 ];
 
+export const DEFAULT_SECTION_BACKGROUND_STYLE_OPTIONS: Array<{
+  label: string;
+  value: StyleSectionBackgroundStyle;
+}> = [
+  { value: "none", label: "Sem" },
+  { value: "foco", label: "Foco" },
+];
+
 export type StyleSectionConfigDefinition = {
   key: StyleSectionKey;
   label: string;
@@ -287,6 +296,10 @@ export type StyleSectionConfigDefinition = {
   variants: Array<{
     value: StyleSectionVariant;
     label: string;
+  }>;
+  backgroundStyles?: Array<{
+    label: string;
+    value: StyleSectionBackgroundStyle;
   }>;
   divider?: {
     visibleByDefault: boolean;
@@ -637,7 +650,12 @@ export const PAGE_SECTION_DEFINITIONS: Record<SitePageKey, StyleSectionConfigDef
         { value: "default", label: "Padrao editorial" },
         { value: "business", label: "Business estruturado" },
       ],
-      divider: { visibleByDefault: false },
+      backgroundStyles: [
+        { value: "none", label: "Sem" },
+        { value: "foco", label: "Foco" },
+        { value: "fill", label: "Fill" },
+        { value: "background", label: "Background" },
+      ],
     },
   ],
 };

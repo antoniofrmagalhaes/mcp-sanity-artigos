@@ -24,7 +24,7 @@ import {
 } from "./config";
 
 const siteSectionLayoutConfigSchema = z.object({
-  backgroundStyle: z.enum(["none", "foco"]).optional(),
+  backgroundStyle: z.enum(["none", "foco", "fill", "background"]).optional(),
   key: z.string(),
   enabled: z.boolean(),
   order: z.number().int(),
@@ -187,7 +187,7 @@ function normalizeHex(value: string, fallback: string) {
 function normalizeSections(
   pageKey: SitePageKey,
   sections: Array<{
-    backgroundStyle?: "none" | "foco";
+    backgroundStyle?: "none" | "foco" | "fill" | "background";
     key: string;
     enabled: boolean;
     order: number;

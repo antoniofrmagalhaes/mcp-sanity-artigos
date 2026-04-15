@@ -501,6 +501,16 @@ html[data-pattern-preview="editorial-grid"] .pattern-preview-main::before,
   background-image: none;
 }
 
+[data-config-section][data-section-background-style="background"] {
+  background-color: var(--color-background);
+  background-image: none;
+}
+
+[data-config-section][data-section-background-style="fill"] {
+  background-color: var(--color-trust);
+  background-image: none;
+}
+
 .hero-visual {
   display: none;
 }

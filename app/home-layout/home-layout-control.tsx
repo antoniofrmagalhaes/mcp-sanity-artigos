@@ -19,10 +19,12 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { ChevronDown, Copy, Eye, EyeOff, GripVertical, RotateCcw, X } from "lucide-react";
 import {
+  DEFAULT_SECTION_BACKGROUND_STYLE_OPTIONS,
   HOME_HERO_DIVIDER_STYLE_OPTIONS,
   HOME_LAYOUT_COLOR_TOKEN_OPTIONS,
   HOME_LAYOUT_PATTERN_OPTIONS,
   getSectionDefinitionsForPage,
+  type StyleSectionBackgroundStyle,
 } from "./config";
 import { useHomeLayout } from "./context";
 import { stringifySiteStylePreset } from "./preset";
@@ -54,7 +56,7 @@ type PanelTabKey =
   | "articles";
 
 type ManagedSection = {
-  backgroundStyle: "none" | "foco";
+  backgroundStyle: StyleSectionBackgroundStyle;
   enableFixedHeightTruncation?: boolean;
   enabled: boolean;
   key: string;
@@ -70,6 +72,10 @@ type SectionDefinition = {
   variants: Array<{
     label: string;
     value: string;
+  }>;
+  backgroundStyles?: Array<{
+    label: string;
+    value: StyleSectionBackgroundStyle;
   }>;
   divider?: {
     visibleByDefault: boolean;
@@ -89,7 +95,7 @@ function SortableSectionCard({
   definition: SectionDefinition;
   index: number;
   section: ManagedSection;
-  setSectionBackgroundStyle: (key: string, backgroundStyle: "none" | "foco") => void;
+  setSectionBackgroundStyle: (key: string, backgroundStyle: StyleSectionBackgroundStyle) => void;
   setSectionDividerVisibility: (key: string, showDivider: boolean) => void;
   setSectionFixedHeightTruncation: (key: string, enabled: boolean) => void;
   setSectionEnabled: (key: string, enabled: boolean) => void;
@@ -174,12 +180,17 @@ function SortableSectionCard({
       <select
         value={section.backgroundStyle}
         onChange={(event) =>
-          setSectionBackgroundStyle(section.key, event.target.value as "none" | "foco")
+          setSectionBackgroundStyle(section.key, event.target.value as StyleSectionBackgroundStyle)
         }
         className={selectClassName}
       >
-        <option value="none">Sem</option>
-        <option value="foco">Foco</option>
+        {(definition.backgroundStyles ?? DEFAULT_SECTION_BACKGROUND_STYLE_OPTIONS).map(
+          (backgroundStyleOption) => (
+            <option key={backgroundStyleOption.value} value={backgroundStyleOption.value}>
+              {backgroundStyleOption.label}
+            </option>
+          ),
+        )}
       </select>
 
       {definition.divider ? (
@@ -222,7 +233,7 @@ function SectionsConfigPanel({
   managedSections: ManagedSection[];
   reorderSections: (activeKey: string, overKey: string) => void;
   sectionDefinitions: SectionDefinition[];
-  setSectionBackgroundStyle: (key: string, backgroundStyle: "none" | "foco") => void;
+  setSectionBackgroundStyle: (key: string, backgroundStyle: StyleSectionBackgroundStyle) => void;
   setSectionDividerVisibility: (key: string, showDivider: boolean) => void;
   setSectionFixedHeightTruncation: (key: string, enabled: boolean) => void;
   setSectionEnabled: (key: string, enabled: boolean) => void;
