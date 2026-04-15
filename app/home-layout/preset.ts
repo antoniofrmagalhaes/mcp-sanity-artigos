@@ -52,7 +52,7 @@ const siteStylePresetSchema = z.object({
     header: z.object({
       type: z.enum(["normal", "sticky"]),
       vector: z
-        .enum(["logo_branco_coruja_dourada.svg", "logo.svg", "logo_custom.svg"])
+        .enum(["logo_letras_branco_coruja_dourada.svg", "logo.svg", "logo_letras_custom_coruja_custom.svg"])
         .optional(),
     }),
     bottom: z.object({
@@ -107,7 +107,7 @@ const legacyHomeLayoutPresetSchema = z.object({
   header: z.object({
     type: z.enum(["normal", "sticky"]),
     vector: z
-      .enum(["logo_branco_coruja_dourada.svg", "logo.svg", "logo_custom.svg"])
+      .enum(["logo_letras_branco_coruja_dourada.svg", "logo.svg", "logo_letras_custom_coruja_custom.svg"])
       .optional(),
   }),
   bottom: z.object({

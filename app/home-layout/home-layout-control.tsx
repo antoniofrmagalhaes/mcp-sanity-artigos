@@ -720,11 +720,11 @@ export default function HomeLayoutControl() {
                       }
                       className={selectClassName}
                     >
-                      <option value="logo_branco_coruja_dourada.svg">
-                        logo_branco_coruja_dourada.svg
+                      <option value="logo_letras_branco_coruja_dourada.svg">
+                        logo_letras_branco_coruja_dourada.svg
                       </option>
                       <option value="logo.svg">logo.svg</option>
-                      <option value="logo_custom.svg">logo_custom.svg</option>
+                      <option value="logo_letras_custom_coruja_custom.svg">logo_letras_custom_coruja_custom.svg</option>
                     </select>
                   </ControlPanelSection>
 
