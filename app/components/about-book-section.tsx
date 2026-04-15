@@ -36,73 +36,6 @@ function normalizeAboutBookVariant(variant: StyleSectionVariant): AboutBookVaria
   return 'default';
 }
 
-const bookImageDesktopSrc = '/book1.png';
-const bookImageMobileSrc = '/book2.png';
-
-function AboutBookResponsiveImage({
-  alt,
-  width,
-  height,
-  sizes,
-  className,
-}: Readonly<{
-  alt: string;
-  width: number;
-  height: number;
-  sizes: string;
-  className: string;
-}>) {
-  return (
-    <>
-      <Image
-        src={bookImageMobileSrc}
-        alt={alt}
-        width={width}
-        height={height}
-        sizes={sizes}
-        className={`w-full object-cover lg:hidden ${className}`}
-      />
-      <Image
-        src={bookImageDesktopSrc}
-        alt={alt}
-        width={width}
-        height={height}
-        sizes={sizes}
-        className={`hidden w-full object-cover lg:block ${className}`}
-      />
-    </>
-  );
-}
-
-function AboutBookResponsiveFillImage({
-  alt,
-  sizes,
-  className,
-}: Readonly<{
-  alt: string;
-  sizes: string;
-  className: string;
-}>) {
-  return (
-    <>
-      <Image
-        src={bookImageMobileSrc}
-        alt={alt}
-        fill
-        sizes={sizes}
-        className={`object-cover lg:hidden ${className}`}
-      />
-      <Image
-        src={bookImageDesktopSrc}
-        alt={alt}
-        fill
-        sizes={sizes}
-        className={`hidden object-cover lg:block ${className}`}
-      />
-    </>
-  );
-}
-
 export default function AboutBookSection({
   backgroundStyle = 'none',
   variant = 'default',
@@ -147,12 +80,13 @@ export default function AboutBookSection({
               </div>
 
               <div className="relative overflow-hidden border border-[rgba(247,244,239,0.24)] bg-[rgba(247,244,239,0.04)] p-3">
-                <AboutBookResponsiveImage
+                <Image
+                  src="/book2.png"
                   alt={bookImageAlt}
                   width={1042}
                   height={1600}
                   sizes="(max-width: 1024px) 100vw, 360px"
-                  className="h-full"
+                  className="h-full w-full object-cover"
                 />
                 <p className="absolute bottom-3 left-3 border border-[rgba(247,244,239,0.26)] bg-[rgba(36,68,62,0.64)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-transparency)]">
                   Famílias Coparentais
@@ -164,12 +98,13 @@ export default function AboutBookSection({
           {safeVariant === 'v1' ? (
             <div className="grid gap-6 border-y border-[rgba(247,244,239,0.24)] py-8 lg:grid-cols-[minmax(280px,0.52fr)_minmax(0,0.95fr)] lg:py-10">
               <div className="relative overflow-hidden border border-[rgba(247,244,239,0.24)]">
-                <AboutBookResponsiveImage
+                <Image
+                  src="/book2.png"
                   alt={bookImageAlt}
                   width={1042}
                   height={1600}
                   sizes="(max-width: 1024px) 100vw, 420px"
-                  className="h-full"
+                  className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgba(36,68,62,0),rgba(36,68,62,0.86))]" />
               </div>
@@ -193,12 +128,13 @@ export default function AboutBookSection({
           {safeVariant === 'v2' ? (
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <article className="relative overflow-hidden border border-[rgba(247,244,239,0.22)] bg-[rgba(247,244,239,0.04)] p-3">
-                <AboutBookResponsiveImage
+                <Image
+                  src="/book2.png"
                   alt={bookImageAlt}
                   width={1042}
                   height={1600}
                   sizes="(max-width: 1024px) 100vw, 520px"
-                  className="h-full"
+                  className="h-full w-full object-cover"
                 />
               </article>
               <article className="border border-[rgba(247,244,239,0.22)] px-7 py-8 lg:px-9 lg:py-9">
@@ -234,10 +170,12 @@ export default function AboutBookSection({
                 </div>
               </div>
               <div className="relative min-h-[300px] border-t border-[rgba(247,244,239,0.22)] lg:border-l lg:border-t-0">
-                  <AboutBookResponsiveFillImage
+                  <Image
+                    src="/book2.png"
                     alt={bookImageAlt}
+                    fill
                     sizes="(max-width: 1024px) 100vw, 360px"
-                    className=""
+                    className="object-cover"
                   />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(36,68,62,0.08),rgba(36,68,62,0.55))]" />
                   <p className="absolute bottom-4 left-4 max-w-[240px] text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-transparency)]">
@@ -268,12 +206,13 @@ export default function AboutBookSection({
             <div className="h-2 w-full bg-[var(--color-trust)]" />
             <div className="grid gap-6 px-7 py-8 lg:grid-cols-[minmax(280px,0.42fr)_minmax(0,1fr)] lg:px-10 lg:py-10">
               <article className="card-surface-warm overflow-hidden p-3">
-                <AboutBookResponsiveImage
+                <Image
+                  src="/book2.png"
                   alt={bookImageAlt}
                   width={1042}
                   height={1600}
                   sizes="(max-width: 1024px) 100vw, 340px"
-                  className="h-full"
+                  className="h-full w-full object-cover"
                 />
               </article>
               <article>
