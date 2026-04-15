@@ -83,7 +83,7 @@ function renderWarmTestimonialCard(
     <div
       className={
         quoteConfig.isTruncationEnabled
-          ? 'testimonial-no-swipe space-y-4'
+          ? 'testimonial-no-swipe flex min-h-[380.45px] flex-col justify-between'
           : undefined
       }
     >
@@ -498,13 +498,7 @@ export default function TestimonialCarouselSection({
             {content.items.map((testimonial, index) => (
               <SwiperSlide key={`${testimonial.name ?? 'testimonial'}-${index}`}>
                 <article className="relative h-full pt-2 pr-2 pb-8">
-                  <div
-                    className={`card-surface-warm relative flex h-full flex-col justify-between rounded-[28px] px-7 py-6 text-[var(--color-trust)] ${
-                      enableFixedHeightTruncation
-                        ? 'min-h-[380.45px]'
-                        : 'min-h-[280px]'
-                    }`}
-                  >
+                  <div className="card-surface-warm relative flex min-h-[280px] h-full flex-col justify-between rounded-[28px] px-7 py-6 text-[var(--color-trust)]">
                     <span
                       aria-hidden="true"
                       className="absolute -bottom-[13px] right-8 h-7 w-7 rotate-45 rounded-[8px] border border-[var(--card-border-soft)] bg-[var(--card-bg-warm)]"
