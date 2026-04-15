@@ -26,15 +26,15 @@
     "backgroundStyle": "fill"
   },
   "sections": [
-    { "key": "hero", "enabled": true, "order": 0, "variant": "v1", "backgroundStyle": "none", "showDivider": false },
-    { "key": "featureCards", "enabled": true, "order": 1, "variant": "default", "backgroundStyle": "none", "showDivider": true },
-    { "key": "profileSplit", "enabled": true, "order": 2, "variant": "default", "backgroundStyle": "foco", "showDivider": true },
-    { "key": "services", "enabled": true, "order": 3, "variant": "default", "backgroundStyle": "none", "showDivider": false },
-    { "key": "backgroundCta", "enabled": true, "order": 4, "variant": "default", "backgroundStyle": "none", "showDivider": false },
-    { "key": "testimonials", "enabled": true, "order": 5, "variant": "default", "backgroundStyle": "none", "showDivider": true },
-    { "key": "articles", "enabled": true, "order": 6, "variant": "default", "backgroundStyle": "none", "showDivider": false },
-    { "key": "messageBand", "enabled": true, "order": 7, "variant": "default", "backgroundStyle": "none", "showDivider": false },
-    { "key": "contact", "enabled": false, "order": 8, "variant": "default", "backgroundStyle": "none", "showDivider": false },
-    { "key": "faq", "enabled": true, "order": 9, "variant": "default", "backgroundStyle": "none", "showDivider": false }
+    { "key": "hero", "enabled": true, "order": 0, "variant": "v1", "backgroundStyle": "none", "showDivider": false, "enableFixedHeightTruncation": false },
+    { "key": "featureCards", "enabled": true, "order": 1, "variant": "default", "backgroundStyle": "none", "showDivider": true, "enableFixedHeightTruncation": false },
+    { "key": "profileSplit", "enabled": true, "order": 2, "variant": "default", "backgroundStyle": "foco", "showDivider": true, "enableFixedHeightTruncation": false },
+    { "key": "services", "enabled": true, "order": 3, "variant": "default", "backgroundStyle": "none", "showDivider": false, "enableFixedHeightTruncation": false },
+    { "key": "backgroundCta", "enabled": true, "order": 4, "variant": "default", "backgroundStyle": "none", "showDivider": false, "enableFixedHeightTruncation": false },
+    { "key": "testimonials", "enabled": true, "order": 5, "variant": "default", "backgroundStyle": "none", "showDivider": true, "enableFixedHeightTruncation": false },
+    { "key": "articles", "enabled": true, "order": 6, "variant": "default", "backgroundStyle": "none", "showDivider": false, "enableFixedHeightTruncation": false },
+    { "key": "messageBand", "enabled": true, "order": 7, "variant": "default", "backgroundStyle": "none", "showDivider": false, "enableFixedHeightTruncation": false },
+    { "key": "contact", "enabled": false, "order": 8, "variant": "default", "backgroundStyle": "none", "showDivider": false, "enableFixedHeightTruncation": false },
+    { "key": "faq", "enabled": true, "order": 9, "variant": "default", "backgroundStyle": "none", "showDivider": false, "enableFixedHeightTruncation": false }
   ]
 }

@@ -122,6 +122,7 @@ export type StyleSectionLayoutConfig = {
   order: number;
   variant: StyleSectionVariant;
   showDivider: boolean;
+  enableFixedHeightTruncation?: boolean;
 };
 
 export type HomeSectionLayoutConfig = StyleSectionLayoutConfig & {

@@ -65,6 +65,7 @@ type HomeLayoutContextValue = {
   setSectionEnabled: (key: StyleSectionKey, enabled: boolean) => void;
   setSectionVariant: (key: StyleSectionKey, variant: StyleSectionVariant) => void;
   setSectionDividerVisibility: (key: StyleSectionKey, showDivider: boolean) => void;
+  setSectionFixedHeightTruncation: (key: StyleSectionKey, enabled: boolean) => void;
   moveSection: (key: StyleSectionKey, direction: "up" | "down") => void;
   reorderSections: (activeKey: StyleSectionKey, overKey: StyleSectionKey) => void;
   importPresetFromJson: (value: string) => { success: true } | { success: false; error: string };
@@ -453,6 +454,16 @@ export function HomeLayoutProvider({
     );
   };
 
+  const setSectionFixedHeightTruncation = (key: StyleSectionKey, enabled: boolean) => {
+    updateActivePageSections((sections) =>
+      sections.map((section) =>
+        section.key === key
+          ? { ...section, enableFixedHeightTruncation: enabled }
+          : section,
+      ),
+    );
+  };
+
   const moveSection = (key: StyleSectionKey, direction: "up" | "down") => {
     updateActivePageSections((sections) => {
       const sortedSections = [...sections].sort((left, right) => left.order - right.order);
@@ -544,6 +555,7 @@ export function HomeLayoutProvider({
     setSectionEnabled,
     setSectionVariant,
     setSectionDividerVisibility,
+    setSectionFixedHeightTruncation,
     moveSection,
     reorderSections,
     importPresetFromJson,

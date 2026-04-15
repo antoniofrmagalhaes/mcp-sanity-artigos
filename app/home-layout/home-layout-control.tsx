@@ -54,6 +54,7 @@ type PanelTabKey =
 
 type ManagedSection = {
   backgroundStyle: "none" | "foco";
+  enableFixedHeightTruncation?: boolean;
   enabled: boolean;
   key: string;
   order: number;
@@ -80,6 +81,7 @@ function SortableSectionCard({
   section,
   setSectionBackgroundStyle,
   setSectionDividerVisibility,
+  setSectionFixedHeightTruncation,
   setSectionEnabled,
   setSectionVariant,
 }: Readonly<{
@@ -88,6 +90,7 @@ function SortableSectionCard({
   section: ManagedSection;
   setSectionBackgroundStyle: (key: string, backgroundStyle: "none" | "foco") => void;
   setSectionDividerVisibility: (key: string, showDivider: boolean) => void;
+  setSectionFixedHeightTruncation: (key: string, enabled: boolean) => void;
   setSectionEnabled: (key: string, enabled: boolean) => void;
   setSectionVariant: (key: string, variant: string) => void;
 }>) {
@@ -188,6 +191,19 @@ function SortableSectionCard({
           Mostrar divider abaixo
         </label>
       ) : null}
+
+      {section.key === "testimonials" ? (
+        <label className="mt-4 flex items-center gap-2 text-[12px] font-medium text-[var(--color-trust)]">
+          <input
+            type="checkbox"
+            checked={Boolean(section.enableFixedHeightTruncation)}
+            onChange={(event) =>
+              setSectionFixedHeightTruncation(section.key, event.target.checked)
+            }
+          />
+          Altura fixa com truncamento
+        </label>
+      ) : null}
     </article>
   );
 }
@@ -198,6 +214,7 @@ function SectionsConfigPanel({
   sectionDefinitions,
   setSectionBackgroundStyle,
   setSectionDividerVisibility,
+  setSectionFixedHeightTruncation,
   setSectionEnabled,
   setSectionVariant,
 }: Readonly<{
@@ -206,6 +223,7 @@ function SectionsConfigPanel({
   sectionDefinitions: SectionDefinition[];
   setSectionBackgroundStyle: (key: string, backgroundStyle: "none" | "foco") => void;
   setSectionDividerVisibility: (key: string, showDivider: boolean) => void;
+  setSectionFixedHeightTruncation: (key: string, enabled: boolean) => void;
   setSectionEnabled: (key: string, enabled: boolean) => void;
   setSectionVariant: (key: string, variant: string) => void;
 }>) {
@@ -266,6 +284,7 @@ function SectionsConfigPanel({
                     section={section}
                     setSectionBackgroundStyle={setSectionBackgroundStyle}
                     setSectionDividerVisibility={setSectionDividerVisibility}
+                    setSectionFixedHeightTruncation={setSectionFixedHeightTruncation}
                     setSectionEnabled={setSectionEnabled}
                     setSectionVariant={setSectionVariant}
                   />
@@ -376,6 +395,7 @@ export default function HomeLayoutControl() {
     setSectionEnabled,
     setSectionVariant,
     setSectionDividerVisibility,
+    setSectionFixedHeightTruncation,
     reorderSections,
     importPresetFromJson,
     resetToDefaultPreset,
@@ -857,6 +877,9 @@ export default function HomeLayoutControl() {
                     setSectionDividerVisibility={(key, showDivider) =>
                       setSectionDividerVisibility(key as never, showDivider)
                     }
+                    setSectionFixedHeightTruncation={(key, enabled) =>
+                      setSectionFixedHeightTruncation(key as never, enabled)
+                    }
                     setSectionEnabled={(key, enabled) => setSectionEnabled(key as never, enabled)}
                     setSectionVariant={(key, variant) =>
                       setSectionVariant(key as never, variant as never)
@@ -876,6 +899,9 @@ export default function HomeLayoutControl() {
                     }
                     setSectionDividerVisibility={(key, showDivider) =>
                       setSectionDividerVisibility(key as never, showDivider)
+                    }
+                    setSectionFixedHeightTruncation={(key, enabled) =>
+                      setSectionFixedHeightTruncation(key as never, enabled)
                     }
                     setSectionEnabled={(key, enabled) => setSectionEnabled(key as never, enabled)}
                     setSectionVariant={(key, variant) =>

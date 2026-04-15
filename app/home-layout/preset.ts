@@ -30,6 +30,7 @@ const siteSectionLayoutConfigSchema = z.object({
   order: z.number().int(),
   variant: z.string(),
   showDivider: z.boolean().optional(),
+  enableFixedHeightTruncation: z.boolean().optional(),
 });
 
 const heroSchema = z.object({
@@ -102,6 +103,7 @@ const legacyHomeSectionLayoutConfigSchema = z.object({
   order: z.number().int(),
   variant: z.enum(HOME_SECTION_VARIANTS),
   showDivider: z.boolean().optional(),
+  enableFixedHeightTruncation: z.boolean().optional(),
 });
 
 const legacyHomeLayoutPresetSchema = z.object({
@@ -153,6 +155,7 @@ const defaultPageSectionsByPage = new Map<
           order: section.order,
           variant: section.variant,
           showDivider: Boolean(section.showDivider),
+          enableFixedHeightTruncation: Boolean(section.enableFixedHeightTruncation),
         },
       ]),
     ),
@@ -187,6 +190,7 @@ function normalizeSections(
     order: number;
     variant: string;
     showDivider?: boolean;
+    enableFixedHeightTruncation?: boolean;
   }>,
 ): StyleSectionLayoutConfig[] {
   const defaultSections = defaultPageSectionsByPage.get(pageKey);
@@ -221,6 +225,10 @@ function normalizeSections(
         typeof section.showDivider === "boolean"
           ? section.showDivider
           : defaultSection.showDivider,
+      enableFixedHeightTruncation:
+        typeof section.enableFixedHeightTruncation === "boolean"
+          ? section.enableFixedHeightTruncation
+          : Boolean(defaultSection.enableFixedHeightTruncation),
     });
   }
 

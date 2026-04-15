@@ -69,6 +69,9 @@ export const homeSectionRegistry = {
       <TestimonialCarouselSection
         variant={section.variant}
         backgroundStyle={section.backgroundStyle}
+        enableFixedHeightTruncation={Boolean(
+          section.enableFixedHeightTruncation,
+        )}
       />
     ),
   },
