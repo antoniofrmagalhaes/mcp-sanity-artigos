@@ -443,6 +443,9 @@ function AboutBookSection({
     safeVariant === 'v2' ||
     safeVariant === 'v3' ||
     safeVariant === 'v4';
+  const bookImageAlt =
+    'Retrato de Nathália Valadares para seção sobre o livro Famílias Coparentais';
+  const bookImageSrc = '/about_pic_2.jpg';
 
   if (isAuthorityBanner) {
     return (
@@ -456,49 +459,56 @@ function AboutBookSection({
       >
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           {safeVariant === 'default' ? (
-            <div className="border-y border-[rgba(247,244,239,0.2)] py-10 lg:py-14">
-              <p className="type-kicker-centered text-[var(--color-humanity)]">
-                Produção jurídica
-              </p>
-              <h2 className="type-section-title mt-5 max-w-[760px] text-[var(--color-transparency)]">
-                {aboutBookTopicTitle}
-              </h2>
-              <div className="type-paragraph-body mt-8 max-w-[940px] space-y-6 text-[rgba(247,244,239,0.82)]">
-                {aboutBookTopicParagraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+            <div className="grid gap-8 border border-[rgba(247,244,239,0.2)] px-7 py-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.52fr)] lg:px-10 lg:py-10">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+                  Produção jurídica
+                </p>
+                <h2 className="type-section-title mt-5 max-w-[760px] text-[var(--color-transparency)]">
+                  {aboutBookTopicTitle}
+                </h2>
+                <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(247,244,239,0.82)]">
+                  {aboutBookTopicParagraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative overflow-hidden border border-[rgba(247,244,239,0.24)] bg-[rgba(247,244,239,0.04)] p-3">
+                <Image
+                  src={bookImageSrc}
+                  alt={bookImageAlt}
+                  width={1042}
+                  height={1600}
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                  className="h-full w-full object-cover"
+                />
+                <p className="absolute bottom-3 left-3 border border-[rgba(247,244,239,0.26)] bg-[rgba(36,68,62,0.64)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-transparency)]">
+                  Famílias Coparentais
+                </p>
               </div>
             </div>
           ) : null}
 
           {safeVariant === 'v1' ? (
-            <div className="grid gap-10 border border-[rgba(247,244,239,0.2)] px-7 py-8 lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.95fr)] lg:px-10 lg:py-10">
-              <div>
+            <div className="grid gap-6 border-y border-[rgba(247,244,239,0.24)] py-8 lg:grid-cols-[minmax(280px,0.52fr)_minmax(0,0.95fr)] lg:py-10">
+              <div className="relative overflow-hidden border border-[rgba(247,244,239,0.24)]">
+                <Image
+                  src={bookImageSrc}
+                  alt={bookImageAlt}
+                  width={1042}
+                  height={1600}
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgba(36,68,62,0),rgba(36,68,62,0.86))]" />
+              </div>
+
+              <div className="px-1 lg:px-5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
                   Produção jurídica
                 </p>
-                <h2 className="mt-4 text-[42px] leading-[0.92] tracking-[-0.045em] text-[var(--color-transparency)]">
-                  {aboutBookTopicTitle}
-                </h2>
-              </div>
-              <div className="type-paragraph-body space-y-5 text-[rgba(247,244,239,0.82)]">
-                {aboutBookTopicParagraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {safeVariant === 'v2' ? (
-            <div className="relative overflow-hidden border border-[rgba(247,244,239,0.2)] bg-[linear-gradient(180deg,rgba(247,244,239,0.03),rgba(247,244,239,0))] px-7 py-9 lg:px-10 lg:py-12">
-              <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.3),rgba(203,170,139,0))]" />
-              <div className="relative z-10 max-w-[940px]">
-                <div className="section-kicker-inline">
-                  <p className="section-kicker-inline-label text-[var(--color-humanity)]">
-                    Produção jurídica
-                  </p>
-                </div>
-                <h2 className="type-section-title mt-6 text-[var(--color-transparency)]">
+                <h2 className="mt-4 text-[42px] leading-[0.92] tracking-[-0.045em] text-[var(--color-transparency)] lg:text-[48px]">
                   {aboutBookTopicTitle}
                 </h2>
                 <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(247,244,239,0.82)]">
@@ -510,43 +520,102 @@ function AboutBookSection({
             </div>
           ) : null}
 
-          {safeVariant === 'v3' ? (
-            <div className="grid gap-8 lg:grid-cols-[10px_minmax(0,1fr)]">
-              <div className="hidden bg-[linear-gradient(180deg,var(--color-humanity),rgba(203,170,139,0.2))] lg:block" />
-              <div className="border border-[rgba(247,244,239,0.2)] px-7 py-8 lg:px-10 lg:py-10">
-                <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
+          {safeVariant === 'v2' ? (
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <article className="relative overflow-hidden border border-[rgba(247,244,239,0.22)] bg-[rgba(247,244,239,0.04)] p-3">
+                <Image
+                  src={bookImageSrc}
+                  alt={bookImageAlt}
+                  width={1042}
+                  height={1600}
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  className="h-full w-full object-cover"
+                />
+              </article>
+              <article className="border border-[rgba(247,244,239,0.22)] px-7 py-8 lg:px-9 lg:py-9">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
                   Produção jurídica
                 </p>
-                <h2 className="type-section-title mt-5 text-[var(--color-transparency)]">
+                <h2 className="type-section-title mt-6 text-[var(--color-transparency)]">
                   {aboutBookTopicTitle}
                 </h2>
-                <div className="mt-8 grid gap-5 text-[16px] leading-[1.8] text-[rgba(247,244,239,0.82)] lg:grid-cols-3">
+                <div className="mt-8 space-y-5 border-l border-[rgba(247,244,239,0.2)] pl-6 text-[16px] leading-[1.82] text-[rgba(247,244,239,0.82)]">
                   {aboutBookTopicParagraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
+                </div>
+              </article>
+            </div>
+          ) : null}
+
+          {safeVariant === 'v3' ? (
+            <div className="relative overflow-hidden border border-[rgba(247,244,239,0.22)]">
+              <div className="grid lg:grid-cols-[minmax(0,0.95fr)_minmax(320px,0.5fr)]">
+                <div className="px-7 py-8 lg:px-10 lg:py-10">
+                  <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
+                    Produção jurídica
+                  </p>
+                  <h2 className="type-section-title mt-5 text-[var(--color-transparency)]">
+                    {aboutBookTopicTitle}
+                  </h2>
+                  <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(247,244,239,0.82)]">
+                    {aboutBookTopicParagraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+                <div className="relative min-h-[300px] border-t border-[rgba(247,244,239,0.22)] lg:border-l lg:border-t-0">
+                  <Image
+                    src={bookImageSrc}
+                    alt={bookImageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 360px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(36,68,62,0.08),rgba(36,68,62,0.55))]" />
+                  <p className="absolute bottom-4 left-4 max-w-[240px] text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-transparency)]">
+                    Prefácio de Rodrigo da Cunha Pereira
+                  </p>
                 </div>
               </div>
             </div>
           ) : null}
 
           {safeVariant === 'v4' ? (
-            <div className="relative border border-[rgba(247,244,239,0.2)] px-7 py-8 lg:px-10 lg:py-10">
-              <div className="absolute right-6 top-6 hidden border border-[rgba(203,170,139,0.34)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)] lg:block">
-                Livro
-              </div>
-              <div className="max-w-[970px]">
+            <div className="grid gap-6 lg:grid-cols-[minmax(240px,0.35fr)_minmax(0,1fr)]">
+              <article className="relative overflow-hidden border border-[rgba(247,244,239,0.22)] p-3">
+                <Image
+                  src={bookImageSrc}
+                  alt={bookImageAlt}
+                  width={1042}
+                  height={1600}
+                  sizes="(max-width: 1024px) 100vw, 320px"
+                  className="h-full w-full object-cover"
+                />
+              </article>
+              <article className="border border-[rgba(247,244,239,0.22)] px-7 py-8 lg:px-9 lg:py-9">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
                   Produção jurídica
                 </p>
-                <h2 className="type-section-title mt-5 text-[var(--color-transparency)]">
+                <h2 className="mt-5 text-[40px] leading-[0.92] tracking-[-0.045em] text-[var(--color-transparency)]">
                   {aboutBookTopicTitle}
                 </h2>
-                <div className="mt-8 space-y-5 border-l border-[rgba(247,244,239,0.2)] pl-6 text-[16px] leading-[1.8] text-[rgba(247,244,239,0.82)] lg:pl-8">
-                  {aboutBookTopicParagraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                <div className="mt-8 grid gap-4 lg:grid-cols-3">
+                  {aboutBookTopicParagraphs.map((paragraph, index) => (
+                    <article
+                      key={paragraph}
+                      className="border border-[rgba(247,244,239,0.18)] bg-[rgba(247,244,239,0.02)] px-4 py-4"
+                    >
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+                        0{index + 1}
+                      </p>
+                      <p className="mt-3 text-[14px] leading-[1.7] text-[rgba(247,244,239,0.82)]">
+                        {paragraph}
+                      </p>
+                    </article>
                   ))}
                 </div>
-              </div>
+              </article>
             </div>
           ) : null}
         </div>
@@ -565,20 +634,35 @@ function AboutBookSection({
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         {safeVariant === 'v5' ? (
-          <div className="card-surface-warm px-7 py-8 lg:px-10 lg:py-10">
-            <div className="section-kicker-inline">
-              <p className="section-kicker-inline-label">{aboutBookTopicTitle}</p>
-            </div>
-            <div className="type-paragraph-body mt-8 max-w-[980px] space-y-5 text-[rgba(36,68,62,0.76)]">
-              {aboutBookTopicParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(280px,0.48fr)]">
+            <article className="card-surface-warm px-7 py-8 lg:px-10 lg:py-10">
+              <div className="section-kicker-inline">
+                <p className="section-kicker-inline-label">Produção jurídica</p>
+              </div>
+              <h2 className="type-section-title mt-6 text-[var(--color-trust)]">
+                {aboutBookTopicTitle}
+              </h2>
+              <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(36,68,62,0.76)]">
+                {aboutBookTopicParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </article>
+            <article className="card-surface-warm overflow-hidden p-3">
+              <Image
+                src={bookImageSrc}
+                alt={bookImageAlt}
+                width={1042}
+                height={1600}
+                sizes="(max-width: 1024px) 100vw, 340px"
+                className="h-full w-full object-cover"
+              />
+            </article>
           </div>
         ) : null}
 
         {safeVariant === 'v6' ? (
-          <div className="grid gap-6 lg:grid-cols-[minmax(260px,0.45fr)_minmax(0,0.95fr)]">
+          <div className="grid gap-6 lg:grid-cols-[minmax(240px,0.38fr)_minmax(0,1fr)_minmax(280px,0.42fr)]">
             <article className="card-surface-warm px-6 py-7 lg:px-7">
               <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
                 Livro jurídico
@@ -594,22 +678,49 @@ function AboutBookSection({
                 ))}
               </div>
             </article>
+            <article className="card-surface-warm overflow-hidden p-3">
+              <Image
+                src={bookImageSrc}
+                alt={bookImageAlt}
+                width={1042}
+                height={1600}
+                sizes="(max-width: 1024px) 100vw, 320px"
+                className="h-full w-full object-cover"
+              />
+            </article>
           </div>
         ) : null}
 
         {safeVariant === 'v7' ? (
           <div className="border border-[rgba(160,128,93,0.2)] bg-[linear-gradient(180deg,#fbf8f2_0%,#f7f1e8_100%)] px-7 py-8 lg:px-10 lg:py-10">
-            <h2 className="type-section-title text-[var(--color-trust)]">
-              {aboutBookTopicTitle}
-            </h2>
-            <div className="mt-8 grid gap-4 lg:grid-cols-3">
-              {aboutBookTopicParagraphs.map((paragraph) => (
-                <article key={paragraph} className="card-surface-warm px-5 py-5">
-                  <p className="text-[15px] leading-[1.8] text-[rgba(36,68,62,0.76)]">
-                    {paragraph}
-                  </p>
-                </article>
-              ))}
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.45fr)]">
+              <div>
+                <h2 className="type-section-title text-[var(--color-trust)]">
+                  {aboutBookTopicTitle}
+                </h2>
+                <div className="mt-8 grid gap-4 lg:grid-cols-3">
+                  {aboutBookTopicParagraphs.map((paragraph, index) => (
+                    <article key={paragraph} className="card-surface-warm px-5 py-5">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)]">
+                        Bloco 0{index + 1}
+                      </p>
+                      <p className="mt-3 text-[14px] leading-[1.75] text-[rgba(36,68,62,0.76)]">
+                        {paragraph}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <article className="card-surface-warm overflow-hidden p-3">
+                <Image
+                  src={bookImageSrc}
+                  alt={bookImageAlt}
+                  width={1042}
+                  height={1600}
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                  className="h-full w-full object-cover"
+                />
+              </article>
             </div>
           </div>
         ) : null}
@@ -626,12 +737,20 @@ function AboutBookSection({
               <p className="mt-7 text-[16px] leading-[1.85] text-[rgba(36,68,62,0.76)]">
                 {aboutBookTopicParagraphs[0]}
               </p>
+              <p className="mt-5 text-[16px] leading-[1.85] text-[rgba(36,68,62,0.76)]">
+                {aboutBookTopicParagraphs[1]}
+              </p>
             </article>
             <div className="grid gap-6">
-              <article className="card-surface-warm px-7 py-7">
-                <p className="text-[15px] leading-[1.8] text-[rgba(36,68,62,0.76)]">
-                  {aboutBookTopicParagraphs[1]}
-                </p>
+              <article className="card-surface-warm overflow-hidden p-3">
+                <Image
+                  src={bookImageSrc}
+                  alt={bookImageAlt}
+                  width={1042}
+                  height={1600}
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  className="h-[260px] w-full object-cover lg:h-[300px]"
+                />
               </article>
               <article className="card-surface-warm px-7 py-7">
                 <p className="text-[15px] leading-[1.8] text-[rgba(36,68,62,0.76)]">
@@ -645,18 +764,30 @@ function AboutBookSection({
         {safeVariant === 'v9' ? (
           <div className="border border-[rgba(36,68,62,0.1)] bg-[#f9f4ec]">
             <div className="h-2 w-full bg-[var(--color-trust)]" />
-            <div className="px-7 py-8 lg:px-10 lg:py-10">
-              <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
-                Produção jurídica
-              </p>
-              <h2 className="type-section-title mt-5 text-[var(--color-trust)]">
-                {aboutBookTopicTitle}
-              </h2>
-              <div className="mt-8 space-y-5 text-[16px] leading-[1.82] text-[rgba(36,68,62,0.76)]">
-                {aboutBookTopicParagraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
+            <div className="grid gap-6 px-7 py-8 lg:grid-cols-[minmax(280px,0.42fr)_minmax(0,1fr)] lg:px-10 lg:py-10">
+              <article className="card-surface-warm overflow-hidden p-3">
+                <Image
+                  src={bookImageSrc}
+                  alt={bookImageAlt}
+                  width={1042}
+                  height={1600}
+                  sizes="(max-width: 1024px) 100vw, 340px"
+                  className="h-full w-full object-cover"
+                />
+              </article>
+              <article>
+                <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
+                  Produção jurídica
+                </p>
+                <h2 className="type-section-title mt-5 text-[var(--color-trust)]">
+                  {aboutBookTopicTitle}
+                </h2>
+                <div className="mt-8 space-y-5 text-[16px] leading-[1.82] text-[rgba(36,68,62,0.76)]">
+                  {aboutBookTopicParagraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </article>
             </div>
           </div>
         ) : null}
