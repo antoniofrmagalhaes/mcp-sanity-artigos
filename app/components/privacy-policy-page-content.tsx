@@ -197,7 +197,7 @@ const privacySectionDefinitionByKey = new Map(
 );
 
 function PrivacyPolicyDefaultLayout({
-  backgroundStyle = "background",
+  backgroundStyle = "none",
 }: Readonly<{
   backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
 }>) {
@@ -207,7 +207,7 @@ function PrivacyPolicyDefaultLayout({
     <ConfigurableSection
       configSection="privacy-main"
       configLabel="Privacidade principal"
-      defaultBackgroundStyle="background"
+      defaultBackgroundStyle="none"
       backgroundStyle={backgroundStyle}
     >
       <section className="relative overflow-hidden bg-[var(--color-trust)]">

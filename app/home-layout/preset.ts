@@ -219,16 +219,20 @@ function normalizeSections(
     const isVariantSupported = sectionDefinition.variants.some(
       (variant) => variant.value === section.variant,
     );
+    const normalizedIncomingBackgroundStyle =
+      pageKey === "privacyPolicy" && section.backgroundStyle === "background"
+        ? "fill"
+        : section.backgroundStyle;
     const supportedBackgroundStyles =
       sectionDefinition.backgroundStyles ?? DEFAULT_SECTION_BACKGROUND_STYLE_OPTIONS;
     const isBackgroundStyleSupported = supportedBackgroundStyles.some(
-      (backgroundStyleOption) => backgroundStyleOption.value === section.backgroundStyle,
+      (backgroundStyleOption) => backgroundStyleOption.value === normalizedIncomingBackgroundStyle,
     );
 
     sectionsMap.set(sectionKey, {
       backgroundStyle:
-        section.backgroundStyle && isBackgroundStyleSupported
-          ? (section.backgroundStyle as StyleSectionBackgroundStyle)
+        normalizedIncomingBackgroundStyle && isBackgroundStyleSupported
+          ? (normalizedIncomingBackgroundStyle as StyleSectionBackgroundStyle)
           : defaultSection.backgroundStyle,
       key: sectionKey,
       enabled: section.enabled,

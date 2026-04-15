@@ -651,9 +651,9 @@ export const PAGE_SECTION_DEFINITIONS: Record<SitePageKey, StyleSectionConfigDef
         { value: "business", label: "Business estruturado" },
       ],
       backgroundStyles: [
-        { value: "fill", label: "Fill" },
+        { value: "none", label: "Sem" },
         { value: "foco", label: "Foco" },
-        { value: "background", label: "Background" },
+        { value: "fill", label: "Fill" },
       ],
     },
   ],
