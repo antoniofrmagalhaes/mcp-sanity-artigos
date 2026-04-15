@@ -48,6 +48,7 @@ export default function TesteConfigScreen() {
   const [selectedPattern, setSelectedPattern] = useState<HomeLayoutPattern>(
     HOME_LAYOUT_PATTERN_OPTIONS[0]?.value ?? "none",
   );
+  const [isParallaxEnabled, setIsParallaxEnabled] = useState(false);
   const [globalPalette, setGlobalPalette] = useState<Record<HomeLayoutColorToken, string>>({
     trust: "#24443e",
     lightness: "#365650",
@@ -204,7 +205,7 @@ export default function TesteConfigScreen() {
                     <InnerPanel
                       eyebrow="pattern"
                       title="Pattern"
-                      description="Define a textura base aplicada ao preview do site."
+                      description="Define a textura base aplicada ao preview do site e o comportamento de parallax."
                     >
                       <label className="block">
                         <span className="sr-only">Selecionar pattern global</span>
@@ -222,6 +223,38 @@ export default function TesteConfigScreen() {
                           ))}
                         </select>
                       </label>
+
+                      <button
+                        type="button"
+                        onClick={() => setIsParallaxEnabled((currentValue) => !currentValue)}
+                        aria-pressed={isParallaxEnabled}
+                        className="mt-3 flex w-full cursor-pointer items-center justify-between gap-3 border border-[rgba(36,68,62,0.08)] bg-white px-4 py-3 text-left"
+                      >
+                        <span>
+                          <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                            Parallax
+                          </span>
+                          <span className="mt-1 block text-[13px] text-[var(--color-trust)]">
+                            {isParallaxEnabled ? "Ativado" : "Desativado"}
+                          </span>
+                        </span>
+
+                        <span
+                          className={`relative flex h-6 w-11 shrink-0 items-center border transition-colors ${
+                            isParallaxEnabled
+                              ? "border-[rgba(160,128,93,0.32)] bg-[rgba(160,128,93,0.18)]"
+                              : "border-[rgba(36,68,62,0.12)] bg-[rgba(36,68,62,0.08)]"
+                          }`}
+                        >
+                          <span
+                            className={`absolute top-1/2 h-4 w-4 -translate-y-1/2 border bg-white transition-all ${
+                              isParallaxEnabled
+                                ? "left-[22px] border-[rgba(160,128,93,0.28)]"
+                                : "left-[3px] border-[rgba(36,68,62,0.14)]"
+                            }`}
+                          />
+                        </span>
+                      </button>
                     </InnerPanel>
 
                     <div className="mt-4">
