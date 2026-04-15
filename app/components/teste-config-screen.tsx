@@ -6,6 +6,7 @@ import {
   ChevronDown,
   Copy,
   Eye,
+  GripVertical,
   Layers3,
   Palette,
   PanelsTopLeft,
@@ -219,21 +220,40 @@ export default function TesteConfigScreen() {
                     {selectedSections.map((section, index) => (
                       <div
                         key={section.key}
-                        className="border border-[rgba(36,68,62,0.08)] bg-white px-4 py-3"
+                        className={`border bg-white px-4 py-3 ${
+                          index === 0
+                            ? "border-[rgba(160,128,93,0.26)] shadow-[0_10px_24px_rgba(160,128,93,0.12)]"
+                            : "border-[rgba(36,68,62,0.08)]"
+                        }`}
                       >
-                        <div className="flex items-start justify-between gap-3">
-                          <div>
-                            <p className="text-[13px] font-medium text-[var(--color-trust)]">
-                              {String(index + 1).padStart(2, "0")} {section.label}
-                            </p>
-                            <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[rgba(36,68,62,0.5)]">
-                              {section.variants.length} variacoes · divider{" "}
-                              {section.divider ? "configuravel" : "nao aplicavel"}
-                            </p>
+                        <div className="flex items-center gap-3">
+                          <div className="flex shrink-0 flex-col items-center gap-1 border border-[rgba(160,128,93,0.16)] bg-[rgba(160,128,93,0.06)] px-2 py-2 text-[var(--color-elegance)]">
+                            <GripVertical className="h-4 w-4" strokeWidth={1.8} />
+                            <GripVertical className="h-4 w-4 -mt-2" strokeWidth={1.8} />
                           </div>
 
-                          <div className="border border-[rgba(160,128,93,0.18)] px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--color-elegance)]">
-                            ativa
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <p className="text-[13px] font-medium text-[var(--color-trust)]">
+                                  {String(index + 1).padStart(2, "0")} {section.label}
+                                </p>
+                                <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[rgba(36,68,62,0.5)]">
+                                  {section.variants.length} variacoes · divider{" "}
+                                  {section.divider ? "configuravel" : "nao aplicavel"}
+                                </p>
+                              </div>
+
+                              <div className="border border-[rgba(160,128,93,0.18)] px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--color-elegance)]">
+                                ativa
+                              </div>
+                            </div>
+
+                            {index === 0 ? (
+                              <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-[var(--color-elegance)]">
+                                estado dummy de arraste
+                              </p>
+                            ) : null}
                           </div>
                         </div>
                       </div>
