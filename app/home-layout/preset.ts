@@ -93,6 +93,9 @@ const siteStylePresetSchema = z.object({
     booking: pagePresetSchema.extend({
       page: z.literal("booking"),
     }),
+    privacyPolicy: pagePresetSchema.extend({
+      page: z.literal("privacyPolicy"),
+    }),
   }),
 });
 
@@ -323,6 +326,10 @@ export function normalizeSiteStylePreset(preset: SiteStylePresetInput): SiteStyl
       articles: normalizePagePreset("articles", preset.pages.articles) as SiteStylePreset["pages"]["articles"],
       contact: normalizePagePreset("contact", preset.pages.contact) as SiteStylePreset["pages"]["contact"],
       booking: normalizePagePreset("booking", preset.pages.booking) as SiteStylePreset["pages"]["booking"],
+      privacyPolicy: normalizePagePreset(
+        "privacyPolicy",
+        preset.pages.privacyPolicy,
+      ) as SiteStylePreset["pages"]["privacyPolicy"],
     },
   };
 }

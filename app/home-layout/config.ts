@@ -6,6 +6,7 @@ export const SITE_PAGE_KEYS = [
   "articles",
   "contact",
   "booking",
+  "privacyPolicy",
 ] as const;
 
 export const HOME_SECTION_KEYS = [
@@ -40,6 +41,7 @@ export const MEDIA_APPEARANCES_SECTION_KEYS = ["mediaHero", "mediaList"] as cons
 export const ARTICLES_SECTION_KEYS = ["articlesHero", "articlesList"] as const;
 export const CONTACT_SECTION_KEYS = ["contact"] as const;
 export const BOOKING_SECTION_KEYS = ["bookingMain"] as const;
+export const PRIVACY_POLICY_SECTION_KEYS = ["privacyMain"] as const;
 
 export const HOME_SECTION_VARIANTS = [
   "default",
@@ -101,6 +103,7 @@ export type MediaAppearancesSectionKey = (typeof MEDIA_APPEARANCES_SECTION_KEYS)
 export type ArticlesSectionKey = (typeof ARTICLES_SECTION_KEYS)[number];
 export type ContactSectionKey = (typeof CONTACT_SECTION_KEYS)[number];
 export type BookingSectionKey = (typeof BOOKING_SECTION_KEYS)[number];
+export type PrivacyPolicySectionKey = (typeof PRIVACY_POLICY_SECTION_KEYS)[number];
 export type StyleSectionKey =
   | HomeSectionKey
   | ServicesSectionKey
@@ -108,9 +111,10 @@ export type StyleSectionKey =
   | MediaAppearancesSectionKey
   | ArticlesSectionKey
   | ContactSectionKey
-  | BookingSectionKey;
+  | BookingSectionKey
+  | PrivacyPolicySectionKey;
 export type HomeSectionVariant = (typeof HOME_SECTION_VARIANTS)[number];
-export type StyleSectionVariant = HomeSectionVariant | "default";
+export type StyleSectionVariant = HomeSectionVariant | "business";
 export type HomeLayoutPattern = (typeof HOME_LAYOUT_PATTERNS)[number];
 export type HomeLayoutColorToken = (typeof HOME_LAYOUT_COLOR_TOKENS)[number];
 export type HomeLayoutPalette = Record<HomeLayoutColorToken, string>;
@@ -179,6 +183,7 @@ export type SiteStylePreset = {
     articles: GenericPageStylePreset & { page: "articles" };
     contact: GenericPageStylePreset & { page: "contact" };
     booking: GenericPageStylePreset & { page: "booking" };
+    privacyPolicy: GenericPageStylePreset & { page: "privacyPolicy" };
   };
 };
 
@@ -346,6 +351,13 @@ export const SITE_PAGE_DEFINITIONS: SitePageDefinition[] = [
     pathname: "/agendar-consulta",
     title: "Preset de agendamento",
     description: "Controle os estilos aplicados a pagina de agendamento.",
+  },
+  {
+    key: "privacyPolicy",
+    label: "Privacidade",
+    pathname: "/politica-de-privacidade",
+    title: "Preset de politica de privacidade",
+    description: "Controle o estilo da pagina institucional de privacidade.",
   },
 ];
 
@@ -613,6 +625,18 @@ export const PAGE_SECTION_DEFINITIONS: Record<SitePageKey, StyleSectionConfigDef
       label: "Agendamento",
       configKey: "booking-main",
       variants: [...DEFAULT_SECTION_VARIANT_OPTIONS],
+      divider: { visibleByDefault: false },
+    },
+  ],
+  privacyPolicy: [
+    {
+      key: "privacyMain",
+      label: "Privacidade principal",
+      configKey: "privacy-main",
+      variants: [
+        { value: "default", label: "Padrao editorial" },
+        { value: "business", label: "Business estruturado" },
+      ],
       divider: { visibleByDefault: false },
     },
   ],

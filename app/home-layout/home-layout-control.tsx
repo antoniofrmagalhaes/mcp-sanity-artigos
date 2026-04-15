@@ -48,6 +48,7 @@ type PanelTabKey =
   | "home"
   | "services"
   | "about"
+  | "privacyPolicy"
   | "contact"
   | "mediaAppearances"
   | "articles";
@@ -425,6 +426,7 @@ export default function HomeLayoutControl() {
       home: "Home",
       services: "Servicos",
       about: "Sobre",
+      privacyPolicy: "Privacidade",
       contact: "Contato",
       mediaAppearances: "Imprensa",
       articles: "Artigos",
@@ -613,6 +615,7 @@ export default function HomeLayoutControl() {
                   { key: "home", label: "Home" },
                   { key: "services", label: "Servicos" },
                   { key: "about", label: "Sobre" },
+                  { key: "privacyPolicy", label: "Privacidade" },
                   { key: "contact", label: "Contato" },
                   { key: "mediaAppearances", label: "Imprensa" },
                   { key: "articles", label: "Artigos" },
@@ -629,7 +632,8 @@ export default function HomeLayoutControl() {
                         if (
                           tab.key === "home" ||
                           tab.key === "services" ||
-                          tab.key === "about"
+                          tab.key === "about" ||
+                          tab.key === "privacyPolicy"
                         ) {
                           setEditingPageKey(tab.key);
                         }
@@ -886,7 +890,9 @@ export default function HomeLayoutControl() {
                     }
                   />
                 </div>
-              ) : selectedTab === "services" || selectedTab === "about" ? (
+              ) : selectedTab === "services" ||
+                selectedTab === "about" ||
+                selectedTab === "privacyPolicy" ? (
                 <div className="grid gap-6">
                   <SectionsConfigPanel
                     managedSections={sortedSections}

@@ -68,6 +68,7 @@ export default function TesteConfigScreen() {
     articles: getSectionDefinitionsForPage("articles"),
     contact: getSectionDefinitionsForPage("contact"),
     booking: getSectionDefinitionsForPage("booking"),
+    privacyPolicy: getSectionDefinitionsForPage("privacyPolicy"),
   }));
   const selectedSections = sectionsByPage[activePageKey];
   const visibleSections = selectedSections.length;

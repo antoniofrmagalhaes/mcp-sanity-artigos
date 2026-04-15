@@ -1,5 +1,16 @@
+"use client";
+
+import { Fragment } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import {
+  getSectionDefinitionsForPage,
+  type StyleSectionLayoutConfig,
+  type StyleSectionVariant,
+} from "@/app/home-layout/config";
+import { useHomeLayout } from "@/app/home-layout/context";
+import ConfigurableSection from "./configurable-section";
+import SectionDivider from "./section-divider";
 
 const placeholders = {
   companyName: "[NOME DA EMPRESA]",
@@ -172,9 +183,32 @@ const policySections = [
 
 const lastUpdated = "15 de abril de 2026";
 
-export default function PrivacyPolicyPageContent() {
+type PrivacyPolicyVariant = "default" | "business";
+
+function normalizePrivacyPolicyVariant(variant: StyleSectionVariant): PrivacyPolicyVariant {
+  return variant === "business" ? "business" : "default";
+}
+
+const privacySectionDefinitionByKey = new Map(
+  getSectionDefinitionsForPage("privacyPolicy").map((sectionDefinition) => [
+    sectionDefinition.key,
+    sectionDefinition,
+  ]),
+);
+
+function PrivacyPolicyDefaultLayout({
+  backgroundStyle = "none",
+}: Readonly<{
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+}>) {
   return (
-    <div className="bg-[var(--color-background)]">
+    <ConfigurableSection
+      configSection="privacy-main"
+      configLabel="Privacidade principal"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
+      className="bg-[var(--color-background)]"
+    >
       <section className="relative overflow-hidden bg-[var(--color-trust)]">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_top_left,rgba(247,244,239,0.08),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
         <div className="mx-auto w-full max-w-[1280px] px-6 py-18 lg:px-10 lg:py-22">
@@ -300,6 +334,130 @@ export default function PrivacyPolicyPageContent() {
           </div>
         </div>
       </section>
-    </div>
+    </ConfigurableSection>
+  );
+}
+
+function PrivacyPolicyBusinessLayout({
+  backgroundStyle = "none",
+}: Readonly<{
+  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+}>) {
+  return (
+    <ConfigurableSection
+      configSection="privacy-main"
+      configLabel="Privacidade principal"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
+      className="bg-[#070b0b] text-[var(--color-transparency)]"
+    >
+      <section className="relative border-b border-[rgba(247,244,239,0.14)]">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(247,244,239,0.08),transparent_34%)]" />
+        <div className="mx-auto w-full max-w-[1280px] px-6 py-16 lg:px-10 lg:py-20">
+          <p className="text-[12px] font-medium uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+            Termos e privacidade
+          </p>
+          <h1 className="mt-5 max-w-[960px] text-[46px] leading-[0.94] tracking-[-0.04em] text-[var(--color-transparency)] lg:text-[60px]">
+            Política de privacidade e tratamento de dados
+          </h1>
+          <p className="mt-6 max-w-[900px] text-[17px] leading-[1.78] text-[rgba(247,244,239,0.78)]">
+            Este documento descreve, de forma direta e transparente, como dados
+            pessoais são coletados e utilizados em {placeholders.websiteUrl},
+            incluindo interações de formulários, comunicações de atendimento e
+            uso técnico do site.
+          </p>
+          <p className="mt-4 text-[12px] uppercase tracking-[0.16em] text-[rgba(247,244,239,0.56)]">
+            Última atualização: {lastUpdated}
+          </p>
+        </div>
+      </section>
+
+      <section className="py-14 lg:py-18">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+          <div className="max-w-[1040px] space-y-10">
+            {policySections.map((section) => (
+              <article
+                id={section.id}
+                key={section.id}
+                className="border-b border-[rgba(247,244,239,0.1)] pb-10 last:border-b-0 last:pb-0"
+              >
+                <h2 className="text-[34px] leading-[1.02] tracking-[-0.03em] text-[var(--color-transparency)] lg:text-[40px]">
+                  {section.title}
+                </h2>
+
+                <div className="mt-5 space-y-4 text-[16px] leading-[1.9] text-[rgba(247,244,239,0.8)]">
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+
+                {section.listItems ? (
+                  <ul className="mt-6 space-y-3 text-[15px] leading-[1.9] text-[rgba(247,244,239,0.76)]">
+                    {section.listItems.map((item) => (
+                      <li key={item}>- {item}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-14 border border-[rgba(247,244,239,0.12)] bg-[rgba(247,244,239,0.04)] px-6 py-6 lg:px-7">
+            <p className="text-[12px] uppercase tracking-[0.22em] text-[var(--color-humanity)]">
+              Canal para direitos do titular
+            </p>
+            <p className="mt-4 text-[16px] leading-[1.75] text-[rgba(247,244,239,0.82)]">
+              Solicitações relacionadas a dados pessoais podem ser enviadas para{" "}
+              <span className="font-medium text-[var(--color-transparency)]">
+                {placeholders.contactEmail}
+              </span>{" "}
+              ou pelo canal{" "}
+              <span className="font-medium text-[var(--color-transparency)]">
+                {placeholders.supportChannel}
+              </span>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+    </ConfigurableSection>
+  );
+}
+
+export default function PrivacyPolicyPageContent() {
+  const { preset } = useHomeLayout();
+  const activeSections = [...preset.pages.privacyPolicy.sections]
+    .sort((left, right) => left.order - right.order)
+    .filter((section) => section.enabled);
+
+  return (
+    <>
+      {activeSections.map((section, index) => {
+        const sectionDefinition = privacySectionDefinitionByKey.get(section.key);
+        const hasNextSection = index < activeSections.length - 1;
+        const variant = normalizePrivacyPolicyVariant(section.variant);
+
+        if (!sectionDefinition) {
+          return null;
+        }
+
+        return (
+          <Fragment key={section.key}>
+            {section.key === "privacyMain" && variant === "business" ? (
+              <PrivacyPolicyBusinessLayout backgroundStyle={section.backgroundStyle} />
+            ) : null}
+            {section.key === "privacyMain" && variant === "default" ? (
+              <PrivacyPolicyDefaultLayout backgroundStyle={section.backgroundStyle} />
+            ) : null}
+            {sectionDefinition.divider && section.showDivider && hasNextSection ? (
+              <SectionDivider
+                parentSectionKey={sectionDefinition.configKey}
+                visibleByDefault={section.showDivider}
+              />
+            ) : null}
+          </Fragment>
+        );
+      })}
+    </>
   );
 }
