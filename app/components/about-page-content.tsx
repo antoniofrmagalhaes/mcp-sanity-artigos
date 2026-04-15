@@ -13,6 +13,7 @@ import {
 import {
   getSectionDefinitionsForPage,
   type StyleSectionLayoutConfig,
+  type StyleSectionVariant,
 } from '@/app/home-layout/config';
 import { useHomeLayout } from '@/app/home-layout/context';
 import AboutPresenceSection from './about-presence-section';
@@ -76,6 +77,45 @@ const processSteps = [
       'Cada etapa é tratada com alinhamento claro sobre próximos passos, implicações práticas e proteção dos interesses envolvidos.',
   },
 ] as const;
+
+const aboutBookTopicTitle = 'Produção jurídica de destaque';
+
+const aboutBookTopicParagraphs = [
+  'A obra Famílias Coparentais conta com prefácio de Rodrigo da Cunha Pereira, Presidente Nacional do IBDFAM e uma das principais referências do Direito de Família no país, com quem mantém atuação profissional.',
+  'No prefácio, o autor destaca o caráter inovador e inédito da obra no cenário jurídico brasileiro, ressaltando a relevância de um trabalho que se propõe a enfrentar paradigmas e dar visibilidade a novas configurações familiares ainda em consolidação no Direito.',
+  'A apresentação evidencia não apenas a solidez da pesquisa desenvolvida, mas também a conexão direta com a prática jurídica, reconhecendo a contribuição para a construção de novas perspectivas no Direito de Família contemporâneo. Trata-se de um reconhecimento qualificado, vindo de uma das vozes mais influentes da área, que reforça o compromisso com a evolução do pensamento jurídico e com a abertura de novos caminhos na compreensão das relações familiares.',
+] as const;
+
+type AboutBookVariant =
+  | 'default'
+  | 'v1'
+  | 'v2'
+  | 'v3'
+  | 'v4'
+  | 'v5'
+  | 'v6'
+  | 'v7'
+  | 'v8'
+  | 'v9';
+
+function normalizeAboutBookVariant(variant: StyleSectionVariant): AboutBookVariant {
+  if (
+    variant === 'default' ||
+    variant === 'v1' ||
+    variant === 'v2' ||
+    variant === 'v3' ||
+    variant === 'v4' ||
+    variant === 'v5' ||
+    variant === 'v6' ||
+    variant === 'v7' ||
+    variant === 'v8' ||
+    variant === 'v9'
+  ) {
+    return variant;
+  }
+
+  return 'default';
+}
 
 const aboutSectionDefinitionByKey = new Map(
   getSectionDefinitionsForPage('about').map((sectionDefinition) => [
@@ -389,6 +429,242 @@ function AboutInstitutionalSection({
   );
 }
 
+function AboutBookSection({
+  backgroundStyle = 'none',
+  variant = 'default',
+}: Readonly<{
+  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
+  variant?: StyleSectionVariant;
+}>) {
+  const safeVariant = normalizeAboutBookVariant(variant);
+  const isAuthorityBanner =
+    safeVariant === 'default' ||
+    safeVariant === 'v1' ||
+    safeVariant === 'v2' ||
+    safeVariant === 'v3' ||
+    safeVariant === 'v4';
+
+  if (isAuthorityBanner) {
+    return (
+      <ConfigurableSection
+        configSection="about-book"
+        configLabel="Livro destaque"
+        defaultBackgroundStyle="none"
+        backgroundStyle={backgroundStyle}
+        data-layout-variant={safeVariant}
+        className="bg-[var(--color-trust)] py-18 text-[var(--color-transparency)] lg:py-24"
+      >
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+          {safeVariant === 'default' ? (
+            <div className="border-y border-[rgba(247,244,239,0.2)] py-10 lg:py-14">
+              <p className="type-kicker-centered text-[var(--color-humanity)]">
+                Produção jurídica
+              </p>
+              <h2 className="type-section-title mt-5 max-w-[760px] text-[var(--color-transparency)]">
+                {aboutBookTopicTitle}
+              </h2>
+              <div className="type-paragraph-body mt-8 max-w-[940px] space-y-6 text-[rgba(247,244,239,0.82)]">
+                {aboutBookTopicParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {safeVariant === 'v1' ? (
+            <div className="grid gap-10 border border-[rgba(247,244,239,0.2)] px-7 py-8 lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.95fr)] lg:px-10 lg:py-10">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+                  Produção jurídica
+                </p>
+                <h2 className="mt-4 text-[42px] leading-[0.92] tracking-[-0.045em] text-[var(--color-transparency)]">
+                  {aboutBookTopicTitle}
+                </h2>
+              </div>
+              <div className="type-paragraph-body space-y-5 text-[rgba(247,244,239,0.82)]">
+                {aboutBookTopicParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {safeVariant === 'v2' ? (
+            <div className="relative overflow-hidden border border-[rgba(247,244,239,0.2)] bg-[linear-gradient(180deg,rgba(247,244,239,0.03),rgba(247,244,239,0))] px-7 py-9 lg:px-10 lg:py-12">
+              <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.3),rgba(203,170,139,0))]" />
+              <div className="relative z-10 max-w-[940px]">
+                <div className="section-kicker-inline">
+                  <p className="section-kicker-inline-label text-[var(--color-humanity)]">
+                    Produção jurídica
+                  </p>
+                </div>
+                <h2 className="type-section-title mt-6 text-[var(--color-transparency)]">
+                  {aboutBookTopicTitle}
+                </h2>
+                <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(247,244,239,0.82)]">
+                  {aboutBookTopicParagraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {safeVariant === 'v3' ? (
+            <div className="grid gap-8 lg:grid-cols-[10px_minmax(0,1fr)]">
+              <div className="hidden bg-[linear-gradient(180deg,var(--color-humanity),rgba(203,170,139,0.2))] lg:block" />
+              <div className="border border-[rgba(247,244,239,0.2)] px-7 py-8 lg:px-10 lg:py-10">
+                <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
+                  Produção jurídica
+                </p>
+                <h2 className="type-section-title mt-5 text-[var(--color-transparency)]">
+                  {aboutBookTopicTitle}
+                </h2>
+                <div className="mt-8 grid gap-5 text-[16px] leading-[1.8] text-[rgba(247,244,239,0.82)] lg:grid-cols-3">
+                  {aboutBookTopicParagraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {safeVariant === 'v4' ? (
+            <div className="relative border border-[rgba(247,244,239,0.2)] px-7 py-8 lg:px-10 lg:py-10">
+              <div className="absolute right-6 top-6 hidden border border-[rgba(203,170,139,0.34)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-humanity)] lg:block">
+                Livro
+              </div>
+              <div className="max-w-[970px]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+                  Produção jurídica
+                </p>
+                <h2 className="type-section-title mt-5 text-[var(--color-transparency)]">
+                  {aboutBookTopicTitle}
+                </h2>
+                <div className="mt-8 space-y-5 border-l border-[rgba(247,244,239,0.2)] pl-6 text-[16px] leading-[1.8] text-[rgba(247,244,239,0.82)] lg:pl-8">
+                  {aboutBookTopicParagraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </ConfigurableSection>
+    );
+  }
+
+  return (
+    <ConfigurableSection
+      configSection="about-book"
+      configLabel="Livro destaque"
+      defaultBackgroundStyle="none"
+      backgroundStyle={backgroundStyle}
+      data-layout-variant={safeVariant}
+      className="py-18 lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+        {safeVariant === 'v5' ? (
+          <div className="card-surface-warm px-7 py-8 lg:px-10 lg:py-10">
+            <div className="section-kicker-inline">
+              <p className="section-kicker-inline-label">{aboutBookTopicTitle}</p>
+            </div>
+            <div className="type-paragraph-body mt-8 max-w-[980px] space-y-5 text-[rgba(36,68,62,0.76)]">
+              {aboutBookTopicParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {safeVariant === 'v6' ? (
+          <div className="grid gap-6 lg:grid-cols-[minmax(260px,0.45fr)_minmax(0,0.95fr)]">
+            <article className="card-surface-warm px-6 py-7 lg:px-7">
+              <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
+                Livro jurídico
+              </p>
+              <h2 className="mt-4 text-[34px] leading-[0.94] tracking-[-0.045em] text-[var(--color-trust)]">
+                {aboutBookTopicTitle}
+              </h2>
+            </article>
+            <article className="card-surface-warm px-6 py-7 lg:px-8 lg:py-8">
+              <div className="type-paragraph-body space-y-5 text-[rgba(36,68,62,0.76)]">
+                {aboutBookTopicParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </article>
+          </div>
+        ) : null}
+
+        {safeVariant === 'v7' ? (
+          <div className="border border-[rgba(160,128,93,0.2)] bg-[linear-gradient(180deg,#fbf8f2_0%,#f7f1e8_100%)] px-7 py-8 lg:px-10 lg:py-10">
+            <h2 className="type-section-title text-[var(--color-trust)]">
+              {aboutBookTopicTitle}
+            </h2>
+            <div className="mt-8 grid gap-4 lg:grid-cols-3">
+              {aboutBookTopicParagraphs.map((paragraph) => (
+                <article key={paragraph} className="card-surface-warm px-5 py-5">
+                  <p className="text-[15px] leading-[1.8] text-[rgba(36,68,62,0.76)]">
+                    {paragraph}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {safeVariant === 'v8' ? (
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <article className="card-surface-warm px-7 py-8 lg:px-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+                Produção jurídica
+              </p>
+              <h2 className="mt-5 text-[38px] leading-[0.93] tracking-[-0.045em] text-[var(--color-trust)]">
+                {aboutBookTopicTitle}
+              </h2>
+              <p className="mt-7 text-[16px] leading-[1.85] text-[rgba(36,68,62,0.76)]">
+                {aboutBookTopicParagraphs[0]}
+              </p>
+            </article>
+            <div className="grid gap-6">
+              <article className="card-surface-warm px-7 py-7">
+                <p className="text-[15px] leading-[1.8] text-[rgba(36,68,62,0.76)]">
+                  {aboutBookTopicParagraphs[1]}
+                </p>
+              </article>
+              <article className="card-surface-warm px-7 py-7">
+                <p className="text-[15px] leading-[1.8] text-[rgba(36,68,62,0.76)]">
+                  {aboutBookTopicParagraphs[2]}
+                </p>
+              </article>
+            </div>
+          </div>
+        ) : null}
+
+        {safeVariant === 'v9' ? (
+          <div className="border border-[rgba(36,68,62,0.1)] bg-[#f9f4ec]">
+            <div className="h-2 w-full bg-[var(--color-trust)]" />
+            <div className="px-7 py-8 lg:px-10 lg:py-10">
+              <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
+                Produção jurídica
+              </p>
+              <h2 className="type-section-title mt-5 text-[var(--color-trust)]">
+                {aboutBookTopicTitle}
+              </h2>
+              <div className="mt-8 space-y-5 text-[16px] leading-[1.82] text-[rgba(36,68,62,0.76)]">
+                {aboutBookTopicParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </ConfigurableSection>
+  );
+}
+
 function AboutCtaSection({
   backgroundStyle = 'none',
 }: Readonly<{
@@ -461,6 +737,12 @@ export default function AboutPageContent() {
             ) : null}
             {section.key === 'aboutPresence' ? (
               <AboutPresenceSection
+                backgroundStyle={section.backgroundStyle}
+                variant={section.variant}
+              />
+            ) : null}
+            {section.key === 'aboutBook' ? (
+              <AboutBookSection
                 backgroundStyle={section.backgroundStyle}
                 variant={section.variant}
               />
