@@ -4,7 +4,6 @@ import { Fragment } from "react";
 import SectionDivider from "@/app/components/section-divider";
 import { getSectionDefinitionsForPage } from "@/app/home-layout/config";
 import { useHomeLayout } from "@/app/home-layout/context";
-import ContactSection from "./contact-section";
 import {
   ServicesCtaSection,
   ServicesMainSection,
@@ -21,7 +20,7 @@ export default function ServicesPageRenderer() {
   const { preset } = useHomeLayout();
   const activeSections = [...preset.pages.services.sections]
     .sort((left, right) => left.order - right.order)
-    .filter((section) => section.enabled);
+    .filter((section) => section.enabled && section.key !== "contact");
 
   return (
     <>
@@ -40,9 +39,6 @@ export default function ServicesPageRenderer() {
             ) : null}
             {section.key === "servicesCta" ? (
               <ServicesCtaSection backgroundStyle={section.backgroundStyle} />
-            ) : null}
-            {section.key === "contact" ? (
-              <ContactSection backgroundStyle={section.backgroundStyle} />
             ) : null}
             {sectionDefinition.divider && section.showDivider && hasNextSection ? (
               <SectionDivider
