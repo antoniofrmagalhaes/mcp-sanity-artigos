@@ -13,6 +13,8 @@ import type {
 import ConfigurableSection from './configurable-section';
 
 type TestimonialItem = (typeof siteContent.pages.home.testimonials.items)[number];
+const MIN_CHARACTERS_FOR_TRUNCATION_TOGGLE = 170;
+
 type WarmTestimonialLayout =
   | 'classic'
   | 'editorial-badge'
@@ -68,8 +70,10 @@ function renderWarmTestimonialCard(
   const roleClassName = `mt-2 text-[12px] uppercase tracking-[0.18em] text-[rgba(36,68,62,0.48)]${
     quoteConfig.isTruncationEnabled ? ' h-[36px] overflow-hidden' : ''
   }`;
-  const shouldTruncateQuote =
-    quoteConfig.isTruncationEnabled && !quoteConfig.isExpanded;
+  const canToggleQuote =
+    quoteConfig.isTruncationEnabled &&
+    testimonial.content.trim().length > MIN_CHARACTERS_FOR_TRUNCATION_TOGGLE;
+  const shouldTruncateQuote = canToggleQuote && !quoteConfig.isExpanded;
   const truncatedQuoteStyle: CSSProperties | undefined = shouldTruncateQuote
     ? {
         display: '-webkit-box',
@@ -83,23 +87,21 @@ function renderWarmTestimonialCard(
     <div
       className={
         quoteConfig.isTruncationEnabled
-          ? 'testimonial-no-swipe flex min-h-[380.45px] flex-col justify-between'
+          ? 'testimonial-no-swipe flex min-h-[165.43px] flex-col justify-between'
           : undefined
       }
     >
       <p
         className={`${quoteClassName}${extraClassName ? ` ${extraClassName}` : ''}${
-          quoteConfig.isTruncationEnabled ? ' cursor-pointer' : ''
+          canToggleQuote ? ' cursor-pointer' : ''
         }`}
         style={truncatedQuoteStyle}
-        onClick={
-          quoteConfig.isTruncationEnabled ? quoteConfig.onToggle : undefined
-        }
+        onClick={canToggleQuote ? quoteConfig.onToggle : undefined}
       >
         “{testimonial.content}”
       </p>
 
-      {quoteConfig.isTruncationEnabled ? (
+      {canToggleQuote ? (
         <p className="type-action-label text-[11px] leading-none text-[var(--color-elegance)]">
           {quoteConfig.isExpanded ? 'Ver menos' : 'Ver mais'}
         </p>
