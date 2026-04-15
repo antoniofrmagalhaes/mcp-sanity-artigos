@@ -17,8 +17,8 @@ export default function SiteFooter() {
       data-bottom-background-style={preset.global.bottom.backgroundStyle}
       className="site-bottom-root bg-[var(--color-trust)] text-[#f2ebe2]"
     >
-      <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_200px_180px_291px] lg:px-10">
-        <div className="max-w-[450px] md:col-span-2 lg:col-span-1 lg:max-w-[250px]">
+      <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_200px_180px_291px] lg:px-10">
+        <div className="max-w-[450px] md:col-span-2 lg:order-1 lg:col-span-3 xl:order-none xl:col-span-1 lg:max-w-[250px]">
           <img
             src="/logo.svg"
             alt={content.logoAlt}
@@ -53,31 +53,35 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <FooterColumn title="Serviços">
-          {content.columns.services.map((item) => (
-            <a
-              key={item}
-              href="/servicos"
-              className="block text-[15px] text-[#f1e7db] transition-opacity duration-200 hover:opacity-80"
-            >
-              {item}
-            </a>
-          ))}
-        </FooterColumn>
+        <div className="lg:order-2 xl:order-none">
+          <FooterColumn title="Serviços">
+            {content.columns.services.map((item) => (
+              <a
+                key={item}
+                href="/servicos"
+                className="block text-[15px] text-[#f1e7db] transition-opacity duration-200 hover:opacity-80"
+              >
+                {item}
+              </a>
+            ))}
+          </FooterColumn>
+        </div>
 
-        <FooterColumn title="Explore">
-          {content.columns.explore.map((item) => (
-            <a
-              key={item}
-              href={toExploreHref(item)}
-              className="block text-[15px] text-[#f1e7db] transition-opacity duration-200 hover:opacity-80"
-            >
-              {item}
-            </a>
-          ))}
-        </FooterColumn>
+        <div className="lg:order-4 xl:order-none">
+          <FooterColumn title="Explore">
+            {content.columns.explore.map((item) => (
+              <a
+                key={item}
+                href={toExploreHref(item)}
+                className="block text-[15px] text-[#f1e7db] transition-opacity duration-200 hover:opacity-80"
+              >
+                {item}
+              </a>
+            ))}
+          </FooterColumn>
+        </div>
 
-        <div className="md:col-span-2 lg:col-span-1">
+        <div className="md:col-span-2 lg:order-3 lg:col-span-1 xl:order-none xl:col-span-1">
           <FooterColumn title="Contato">
             <div className="space-y-5">
               {content.contactItems.map((item) => (
