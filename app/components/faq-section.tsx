@@ -653,24 +653,14 @@ function SegmentedLightAnimatedFaq() {
         {content.items.map((item) => (
           <details
             key={item.question}
-            className="group relative overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-surface)]"
+            className="group relative isolate overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-surface)]"
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 right-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full"
-            />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
+              <span className="absolute left-0 top-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full" />
+              <span className="absolute right-0 top-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full" />
+              <span className="absolute bottom-0 right-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full" />
+              <span className="absolute bottom-0 left-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full" />
+            </div>
             <FaqItem
               item={item}
               summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 md:px-8"
