@@ -410,40 +410,63 @@ export const siteContent = {
           "Relatos de clientes que confiaram na condução jurídica de seus casos em Direito de Família, Sucessões e Planejamento Patrimonial.",
         items: [
           {
-            name: "Mariana T.",
-            role: "Inventário familiar",
+            name: "Paula V.",
+            role: "Direito de Família",
             content:
-              "Recebi orientação muito clara durante o inventário da minha família. O atendimento trouxe organização e serenidade num momento que já era emocionalmente difícil.",
+              "A Natália é excelente advogada de família! Confio e recomendo de olhos fechados!",
           },
           {
-            name: "Renato A.",
+            name: "Cliente atendida",
+            role: "Inventário",
+            content:
+              "Gostaria de te agradecer demais e falar que fui muitíssimo bem recomendada. Parabéns pelo profissionalismo!!",
+          },
+          {
+            name: "Cliente atendida",
+            role: "Curatela e dissolução de união estável",
+            content:
+              "Bom!!! Que vc tenha muito sucesso e vai ter! Comprometimento com que se faz! Ética, etc, etc... parabéns!!! Sempre precisamos de pessoas competentes como você!!!!",
+          },
+          {
+            name: "Cliente atendida",
+            role: "Inventário, anulatória de testamento, exigir contas e curatela",
+            content:
+              "Bom dia Dra Nathalia. Gostaria de dizer que sou muito agradecida a Deus por ter tido você na condução dos processos todos que enfrentei com minhas irmãs, e gostaria de te agradecer todo seu empenho, sabedoria e diligência. Para mim você é um exemplo de excelente profissional.",
+          },
+          {
+            name: "Cliente atendida",
             role: "Planejamento sucessório",
             content:
-              "O planejamento sucessório foi conduzido com muita objetividade e profundidade técnica. Sentimos segurança em cada decisão tomada.",
+              "Boa noite Nathalia!! Muito obrigada pelas felicitações e pelo carinho. Obrigada por todo o cuidado em nossa parceria e pela sensibilidade com a minha história. Sou muito grata pelas conversas sinceras que tivemos e pela escuta atenta que sempre me dedicaram. São em espaços assim que me sinto mais forte para continuar nos meus propósitos.",
           },
           {
-            name: "Patrícia S.",
-            role: "Guarda e convivência",
+            name: "Cliente atendida",
+            role: "Pensão alimentícia, guarda e convivência",
             content:
-              "O diferencial esteve na escuta e na forma respeitosa com que meu caso foi tratado. Houve firmeza jurídica sem perder a humanidade.",
+              "Nathália, muitíssimo obrigada por tudo. Foram três anos de caminhada e vocês sempre firmes no nosso propósito. Conseguimos questões difíceis de obter, como a guarda unilateral, por exemplo, entre outras tantas.",
           },
           {
-            name: "Fernando M.",
-            role: "Divórcio",
+            name: "Cliente atendida",
+            role: "Negociação de acordo",
             content:
-              "Meu divórcio envolvia questões delicadas e patrimoniais importantes. A condução foi organizada, estratégica e sempre muito transparente.",
+              "Aproveito pra agradecer vc e toda sua equipe pelo bom trabalho e porque não dizer, pela paciência em conduzir as negociações.",
           },
           {
-            name: "Camila R.",
-            role: "Partilha de bens",
+            name: "Cliente atendida",
+            role: "Revisão de pensão alimentícia",
             content:
-              "Fiquei impressionada com o cuidado na condução da partilha. Tudo foi explicado de forma acessível, sem perder a segurança técnica.",
+              "Boa tarde, Doutora! Que notícia boa! Deus é maravilhoso! Vou conseguir pagar tranquilamente a faculdade e custear minhas outras necessidades.",
           },
           {
-            name: "Gustavo L.",
-            role: "Acordo familiar",
+            name: "Cliente atendido",
+            role: "Divórcio, partilha de bens, guarda e pensão alimentícia",
+            content: "Dra Nathalia, muito obrigado por tudo.",
+          },
+          {
+            name: "Cliente atendida",
+            role: "Inventário",
             content:
-              "Precisávamos resolver um conflito familiar com rapidez e equilíbrio. O trabalho foi preciso, bem organizado e essencial para alcançarmos um acordo.",
+              "Da minha parte, ficou perfeito Dra Nathalia. Abraços e uma boa noite!!",
           },
         ],
       },
