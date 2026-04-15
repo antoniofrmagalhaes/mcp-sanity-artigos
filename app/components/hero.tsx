@@ -21,7 +21,7 @@ function getHeroDividerClasses(
   isEditorialVariant: boolean,
 ) {
   const baseFloatingWrapper = isEditorialVariant
-    ? "relative mx-auto mt-4 w-[calc(100%-32px)] max-w-[1180px] sm:w-[min(100%-48px,1180px)]"
+    ? "absolute bottom-0 left-1/2 z-20 w-[calc(100%-32px)] max-w-[1180px] -translate-x-1/2 translate-y-1/2 sm:w-[min(100%-48px,1180px)]"
     : "absolute bottom-0 left-1/2 w-[calc(100%-32px)] max-w-[920px] -translate-x-1/2 translate-y-1/2 sm:w-[min(100%-48px,920px)]";
 
   switch (dividerStyle) {
@@ -274,7 +274,9 @@ export default function Hero({
         <div
           className={`hero-content-shell mx-auto grid min-h-[680px] w-full max-w-[1280px] items-center gap-10 px-6 pb-24 pt-18 lg:px-10 lg:pt-24 ${
             usesEditorialLayout
-              ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.8fr)] lg:pb-20"
+              ? usesFloatingDivider
+                ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.8fr)] lg:pb-32"
+                : "lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.8fr)] lg:pb-20"
               : isImageFocusVariant
                 ? "lg:grid-cols-[minmax(340px,0.82fr)_minmax(0,1.08fr)] lg:pb-18"
                 : usesFloatingDivider
