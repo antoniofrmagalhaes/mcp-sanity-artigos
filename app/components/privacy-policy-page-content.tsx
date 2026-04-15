@@ -644,7 +644,7 @@ function PrivacyPolicyInstitutionalLayout({
   const isFillBackground = backgroundStyle === "fill";
   const isFocusBackground = backgroundStyle === "foco";
 
-  const content = (
+  const intro = (
     <>
       <section
         className={`relative border-b ${
@@ -667,12 +667,16 @@ function PrivacyPolicyInstitutionalLayout({
           </p>
         </div>
       </section>
+    </>
+  );
 
+  const body = (
+    <>
       <section className="py-14 lg:py-18">
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           <div className="grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
             <aside
-              className={`h-fit border px-5 py-6 ${
+              className={`h-fit self-start border px-5 py-6 lg:sticky lg:top-28 ${
                 isFillBackground
                   ? "border-[rgba(247,244,239,0.14)] bg-[rgba(247,244,239,0.04)]"
                   : "border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)]"
@@ -738,12 +742,13 @@ function PrivacyPolicyInstitutionalLayout({
       backgroundStyle={backgroundStyle}
       className={undefined}
     >
+      {intro}
       {isFocusBackground ? (
         <div className="privacy-focus-shell mx-auto w-full max-w-[1320px] bg-[var(--color-background)]">
-          {content}
+          {body}
         </div>
       ) : (
-        content
+        body
       )}
     </ConfigurableSection>
   );
@@ -824,7 +829,7 @@ function PrivacyPolicyGuideLayout({
           </div>
 
           <aside
-            className={`h-fit border px-6 py-7 ${
+            className={`h-fit self-start border px-6 py-7 lg:sticky lg:top-28 ${
               isFillBackground
                 ? "border-[rgba(247,244,239,0.14)] bg-[rgba(247,244,239,0.04)]"
                 : "border-[rgba(36,68,62,0.12)] bg-[rgba(255,255,255,0.62)]"
