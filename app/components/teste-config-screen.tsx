@@ -1,6 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  DndContext,
+  PointerSensor,
+  KeyboardSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import {
   ArrowUpDown,
   ChevronDown,
@@ -19,14 +36,26 @@ import {
   HOME_LAYOUT_PATTERN_OPTIONS,
   PAGE_SECTION_DEFINITIONS,
   SITE_PAGE_DEFINITIONS,
+  type StyleSectionConfigDefinition,
 } from "@/app/home-layout/config";
 
 export default function TesteConfigScreen() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const selectedPage = SITE_PAGE_DEFINITIONS[0];
-  const selectedSections = PAGE_SECTION_DEFINITIONS.home;
+  const [selectedSections, setSelectedSections] = useState(PAGE_SECTION_DEFINITIONS.home);
   const visibleSections = selectedSections.length;
   const hiddenSections = 0;
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 6,
+      },
+    }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  );
+  const sectionIds = useMemo(() => selectedSections.map((section) => section.key), [selectedSections]);
 
   useEffect(() => {
     if (!isDrawerOpen) {
@@ -49,6 +78,25 @@ export default function TesteConfigScreen() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isDrawerOpen]);
+
+  const handleSectionDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+
+    if (!over || active.id === over.id) {
+      return;
+    }
+
+    setSelectedSections((currentSections) => {
+      const oldIndex = currentSections.findIndex((section) => section.key === active.id);
+      const newIndex = currentSections.findIndex((section) => section.key === over.id);
+
+      if (oldIndex < 0 || newIndex < 0) {
+        return currentSections;
+      }
+
+      return arrayMove(currentSections, oldIndex, newIndex);
+    });
+  };
 
   return (
     <section className="flex min-h-dvh w-full items-center justify-center bg-[var(--color-background)]">
@@ -216,49 +264,23 @@ export default function TesteConfigScreen() {
                   description="O grupo mais frequente de uso hoje e tende a crescer. Precisa ficar escaneavel e reordenavel."
                   icon={<ArrowUpDown className="h-4 w-4" strokeWidth={1.9} />}
                 >
-                  <div className="grid gap-2">
-                    {selectedSections.map((section, index) => (
-                      <div
-                        key={section.key}
-                        className={`border bg-white px-4 py-3 ${
-                          index === 0
-                            ? "border-[rgba(160,128,93,0.26)] shadow-[0_10px_24px_rgba(160,128,93,0.12)]"
-                            : "border-[rgba(36,68,62,0.08)]"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="flex shrink-0 flex-col items-center gap-1 border border-[rgba(160,128,93,0.16)] bg-[rgba(160,128,93,0.06)] px-2 py-2 text-[var(--color-elegance)]">
-                            <GripVertical className="h-4 w-4" strokeWidth={1.8} />
-                            <GripVertical className="h-4 w-4 -mt-2" strokeWidth={1.8} />
-                          </div>
-
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-start justify-between gap-3">
-                              <div>
-                                <p className="text-[13px] font-medium text-[var(--color-trust)]">
-                                  {String(index + 1).padStart(2, "0")} {section.label}
-                                </p>
-                                <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[rgba(36,68,62,0.5)]">
-                                  {section.variants.length} variacoes · divider{" "}
-                                  {section.divider ? "configuravel" : "nao aplicavel"}
-                                </p>
-                              </div>
-
-                              <div className="border border-[rgba(160,128,93,0.18)] px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--color-elegance)]">
-                                ativa
-                              </div>
-                            </div>
-
-                            {index === 0 ? (
-                              <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-[var(--color-elegance)]">
-                                estado dummy de arraste
-                              </p>
-                            ) : null}
-                          </div>
-                        </div>
+                  <DndContext
+                    sensors={sensors}
+                    collisionDetection={closestCenter}
+                    onDragEnd={handleSectionDragEnd}
+                  >
+                    <SortableContext items={sectionIds} strategy={verticalListSortingStrategy}>
+                      <div className="grid gap-2">
+                        {selectedSections.map((section, index) => (
+                          <SortableSectionItem
+                            key={section.key}
+                            index={index}
+                            section={section}
+                          />
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    </SortableContext>
+                  </DndContext>
                 </DrawerCard>
 
                 <DrawerCard
@@ -288,6 +310,77 @@ export default function TesteConfigScreen() {
         </>
       ) : null}
     </section>
+  );
+}
+
+function SortableSectionItem({
+  index,
+  section,
+}: Readonly<{
+  index: number;
+  section: StyleSectionConfigDefinition;
+}>) {
+  const {
+    attributes,
+    isDragging,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+  } = useSortable({ id: section.key });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={`border bg-white px-4 py-3 ${
+        isDragging
+          ? "border-[rgba(160,128,93,0.3)] shadow-[0_18px_36px_rgba(160,128,93,0.18)]"
+          : "border-[rgba(36,68,62,0.08)]"
+      }`}
+    >
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          aria-label={`Reordenar secao ${section.label}`}
+          className="flex shrink-0 cursor-grab touch-none flex-col items-center gap-1 border border-[rgba(160,128,93,0.16)] bg-[rgba(160,128,93,0.06)] px-2 py-2 text-[var(--color-elegance)] active:cursor-grabbing"
+          {...attributes}
+          {...listeners}
+        >
+          <GripVertical className="h-4 w-4" strokeWidth={1.8} />
+          <GripVertical className="h-4 w-4 -mt-2" strokeWidth={1.8} />
+        </button>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-[13px] font-medium text-[var(--color-trust)]">
+                {String(index + 1).padStart(2, "0")} {section.label}
+              </p>
+              <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[rgba(36,68,62,0.5)]">
+                {section.variants.length} variacoes · divider{" "}
+                {section.divider ? "configuravel" : "nao aplicavel"}
+              </p>
+            </div>
+
+            <div className="border border-[rgba(160,128,93,0.18)] px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--color-elegance)]">
+              ativa
+            </div>
+          </div>
+
+          {isDragging ? (
+            <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-[var(--color-elegance)]">
+              arrastando para reordenar
+            </p>
+          ) : null}
+        </div>
+      </div>
+    </div>
   );
 }
 
