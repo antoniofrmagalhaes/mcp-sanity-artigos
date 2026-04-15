@@ -534,21 +534,18 @@ export default function HomeLayoutControl() {
             />
           ) : null}
 
-          <aside className="absolute right-0 top-0 flex h-dvh w-full max-w-[760px] flex-col border-l border-[rgba(36,68,62,0.12)] bg-[#fbfaf7] shadow-[-24px_0_70px_rgba(15,23,42,0.18)] motion-safe:animate-[home-layout-drawer-in_320ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
+          <aside className="absolute right-0 top-0 flex h-dvh w-full max-w-[450px] flex-col border-l border-[rgba(36,68,62,0.12)] bg-[#fbfaf7] shadow-[-24px_0_70px_rgba(15,23,42,0.18)] motion-safe:animate-[home-layout-drawer-in_320ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
             <div className="border-b border-[rgba(36,68,62,0.12)] px-5 py-5 lg:px-8">
               <div className="flex items-start justify-between gap-4">
-                <div className="max-w-[560px]">
+                <div className="max-w-[300px]">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
                     Site layout
                   </p>
-                  <h2 className="mt-2 text-[28px] font-semibold leading-[1] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[34px]">
+                  <h2 className="mt-2 text-[23px] font-semibold leading-[1] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[27px]">
                     Preset do site
                   </h2>
-                  <p className="mt-3 text-[13px] leading-[1.7] text-[rgba(36,68,62,0.7)] lg:text-[14px]">
-                    Controle configuracoes globais e por pagina em uma estrutura unica de preview.
-                  </p>
-                  <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgba(36,68,62,0.52)]">
-                    F1 abre e fecha este painel
+                  <p className="mt-2 text-[12px] leading-[1.6] text-[rgba(36,68,62,0.7)]">
+                    Configuracoes globais e por pagina.
                   </p>
                 </div>
 
@@ -557,12 +554,12 @@ export default function HomeLayoutControl() {
                     type="button"
                     onClick={() => setIsOverlayVisible((currentValue) => !currentValue)}
                     aria-label={isOverlayVisible ? "Ocultar overlay" : "Mostrar overlay"}
-                    className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
+                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
                   >
                     {isOverlayVisible ? (
-                      <Eye className="h-4 w-4" strokeWidth={1.9} />
+                      <Eye className="h-3.5 w-3.5" strokeWidth={1.9} />
                     ) : (
-                      <EyeOff className="h-4 w-4" strokeWidth={1.9} />
+                      <EyeOff className="h-3.5 w-3.5" strokeWidth={1.9} />
                     )}
                   </button>
 
@@ -570,9 +567,9 @@ export default function HomeLayoutControl() {
                     type="button"
                     onClick={() => setIsOpen(false)}
                     aria-label="Fechar painel"
-                    className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
+                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
                   >
-                    <X className="h-4 w-4" strokeWidth={1.9} />
+                    <X className="h-3.5 w-3.5" strokeWidth={1.9} />
                   </button>
                 </div>
               </div>
@@ -581,23 +578,23 @@ export default function HomeLayoutControl() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
+                  className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-trust)]"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.9} />
+                  <RotateCcw className="h-3 w-3" strokeWidth={1.9} />
                   Default
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveModal("export")}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
+                  className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-trust)]"
                 >
-                  <Copy className="h-3.5 w-3.5" strokeWidth={1.9} />
+                  <Copy className="h-3 w-3" strokeWidth={1.9} />
                   Exportar JSON
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveModal("import")}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-trust)]"
+                  className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(36,68,62,0.12)] bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-trust)]"
                 >
                   Importar JSON
                 </button>
@@ -649,7 +646,7 @@ export default function HomeLayoutControl() {
                           setEditingPageKey(tab.key);
                         }
                       }}
-                      className={`inline-flex cursor-pointer items-center justify-center border px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                      className={`inline-flex cursor-pointer items-center justify-center border px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] ${
                         isActive
                           ? "border-[rgba(36,68,62,0.12)] bg-[var(--color-trust)] text-[#f7f4ef]"
                           : "border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)]"
