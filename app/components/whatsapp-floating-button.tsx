@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { IoClose, IoLogoWhatsapp } from "react-icons/io5";
+import { IoChevronUp, IoClose, IoLogoWhatsapp } from "react-icons/io5";
 import { siteContent } from "../content/site-content";
 
 function toWhatsAppHref(phone: string) {
@@ -12,6 +12,7 @@ function toWhatsAppHref(phone: string) {
 export default function WhatsAppFloatingButton() {
   const [badgeCount, setBadgeCount] = useState(0);
   const [showBubble, setShowBubble] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   const phone = siteContent.layout.announcementBar.phone;
 
@@ -56,6 +57,23 @@ export default function WhatsAppFloatingButton() {
     };
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 280);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <div className="fixed bottom-4 right-4 z-50 flex items-end gap-2 sm:bottom-6 sm:right-6 sm:gap-3">
       <div
@@ -84,30 +102,49 @@ export default function WhatsAppFloatingButton() {
         <span className="absolute right-[-6px] top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-r border-[#f1f1f1] bg-white" />
       </div>
 
-      <a
-        href={toWhatsAppHref(phone)}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Falar no WhatsApp"
-        onClick={dismissBubble}
-        className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_rgba(37,211,102,0.35)] transition-transform duration-200 hover:scale-105 sm:h-[4.5rem] sm:w-[4.5rem]"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute h-12 w-12 rounded-full bg-[#6ee7a0]/40 animate-[ping_1.85s_ease-out_infinite] sm:h-14 sm:w-14"
-        />
+      <div className="flex flex-col items-end gap-2 sm:gap-3">
+        <button
+          type="button"
+          aria-label="Voltar ao topo"
+          onClick={scrollToTop}
+          className={[
+            "flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(160,128,93,0.36)]",
+            "bg-[#24443e] text-[#f7f4ef] shadow-[0_12px_24px_rgba(36,68,62,0.25)]",
+            "transition-all duration-200 hover:-translate-y-px hover:bg-[#365650]",
+            "sm:h-[3.25rem] sm:w-[3.25rem]",
+            showBackToTop
+              ? "pointer-events-auto translate-y-0 opacity-100"
+              : "pointer-events-none translate-y-2 opacity-0",
+          ].join(" ")}
+        >
+          <IoChevronUp className="h-5 w-5 sm:h-6 sm:w-6" />
+        </button>
 
-        {badgeCount > 0 && (
+        <a
+          href={toWhatsAppHref(phone)}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Falar no WhatsApp"
+          onClick={dismissBubble}
+          className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_rgba(37,211,102,0.35)] transition-transform duration-200 hover:scale-105 sm:h-[4.5rem] sm:w-[4.5rem]"
+        >
           <span
             aria-hidden="true"
-            className="absolute -right-1 top-0 z-20 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#ff3b30] px-1.5 text-[10px] font-semibold leading-none text-white shadow-[0_8px_18px_rgba(255,59,48,0.34)] sm:h-6 sm:min-w-6 sm:text-[11px]"
-          >
-            {badgeCount}
-          </span>
-        )}
+            className="absolute h-12 w-12 rounded-full bg-[#6ee7a0]/40 animate-[ping_1.85s_ease-out_infinite] sm:h-14 sm:w-14"
+          />
 
-        <IoLogoWhatsapp className="relative z-10 h-[1.85rem] w-[1.85rem] text-white sm:h-[2.1rem] sm:w-[2.1rem]" />
-      </a>
+          {badgeCount > 0 && (
+            <span
+              aria-hidden="true"
+              className="absolute -right-1 top-0 z-20 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#ff3b30] px-1.5 text-[10px] font-semibold leading-none text-white shadow-[0_8px_18px_rgba(255,59,48,0.34)] sm:h-6 sm:min-w-6 sm:text-[11px]"
+            >
+              {badgeCount}
+            </span>
+          )}
+
+          <IoLogoWhatsapp className="relative z-10 h-[1.85rem] w-[1.85rem] text-white sm:h-[2.1rem] sm:w-[2.1rem]" />
+        </a>
+      </div>
     </div>
   );
 }
