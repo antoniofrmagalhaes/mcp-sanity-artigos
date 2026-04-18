@@ -19,14 +19,11 @@ const aboutBookTopicParagraphs = [
 const bookPurchaseUrl =
   'https://www.jurua.com.br/shop_item.asp?id=29706&srsltid=AfmBOoqXHpfHVGwnZ75tilfWklttcLUOk6SJBeVSMLan5RFN1jCPGIYa';
 
-type AboutBookVariant =
-  | 'default'
-  | 'v1'
-  | 'v2'
-  | 'v3'
-  | 'v9';
+type AboutBookVariant = 'default' | 'v1' | 'v2' | 'v3' | 'v9';
 
-function normalizeAboutBookVariant(variant: StyleSectionVariant): AboutBookVariant {
+function normalizeAboutBookVariant(
+  variant: StyleSectionVariant,
+): AboutBookVariant {
   if (
     variant === 'default' ||
     variant === 'v1' ||
@@ -48,7 +45,7 @@ function BookPurchaseLink() {
       rel="noreferrer"
       className="action-base type-action-label action-text-warm group mt-7 justify-start"
     >
-      Adquirir o livro
+      Adquiria o livro
       <ArrowUpRight
         className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
         strokeWidth={1.8}
@@ -193,8 +190,8 @@ export default function AboutBookSection({
                     ))}
                   </div>
                   <BookPurchaseLink />
-              </div>
-              <div className="relative min-h-[300px] border-t border-[rgba(247,244,239,0.22)] lg:border-l lg:border-t-0">
+                </div>
+                <div className="relative min-h-[300px] border-t border-[rgba(247,244,239,0.22)] lg:border-l lg:border-t-0">
                   <Image
                     src="/book2.png"
                     alt={bookImageAlt}
@@ -210,7 +207,6 @@ export default function AboutBookSection({
               </div>
             </div>
           ) : null}
-
         </div>
       </ConfigurableSection>
     );
