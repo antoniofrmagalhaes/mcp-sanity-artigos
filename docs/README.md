@@ -56,12 +56,18 @@ Completed assessments, audits, and implementation-oriented documentation artifac
 
 Use these when the work is finished or when the goal is to record findings with evidence.
 
+### `docs/workers`
+Execution handoff files for long-running initiatives.
+
+Use these when work is split across multiple contexts/sessions and must resume with low token cost.
+
 ## Canonical Reading Order
 - Documentation task: `AGENTS.md` -> relevant `GUIDELINE.md` or `SKILL.md` -> supporting runbook or report
 - UI work: `AGENTS.md` -> style guideline -> page/component files
 - Domain refactor: `AGENTS.md` -> domain organization guideline -> target code paths
 - GitHub workflow: `AGENTS.md` -> GitHub skill -> quality guideline
 - Report creation: `AGENTS.md` -> report-generator skill -> source evidence
+- Long-running execution: `AGENTS.md` -> relevant roadmap/report -> worker file for handoff state
 
 ## File Roles
 - `GUIDELINE.md`: the rule source of truth for a topic.
