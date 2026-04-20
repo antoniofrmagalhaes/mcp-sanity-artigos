@@ -217,7 +217,7 @@ export function ServicesCtaSection({
         </div>
 
         <Link
-          href="/#contato"
+          href="/contato"
           className="action-base type-action-label cta-solid-dark px-8 py-4"
         >
           {pageContent.cta.buttonLabel}

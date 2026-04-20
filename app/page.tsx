@@ -8,8 +8,9 @@ import SharedProfileIntroSection from '@/components/shared-profile-intro-section
 import HomeSectionDivider from '@/components/home-section-divider';
 import HomeTestimonialCarouselSection from '@/components/home-testimonial-carousel-section';
 import HomeTexturedMessageBand from '@/components/home-textured-message-band';
+import SeoJsonLd from '@/components/seo-json-ld';
 import { siteContent } from '@/content/site-content';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildFaqSchema, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/',
@@ -18,8 +19,11 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function Home() {
+  const faqSchema = buildFaqSchema(siteContent.pages.home.faq.items);
+
   return (
     <>
+      <SeoJsonLd data={faqSchema} />
       <HomeHero />
       <SharedProfileIntroSection simplified />
       <HomeSectionDivider />

@@ -1,4 +1,5 @@
 import CtaButton from "./cta-button";
+import HomeHeroBackgroundMedia from "./home-hero-background-media";
 import { siteContent } from "@/content/site-content";
 import {
   DEFAULT_SITE_PALETTE,
@@ -212,16 +213,11 @@ export default function HomeHero() {
       <div className="hero-stage relative overflow-hidden">
         {isVideoBackgroundVariant ? (
           <>
-            <video
-              className="hero-video-background absolute inset-0 h-full w-full object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              aria-hidden="true"
-            >
-              <source src={content.media.videoSrc} type="video/mp4" />
-            </video>
+            <HomeHeroBackgroundMedia
+              imageSrc={content.media.imageSrc}
+              imageAlt="Ambiente editorial que representa a atuação jurídica em família e sucessões"
+              videoSrc={content.media.videoSrc}
+            />
             <div className={`hero-video-overlay absolute inset-0 ${videoOverlayClassName}`} />
           </>
         ) : null}

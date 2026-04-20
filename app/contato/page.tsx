@@ -1,14 +1,30 @@
 import type { Metadata } from "next";
 import ContactSection from "@/components/contact-section";
-import { siteContent } from "@/content/site-content";
-import { buildPageMetadata } from "@/lib/seo";
+import SeoJsonLd from "@/components/seo-json-ld";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+
+const contactMetadata = {
+  title: "Contato | Advogada de Família e Sucessões em Belo Horizonte",
+  description:
+    "Entre em contato com Nathália Valadares para atendimento em Direito de Família e Sucessões, com base em Belo Horizonte/MG e atuação nacional.",
+};
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/contato",
-  title: "Contato | Nathália Valadares",
-  description: siteContent.pages.home.contact.description,
+  title: contactMetadata.title,
+  description: contactMetadata.description,
 });
 
 export default function ContactPage() {
-  return <ContactSection />;
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Início", path: "/" },
+    { name: "Contato", path: "/contato" },
+  ]);
+
+  return (
+    <>
+      <SeoJsonLd data={breadcrumbSchema} />
+      <ContactSection />
+    </>
+  );
 }

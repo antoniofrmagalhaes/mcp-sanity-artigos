@@ -1,5 +1,5 @@
-import { Clock3, Mail, Phone } from "lucide-react";
-import { IoLogoInstagram, IoLogoLinkedin, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
+import { Clock3, Globe2, Mail, MapPin, Phone } from "lucide-react";
+import { IoLogoLinkedin, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
 import { siteContent } from "@/content/site-content";
 
 export default function SiteFooter() {
@@ -19,11 +19,6 @@ export default function SiteFooter() {
           <p className="mb-6 text-[15px] leading-[1.75] text-[#efe3d3]">{content.description}</p>
 
           <div className="flex items-center gap-3">
-            <SocialIconLink
-              ariaLabel="Instagram"
-              href="#"
-              icon={<IoLogoInstagram className="h-4 w-4" />}
-            />
             <SocialIconLink
               ariaLabel="LinkedIn"
               href="https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/"
@@ -83,6 +78,10 @@ export default function SiteFooter() {
                       <Clock3 className="h-[18px] w-[18px]" strokeWidth={1.8} />
                     ) : item.label === "Telefone" ? (
                       <Phone className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                    ) : item.label === "Localização" ? (
+                      <MapPin className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                    ) : item.label === "Atendimento" ? (
+                      <Globe2 className="h-[18px] w-[18px]" strokeWidth={1.8} />
                     ) : (
                       <Mail className="h-[18px] w-[18px]" strokeWidth={1.8} />
                     )

@@ -5,8 +5,17 @@ import { Sora } from "next/font/google";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import WhatsAppFloatingButton from "@/components/whatsapp-floating-button";
+import SeoJsonLd from "@/components/seo-json-ld";
 import { siteContent } from "@/content/site-content";
-import { buildLegalServiceSchema, defaultOgImage, siteName, siteUrl } from "@/lib/seo";
+import {
+  buildAttorneySchema,
+  buildLegalServiceSchema,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  defaultOgImage,
+  siteName,
+  siteUrl,
+} from "@/lib/seo";
 import "./globals.css";
 
 const sora = Sora({
@@ -68,7 +77,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const legalServiceSchema = buildLegalServiceSchema();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(),
+      buildAttorneySchema(),
+      buildLegalServiceSchema(),
+      buildWebSiteSchema(),
+    ],
+  };
 
   return (
     <html
@@ -78,11 +95,7 @@ export default function RootLayout({
       className={`${sora.variable} ${arponaSans.variable}`}
     >
       <body className="min-h-screen overflow-x-hidden">
-        <script
-          type="application/ld+json"
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(legalServiceSchema) }}
-        />
+        <SeoJsonLd data={structuredData} />
         <div className="site-shell pattern-main flex min-h-screen flex-col">
           <div className="site-shell-content flex min-h-screen flex-col">
             <SiteHeader />

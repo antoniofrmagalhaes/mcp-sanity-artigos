@@ -524,9 +524,9 @@ const aboutPresenceItems: AboutPresenceItem[] = [
 export const siteContent = {
   layout: {
     metadata: {
-      title: 'Nathália Valadares | Família e Sucessões',
+      title: 'Advogada de Família e Sucessões em Belo Horizonte | Nathália Valadares',
       description:
-        'Atuação jurídica em Direito de Família e Sucessões com condução clara, humana e estratégica.',
+        'Advogada de Família e Sucessões em Belo Horizonte/MG, com atendimento online e nacional para divórcio, guarda, inventário e planejamento sucessório.',
     },
     announcementBar: {
       phone: '+55 67 99127-8331',
@@ -553,7 +553,7 @@ export const siteContent = {
     footer: {
       logoAlt: 'Nathália Valadares Advocacia',
       description:
-        'Atuação jurídica dedicada à proteção das relações familiares, do patrimônio e da organização sucessória com sensibilidade e firmeza técnica.',
+        'Atuação em Direito de Família e Sucessões com base em Belo Horizonte/MG, atendimento online e nacional, e condução técnica para decisões patrimoniais e familiares sensíveis.',
       socialItems: ['ig', 'wa', '✉'],
       columns: {
         services: [
@@ -582,6 +582,8 @@ export const siteContent = {
         { label: 'Horário', value: 'Seg-Sex 08:00-18:00' },
         { label: 'Telefone', value: '+55 67 99127-8331' },
         { label: 'Email', value: 'contato@nathaliavaladares.adv.br' },
+        { label: 'Localização', value: 'Belo Horizonte/MG' },
+        { label: 'Atendimento', value: 'Presencial e online em todo o Brasil' },
       ],
     },
   },
@@ -591,15 +593,15 @@ export const siteContent = {
         eyebrow: 'Advocacia em família e sucessões',
         title: 'Família e sucessões tratadas com firmeza, cuidado e clareza.',
         description:
-          'Condução jurídica estratégica para momentos sensíveis da vida familiar e da organização patrimonial.',
+          'Atuação em Belo Horizonte/MG, com atendimento online e nacional para decisões estratégicas em Direito de Família, inventário, partilha e planejamento sucessório.',
         cta: {
           label: 'Agendar Consulta',
           href: '/agendar-consulta',
         },
         highlights: [
-          'Experiência consolidada',
-          'Estratégia Patrimonial',
-          'Rigor Técnico',
+          'Belo Horizonte/MG',
+          'Atendimento nacional',
+          'Estratégia patrimonial',
         ],
         media: {
           videoSrc: '/C0113_compressed.mp4',
@@ -654,9 +656,9 @@ export const siteContent = {
           eyebrow: 'Sobre a advogada',
           title: 'Atuação qualificada em Direito de Família e Sucessões',
           summary:
-            'É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.',
+            'Com base em Belo Horizonte/MG, é autora do livro Famílias Coparentais, Pós-Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.',
           extendedSummary:
-            'Com atuação dedicada ao Direito de Família e Sucessões, possui formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.',
+            'Com atuação dedicada ao Direito de Família e Sucessões, atende clientes de Belo Horizonte e de outras regiões do país, com formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.',
           links: [
             {
               label: 'LinkedIn',
@@ -687,7 +689,7 @@ export const siteContent = {
         eyebrow: 'Atuação',
         title: 'Serviços jurídicos organizados em uma única jornada de decisão',
         description:
-          'Aqui você encontra, de forma organizada, as principais frentes de atuação em família e sucessões, com explicações objetivas para entender qual caminho faz mais sentido para o seu caso.',
+          'Aqui você encontra, de forma organizada, as principais frentes de atuação em família e sucessões, com explicações objetivas para entender qual caminho faz mais sentido para o seu caso em Belo Horizonte/MG ou em atendimento nacional.',
         detailEyebrow: 'Detalhamento do serviço',
         detailTitlePrefix: 'Serviço selecionado',
         detailFallbackLabel: 'Selecione um serviço',
@@ -912,10 +914,12 @@ export const siteContent = {
         title:
           'Receba orientação jurídica em família e sucessões com clareza e estratégia',
         description:
-          'Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato.',
+          'Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato, com base em Belo Horizonte/MG e atuação online em todo o Brasil.',
         infoItems: [
           { label: 'Telefone', value: '+55 67 99127-8331' },
           { label: 'E-mail', value: 'contato@nathaliavaladares.adv.br' },
+          { label: 'Localização', value: 'Belo Horizonte/MG' },
+          { label: 'Abrangência', value: 'Atendimento presencial e nacional' },
           { label: 'Atendimento', value: 'Segunda a sexta, 08h às 18h' },
           { label: 'Resposta', value: 'Retorno inicial em até 1 dia útil' },
         ],
@@ -940,17 +944,17 @@ export const siteContent = {
     },
     about: {
       metadata: {
-        title: 'Sobre | Nathália Valadares',
+        title: 'Sobre Nathália Valadares | Advogada de Família e Sucessões em Belo Horizonte',
         description:
-          'Conheça a atuação de Nathália Valadares em Direito de Família e Sucessões, com abordagem estratégica, humana e tecnicamente rigorosa.',
+          'Conheça a trajetória de Nathália Valadares, advogada de Família e Sucessões em Belo Horizonte/MG, com atuação acadêmica, institucional e nacional.',
       },
       intro: {
         eyebrow: 'Sobre a advogada',
         title: 'Atuação qualificada em Direito de Família e Sucessões',
         summary:
-          'É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.',
+          'Com base em Belo Horizonte/MG, é autora do livro Famílias Coparentais, Pós-Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.',
         extendedSummary:
-          'Com atuação dedicada ao Direito de Família e Sucessões, possui formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.',
+          'Com atuação dedicada ao Direito de Família e Sucessões, atende famílias e estruturas patrimoniais em Belo Horizonte e em outras regiões do país, com formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.',
         links: [
           {
             label: 'LinkedIn',
@@ -993,7 +997,7 @@ export const siteContent = {
         eyebrow: 'Próximo passo',
         title: 'Uma decisão bem conduzida começa com orientação jurídica precisa',
         description:
-          'Casos que envolvem família, patrimônio e sucessão exigem análise cuidadosa e definição estratégica desde o início.',
+          'Casos que envolvem família, patrimônio e sucessão exigem análise cuidadosa e definição estratégica desde o início, em Belo Horizonte/MG ou em atendimento nacional.',
         primaryCta: {
           label: 'Agendar Consulta',
           href: '/agendar-consulta',
@@ -1015,9 +1019,9 @@ export const siteContent = {
     },
     services: {
       metadata: {
-        title: 'Serviços | Nathália Valadares',
+        title: 'Serviços de Direito de Família e Sucessões | Nathália Valadares',
         description:
-          'Conheça os serviços jurídicos em família e sucessões, com detalhamento centralizado em uma única página.',
+          'Conheça os serviços jurídicos em Direito de Família e Sucessões, com atendimento a clientes de Belo Horizonte/MG e de todo o Brasil.',
       },
       cta: {
         eyebrow: 'Direcionamento inicial',
@@ -1193,7 +1197,7 @@ export const siteContent = {
       eyebrow: 'Imprensa',
       title: 'Presença na mídia como referência em temas jurídicos',
       description:
-        'Entrevistas, reportagens e conteúdos em vídeo com análises qualificadas sobre questões relevantes do Direito de Família, Sucessório e Patrimonial.',
+        'Entrevistas, reportagens e conteúdos em vídeo que reforçam a atuação institucional de Nathália Valadares em Belo Horizonte/MG, com análises qualificadas sobre Direito de Família, Sucessório e Patrimonial.',
       listTitle: 'Publicações e participações',
       items: [
         {
