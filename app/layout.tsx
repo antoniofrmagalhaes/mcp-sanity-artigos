@@ -40,14 +40,20 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
+      data-pattern-preview="identidade-visual"
+      data-pattern-parallax="true"
       className={`${sora.variable} ${arponaSans.variable}`}
     >
-      <body className="min-h-screen">
-        <div className="flex min-h-screen flex-col">
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-          <WhatsAppFloatingButton />
+      <body className="min-h-screen overflow-x-hidden">
+        <div className="site-shell flex min-h-screen flex-col">
+          <div aria-hidden="true" className="site-pattern-layer site-pattern-layer-primary" />
+          <div aria-hidden="true" className="site-pattern-layer site-pattern-layer-secondary" />
+          <div className="site-shell-content flex min-h-screen flex-col">
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+            <WhatsAppFloatingButton />
+          </div>
         </div>
       </body>
     </html>
