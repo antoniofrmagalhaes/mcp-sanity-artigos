@@ -6,6 +6,7 @@ import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import WhatsAppFloatingButton from "@/components/whatsapp-floating-button";
 import { siteContent } from "@/content/site-content";
+import { buildLegalServiceSchema, defaultOgImage, siteName, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const sora = Sora({
@@ -28,8 +29,38 @@ const arponaSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: siteContent.layout.metadata.title,
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteContent.layout.metadata.title,
+    template: "%s | Nathália Valadares",
+  },
   description: siteContent.layout.metadata.description,
+  applicationName: siteName,
+  alternates: {
+    canonical: siteUrl,
+  },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: siteUrl,
+    siteName,
+    title: siteContent.layout.metadata.title,
+    description: siteContent.layout.metadata.description,
+    images: [
+      {
+        url: defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: siteName,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteContent.layout.metadata.title,
+    description: siteContent.layout.metadata.description,
+    images: [defaultOgImage],
+  },
 };
 
 export default function RootLayout({
@@ -37,6 +68,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const legalServiceSchema = buildLegalServiceSchema();
+
   return (
     <html
       lang="pt-BR"
@@ -45,6 +78,11 @@ export default function RootLayout({
       className={`${sora.variable} ${arponaSans.variable}`}
     >
       <body className="min-h-screen overflow-x-hidden">
+        <script
+          type="application/ld+json"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(legalServiceSchema) }}
+        />
         <div className="site-shell pattern-main flex min-h-screen flex-col">
           <div className="site-shell-content flex min-h-screen flex-col">
             <SiteHeader />

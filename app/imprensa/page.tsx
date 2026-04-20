@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import { siteContent } from "@/content/site-content";
 import MediaAppearancesList from "@/components/media-appearances-list";
+import { buildPageMetadata } from "@/lib/seo";
+
+const content = siteContent.pages.mediaAppearances;
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/imprensa",
+  title: "Imprensa | Nathália Valadares",
+  description: content.description,
+});
 
 export default function MediaAppearancesPage() {
-  const content = siteContent.pages.mediaAppearances;
-
   return (
     <div className="bg-[#fcfaf6]">
       <section className="relative overflow-hidden bg-[var(--color-trust)]">

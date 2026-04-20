@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import HomeArticlePreviewCarouselSection from '@/components/home-article-preview-carousel-section';
 import HomeBackgroundCtaSection from '@/components/home-background-cta-section';
 import HomeFaqSection from '@/components/home-faq-section';
@@ -7,6 +8,14 @@ import SharedProfileIntroSection from '@/components/shared-profile-intro-section
 import HomeSectionDivider from '@/components/home-section-divider';
 import HomeTestimonialCarouselSection from '@/components/home-testimonial-carousel-section';
 import HomeTexturedMessageBand from '@/components/home-textured-message-band';
+import { siteContent } from '@/content/site-content';
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+  path: '/',
+  title: siteContent.layout.metadata.title,
+  description: siteContent.layout.metadata.description,
+});
 
 export default function Home() {
   return (
