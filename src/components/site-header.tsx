@@ -11,7 +11,7 @@ export default function SiteHeader() {
   const headerLogoSrc = "/logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg";
 
   return (
-    <header className="site-header-root border-b border-white/5 bg-[var(--color-trust)]">
+    <header className="site-header-root sticky top-0 z-40 border-b border-white/5 bg-[var(--color-trust)]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[82px] w-full max-w-[1280px] items-center justify-between gap-8 px-6 lg:px-10">
         <Link href="/" className="flex items-center text-[var(--color-elegance)]">
           <img

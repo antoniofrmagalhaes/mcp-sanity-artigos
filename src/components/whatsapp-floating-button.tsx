@@ -102,13 +102,13 @@ export default function WhatsAppFloatingButton() {
         <span className="absolute right-[-6px] top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-r border-[#f1f1f1] bg-white" />
       </div>
 
-      <div className="flex flex-col items-end gap-2 sm:gap-3">
+      <div className="flex w-16 flex-col items-center gap-2 sm:w-[4.5rem] sm:gap-3">
         <button
           type="button"
           aria-label="Voltar ao topo"
           onClick={scrollToTop}
           className={[
-            "flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(160,128,93,0.36)]",
+            "cursor-pointer flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(160,128,93,0.36)]",
             "bg-[#24443e] text-[#f7f4ef] shadow-[0_12px_24px_rgba(36,68,62,0.25)]",
             "transition-all duration-200 hover:-translate-y-px hover:bg-[#365650]",
             "sm:h-[3.25rem] sm:w-[3.25rem]",
