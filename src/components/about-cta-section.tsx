@@ -6,7 +6,7 @@ export default function AboutCtaSection() {
   const cta = siteContent.pages.about.cta;
 
   return (
-    <section className="pb-18 lg:pb-24">
+    <section className="py-18 lg:py-24">
       <div className="mx-auto w-full max-w-[1180px] px-6 lg:px-10">
         <div className="card-surface-warm px-7 py-10 text-center lg:px-12 lg:py-12">
           <p className="type-kicker-centered text-[var(--color-humanity)]">{cta.eyebrow}</p>
