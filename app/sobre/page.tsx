@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import AboutBookSection from "@/components/about-book-section";
 import AboutCtaSection from "@/components/about-cta-section";
-import AboutHeroSection from "@/components/about-hero-section";
 import AboutPresenceSection from "@/components/about-presence-section";
+import ProfileIntroSection from "@/components/profile-intro-section";
 
 export const metadata: Metadata = {
   title: "Sobre | Nathália Valadares",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="overflow-hidden">
-      <AboutHeroSection />
+      <ProfileIntroSection />
       <AboutBookSection />
       <AboutPresenceSection />
       <AboutCtaSection />

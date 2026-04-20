@@ -20,9 +20,9 @@ const aboutHeroExtendedSummary =
 const linkedinUrl = 'https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/';
 const lattesUrl = 'http://lattes.cnpq.br/2654924105669407';
 
-type AboutHeroVariant = 'default' | 'v1';
+type ProfileIntroVariant = 'default' | 'v1';
 
-function normalizeAboutHeroVariant(variant: SiteSectionVariant): AboutHeroVariant {
+function normalizeProfileIntroVariant(variant: SiteSectionVariant): ProfileIntroVariant {
   if (variant === 'default' || variant === 'v1') {
     return variant;
   }
@@ -30,7 +30,7 @@ function normalizeAboutHeroVariant(variant: SiteSectionVariant): AboutHeroVarian
   return 'default';
 }
 
-export default function AboutHeroSection({
+export default function ProfileIntroSection({
   backgroundStyle = 'none',
   simplified = false,
   variant = 'default',
@@ -39,7 +39,7 @@ export default function AboutHeroSection({
   simplified?: boolean;
   variant?: SiteSectionVariant;
 }>) {
-  const safeVariant = normalizeAboutHeroVariant(variant);
+  const safeVariant = normalizeProfileIntroVariant(variant);
   const profile = siteContent.pages.home.profileSplit;
 
   return (
