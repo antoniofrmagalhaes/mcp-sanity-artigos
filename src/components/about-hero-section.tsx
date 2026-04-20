@@ -14,6 +14,9 @@ const aboutHeroTitle = 'Atuação qualificada em Direito de Família e Sucessõe
 const aboutHeroSummary =
   'É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.';
 
+const aboutHeroExtendedSummary =
+  'Com atuação dedicada ao Direito de Família e Sucessões, possui formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.';
+
 const linkedinUrl = 'https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/';
 const lattesUrl = 'http://lattes.cnpq.br/2654924105669407';
 
@@ -29,9 +32,11 @@ function normalizeAboutHeroVariant(variant: SiteSectionVariant): AboutHeroVarian
 
 export default function AboutHeroSection({
   backgroundStyle = 'none',
+  simplified = false,
   variant = 'default',
 }: Readonly<{
   backgroundStyle?: SectionBackgroundStyle;
+  simplified?: boolean;
   variant?: SiteSectionVariant;
 }>) {
   const safeVariant = normalizeAboutHeroVariant(variant);
@@ -58,6 +63,12 @@ export default function AboutHeroSection({
           <p className="type-section-body mt-6 max-w-[620px] text-[rgba(36,68,62,0.76)]">
             {aboutHeroSummary}
           </p>
+
+          {!simplified ? (
+            <p className="type-section-body mt-5 max-w-[620px] text-[rgba(36,68,62,0.76)]">
+              {aboutHeroExtendedSummary}
+            </p>
+          ) : null}
 
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
             <a
