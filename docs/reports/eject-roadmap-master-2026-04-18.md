@@ -93,4 +93,4 @@ Regra operacional obrigatória:
 | Data | Página/Bloco | Alteração | Commit | Status |
 | --- | --- | --- | --- | --- |
 | 2026-04-18 | Planejamento inicial | Roadmap de eject criado com checklist global + por página | a confirmar | concluído |
-
+| 2026-04-20 | Estrutura compartilhada | Criados componentes estáticos iniciais em `eject/` para layout, header e footer, removendo dependência direta de preset nesses artefatos extraídos | a confirmar | concluído |

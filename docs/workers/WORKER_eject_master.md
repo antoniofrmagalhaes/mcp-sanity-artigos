@@ -28,11 +28,11 @@ Cada contexto deve escolher exatamente um destes escopos:
 - Limpeza final
 
 ## Estado Atual
-- Última atualização: 2026-04-18
-- Bloco atual: Planejamento
-- Página em execução: nenhuma
+- Última atualização: 2026-04-20
+- Bloco atual: Estrutura compartilhada
+- Página em execução: Limpeza final
 - Próxima página sugerida: `artigos` (baixo acoplamento)
-- Último commit relacionado ao eject: não iniciado
+- Último commit relacionado ao eject: pendente desta sessão
 - Bloqueadores: nenhum
 
 ## Context Pack por Página (abrir só o necessário)
@@ -89,4 +89,3 @@ Preencher neste worker (`Estado Atual`):
 - Próxima página sugerida:
 - Último commit relacionado ao eject:
 - Bloqueadores:
-
