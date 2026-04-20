@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import AboutBookSection from "../components/about-book-section";
-import AboutCtaSection from "../components/about-cta-section";
-import AboutHeroSection from "../components/about-hero-section";
-import AboutPresenceSection from "../components/about-presence-section";
+import AboutBookSection from "@/components/about-book-section";
+import AboutCtaSection from "@/components/about-cta-section";
+import AboutHeroSection from "@/components/about-hero-section";
+import AboutPresenceSection from "@/components/about-presence-section";
 
 export const metadata: Metadata = {
   title: "Sobre | Nathália Valadares",

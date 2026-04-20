@@ -1,6 +1,6 @@
 import Link from "next/link";
 import CtaButton from "./cta-button";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 
 export default function AboutCtaSection() {
   const cta = siteContent.pages.home.backgroundCta;

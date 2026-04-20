@@ -1,5 +1,5 @@
 import { Mail, Phone } from "lucide-react";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 
 export default function AnnouncementBar() {
   const content = siteContent.layout.announcementBar;

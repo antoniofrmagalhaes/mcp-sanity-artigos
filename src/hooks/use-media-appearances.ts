@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import type { MediaAppearanceItem } from "../content/site-content";
+import type { MediaAppearanceItem } from "@/content/site-content";
 
 const DEFAULT_PAGE_SIZE = 6;
 

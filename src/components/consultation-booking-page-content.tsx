@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 
 const TIME_SLOTS = [
   "09:00",

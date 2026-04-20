@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ConsultationBookingPageContent from "../components/consultation-booking-page-content";
+import ConsultationBookingPageContent from "@/components/consultation-booking-page-content";
 
 export const metadata: Metadata = {
   title: "Agendar Consulta | Nathália Valadares",

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { LayoutGrid, List, Search } from "lucide-react";
 import { useDeferredValue, useState } from "react";
-import { useArticles } from "../hooks/use-articles";
+import { useArticles } from "@/hooks/use-articles";
 
 export default function ArticlesIndexClient() {
   const [query, setQuery] = useState("");

@@ -1,5 +1,5 @@
-import { siteContent } from '../content/site-content';
-import MediaAppearancesList from '../components/media-appearances-list';
+import { siteContent } from "@/content/site-content";
+import MediaAppearancesList from "@/components/media-appearances-list";
 
 export default function MediaAppearancesPage() {
   const content = siteContent.pages.mediaAppearances;

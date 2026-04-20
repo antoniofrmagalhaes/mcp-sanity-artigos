@@ -1,5 +1,5 @@
 import CtaButton from "./cta-button";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 import {
   DEFAULT_SITE_PALETTE,
   type HeroDividerStyle,

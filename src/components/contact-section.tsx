@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 import {
   getSectionBackgroundClassName,
   type SectionBackgroundStyle,

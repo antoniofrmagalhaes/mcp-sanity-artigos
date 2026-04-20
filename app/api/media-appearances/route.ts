@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import type { MediaAppearanceItem } from "@/app/content/site-content";
+import type { MediaAppearanceItem } from "@/content/site-content";
 import { sanityClient } from "@/sanity/lib/client";
 import { mediaAppearancesPageQuery } from "@/sanity/lib/queries";
 

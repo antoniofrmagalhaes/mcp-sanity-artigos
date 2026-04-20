@@ -1,13 +1,13 @@
-import ArticlePreviewCarouselSection from "./components/article-preview-carousel-section";
-import BackgroundCtaSection from "./components/background-cta-section";
-import FaqSection from "./components/faq-section";
-import FeatureCardsSection from "./components/feature-cards-section";
-import Hero from "./components/hero";
-import ProfileSplitSection from "./components/profile-split-section";
-import SectionDivider from "./components/section-divider";
-import TestimonialCarouselSection from "./components/testimonial-carousel-section";
-import TexturedMessageBand from "./components/textured-message-band";
-import { DEFAULT_SITE_PALETTE } from "./components/site-style";
+import ArticlePreviewCarouselSection from "@/components/article-preview-carousel-section";
+import BackgroundCtaSection from "@/components/background-cta-section";
+import FaqSection from "@/components/faq-section";
+import FeatureCardsSection from "@/components/feature-cards-section";
+import Hero from "@/components/hero";
+import ProfileSplitSection from "@/components/profile-split-section";
+import SectionDivider from "@/components/section-divider";
+import TestimonialCarouselSection from "@/components/testimonial-carousel-section";
+import TexturedMessageBand from "@/components/textured-message-band";
+import { DEFAULT_SITE_PALETTE } from "@/components/site-style";
 
 export default function Home() {
   return (

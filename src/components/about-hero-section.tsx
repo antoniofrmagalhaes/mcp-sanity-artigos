@@ -8,7 +8,7 @@ import type {
   SiteSectionVariant,
 } from './site-style';
 import CtaButton from './cta-button';
-import { siteContent } from '../content/site-content';
+import { siteContent } from "@/content/site-content";
 import { getSectionBackgroundClassName } from './site-style';
 
 const credentials = [

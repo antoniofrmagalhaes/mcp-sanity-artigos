@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 
 export default function SiteHeader() {
   const content = siteContent.layout.header;

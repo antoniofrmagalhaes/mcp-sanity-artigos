@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 import type {
   HomeSectionVariant,
   SectionBackgroundStyle,

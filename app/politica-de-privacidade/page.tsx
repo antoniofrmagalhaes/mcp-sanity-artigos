@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PrivacyPolicyPageContent from "../components/privacy-policy-page-content";
+import PrivacyPolicyPageContent from "@/components/privacy-policy-page-content";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade | Nathália Valadares",

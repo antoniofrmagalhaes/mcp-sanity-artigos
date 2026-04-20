@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import type { ArticleListItem } from "../content/articles-content";
+import type { ArticleListItem } from "@/content/articles-content";
 
 const DEFAULT_PAGE_SIZE = 6;
 

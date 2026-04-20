@@ -1,6 +1,6 @@
 import { Clock3, Mail, Phone } from "lucide-react";
 import { IoLogoInstagram, IoLogoLinkedin, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 
 export default function SiteFooter() {
   const content = siteContent.layout.footer;

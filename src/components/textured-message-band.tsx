@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 import {
   getSectionBackgroundClassName,
   type SectionBackgroundStyle,

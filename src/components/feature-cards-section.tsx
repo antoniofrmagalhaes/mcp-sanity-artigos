@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, CircleAlert, HandCoins, HousePlus, Link2 } from "lucide-react";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 import {
   getSectionBackgroundClassName,
   type SectionBackgroundStyle,

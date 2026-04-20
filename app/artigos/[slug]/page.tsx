@@ -6,8 +6,8 @@ import type {
   ArticleBodyBlock,
   ArticleDetail,
   ArticleListItem,
-} from "../../content/articles-content";
-import { formatArticleDate } from "../../content/articles-content";
+} from "@/content/articles-content";
+import { formatArticleDate } from "@/content/articles-content";
 import { sanityClient } from "@/sanity/lib/client";
 import { articleBySlugQuery, relatedArticlesQuery } from "@/sanity/lib/queries";
 

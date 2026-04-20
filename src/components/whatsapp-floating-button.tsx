@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { IoChevronUp, IoClose, IoLogoWhatsapp } from "react-icons/io5";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 
 function toWhatsAppHref(phone: string) {
   const sanitizedPhone = phone.replace(/\D/g, "");

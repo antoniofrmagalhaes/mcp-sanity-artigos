@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, Play } from "lucide-react";
 import { useState } from "react";
-import type { MediaAppearanceItem } from "../content/site-content";
-import { useMediaAppearances } from "../hooks/use-media-appearances";
+import type { MediaAppearanceItem } from "@/content/site-content";
+import { useMediaAppearances } from "@/hooks/use-media-appearances";
 import SharedOverlay from "./shared-overlay";
 
 type ActiveVideoOverlay = {

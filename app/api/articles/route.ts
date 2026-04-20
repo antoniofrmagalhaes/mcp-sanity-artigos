@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import type { ArticleListItem } from "@/app/content/articles-content";
-import { formatArticleDate } from "@/app/content/articles-content";
+import type { ArticleListItem } from "@/content/articles-content";
+import { formatArticleDate } from "@/content/articles-content";
 import { sanityClient } from "@/sanity/lib/client";
 import { articlesPageQuery } from "@/sanity/lib/queries";
 

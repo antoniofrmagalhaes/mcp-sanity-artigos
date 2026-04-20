@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { siteContent } from "../content/site-content";
+import { siteContent } from "@/content/site-content";
 import type {
   HomeSectionVariant,
   SectionBackgroundStyle,

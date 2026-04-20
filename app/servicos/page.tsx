@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import ContactSection from "../components/contact-section";
-import ServicesPageContent from "../components/services-page-content";
+import ContactSection from "@/components/contact-section";
+import ServicesPageContent from "@/components/services-page-content";
 
 export const metadata: Metadata = {
   title: "Serviços | Nathália Valadares",
