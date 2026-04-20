@@ -3,18 +3,12 @@ import { siteContent } from "@/content/site-content";
 import {
   DEFAULT_SITE_PALETTE,
   type HeroDividerStyle,
-  type HomeSectionVariant,
-  type SitePalette,
-  type SitePaletteToken,
 } from "./site-style";
 
-type HeroProps = Readonly<{
-  backgroundStyle?: "none" | "foco" | "fill";
-  backgroundToken?: SitePaletteToken;
-  colorPalette?: SitePalette;
-  dividerStyle?: HeroDividerStyle;
-  variant?: HomeSectionVariant;
-}>;
+const HOME_HERO_BACKGROUND_STYLE = "fill";
+const HOME_HERO_BACKGROUND_HEX = DEFAULT_SITE_PALETTE.background;
+const HOME_HERO_DIVIDER_STYLE: HeroDividerStyle = "editorial-triptych";
+const HOME_HERO_VARIANT = "v5";
 
 function getHeroDividerClasses(
   dividerStyle: HeroDividerStyle,
@@ -189,37 +183,29 @@ function hexToRgbTriplet(value: string) {
   return `${red} ${green} ${blue}`;
 }
 
-export default function Hero({
-  backgroundStyle = "fill",
-  backgroundToken = "trust",
-  colorPalette = DEFAULT_SITE_PALETTE,
-  dividerStyle = "highlight-cards",
-  variant = "default",
-}: HeroProps) {
+export default function HomeHero() {
   const content = siteContent.pages.home.hero;
-  const isEditorialVariant = variant === "v1";
-  const isVideoBackgroundVariant = variant === "v5";
+  const isEditorialVariant = false;
+  const isVideoBackgroundVariant = true;
   const heroVideoSource = "/C0113_compressed.mp4";
   const videoOverlayClassName = "bg-[rgba(247,244,239,0.72)]";
   const usesEditorialLayout = isEditorialVariant || isVideoBackgroundVariant;
-  const heroDividerClasses = getHeroDividerClasses(dividerStyle, usesEditorialLayout);
-  const usesFloatingDivider = isFloatingHeroDivider(dividerStyle);
-  const backgroundHex =
-    colorPalette[backgroundToken] ?? DEFAULT_SITE_PALETTE.trust;
-  const backgroundRgb = hexToRgbTriplet(backgroundHex);
+  const heroDividerClasses = getHeroDividerClasses(HOME_HERO_DIVIDER_STYLE, usesEditorialLayout);
+  const usesFloatingDivider = isFloatingHeroDivider(HOME_HERO_DIVIDER_STYLE);
+  const backgroundRgb = hexToRgbTriplet(HOME_HERO_BACKGROUND_HEX);
 
   return (
     <section
       data-hero-style={isVideoBackgroundVariant ? "estilo_3" : "padrao"}
-      data-hero-background-style={backgroundStyle}
-      data-layout-variant={variant}
+      data-hero-background-style={HOME_HERO_BACKGROUND_STYLE}
+      data-layout-variant={HOME_HERO_VARIANT}
       style={
         {
-          "--hero-background-fill": backgroundHex,
+          "--hero-background-fill": HOME_HERO_BACKGROUND_HEX,
           "--hero-background-fill-rgb": backgroundRgb,
-          "--hero-background-focus": backgroundHex,
+          "--hero-background-focus": HOME_HERO_BACKGROUND_HEX,
           "--hero-background-focus-rgb": backgroundRgb,
-          "--hero-background-none": backgroundHex,
+          "--hero-background-none": HOME_HERO_BACKGROUND_HEX,
         } as React.CSSProperties
       }
       className="hero-root relative"
@@ -306,7 +292,7 @@ export default function Hero({
         </div>
       </div>
 
-      {dividerStyle !== "none" && usesFloatingDivider ? (
+      {usesFloatingDivider ? (
         <div className={heroDividerClasses.wrapper}>
           {content.highlights.map((highlight) => (
             <div key={highlight} className={heroDividerClasses.item}>
@@ -316,7 +302,9 @@ export default function Hero({
         </div>
       ) : null}
 
-      {!usesFloatingDivider ? renderNonFloatingHeroDivider(dividerStyle, content.highlights) : null}
+      {!usesFloatingDivider
+        ? renderNonFloatingHeroDivider(HOME_HERO_DIVIDER_STYLE, content.highlights)
+        : null}
     </section>
   );
 }

@@ -6,11 +6,7 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
-import type {
-  HomeSectionVariant,
-  SectionBackgroundStyle,
-} from './site-style';
-import { getSectionBackgroundClassName } from './site-style';
+import type { HomeSectionVariant } from './site-style';
 
 type TestimonialItem = (typeof siteContent.pages.home.testimonials.items)[number];
 const MIN_CHARACTERS_FOR_TRUNCATION_TOGGLE = 170;
@@ -433,27 +429,20 @@ function renderWarmTestimonialCard(
   }
 }
 
-type TestimonialCarouselSectionProps = Readonly<{
-  variant?: HomeSectionVariant;
-  backgroundStyle?: SectionBackgroundStyle;
-  enableFixedHeightTruncation?: boolean;
-}>;
+const HOME_TESTIMONIAL_VARIANT: HomeSectionVariant = 'v15';
+const HOME_ENABLE_FIXED_HEIGHT_TRUNCATION = true;
 
-export default function TestimonialCarouselSection({
-  variant = 'default',
-  backgroundStyle = 'none',
-  enableFixedHeightTruncation = false,
-}: TestimonialCarouselSectionProps) {
+export default function HomeTestimonialCarouselSection() {
   const content = siteContent.pages.home.testimonials;
-  const selectedWarmLayout = warmLayoutByVariant[variant] ?? 'classic';
+  const selectedWarmLayout = warmLayoutByVariant[HOME_TESTIMONIAL_VARIANT] ?? 'classic';
   const [expandedTestimonials, setExpandedTestimonials] = useState<
     Record<number, boolean>
   >({});
 
   return (
     <section
-      data-layout-variant={variant}
-      className={`${getSectionBackgroundClassName(backgroundStyle)} py-24`.trim()}
+      data-layout-variant={HOME_TESTIMONIAL_VARIANT}
+      className="py-24"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="mx-auto max-w-[760px] text-center">
@@ -479,8 +468,8 @@ export default function TestimonialCarouselSection({
             slidesPerView={1.08}
             allowTouchMove
             autoplay={{ delay: 4500, disableOnInteraction: false }}
-            grabCursor={!enableFixedHeightTruncation}
-            noSwiping={enableFixedHeightTruncation}
+            grabCursor={!HOME_ENABLE_FIXED_HEIGHT_TRUNCATION}
+            noSwiping={HOME_ENABLE_FIXED_HEIGHT_TRUNCATION}
             noSwipingClass="testimonial-no-swipe"
             pagination={{ clickable: true }}
             simulateTouch
@@ -516,7 +505,7 @@ export default function TestimonialCarouselSection({
                         testimonial,
                         selectedWarmLayout,
                         {
-                          isTruncationEnabled: enableFixedHeightTruncation,
+                          isTruncationEnabled: HOME_ENABLE_FIXED_HEIGHT_TRUNCATION,
                           isExpanded: Boolean(expandedTestimonials[index]),
                           onToggle: () =>
                             setExpandedTestimonials((currentState) => ({

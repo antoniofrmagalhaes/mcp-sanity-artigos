@@ -1,26 +1,16 @@
 import Link from "next/link";
 import { ArrowUpRight, CircleAlert, HandCoins, HousePlus, Link2 } from "lucide-react";
 import { siteContent } from "@/content/site-content";
-import {
-  getSectionBackgroundClassName,
-  type SectionBackgroundStyle,
-} from "./site-style";
 
 const icons = [CircleAlert, Link2, HandCoins, HousePlus];
 const featureCardsHref = "/servicos";
 const featureCardsCtaLabel = "Saiba mais";
 
-type FeatureCardsSectionProps = Readonly<{
-  backgroundStyle?: SectionBackgroundStyle;
-}>;
-
-export default function FeatureCardsSection({
-  backgroundStyle = "none",
-}: FeatureCardsSectionProps) {
+export default function HomeFeatureCardsSection() {
   const content = siteContent.pages.home.featureCards;
 
   return (
-    <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-24`.trim()}>
+    <section className="py-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="mx-auto max-w-[740px] text-center">
           <p className="type-kicker-centered text-[var(--color-humanity)]">

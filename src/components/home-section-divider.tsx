@@ -1,33 +1,8 @@
-type SectionDividerProps = Readonly<{
-  className?: string;
-  parentSectionKey?: string;
-  simple?: boolean;
-  visibleByDefault?: boolean;
-}>;
-
-export default function SectionDivider({
-  className = "",
-  parentSectionKey,
-  simple = false,
-  visibleByDefault = false,
-}: SectionDividerProps) {
-  if (simple) {
-    return (
-      <div
-        aria-hidden="true"
-        data-divider-for={parentSectionKey}
-        data-default-divider-visible={visibleByDefault ? "true" : "false"}
-        className={`config-divider-simple mx-auto h-px w-full max-w-[1280px] bg-[rgba(203,170,139,0.65)] ${className}`.trim()}
-      />
-    );
-  }
-
+export default function HomeSectionDivider() {
   return (
     <div
       aria-hidden="true"
-      data-divider-for={parentSectionKey}
-      data-default-divider-visible={visibleByDefault ? "true" : "false"}
-      className={`config-divider-root mx-auto flex w-full max-w-7xl items-center ${className}`.trim()}
+      className="config-divider-root mx-auto flex w-full max-w-7xl items-center"
     >
       <div className="config-divider-line h-px flex-1 bg-[rgba(203,170,139,0.65)]" />
       <div className="config-divider-mark relative mx-3 h-6 w-8 shrink-0">

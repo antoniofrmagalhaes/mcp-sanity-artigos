@@ -1,22 +1,12 @@
 import Link from "next/link";
 import { siteContent } from "@/content/site-content";
-import {
-  getSectionBackgroundClassName,
-  type SectionBackgroundStyle,
-} from "./site-style";
 
-type TexturedMessageBandProps = Readonly<{
-  backgroundStyle?: SectionBackgroundStyle;
-}>;
-
-export default function TexturedMessageBand({
-  backgroundStyle = "none",
-}: TexturedMessageBandProps) {
+export default function HomeTexturedMessageBand() {
   const content = siteContent.pages.home.texturedMessageBand;
 
   return (
     <section
-      className={`${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden bg-[var(--color-trust)] py-22`.trim()}
+      className="relative overflow-hidden bg-[var(--color-trust)] py-22"
     >
       <div className="absolute inset-0 opacity-35">
         <div

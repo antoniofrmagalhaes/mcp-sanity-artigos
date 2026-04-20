@@ -1,27 +1,14 @@
 import CtaButton from "./cta-button";
 import { siteContent } from "@/content/site-content";
-import type {
-  HomeSectionVariant,
-  SectionBackgroundStyle,
-} from "./site-style";
-import { getSectionBackgroundClassName } from "./site-style";
 
-type BackgroundCtaSectionProps = Readonly<{
-  variant?: HomeSectionVariant;
-  backgroundStyle?: SectionBackgroundStyle;
-}>;
-
-export default function BackgroundCtaSection({
-  variant = "default",
-  backgroundStyle = "none",
-}: BackgroundCtaSectionProps) {
+export default function HomeBackgroundCtaSection() {
   const content = siteContent.pages.home.backgroundCta;
-  const isCardVariant = variant === "v1";
+  const isCardVariant = false;
 
   return (
     <section
-      data-layout-variant={variant}
-      className={`${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden`.trim()}
+      data-layout-variant="home-default"
+      className="relative overflow-hidden"
     >
       <div
         className="relative min-h-[440px] bg-cover bg-center bg-no-repeat"

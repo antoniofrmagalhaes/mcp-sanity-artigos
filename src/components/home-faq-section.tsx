@@ -1,15 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { siteContent } from "@/content/site-content";
-import type {
-  HomeSectionVariant,
-  SectionBackgroundStyle,
-} from "./site-style";
-import { getSectionBackgroundClassName } from "./site-style";
-
-type FaqSectionProps = Readonly<{
-  variant?: HomeSectionVariant;
-  backgroundStyle?: SectionBackgroundStyle;
-}>;
+import type { HomeSectionVariant } from "./site-style";
 
 type FaqItemProps = Readonly<{
   answerClassName: string;
@@ -42,41 +33,6 @@ function FaqItem({
 
       <div className={answerWrapperClassName}>
         <p className={`${answerClassName} whitespace-pre-line`}>{item.answer}</p>
-      </div>
-    </>
-  );
-}
-
-function DefaultFaq() {
-  const content = siteContent.pages.home.faq;
-
-  return (
-    <>
-      <div className="faq-intro max-w-[760px]">
-        <div className="section-kicker-inline">
-          <p className="section-kicker-inline-label">{content.eyebrow}</p>
-        </div>
-
-        <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{content.title}</h2>
-
-        <p className="type-section-body mt-5 max-w-[700px] text-[rgba(36,68,62,0.72)]">
-          {content.description}
-        </p>
-      </div>
-
-      <div className="faq-list mt-12 border-t border-[rgba(36,68,62,0.08)]">
-        {content.items.map((item) => (
-          <details key={item.question} className="group border-b border-[rgba(36,68,62,0.08)] py-6">
-            <FaqItem
-              item={item}
-              summaryClassName="flex cursor-pointer list-none items-start justify-between gap-6"
-              questionClassName="type-card-title max-w-[860px] text-[24px] leading-[1.04] tracking-[-0.03em] text-[var(--color-trust)]"
-              iconClassName="mt-1 border-[rgba(160,128,93,0.28)] text-[var(--color-elegance)]"
-              answerWrapperClassName="faq-answer max-w-[840px] pt-5"
-              answerClassName="type-card-body text-[rgba(36,68,62,0.72)]"
-            />
-          </details>
-        ))}
       </div>
     </>
   );
@@ -676,16 +632,15 @@ function SegmentedLightAnimatedFaq() {
   );
 }
 
-export default function FaqSection({
-  variant = "default",
-  backgroundStyle = "none",
-}: FaqSectionProps) {
-  const isDefaultVariant = variant === "default";
+const HOME_FAQ_VARIANT: HomeSectionVariant = "v15";
+
+export default function HomeFaqSection() {
+  const variant = HOME_FAQ_VARIANT;
 
   return (
     <section
       data-layout-variant={variant}
-      className={`${getSectionBackgroundClassName(backgroundStyle)} faq-root py-24`.trim()}
+      className="faq-root py-24"
     >
       <div className="faq-shell mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         {variant === "v1" ? <WarmCardFaq /> : null}
@@ -703,7 +658,6 @@ export default function FaqSection({
         {variant === "v13" ? <SegmentedDarkFaq /> : null}
         {variant === "v14" ? <SegmentedLightFaq /> : null}
         {variant === "v15" ? <SegmentedLightAnimatedFaq /> : null}
-        {isDefaultVariant ? <DefaultFaq /> : null}
       </div>
     </section>
   );

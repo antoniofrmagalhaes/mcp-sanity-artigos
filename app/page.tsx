@@ -1,34 +1,27 @@
-import ArticlePreviewCarouselSection from "@/components/article-preview-carousel-section";
-import BackgroundCtaSection from "@/components/background-cta-section";
-import FaqSection from "@/components/faq-section";
-import FeatureCardsSection from "@/components/feature-cards-section";
-import Hero from "@/components/hero";
-import ProfileSplitSection from "@/components/profile-split-section";
-import SectionDivider from "@/components/section-divider";
-import TestimonialCarouselSection from "@/components/testimonial-carousel-section";
-import TexturedMessageBand from "@/components/textured-message-band";
-import { DEFAULT_SITE_PALETTE } from "@/components/site-style";
+import HomeArticlePreviewCarouselSection from '@/components/home-article-preview-carousel-section';
+import HomeBackgroundCtaSection from '@/components/home-background-cta-section';
+import HomeFaqSection from '@/components/home-faq-section';
+import HomeFeatureCardsSection from '@/components/home-feature-cards-section';
+import HomeHero from '@/components/home-hero';
+import HomeProfileSplitSection from '@/components/home-profile-split-section';
+import HomeSectionDivider from '@/components/home-section-divider';
+import HomeTestimonialCarouselSection from '@/components/home-testimonial-carousel-section';
+import HomeTexturedMessageBand from '@/components/home-textured-message-band';
 
 export default function Home() {
   return (
     <>
-      <Hero
-        variant="v5"
-        backgroundStyle="fill"
-        backgroundToken="background"
-        dividerStyle="editorial-triptych"
-        colorPalette={DEFAULT_SITE_PALETTE}
-      />
-      <FeatureCardsSection />
-      <SectionDivider parentSectionKey="home-feature-cards" visibleByDefault className="my-6" />
-      <ProfileSplitSection backgroundStyle="foco" />
-      <SectionDivider parentSectionKey="home-profile" visibleByDefault className="my-6" />
-      <BackgroundCtaSection />
-      <TestimonialCarouselSection variant="v15" enableFixedHeightTruncation />
-      <SectionDivider parentSectionKey="home-testimonials" visibleByDefault className="my-6" />
-      <ArticlePreviewCarouselSection />
-      <TexturedMessageBand />
-      <FaqSection variant="v15" />
+      <HomeHero />
+      <HomeFeatureCardsSection />
+      <HomeSectionDivider />
+      <HomeProfileSplitSection />
+      <HomeSectionDivider />
+      <HomeBackgroundCtaSection />
+      <HomeTestimonialCarouselSection />
+      <HomeSectionDivider />
+      <HomeArticlePreviewCarouselSection />
+      <HomeTexturedMessageBand />
+      <HomeFaqSection />
     </>
   );
 }

@@ -2,29 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteContent } from "@/content/site-content";
-import type {
-  HomeSectionVariant,
-  SectionBackgroundStyle,
-} from "./site-style";
 import { getSectionBackgroundClassName } from "./site-style";
 
-type ProfileSplitSectionProps = Readonly<{
-  variant?: HomeSectionVariant;
-  backgroundStyle?: SectionBackgroundStyle;
-}>;
-
-export default function ProfileSplitSection({
-  variant = "default",
-  backgroundStyle = "none",
-}: ProfileSplitSectionProps) {
+export default function HomeProfileSplitSection() {
   const content = siteContent.pages.home.profileSplit;
-  const isImageFirstVariant = variant === "v1";
+  const isImageFirstVariant = false;
 
   return (
     <section
       id="sobre"
-      data-layout-variant={variant}
-      className={`${getSectionBackgroundClassName(backgroundStyle)} overflow-hidden py-8 lg:pb-12 lg:py-24`.trim()}
+      data-layout-variant="home-default"
+      className={`${getSectionBackgroundClassName("foco")} overflow-hidden py-8 lg:pb-12 lg:py-24`.trim()}
     >
       <div
         className={`mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:gap-14 lg:px-10 ${

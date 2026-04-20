@@ -7,22 +7,12 @@ import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
-import {
-  getSectionBackgroundClassName,
-  type SectionBackgroundStyle,
-} from "./site-style";
 
-type ArticlePreviewCarouselSectionProps = Readonly<{
-  backgroundStyle?: SectionBackgroundStyle;
-}>;
-
-export default function ArticlePreviewCarouselSection({
-  backgroundStyle = "none",
-}: ArticlePreviewCarouselSectionProps) {
+export default function HomeArticlePreviewCarouselSection() {
   const content = siteContent.pages.home.articlePreviewCarousel;
 
   return (
-    <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-24`.trim()}>
+    <section className="py-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[760px]">
