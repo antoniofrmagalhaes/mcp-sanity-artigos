@@ -6,7 +6,7 @@ export default function HomeTexturedMessageBand() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[var(--color-trust)] py-22"
+      className="relative overflow-hidden bg-[rgba(36,68,62,0.88)] py-22 backdrop-blur-[1px]"
     >
       <div className="absolute inset-0 opacity-35">
         <div
@@ -20,7 +20,7 @@ export default function HomeTexturedMessageBand() {
         />
       </div>
 
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,40,45,0.18)_0%,rgba(3,40,45,0.1)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,40,45,0.28)_0%,rgba(3,40,45,0.16)_100%)]" />
 
       <div className="relative mx-auto w-full max-w-[1280px] px-6 text-center lg:px-10">
         <p className="type-kicker-centered text-[#d8b68a]">

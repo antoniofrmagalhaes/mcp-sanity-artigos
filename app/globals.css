@@ -120,7 +120,7 @@ body {
 .site-pattern-layer-primary {
   background-position: left top;
   background-size: 228px auto;
-  opacity: 0.028;
+  opacity: 0.048;
   mask-image: linear-gradient(
     180deg,
     transparent 0%,
@@ -134,7 +134,7 @@ body {
   inset: -18vh -14vw;
   background-position: 120px 72px;
   background-size: 306px auto;
-  opacity: 0.018;
+  opacity: 0.03;
   mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.82), transparent 78%);
 }
 
@@ -143,11 +143,11 @@ html[data-pattern-preview="none"] .site-pattern-layer {
 }
 
 html[data-pattern-preview="identidade-visual"] .site-pattern-layer-primary {
-  opacity: 0.028;
+  opacity: 0.048;
 }
 
 html[data-pattern-preview="identidade-visual"] .site-pattern-layer-secondary {
-  opacity: 0.018;
+  opacity: 0.03;
 }
 
 html[data-pattern-parallax="true"] .site-pattern-layer-primary {
