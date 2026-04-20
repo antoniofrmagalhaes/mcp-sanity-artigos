@@ -3,11 +3,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import type {
-  StyleSectionLayoutConfig,
-  StyleSectionVariant,
-} from "@/app/home-layout/config";
-import ConfigurableSection from "./configurable-section";
+  SectionBackgroundStyle,
+  SiteSectionVariant,
+} from "./site-style";
 import SharedOverlay from "./shared-overlay";
+import { getSectionBackgroundClassName } from "./site-style";
 
 type PresenceItem = {
   alt: string;
@@ -37,7 +37,7 @@ const presenceItems: PresenceItem[] = [
 const repeatedPresenceItems = [...presenceItems, ...presenceItems];
 
 function normalizeAboutPresenceVariant(
-  variant: StyleSectionVariant,
+  variant: SiteSectionVariant,
 ): AboutPresenceVariant {
   if (variant === "v3" || variant === "v5") {
     return variant;
@@ -266,21 +266,17 @@ export default function AboutPresenceSection({
   backgroundStyle = "none",
   variant = "default",
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
-  variant?: StyleSectionVariant;
+  backgroundStyle?: SectionBackgroundStyle;
+  variant?: SiteSectionVariant;
 }>) {
   const safeVariant = normalizeAboutPresenceVariant(variant);
   const [activeItem, setActiveItem] = useState<PresenceItem | null>(null);
 
   return (
     <>
-      <ConfigurableSection
-        configSection="about-presence"
-        configLabel="Atuacao para alem do processo"
-        defaultBackgroundStyle="none"
-        backgroundStyle={backgroundStyle}
+      <section
         data-layout-variant={safeVariant}
-        className="border-y border-[rgba(160,128,93,0.16)] bg-[rgba(247,241,232,0.72)] py-18 lg:py-24"
+        className={`${getSectionBackgroundClassName(backgroundStyle)} border-y border-[rgba(160,128,93,0.16)] bg-[rgba(247,241,232,0.72)] py-18 lg:py-24`.trim()}
       >
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           {safeVariant === "default" && (
@@ -289,7 +285,7 @@ export default function AboutPresenceSection({
           {safeVariant === "v3" && <V3SplitVerticalGallery onOpen={setActiveItem} />}
           {safeVariant === "v5" && <V5InstitutionalTimeline onOpen={setActiveItem} />}
         </div>
-      </ConfigurableSection>
+      </section>
 
       <SharedOverlay
         isOpen={Boolean(activeItem)}

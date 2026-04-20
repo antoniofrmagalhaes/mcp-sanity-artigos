@@ -29,9 +29,9 @@ Cada contexto deve escolher exatamente um destes escopos:
 
 ## Estado Atual
 - Última atualização: 2026-04-20
-- Bloco atual: Estrutura compartilhada
-- Página em execução: Limpeza final
-- Próxima página sugerida: `artigos` (baixo acoplamento)
+- Bloco atual: Eject concluído e legado arquivado
+- Página em execução: nenhuma
+- Próxima página sugerida: nenhuma; seguir só com ajustes finos pontuais
 - Último commit relacionado ao eject: pendente desta sessão
 - Bloqueadores: nenhum
 
@@ -67,11 +67,11 @@ Cada contexto deve escolher exatamente um destes escopos:
 
 ### Limpeza final
 - [`app/layout.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/layout.tsx)
-- [`app/home-layout/home-layout-chrome.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/home-layout/home-layout-chrome.tsx)
-- [`app/home-layout/context.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/home-layout/context.tsx)
-- [`app/home-layout/config.ts`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/home-layout/config.ts)
-- [`app/home-layout/preset.ts`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/home-layout/preset.ts)
-- [`app/components/configurable-section.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/components/configurable-section.tsx)
+- [`trash/app/home-layout/home-layout-chrome.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/trash/app/home-layout/home-layout-chrome.tsx)
+- [`trash/app/home-layout/context.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/trash/app/home-layout/context.tsx)
+- [`trash/app/home-layout/config.ts`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/trash/app/home-layout/config.ts)
+- [`trash/app/home-layout/preset.ts`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/trash/app/home-layout/preset.ts)
+- [`trash/app/components/configurable-section.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/trash/app/components/configurable-section.tsx)
 - [`app/globals.css`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/globals.css)
 
 ## Template de Atualização Rápida (copiar ao finalizar um bloco)

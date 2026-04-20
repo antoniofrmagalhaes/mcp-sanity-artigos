@@ -4,22 +4,14 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { siteContent } from "../content/site-content";
-import { useHomeLayout } from "@/app/home-layout/context";
 
 export default function SiteHeader() {
   const content = siteContent.layout.header;
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const { preset } = useHomeLayout();
-  const headerLogoSrc = `/${preset.global.header.vector}`;
+  const headerLogoSrc = "/logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg";
 
   return (
-    <header
-      data-config-header="site-header"
-      data-config-label="Header"
-      data-default-header-type="normal"
-      data-header-type={preset.global.header.type}
-      className="site-header-root border-b border-white/5 bg-[var(--color-trust)]"
-    >
+    <header className="site-header-root border-b border-white/5 bg-[var(--color-trust)]">
       <div className="mx-auto flex h-[82px] w-full max-w-[1280px] items-center justify-between gap-8 px-6 lg:px-10">
         <Link href="/" className="flex items-center text-[var(--color-elegance)]">
           <img

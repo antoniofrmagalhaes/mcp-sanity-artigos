@@ -4,13 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { siteContent } from "../content/site-content";
 import type {
   HomeSectionVariant,
-  StyleSectionLayoutConfig,
-} from "@/app/home-layout/config";
-import ConfigurableSection from "./configurable-section";
+  SectionBackgroundStyle,
+} from "./site-style";
+import { getSectionBackgroundClassName } from "./site-style";
 
 type ProfileSplitSectionProps = Readonly<{
   variant?: HomeSectionVariant;
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  backgroundStyle?: SectionBackgroundStyle;
 }>;
 
 export default function ProfileSplitSection({
@@ -21,14 +21,10 @@ export default function ProfileSplitSection({
   const isImageFirstVariant = variant === "v1";
 
   return (
-    <ConfigurableSection
+    <section
       id="sobre"
-      configSection="home-profile"
-      configLabel="Sobre"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
       data-layout-variant={variant}
-      className="overflow-hidden py-8 lg:pb-12 lg:py-24"
+      className={`${getSectionBackgroundClassName(backgroundStyle)} overflow-hidden py-8 lg:pb-12 lg:py-24`.trim()}
     >
       <div
         className={`mx-auto grid w-full max-w-[1280px] items-start gap-12 px-6 lg:gap-14 lg:px-10 ${
@@ -110,6 +106,6 @@ export default function ProfileSplitSection({
           </div>
         </div>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }

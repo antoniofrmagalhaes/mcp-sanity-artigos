@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Sora } from "next/font/google";
 // import AnnouncementBar from "./components/announcement-bar";
-import HomeLayoutChrome from "./home-layout/home-layout-chrome";
+import SiteFooter from "./components/site-footer";
+import SiteHeader from "./components/site-header";
+import WhatsAppFloatingButton from "./components/whatsapp-floating-button";
 import { siteContent } from "./content/site-content";
 import "./globals.css";
 
@@ -41,7 +43,12 @@ export default function RootLayout({
       className={`${sora.variable} ${arponaSans.variable}`}
     >
       <body className="min-h-screen">
-        <HomeLayoutChrome>{children}</HomeLayoutChrome>
+        <div className="flex min-h-screen flex-col">
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+          <WhatsAppFloatingButton />
+        </div>
       </body>
     </html>
   );

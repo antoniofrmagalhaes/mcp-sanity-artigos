@@ -1,23 +1,23 @@
 import CtaButton from "./cta-button";
 import { siteContent } from "../content/site-content";
 import {
-  DEFAULT_HOME_LAYOUT_PALETTE,
-  type HomeHeroDividerStyle,
-  type HomeLayoutColorToken,
-  type HomeLayoutPalette,
+  DEFAULT_SITE_PALETTE,
+  type HeroDividerStyle,
   type HomeSectionVariant,
-} from "@/app/home-layout/config";
+  type SitePalette,
+  type SitePaletteToken,
+} from "./site-style";
 
 type HeroProps = Readonly<{
   backgroundStyle?: "none" | "foco" | "fill";
-  backgroundToken?: HomeLayoutColorToken;
-  colorPalette?: HomeLayoutPalette;
-  dividerStyle?: HomeHeroDividerStyle;
+  backgroundToken?: SitePaletteToken;
+  colorPalette?: SitePalette;
+  dividerStyle?: HeroDividerStyle;
   variant?: HomeSectionVariant;
 }>;
 
 function getHeroDividerClasses(
-  dividerStyle: HomeHeroDividerStyle,
+  dividerStyle: HeroDividerStyle,
   isEditorialVariant: boolean,
 ) {
   const baseFloatingWrapper = isEditorialVariant
@@ -66,7 +66,7 @@ function getHeroDividerClasses(
   }
 }
 
-function isFloatingHeroDivider(dividerStyle: HomeHeroDividerStyle) {
+function isFloatingHeroDivider(dividerStyle: HeroDividerStyle) {
   return (
     dividerStyle === "highlight-cards" ||
     dividerStyle === "highlight-cards-split" ||
@@ -78,7 +78,7 @@ function isFloatingHeroDivider(dividerStyle: HomeHeroDividerStyle) {
 }
 
 function renderNonFloatingHeroDivider(
-  dividerStyle: HomeHeroDividerStyle,
+  dividerStyle: HeroDividerStyle,
   highlights: string[],
 ) {
   if (dividerStyle === "authority-rule") {
@@ -192,7 +192,7 @@ function hexToRgbTriplet(value: string) {
 export default function Hero({
   backgroundStyle = "fill",
   backgroundToken = "trust",
-  colorPalette = DEFAULT_HOME_LAYOUT_PALETTE,
+  colorPalette = DEFAULT_SITE_PALETTE,
   dividerStyle = "highlight-cards",
   variant = "default",
 }: HeroProps) {
@@ -205,15 +205,11 @@ export default function Hero({
   const heroDividerClasses = getHeroDividerClasses(dividerStyle, usesEditorialLayout);
   const usesFloatingDivider = isFloatingHeroDivider(dividerStyle);
   const backgroundHex =
-    colorPalette[backgroundToken] ?? DEFAULT_HOME_LAYOUT_PALETTE.trust;
+    colorPalette[backgroundToken] ?? DEFAULT_SITE_PALETTE.trust;
   const backgroundRgb = hexToRgbTriplet(backgroundHex);
 
   return (
     <section
-      data-config-hero="home-hero"
-      data-config-label="Hero"
-      data-default-hero-style="padrao"
-      data-default-hero-background-style="fill"
       data-hero-style={isVideoBackgroundVariant ? "estilo_3" : "padrao"}
       data-hero-background-style={backgroundStyle}
       data-layout-variant={variant}

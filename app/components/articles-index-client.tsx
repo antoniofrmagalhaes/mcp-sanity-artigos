@@ -24,12 +24,7 @@ export default function ArticlesIndexClient() {
 
   return (
     <div className="pb-24">
-      <section
-        data-config-section="articles-hero"
-        data-config-label="Artigos capa"
-        data-default-background-style="none"
-        className="bg-[var(--color-trust)]"
-      >
+      <section className="bg-[var(--color-trust)]">
         <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:px-10">
           <div className="max-w-[760px]">
             <p className="type-kicker-centered text-[#d8b68a]">
@@ -72,12 +67,7 @@ export default function ArticlesIndexClient() {
         </div>
       </section>
 
-      <section
-        data-config-section="articles-list"
-        data-config-label="Artigos listagem"
-        data-default-background-style="none"
-        className="bg-white py-20"
-      >
+      <section className="bg-white py-20">
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           {isLoading ? (
             <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">

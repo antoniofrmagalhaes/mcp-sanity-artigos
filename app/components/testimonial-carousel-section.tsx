@@ -8,9 +8,9 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import type {
   HomeSectionVariant,
-  StyleSectionLayoutConfig,
-} from '@/app/home-layout/config';
-import ConfigurableSection from './configurable-section';
+  SectionBackgroundStyle,
+} from './site-style';
+import { getSectionBackgroundClassName } from './site-style';
 
 type TestimonialItem = (typeof siteContent.pages.home.testimonials.items)[number];
 const MIN_CHARACTERS_FOR_TRUNCATION_TOGGLE = 170;
@@ -435,7 +435,7 @@ function renderWarmTestimonialCard(
 
 type TestimonialCarouselSectionProps = Readonly<{
   variant?: HomeSectionVariant;
-  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
+  backgroundStyle?: SectionBackgroundStyle;
   enableFixedHeightTruncation?: boolean;
 }>;
 
@@ -451,13 +451,9 @@ export default function TestimonialCarouselSection({
   >({});
 
   return (
-    <ConfigurableSection
-      configSection="home-testimonials"
-      configLabel="Depoimentos"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
+    <section
       data-layout-variant={variant}
-      className="py-24"
+      className={`${getSectionBackgroundClassName(backgroundStyle)} py-24`.trim()}
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="mx-auto max-w-[760px] text-center">
@@ -537,6 +533,6 @@ export default function TestimonialCarouselSection({
           </Swiper>
         </div>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }

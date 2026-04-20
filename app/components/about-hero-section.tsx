@@ -4,12 +4,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpenText } from 'lucide-react';
 import type {
-  StyleSectionLayoutConfig,
-  StyleSectionVariant,
-} from '@/app/home-layout/config';
-import ConfigurableSection from './configurable-section';
+  SectionBackgroundStyle,
+  SiteSectionVariant,
+} from './site-style';
 import CtaButton from './cta-button';
 import { siteContent } from '../content/site-content';
+import { getSectionBackgroundClassName } from './site-style';
 
 const credentials = [
   'Atuação especializada em Direito de Família e Sucessões',
@@ -27,7 +27,7 @@ const bookPublisherUrl = 'https://www.jurua.com.br/shop_item.asp?id=29706';
 
 type AboutHeroVariant = 'default' | 'v1';
 
-function normalizeAboutHeroVariant(variant: StyleSectionVariant): AboutHeroVariant {
+function normalizeAboutHeroVariant(variant: SiteSectionVariant): AboutHeroVariant {
   if (variant === 'default' || variant === 'v1') {
     return variant;
   }
@@ -39,21 +39,17 @@ export default function AboutHeroSection({
   backgroundStyle = 'none',
   variant = 'default',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
-  variant?: StyleSectionVariant;
+  backgroundStyle?: SectionBackgroundStyle;
+  variant?: SiteSectionVariant;
 }>) {
   const safeVariant = normalizeAboutHeroVariant(variant);
   const showCredentials = safeVariant === 'default';
   const profile = siteContent.pages.home.profileSplit;
 
   return (
-    <ConfigurableSection
-      configSection="about-hero"
-      configLabel="Sobre abertura"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
+    <section
       data-layout-variant={safeVariant}
-      className="relative overflow-hidden border-b border-[rgba(160,128,93,0.18)] bg-[linear-gradient(180deg,#f6f0e7_0%,#fbf8f2_100%)]"
+      className={`${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(160,128,93,0.18)] bg-[linear-gradient(180deg,#f6f0e7_0%,#fbf8f2_100%)]`.trim()}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(255,255,255,0.38),rgba(255,255,255,0))]" />
       <div className="pointer-events-none absolute right-[-6rem] top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.2),rgba(203,170,139,0))] blur-3xl" />
@@ -151,6 +147,6 @@ export default function AboutHeroSection({
           </div>
         </div>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }

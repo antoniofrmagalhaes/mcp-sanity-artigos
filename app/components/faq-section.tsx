@@ -2,13 +2,13 @@ import { ChevronDown } from "lucide-react";
 import { siteContent } from "../content/site-content";
 import type {
   HomeSectionVariant,
-  StyleSectionLayoutConfig,
-} from "@/app/home-layout/config";
-import ConfigurableSection from "./configurable-section";
+  SectionBackgroundStyle,
+} from "./site-style";
+import { getSectionBackgroundClassName } from "./site-style";
 
 type FaqSectionProps = Readonly<{
   variant?: HomeSectionVariant;
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  backgroundStyle?: SectionBackgroundStyle;
 }>;
 
 type FaqItemProps = Readonly<{
@@ -582,7 +582,7 @@ function SegmentedDarkFaq() {
       </div>
 
       <div className="mx-auto mt-12 grid max-w-[980px] gap-5">
-        {content.items.map((item, index) => (
+        {content.items.map((item) => (
           <details
             key={item.question}
             className="group overflow-hidden border border-[rgba(247,244,239,0.14)] bg-[rgba(15,26,24,0.18)]"
@@ -683,14 +683,9 @@ export default function FaqSection({
   const isDefaultVariant = variant === "default";
 
   return (
-    <ConfigurableSection
-      configSection="home-faq"
-      configLabel="FAQ"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
-      data-default-orientation="padrao"
+    <section
       data-layout-variant={variant}
-      className="py-24"
+      className={`${getSectionBackgroundClassName(backgroundStyle)} faq-root py-24`.trim()}
     >
       <div className="faq-shell mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         {variant === "v1" ? <WarmCardFaq /> : null}
@@ -710,6 +705,6 @@ export default function FaqSection({
         {variant === "v15" ? <SegmentedLightAnimatedFaq /> : null}
         {isDefaultVariant ? <DefaultFaq /> : null}
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }

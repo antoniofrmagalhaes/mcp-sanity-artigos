@@ -41,47 +41,47 @@ Ordem recomendada (menor risco de regressão):
 5. Limpeza final de tipos/config/preset/contexto não usados.
 
 ## Checklist Global
-- [ ] Definir baseline visual final por página (variante e ordem aprovadas).
-- [ ] Criar composição estática da Home sem `home-layout-renderer`.
-- [ ] Remover dependência de `useHomeLayout` de `SiteHeader`.
-- [ ] Remover dependência de `useHomeLayout` de `SiteFooter`.
-- [ ] Substituir `ConfigurableSection` por `section` ou wrapper estático.
-- [ ] Eliminar `data-config-*` que existiam só para preview/config.
-- [ ] Remover painel F1 e fluxo de import/export de preset.
-- [ ] Remover persistência `localStorage` relacionada a preset.
-- [ ] Revisar `globals.css` e apagar seletores órfãos do sistema dinâmico.
-- [ ] Atualizar documentação técnica ao final do eject.
+- [x] Definir baseline visual final por página (variante e ordem aprovadas).
+- [x] Criar composição estática da Home sem `home-layout-renderer`.
+- [x] Remover dependência de `useHomeLayout` de `SiteHeader`.
+- [x] Remover dependência de `useHomeLayout` de `SiteFooter`.
+- [x] Substituir `ConfigurableSection` por `section` ou wrapper estático.
+- [x] Eliminar `data-config-*` que existiam só para preview/config.
+- [x] Remover painel F1 e fluxo de import/export de preset.
+- [x] Remover persistência `localStorage` relacionada a preset.
+- [x] Revisar `globals.css` e apagar seletores órfãos do sistema dinâmico.
+- [x] Atualizar documentação técnica ao final do eject.
 
 ## Checklist por Página
 
 ### Home (`/`)
-- [ ] Substituir [`app/page.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/page.tsx) para composição estática de seções.
-- [ ] Fixar variante final de cada seção hoje controlada por preset.
-- [ ] Remover dependência de hero background token/divider style dinâmicos.
-- [ ] Garantir ordem final de seções sem `reorderSections`.
-- [ ] Remover divisórias condicionais por configuração dinâmica.
+- [x] Substituir [`app/page.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/page.tsx) para composição estática de seções.
+- [x] Fixar variante final de cada seção hoje controlada por preset.
+- [x] Remover dependência de hero background token/divider style dinâmicos.
+- [x] Garantir ordem final de seções sem `reorderSections`.
+- [x] Remover divisórias condicionais por configuração dinâmica.
 
 ### Serviços (`/servicos`)
-- [ ] Remover [`services-page-renderer.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/components/services-page-renderer.tsx) da rota.
-- [ ] Renderizar `ServicesMainSection` e `ServicesCtaSection` na ordem fixa aprovada.
-- [ ] Definir `backgroundStyle` fixo para as seções da página.
+- [x] Remover [`services-page-renderer.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/trash/app/components/services-page-renderer.tsx) da rota.
+- [x] Renderizar `ServicesMainSection` e `ServicesCtaSection` na ordem fixa aprovada.
+- [x] Definir `backgroundStyle` fixo para as seções da página.
 
 ### Sobre (`/sobre`)
-- [ ] Remover ordenação/filtragem por `preset.pages.about.sections` em [`about-page-content.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/components/about-page-content.tsx).
-- [ ] Estruturar sequência estática: hero -> princípios -> processo -> presença -> livro -> institucional -> CTA.
-- [ ] Fixar variantes finais de `aboutPresence` e `aboutBook`.
+- [x] Remover ordenação/filtragem por `preset.pages.about.sections` arquivando o legado em [`trash/app/components/about-page-content.legacy.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/trash/app/components/about-page-content.legacy.tsx).
+- [x] Estruturar sequência estática final aprovada para a página.
+- [x] Fixar variantes finais de `aboutPresence` e `aboutBook`.
 
 ### Contato (`/contato`)
-- [ ] Revisar [`contact-section.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/components/contact-section.tsx) para remover wrapper dependente de configuração.
-- [ ] Fixar `backgroundStyle` da seção na versão aprovada.
+- [x] Revisar [`contact-section.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/components/contact-section.tsx) para remover wrapper dependente de configuração.
+- [x] Fixar `backgroundStyle` da seção na versão aprovada.
 
 ### Artigos (`/artigos`)
-- [ ] Remover `data-config-*` em [`articles-index-client.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/components/articles-index-client.tsx).
-- [ ] Validar que a página não depende de `home-layout` após remoção do provider global.
+- [x] Remover `data-config-*` em [`articles-index-client.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/components/articles-index-client.tsx).
+- [x] Validar que a página não depende de `home-layout` após remoção do provider global.
 
 ### Imprensa (`/imprensa`)
-- [ ] Remover `data-config-*` em [`app/imprensa/page.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/imprensa/page.tsx).
-- [ ] Validar consistência visual sem mecanismo de preview.
+- [x] Remover `data-config-*` em [`app/imprensa/page.tsx`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/app/imprensa/page.tsx).
+- [x] Validar consistência visual sem mecanismo de preview.
 
 ## Governança do Roadmap
 Regra operacional obrigatória:
@@ -94,3 +94,4 @@ Regra operacional obrigatória:
 | --- | --- | --- | --- | --- |
 | 2026-04-18 | Planejamento inicial | Roadmap de eject criado com checklist global + por página | a confirmar | concluído |
 | 2026-04-20 | Estrutura compartilhada | Criados componentes estáticos iniciais em `eject/` para layout, header e footer, removendo dependência direta de preset nesses artefatos extraídos | a confirmar | concluído |
+| 2026-04-20 | Limpeza final | Layout raiz convertido para shell estático, páginas congeladas segundo `customer-choice.json`, sistema `home-layout` arquivado em `trash/` e seletores dinâmicos removidos do runtime | pendente | concluído |

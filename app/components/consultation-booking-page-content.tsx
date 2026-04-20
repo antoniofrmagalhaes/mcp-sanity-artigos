@@ -107,12 +107,7 @@ export default function ConsultationBookingPageContent() {
   };
 
   return (
-    <section
-      data-config-section="booking-main"
-      data-config-label="Agendamento"
-      data-default-background-style="foco"
-      className="py-20 lg:py-24"
-    >
+    <section className="bg-[var(--color-background)] py-20 lg:py-24">
       <div className="mx-auto grid w-full max-w-[1280px] gap-10 px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:px-10">
         <div className="max-w-[560px]">
           <div className="section-kicker-inline mb-8">

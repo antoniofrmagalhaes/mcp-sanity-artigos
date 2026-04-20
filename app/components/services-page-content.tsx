@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import type { StyleSectionLayoutConfig } from "@/app/home-layout/config";
-import ConfigurableSection from "./configurable-section";
 import { siteContent } from "../content/site-content";
+import {
+  getSectionBackgroundClassName,
+  type SectionBackgroundStyle,
+} from "./site-style";
 
 function getSelectedService(slug: string) {
   const services = siteContent.pages.home.asymmetricServiceGrid.bottomCards;
@@ -17,7 +19,7 @@ function getSelectedService(slug: string) {
 }
 
 type ServicesPageSectionProps = Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  backgroundStyle?: SectionBackgroundStyle;
 }>;
 
 export function ServicesMainSection({
@@ -62,13 +64,7 @@ export function ServicesMainSection({
   };
 
   return (
-    <ConfigurableSection
-      configSection="services-main"
-      configLabel="Servicos principal"
-      defaultBackgroundStyle="foco"
-      backgroundStyle={backgroundStyle}
-      className="py-20 lg:py-24"
-    >
+    <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-20 lg:py-24`.trim()}>
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="max-w-[860px]">
           <div className="section-kicker-inline">
@@ -193,7 +189,7 @@ export function ServicesMainSection({
           </article>
         </div>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }
 
@@ -203,13 +199,7 @@ export function ServicesCtaSection({
   const content = siteContent.pages.home.services;
 
   return (
-    <ConfigurableSection
-      configSection="services-cta"
-      configLabel="Servicos CTA"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
-      className="py-16 lg:py-20"
-    >
+    <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 lg:py-20`.trim()}>
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <div className="max-w-[700px]">
           <p className="text-[13px] font-medium uppercase tracking-[0.26em] text-[var(--color-humanity)]">
@@ -233,7 +223,7 @@ export function ServicesCtaSection({
           <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
         </Link>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }
 

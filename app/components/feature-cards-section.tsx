@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { ArrowUpRight, CircleAlert, HandCoins, HousePlus, Link2 } from "lucide-react";
-import type { StyleSectionLayoutConfig } from "@/app/home-layout/config";
-import ConfigurableSection from "./configurable-section";
 import { siteContent } from "../content/site-content";
+import {
+  getSectionBackgroundClassName,
+  type SectionBackgroundStyle,
+} from "./site-style";
 
 const icons = [CircleAlert, Link2, HandCoins, HousePlus];
 const featureCardsHref = "/servicos";
 const featureCardsCtaLabel = "Saiba mais";
 
 type FeatureCardsSectionProps = Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  backgroundStyle?: SectionBackgroundStyle;
 }>;
 
 export default function FeatureCardsSection({
@@ -18,13 +20,7 @@ export default function FeatureCardsSection({
   const content = siteContent.pages.home.featureCards;
 
   return (
-    <ConfigurableSection
-      configSection="home-feature-cards"
-      configLabel="Cards de destaque"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
-      className="py-24"
-    >
+    <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-24`.trim()}>
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="mx-auto max-w-[740px] text-center">
           <p className="type-kicker-centered text-[var(--color-humanity)]">
@@ -74,6 +70,6 @@ export default function FeatureCardsSection({
           })}
         </div>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }

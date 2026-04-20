@@ -2,13 +2,13 @@ import CtaButton from "./cta-button";
 import { siteContent } from "../content/site-content";
 import type {
   HomeSectionVariant,
-  StyleSectionLayoutConfig,
-} from "@/app/home-layout/config";
-import ConfigurableSection from "./configurable-section";
+  SectionBackgroundStyle,
+} from "./site-style";
+import { getSectionBackgroundClassName } from "./site-style";
 
 type BackgroundCtaSectionProps = Readonly<{
   variant?: HomeSectionVariant;
-  backgroundStyle?: StyleSectionLayoutConfig["backgroundStyle"];
+  backgroundStyle?: SectionBackgroundStyle;
 }>;
 
 export default function BackgroundCtaSection({
@@ -19,13 +19,9 @@ export default function BackgroundCtaSection({
   const isCardVariant = variant === "v1";
 
   return (
-    <ConfigurableSection
-      configSection="home-background-cta"
-      configLabel="Chamada final"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
+    <section
       data-layout-variant={variant}
-      className="relative overflow-hidden"
+      className={`${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden`.trim()}
     >
       <div
         className="relative min-h-[440px] bg-cover bg-center bg-no-repeat"
@@ -60,6 +56,6 @@ export default function BackgroundCtaSection({
           </div>
         </div>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }

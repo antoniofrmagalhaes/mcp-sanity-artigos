@@ -3,10 +3,10 @@
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import type {
-  StyleSectionLayoutConfig,
-  StyleSectionVariant,
-} from '@/app/home-layout/config';
-import ConfigurableSection from './configurable-section';
+  SectionBackgroundStyle,
+  SiteSectionVariant,
+} from './site-style';
+import { getSectionBackgroundClassName } from './site-style';
 
 const aboutBookTopicTitle = 'Produção jurídica de destaque';
 
@@ -22,7 +22,7 @@ const bookPurchaseUrl =
 type AboutBookVariant = 'default' | 'v1' | 'v2' | 'v3' | 'v9';
 
 function normalizeAboutBookVariant(
-  variant: StyleSectionVariant,
+  variant: SiteSectionVariant,
 ): AboutBookVariant {
   if (
     variant === 'default' ||
@@ -58,8 +58,8 @@ export default function AboutBookSection({
   backgroundStyle = 'none',
   variant = 'default',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
-  variant?: StyleSectionVariant;
+  backgroundStyle?: SectionBackgroundStyle;
+  variant?: SiteSectionVariant;
 }>) {
   const safeVariant = normalizeAboutBookVariant(variant);
   const isAuthorityBanner =
@@ -72,13 +72,9 @@ export default function AboutBookSection({
 
   if (isAuthorityBanner) {
     return (
-      <ConfigurableSection
-        configSection="about-book"
-        configLabel="Livro destaque"
-        defaultBackgroundStyle="none"
-        backgroundStyle={backgroundStyle}
+      <section
         data-layout-variant={safeVariant}
-        className="bg-[var(--color-trust)] py-18 text-[var(--color-transparency)] lg:py-24"
+        className={`${getSectionBackgroundClassName(backgroundStyle)} bg-[var(--color-trust)] py-18 text-[var(--color-transparency)] lg:py-24`.trim()}
       >
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           {safeVariant === 'default' ? (
@@ -208,18 +204,14 @@ export default function AboutBookSection({
             </div>
           ) : null}
         </div>
-      </ConfigurableSection>
+      </section>
     );
   }
 
   return (
-    <ConfigurableSection
-      configSection="about-book"
-      configLabel="Livro destaque"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
+    <section
       data-layout-variant={safeVariant}
-      className="py-18 lg:py-24"
+      className={`${getSectionBackgroundClassName(backgroundStyle)} py-18 lg:py-24`.trim()}
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         {safeVariant === 'v9' ? (
@@ -254,6 +246,6 @@ export default function AboutBookSection({
           </div>
         ) : null}
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }

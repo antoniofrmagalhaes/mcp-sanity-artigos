@@ -1,19 +1,15 @@
 'use client';
 
-import { Fragment } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Landmark, Scale, ShieldCheck } from 'lucide-react';
 import {
-  getSectionDefinitionsForPage,
-  type StyleSectionLayoutConfig,
-} from '@/app/home-layout/config';
-import { useHomeLayout } from '@/app/home-layout/context';
+  getSectionBackgroundClassName,
+  type SectionBackgroundStyle,
+} from './site-style';
 import AboutBookSection from './about-book-section';
 import AboutPresenceSection from './about-presence-section';
-import ConfigurableSection from './configurable-section';
 import CtaButton from './cta-button';
 import AboutHeroSection from './about-hero-section';
-import SectionDivider from './section-divider';
 import { siteContent } from '../content/site-content';
 
 const principles = [
@@ -58,26 +54,13 @@ const processSteps = [
   },
 ] as const;
 
-const aboutSectionDefinitionByKey = new Map(
-  getSectionDefinitionsForPage('about').map((sectionDefinition) => [
-    sectionDefinition.key,
-    sectionDefinition,
-  ]),
-);
-
 function AboutPrinciplesSection({
   backgroundStyle = 'none',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
+  backgroundStyle?: SectionBackgroundStyle;
 }>) {
   return (
-    <ConfigurableSection
-      configSection="about-principles"
-      configLabel="Forma de atuacao"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
-      className="bg-[var(--color-trust)] py-18 text-[var(--color-transparency)] lg:py-24"
-    >
+    <section className={`${getSectionBackgroundClassName(backgroundStyle)} bg-[var(--color-trust)] py-18 text-[var(--color-transparency)] lg:py-24`.trim()}>
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <div className="max-w-[760px]">
           <p className="type-kicker-centered text-[var(--color-humanity)]">
@@ -116,25 +99,19 @@ function AboutPrinciplesSection({
           })}
         </div>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }
 
 function AboutProcessSection({
   backgroundStyle = 'none',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
+  backgroundStyle?: SectionBackgroundStyle;
 }>) {
   const profile = siteContent.pages.home.profileSplit;
 
   return (
-    <ConfigurableSection
-      configSection="about-process"
-      configLabel="Como o trabalho acontece"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
-      className="py-18 lg:py-24"
-    >
+    <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-18 lg:py-24`.trim()}>
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.9fr)] lg:px-10">
         <div className="max-w-[640px]">
           <div className="section-kicker-inline">
@@ -173,25 +150,19 @@ function AboutProcessSection({
           ))}
         </div>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }
 
 function AboutInstitutionalSection({
   backgroundStyle = 'none',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
+  backgroundStyle?: SectionBackgroundStyle;
 }>) {
   const profile = siteContent.pages.home.profileSplit;
 
   return (
-    <ConfigurableSection
-      configSection="about-institutional"
-      configLabel="Direcao institucional"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
-      className="py-18 lg:py-24"
-    >
+    <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-18 lg:py-24`.trim()}>
       <div className="mx-auto grid w-full max-w-[1280px] gap-6 px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.72fr)] lg:px-10">
         <div className="bg-[var(--color-trust)] px-8 py-10 text-[var(--color-transparency)] lg:px-10 lg:py-12">
           <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
@@ -253,25 +224,19 @@ function AboutInstitutionalSection({
           </div>
         </div>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }
 
-function AboutCtaSection({
+export function AboutCtaSection({
   backgroundStyle = 'none',
 }: Readonly<{
-  backgroundStyle?: StyleSectionLayoutConfig['backgroundStyle'];
+  backgroundStyle?: SectionBackgroundStyle;
 }>) {
   const cta = siteContent.pages.home.backgroundCta;
 
   return (
-    <ConfigurableSection
-      configSection="about-cta"
-      configLabel="Sobre chamada final"
-      defaultBackgroundStyle="none"
-      backgroundStyle={backgroundStyle}
-      className="pb-18 lg:pb-24"
-    >
+    <section className={`${getSectionBackgroundClassName(backgroundStyle)} pb-18 lg:pb-24`.trim()}>
       <div className="mx-auto w-full max-w-[1180px] px-6 lg:px-10">
         <div className="card-surface-warm px-7 py-10 text-center lg:px-12 lg:py-12">
           <p className="type-kicker-centered text-[var(--color-humanity)]">
@@ -294,73 +259,17 @@ function AboutCtaSection({
           </div>
         </div>
       </div>
-    </ConfigurableSection>
+    </section>
   );
 }
 
 export default function AboutPageContent() {
-  const { preset } = useHomeLayout();
-  const activeSections = [...preset.pages.about.sections]
-    .sort((left, right) => left.order - right.order)
-    .filter((section) => section.enabled);
-
   return (
     <div className="overflow-hidden">
-      {activeSections.map((section, index) => {
-        const sectionDefinition = aboutSectionDefinitionByKey.get(section.key);
-        const hasNextSection = index < activeSections.length - 1;
-
-        if (!sectionDefinition) {
-          return null;
-        }
-
-        return (
-          <Fragment key={section.key}>
-            {section.key === 'aboutHero' ? (
-              <AboutHeroSection
-                backgroundStyle={section.backgroundStyle}
-                variant={section.variant}
-              />
-            ) : null}
-            {section.key === 'aboutPrinciples' ? (
-              <AboutPrinciplesSection
-                backgroundStyle={section.backgroundStyle}
-              />
-            ) : null}
-            {section.key === 'aboutProcess' ? (
-              <AboutProcessSection backgroundStyle={section.backgroundStyle} />
-            ) : null}
-            {section.key === 'aboutPresence' ? (
-              <AboutPresenceSection
-                backgroundStyle={section.backgroundStyle}
-                variant={section.variant}
-              />
-            ) : null}
-            {section.key === 'aboutBook' ? (
-              <AboutBookSection
-                backgroundStyle={section.backgroundStyle}
-                variant={section.variant}
-              />
-            ) : null}
-            {section.key === 'aboutInstitutional' ? (
-              <AboutInstitutionalSection
-                backgroundStyle={section.backgroundStyle}
-              />
-            ) : null}
-            {section.key === 'aboutCta' ? (
-              <AboutCtaSection backgroundStyle={section.backgroundStyle} />
-            ) : null}
-            {sectionDefinition.divider &&
-            section.showDivider &&
-            hasNextSection ? (
-              <SectionDivider
-                parentSectionKey={sectionDefinition.configKey}
-                visibleByDefault={section.showDivider}
-              />
-            ) : null}
-          </Fragment>
-        );
-      })}
+      <AboutHeroSection />
+      <AboutBookSection />
+      <AboutPresenceSection />
+      <AboutCtaSection />
     </div>
   );
 }
