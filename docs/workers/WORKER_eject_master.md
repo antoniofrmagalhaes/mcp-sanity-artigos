@@ -32,7 +32,7 @@ Cada contexto deve escolher exatamente um destes escopos:
 - Bloco atual: Eject concluído e legado arquivado
 - Página em execução: nenhuma
 - Próxima página sugerida: nenhuma; seguir só com ajustes finos pontuais
-- Último commit relacionado ao eject: pendente desta sessão
+- Último commit relacionado ao eject: `d2b472f`
 - Bloqueadores: nenhum
 
 ## Context Pack por Página (abrir só o necessário)

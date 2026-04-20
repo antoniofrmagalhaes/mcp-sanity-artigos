@@ -94,4 +94,4 @@ Regra operacional obrigatória:
 | --- | --- | --- | --- | --- |
 | 2026-04-18 | Planejamento inicial | Roadmap de eject criado com checklist global + por página | a confirmar | concluído |
 | 2026-04-20 | Estrutura compartilhada | Criados componentes estáticos iniciais em `eject/` para layout, header e footer, removendo dependência direta de preset nesses artefatos extraídos | a confirmar | concluído |
-| 2026-04-20 | Limpeza final | Layout raiz convertido para shell estático, páginas congeladas segundo `customer-choice.json`, sistema `home-layout` arquivado em `trash/` e seletores dinâmicos removidos do runtime | pendente | concluído |
+| 2026-04-20 | Limpeza final | Layout raiz convertido para shell estático, páginas congeladas segundo `customer-choice.json`, sistema `home-layout` arquivado em `trash/` e seletores dinâmicos removidos do runtime | `d2b472f` | concluído |
