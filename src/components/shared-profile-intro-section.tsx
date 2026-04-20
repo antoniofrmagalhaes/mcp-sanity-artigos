@@ -32,11 +32,14 @@ export default function SharedProfileIntroSection({
   const profile = siteContent.pages.home.profileSplit;
   const profileIntro = profile.intro;
   const profileImageSrc = simplified ? '/about_pic_1.jpeg' : profile.imageSrc;
+  const sectionClassName = simplified
+    ? `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden bg-[linear-gradient(180deg,rgba(246,240,231,0.82)_0%,rgba(251,248,242,0.68)_95%,rgba(251,248,242,0)_100%)] backdrop-blur-[1px]`
+    : `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(160,128,93,0.18)] bg-[linear-gradient(180deg,rgba(246,240,231,0.82)_0%,rgba(251,248,242,0.68)_100%)] backdrop-blur-[1px]`;
 
   return (
     <section
       data-layout-variant={safeVariant}
-      className={`${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(160,128,93,0.18)] bg-[linear-gradient(180deg,rgba(246,240,231,0.82)_0%,rgba(251,248,242,0.68)_100%)] backdrop-blur-[1px]`.trim()}
+      className={sectionClassName}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(255,255,255,0.26),rgba(255,255,255,0))]" />
       <div className="pointer-events-none absolute right-[-6rem] top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.2),rgba(203,170,139,0))] blur-3xl" />
