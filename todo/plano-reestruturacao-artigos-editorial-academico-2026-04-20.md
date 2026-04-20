@@ -1,54 +1,46 @@
 # Plano de Reestruturacao dos Artigos para Formato Editorial Academico
 
 ## Objetivo
-Adequar o schema de `article` ao tipo de conteudo que a cliente efetivamente produz: textos longos, autorais, com estrutura proxima de artigo cientifico e necessidade de hierarquia editorial mais precisa do que o modelo atual permite.
+Reestruturar o modelo de `article` para representar o formato editorial-academico real da cliente, substituindo o contrato atual de blog institucional por um contrato orientado a autoria expandida, abertura editorial, secoes semanticas, notas e referencias.
 
-## Decisao Atual de Escopo
-Este plano passa a assumir ruptura deliberada com o modelo atual.
+## Resultado Esperado
+- O projeto passa a adotar um unico formato de artigo como referencia: editorial-academico.
+- O novo plano deixa explicitos escopo, dependencias, contratos afetados, fases, validacoes, riscos, assuncoes e rastreabilidade.
+- A implementacao posterior pode ser executada sem decisoes estruturais em aberto.
 
-Premissas atualizadas:
-- o site ainda nao foi para producao;
-- os artigos atuais nao precisam ser preservados;
-- nao ha necessidade de compatibilidade com seeds, schema, queries ou renderizacao legados;
-- a unica linha editorial que importa daqui para frente e o tipo de conteudo efetivamente escrito pela cliente.
+## Escopo
+### Dentro do escopo
+- Reescrita completa do schema `article` no Sanity.
+- Redefinicao das queries, tipos TypeScript, seeds e importador de seeds de artigos.
+- Refatoracao da pagina de detalhe `/artigos/[slug]`.
+- Revisao da listagem `/artigos` e da resposta de `/api/articles` para o novo modelo.
 
-Consequencia pratica:
-- antes da nova implementacao, os artigos atuais devem ser excluidos;
-- o novo schema deve nascer limpo, sem carregar compromissos herdados de um formato de blog que nao representa o acervo real.
+### Fora do escopo
+- Compatibilidade temporaria com o formato legado.
+- Preservacao dos artigos atuais.
+- Automacao avancada de sumario.
+- `appendices` complexos e variacoes excessivas de layout.
+- Mudancas de build, deploy ou operacao fora do fluxo de artigos.
 
-## Problema Atual
-Hoje o documento `article` foi desenhado para um post institucional simples:
-- metadados minimos (`category`, `excerpt`, `readTime`, um unico `author`);
-- uma unica imagem de capa obrigatoria;
-- um unico campo `body` com poucos estilos (`normal`, `h2`, `h3`, `blockquote`);
-- ausencia de blocos semanticos para autoria expandida, sumario, notas, referencias e destaques editoriais.
+## Estado Atual Observado
+- `sanity/schemaTypes/articleType.ts` define `article` como post simples com `category`, `excerpt`, `readTime`, `author`, `coverImage` obrigatoria e `body` unico em `Portable Text`.
+- `sanity/lib/queries.ts` projeta o formato legado tanto para listagem quanto para detalhe.
+- `src/content/articles-content.ts` modela `ArticleListItem` e `ArticleDetail` em torno de `category`, `readTime`, `author`, `coverImage` e `body`.
+- `app/artigos/[slug]/page.tsx` exige imagem de capa, autor unico e `body` monolitico para renderizar a pagina.
+- `app/api/articles/route.ts`, `src/hooks/use-articles.ts` e `src/components/articles-index-client.tsx` assumem o mesmo contrato de listagem do formato atual.
+- `mcp/sanity/seeds/articles.json` e `mcp/sanity/tools.mjs` estao acoplados aos campos legados e ao fluxo de upload de uma unica capa por artigo.
 
-Esse formato atende artigos curtos de blog, mas nao acomoda bem o material mostrado pela cliente, que tem caracteristicas recorrentes de publicacao academica:
-- titulo longo e formal;
-- nota de rodape vinculada ao titulo;
-- multipla autoria com minibio;
-- sumario explicito;
-- secoes numeradas;
-- transcricoes legais ou trechos de decisao destacados;
-- citacoes mais longas deslocadas visualmente;
-- notas e referencias bibliograficas.
+## Decisoes Ja Fechadas
+- A ruptura com o modelo atual e deliberada e definitiva.
+- O formato antigo deixa de ser referencia para schema, queries, tipos, seeds e renderizacao.
+- Nao havera compatibilidade com `category`, `readTime`, `author` unico, `coverImage` obrigatoria nem `body` monolitico como contrato central.
+- Os artigos atuais podem ser descartados antes da nova implantacao do modelo.
+- O documento continua em `todo/` nesta etapa; a implementacao sera feita depois.
 
-## Leitura da Estrutura Entregue pela Cliente
-Pelos exemplos visuais enviados, o artigo segue uma logica editorial mais proxima de revista juridica do que de blog:
-- abertura centrada com titulo, autoria e credenciais;
-- bloco de sumario antes do corpo;
-- corpo principal com ritmo tipografico denso e paragrafos longos;
-- intercalacao de trechos citados com deslocamento lateral;
-- notas de rodape e referencias como parte da estrutura intelectual do texto, nao apenas decoracao.
+## Estrategia Tecnica
+O novo `article` passa a ser organizado por camadas editoriais:
 
-O ponto mais importante e que o conteudo nao e apenas "rich text livre". Ele combina partes semanticas diferentes que precisam existir como blocos intencionais no schema.
-
-## Direcao Proposta
-Migrar de um `article.body` monolitico para uma composicao editorial em blocos semanticos, preservando `Portable Text` onde ele faz sentido, mas deixando de depender apenas de estilos de paragrafo.
-
-## Proposta de Modelagem
-### 1. Metadados editoriais do documento
-Manter o documento `article`, mas reorganizar os campos de topo:
+### Topo Editorial
 - `title`
 - `slug`
 - `taxonomy`
@@ -67,210 +59,152 @@ Manter o documento `article`, mas reorganizar os campos de topo:
 - `hero`
   - `coverImage` opcional
   - `coverImageAlt`
-  - `displayMode` (`cover`, `editorial-header`, `minimal`)
+  - `displayMode` com valores `cover`, `editorial-header` e `minimal`
 
-Motivo:
-- `category` isolada fica estreita para textos juridicos mais densos;
-- `excerpt` continua util para SEO e cards, mas nao deve ser confundido com resumo academico;
-- a capa nao deve ser obrigatoria para todo artigo, porque parte desse acervo pode funcionar melhor com abertura tipografica.
+### Autoria
+- `authors[]`
+  - `name`
+  - `role`
+  - `credentials`
+  - `bio`
+  - `location` opcional
+  - `isPrimary`
 
-### 2. Autoria expandida
-Substituir `author` unico por `authors[]`:
-- `name`
-- `role`
-- `credentials`
-- `bio`
-- `location` opcional
-- `isPrimary`
+### Abertura
+- `frontMatter`
+  - `kicker` opcional
+  - `subtitle` opcional
+  - `abstract`
+  - `titleNote`
+  - `summaryItems[]`
+  - `lead`
 
-Motivo:
-- o material entregue usa coautoria;
-- a credencial academica precisa existir separada do cargo resumido;
-- a bio curta faz parte da abertura do artigo.
-
-### 3. Estrutura de abertura
-Adicionar um campo `frontMatter` para os elementos que aparecem antes do corpo principal:
-- `kicker` opcional
-- `subtitle` opcional
-- `abstract` em `Portable Text`
-- `titleNote` para nota vinculada ao titulo
-- `summaryItems[]` para o bloco "Sumario"
-- `lead` em `Portable Text`
-
-Motivo:
-- o modelo atual empurra tudo para `body`, mas essas partes tem funcao editorial propria;
-- `summaryItems[]` permite montar sumario navegavel e nao depender de parser heuristico do corpo;
-- `abstract` e `lead` podem coexistir com `excerpt`, cada um com finalidade diferente.
-
-### 4. Corpo em secoes editoriais
-Trocar o `body` atual por `sections[]`, cada secao com estrutura definida:
-- `id`
-- `number`
-- `title`
-- `content[]`
-
-Cada `content[]` deve aceitar blocos semanticos distintos:
-- `richTextBlock`
-  - `body` em `Portable Text`
-- `pullQuoteBlock`
-  - `quote`
-  - `citation`
-  - `alignment` (`left`, `center`, `right`)
-- `legalExcerptBlock`
-  - `body`
-  - `source`
-  - `alignment` padrao `right`
-- `calloutBlock`
-  - `title`
-  - `body`
-  - `tone` (`neutral`, `emphasis`, `warning`)
-- `footnoteAnchorBlock`
-  - `label`
-  - `body`
-
-Motivo:
-- alinhamento a direita nao deve ser um truque visual solto; ele precisa nascer de um tipo de bloco;
-- trechos normativos ou transcricoes de decisoes possuem comportamento diferente de uma citacao poetica ou opinativa;
-- secoes explicitas melhoram navegacao, sumario, ancoragem e futuras variacoes de layout.
-
-### 5. Portable Text enriquecido
-Dentro dos blocos de texto, ampliar o `Portable Text`:
-- estilos: `normal`, `h2`, `h3`, `h4`, `blockquote`;
-- listas: `bullet`, `number`;
-- marks:
-  - `strong`
-  - `em`
-  - `underline`
-  - `link`
-  - `footnoteReference`
-  - `citationReference`
-
-Motivo:
-- o texto academico precisa de referencias e notas inline;
-- listas numeradas ajudam em enumeracoes juridicas e sumarios internos;
-- `Portable Text` continua sendo a base, mas agora dentro de blocos com responsabilidade editorial clara.
-
-### 6. Notas e referencias no fechamento
-Adicionar campos de encerramento:
-- `footnotes[]`
+### Corpo Editorial
+- `sections[]`
   - `id`
-  - `content`
-- `references[]`
-  - `label`
-  - `authors`
+  - `number`
   - `title`
-  - `source`
-  - `year`
-  - `href`
-  - `accessedAt`
-- `appendices[]` opcional
+  - `content[]`
 
-Motivo:
-- notas e referencias nao devem depender de texto manual sem estrutura;
-- isso facilita renderizacao consistente, ancoragem, indexacao futura e possivel reutilizacao em outros formatos.
+Blocos permitidos no v1:
+- `richTextBlock`
+- `pullQuoteBlock`
+- `legalExcerptBlock`
+- `calloutBlock`
 
-## Impacto Esperado na Interface
-Com essa modelagem, a pagina de artigo pode migrar de um layout "hero de blog + corpo unico" para um layout editorial:
-- cabecalho tipografico com ou sem imagem;
-- bloco de autores com credenciais;
-- sumario real e navegavel;
-- secoes numeradas;
-- blocos destacados alinhados a direita para transcricoes e citacoes longas;
-- fechamento com notas e referencias.
+### Fechamento
+- `footnotes[]`
+- `references[]`
 
-Isso fica mais coerente com o material da cliente e reduz a gambiarra de tentar representar tudo apenas com `blockquote`.
+## Impactos em Contratos e Interfaces
+- `sanity/schemaTypes/articleType.ts` deixa de expor o contrato de blog e passa a expor o contrato editorial-academico.
+- `sanity/lib/queries.ts` precisa projetar separadamente listagem editorial e detalhe editorial.
+- `src/content/articles-content.ts` precisa substituir `ArticleListItem` e `ArticleDetail` baseados no legado por tipos alinhados a `authors[]`, `frontMatter`, `sections[]`, `footnotes[]` e `references[]`.
+- `/api/articles` deixa de depender de `readTime` e `category` como eixos centrais do payload.
+- `app/artigos/[slug]/page.tsx` deixa de depender de `body` unico e passa a renderizar cabecalho editorial, abertura, secoes e fechamento estruturado.
+- `mcp/sanity/tools.mjs` e `mcp/sanity/seeds/articles.json` precisam aceitar o novo formato de seed e o fato de a capa nao ser obrigatoria.
 
-## Reflexao de Produto e Escopo
-Manter compatibilidade com o formato atual seria um erro de direcao.
+## Fases de Implementacao
+### Fase 1 - Schema e Tipos Reutilizaveis no Sanity
+1. Remover do modelo `article` os campos centrais do contrato legado.
+2. Extrair tipos reutilizaveis para autoria, blocos editoriais, secao, nota e referencia.
+3. Reescrever `sanity/schemaTypes/articleType.ts` para refletir o novo contrato.
+4. Ajustar preview do Studio para titulo, autoria principal e modo de exibicao.
 
-Razoes:
-- o schema vigente nasceu para post institucional curto, nao para artigo juridico autoral;
-- qualquer tentativa de compatibilizacao manteria campos, validacoes e fluxos que ja estao conceitualmente errados para o uso real;
-- como nao existe obrigacao de preservar producao, o custo de carregar legado e maior do que o beneficio;
-- modelar do zero deixa o Studio, os seeds e a renderizacao mais coerentes e mais simples de operar.
+Validacao:
+- O schema aceita coautoria.
+- O schema aceita artigo sem imagem de capa.
+- O schema aceita `frontMatter`, `sections[]`, `footnotes[]` e `references[]` sem depender de `body`.
 
-Portanto, a recomendacao deixa de ser migracao progressiva. A recomendacao correta passa a ser substituicao integral do modelo.
+### Fase 2 - Importacao, Seed e Ferramenta de Seed
+1. Substituir `mcp/sanity/seeds/articles.json` por seeds no novo formato.
+2. Adaptar `mcp/sanity/tools.mjs` para validar e importar o novo contrato de artigo.
+3. Garantir que a capa seja opcional no fluxo de seed.
+4. Criar ao menos um seed-modelo representando um artigo editorial-academico real.
 
-## Descontinuidade do Modelo Atual
-Antes da nova implementacao, remover:
-- seeds atuais em `mcp/sanity/seeds/articles.json`;
-- campos legados do schema atual de `article`;
-- normalizadores, tipos e suposicoes de UI pensados para `category + excerpt + readTime + coverImage obrigatoria + body unico`;
-- qualquer logica de compatibilidade temporaria.
+Validacao:
+- O novo seed entra sem campos legados.
+- O importador aceita artigos com multiplos autores.
+- O importador nao falha quando `coverImage` estiver ausente.
 
-O projeto deve passar a considerar apenas um tipo de artigo: o editorial-academico da cliente.
+### Fase 3 - Queries e Tipos TypeScript
+1. Reescrever `sanity/lib/queries.ts` para o novo formato de listagem e detalhe.
+2. Redefinir os contratos em `src/content/articles-content.ts`.
+3. Remover normalizacao baseada em `author` unico, `readTime` e `body` monolitico.
+4. Garantir que listagem e detalhe compartilhem somente os campos necessarios de cada contexto.
 
-## Plano de Implementacao
-### Fase 1 - Fundacao do schema no Sanity
-1. Excluir o modelo operacional atual de artigos, inclusive seeds e pressupostos de preenchimento.
-2. Extrair tipos reutilizaveis para `authorProfile`, `articleSection`, `richTextBlock`, `pullQuoteBlock`, `legalExcerptBlock`, `referenceEntry` e `footnoteEntry`.
-3. Reescrever `sanity/schemaTypes/articleType.ts` para:
-   - trocar `author` por `authors[]`;
-   - tornar `coverImage` opcional e movida para um grupo editorial mais claro;
-   - adicionar `frontMatter`;
-   - adicionar `sections[]`;
-   - adicionar `footnotes[]` e `references[]`.
-4. Configurar previews do Studio para exibir titulo, autoria principal e modo de exibicao.
+Validacao:
+- A query de detalhe retorna `authors[]`, `frontMatter`, `sections[]`, `footnotes[]` e `references[]`.
+- A query de listagem nao depende de `readTime`.
+- Os tipos de detalhe e listagem deixam de carregar obrigatoriedades herdadas do schema antigo.
 
-### Fase 2 - Queries, tipos e contratos novos
-1. Revisar `sanity/lib/queries.ts` para projetar apenas o novo formato.
-2. Atualizar `src/content/articles-content.ts` com novos tipos:
-   - `ArticleAuthorProfile`
-   - `ArticleFrontMatter`
-   - `ArticleSection`
-   - `ArticleContentBlock`
-   - `ArticleFootnote`
-   - `ArticleReference`
-3. Remover normalizadores e tipos de compatibilidade que so existem por causa do legado.
-4. Redefinir os contratos de listagem e detalhe com base no novo schema.
+### Fase 4 - API e Hooks de Listagem
+1. Ajustar `app/api/articles/route.ts` para responder no novo contrato de listagem.
+2. Ajustar `src/hooks/use-articles.ts` ao novo payload.
+3. Garantir que a busca nao dependa apenas de `category`.
+4. Revisar a logica de artigo em destaque sob o novo modelo.
 
-### Fase 3 - Renderizacao editorial
-1. Refatorar `app/artigos/[slug]/page.tsx` para renderizar:
-   - cabecalho editorial sem depender sempre de imagem;
-   - bloco de autores;
-   - sumario da abertura;
-   - secoes numeradas;
-   - blocos alinhados a direita;
-   - referencias e notas ao final.
-2. Criar componentes dedicados para os blocos editoriais em vez de concentrar toda a logica dentro do `PortableText`.
-3. Preservar o visual do site usando a direcao do guia:
-   - tom formal e editorial;
-   - enfase em tipografia;
-   - superficies discretas e quinas retas;
-   - destaque com dourado/areia apenas como suporte.
+Validacao:
+- `/api/articles` responde sem `readTime`.
+- A busca continua funcional com o novo contrato.
+- A listagem nao quebra quando um artigo nao tiver imagem de capa.
 
-### Fase 4 - Seeds e conteudo
-1. Excluir os artigos atuais e substituir `mcp/sanity/seeds/articles.json` por seeds no novo formato.
-2. Criar pelo menos um seed-modelo baseado no tipo de artigo entregue pela cliente.
-3. Definir regra editorial minima para preenchimento:
-   - quando usar `abstract`;
-   - quando usar `summaryItems`;
-   - quando usar `legalExcerptBlock`;
-   - como registrar notas e referencias.
+### Fase 5 - Pagina de Detalhe Editorial
+1. Refatorar `app/artigos/[slug]/page.tsx` para renderizar o novo cabecalho editorial.
+2. Renderizar autoria expandida, `frontMatter`, sumario, secoes e fechamento.
+3. Criar componentes dedicados para blocos editoriais em vez de concentrar toda a logica no `PortableText`.
+4. Manter a direcao visual formal e editorial do site.
 
-### Fase 5 - Fechamento da substituicao
-1. Validar o comportamento apenas com o novo acervo editorial.
-2. Remover qualquer resquicio de estrutura herdada do formato anterior.
-3. Revisar se a listagem `/artigos` precisa exibir metadados diferentes para esse novo posicionamento editorial.
+Validacao:
+- A pagina renderiza artigo com multiplos autores.
+- A pagina renderiza artigo sem capa.
+- A pagina renderiza `pullQuoteBlock` e `legalExcerptBlock` sem depender de `blockquote` generico.
+- A pagina renderiza notas e referencias no fechamento.
 
-## Riscos
-- Risco: schema ficar complexo demais para operacao cotidiana.
-  Mitigacao: separar bem blocos obrigatorios de opcionais e manter interface do Studio previsivel.
+### Fase 6 - Revisao da Listagem `/artigos`
+1. Ajustar `src/components/articles-index-client.tsx` para o novo conjunto de metadados.
+2. Revisar destaque, cards e lista para o posicionamento editorial-academico.
+3. Garantir que o layout nao dependa de `readTime` nem de `category` como unico eixo de classificacao.
 
-- Risco: excesso de liberdade visual dentro do `Portable Text`.
-  Mitigacao: restringir estilos e deslocar variacoes para blocos semanticos dedicados.
+Validacao:
+- `/artigos` funciona sem `readTime`.
+- A listagem usa metadados coerentes com o novo posicionamento editorial.
+- O destaque continua funcional sob o novo contrato.
 
-- Risco: migracao quebrar a rota atual de artigo.
-  Mitigacao: assumir ruptura controlada e alinhar todo o fluxo ao novo schema desde o inicio.
+### Fase 7 - Validacao com Novo Acervo
+1. Validar o fluxo completo com o novo seed editorial.
+2. Remover qualquer resquicio de compatibilidade temporaria.
+3. Confirmar que a base opera somente com o novo formato de artigo.
 
-## Recomendacao Final
-A melhor mudanca nao e apenas "adicionar mais estilos no rich text". Isso continuaria tratando um artigo academico como se fosse um post de blog com mais adornos.
+Validacao:
+- O projeto funciona apenas com o novo acervo editorial.
+- Nao restam normalizadores nem suposicoes centrais do formato legado.
 
-A mudanca correta e:
-- manter `Portable Text` como base textual;
-- cercar esse texto por blocos editoriais semanticos;
-- promover autoria, sumario, citacoes destacadas, notas e referencias ao nivel de schema.
+## Criterios de Validacao
+- Artigo com multiplos autores e sem imagem de capa.
+- Artigo com sumario e secoes numeradas.
+- Artigo com `pullQuoteBlock` e `legalExcerptBlock`.
+- Artigo com notas e referencias no fechamento.
+- Listagem `/artigos` funcionando sem `readTime` e sem depender de `category` como unico eixo de classificacao.
+- Seed novo importado com sucesso pelo fluxo adaptado de `mcp/sanity/tools.mjs`.
 
-Como o site ainda nao entrou em producao, a decisao mais correta e nao migrar o modelo atual, e sim descartá-lo.
+## Riscos e Mitigacao
+- Risco: o schema ficar complexo demais para operacao cotidiana.
+  Mitigacao: separar blocos obrigatorios de opcionais e manter o Studio previsivel.
 
-Essa abordagem respeita o tipo de escrita da cliente e deixa o projeto preparado para um acervo juridico autoral mais serio e consistente, sem carregar um legado conceitualmente errado.
+- Risco: a listagem quebrar por dependencia implícita de metadados legados.
+  Mitigacao: tratar listagem e detalhe como contratos distintos e validar ausencias de capa e `readTime`.
+
+- Risco: a pagina de detalhe virar apenas uma adaptacao cosmetica do `body` antigo.
+  Mitigacao: criar blocos editoriais dedicados e remover a dependencia estrutural do renderer monolitico.
+
+## Assuncoes
+- O site ainda nao exige preservacao do acervo atual de artigos.
+- A ruptura total com o legado ja esta aprovada.
+- O v1 obrigatorio inclui `authors[]`, `frontMatter`, `sections[]`, `footnotes[]`, `references[]`, `richTextBlock`, `pullQuoteBlock`, `legalExcerptBlock` e `calloutBlock`.
+- Itens fora do v1 permanecem fora ate nova decisao: automacao avancada de sumario, `appendices` complexos, variacoes excessivas de layout e compatibilidade temporaria.
+
+## Traceabilidade
+- Solicitacao do usuario em 2026-04-20 para transformar o rascunho atual em um plano executavel.
+- Estado atual verificado em `sanity/schemaTypes/articleType.ts`, `sanity/lib/queries.ts`, `src/content/articles-content.ts`, `app/artigos/[slug]/page.tsx`, `app/api/articles/route.ts`, `src/hooks/use-articles.ts`, `src/components/articles-index-client.tsx`, `mcp/sanity/seeds/articles.json` e `mcp/sanity/tools.mjs`.
+- Este documento existe para orientar a implementacao posterior sem manter decisoes estruturais em aberto.
