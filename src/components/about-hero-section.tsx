@@ -1,22 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { ArrowUpRight, BookOpenText } from 'lucide-react';
 import type {
   SectionBackgroundStyle,
   SiteSectionVariant,
 } from './site-style';
-import CtaButton from './cta-button';
 import { siteContent } from "@/content/site-content";
 import { getSectionBackgroundClassName } from './site-style';
-
-const credentials = [
-  'Atuação especializada em Direito de Família e Sucessões',
-  'Condução estratégica em demandas complexas',
-  'Experiência em estruturação e proteção patrimonial',
-  'Autora de obra jurídica de referência nacional',
-] as const;
 
 const aboutHeroTitle = 'Atuação qualificada em Direito de Família e Sucessões';
 
@@ -24,6 +15,8 @@ const aboutHeroSummary =
   'É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.';
 
 const bookPublisherUrl = 'https://www.jurua.com.br/shop_item.asp?id=29706';
+const linkedinUrl = 'https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/';
+const lattesUrl = 'http://lattes.cnpq.br/2654924105669407';
 
 type AboutHeroVariant = 'default' | 'v1';
 
@@ -43,7 +36,6 @@ export default function AboutHeroSection({
   variant?: SiteSectionVariant;
 }>) {
   const safeVariant = normalizeAboutHeroVariant(variant);
-  const showCredentials = safeVariant === 'default';
   const profile = siteContent.pages.home.profileSplit;
 
   return (
@@ -68,27 +60,32 @@ export default function AboutHeroSection({
             {aboutHeroSummary}
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <CtaButton href="/agendar-consulta">Agendar consulta</CtaButton>
-            <Link
-              href="/servicos"
-              className="action-base type-action-label cta-outline-light px-6"
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="action-base type-action-label action-text-warm group justify-start"
             >
-              Ver serviços
-            </Link>
+              LinkedIn
+              <ArrowUpRight
+                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                strokeWidth={1.8}
+              />
+            </a>
+            <a
+              href={lattesUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="action-base type-action-label action-text-warm group justify-start"
+            >
+              Currículo Lattes
+              <ArrowUpRight
+                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                strokeWidth={1.8}
+              />
+            </a>
           </div>
-
-          {showCredentials ? (
-            <div className="mt-12 grid gap-4 sm:grid-cols-2">
-              {credentials.map((credential) => (
-                <div key={credential} className="card-surface-warm px-5 py-5">
-                  <p className="text-[15px] leading-[1.7] text-[var(--color-trust)]">
-                    {credential}
-                  </p>
-                </div>
-              ))}
-            </div>
-          ) : null}
         </div>
 
         <div className="relative z-10 flex justify-center lg:justify-end">
