@@ -22,118 +22,79 @@ export const articleType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "category",
-      title: "Categoria",
-      type: "string",
+      name: "taxonomy",
+      title: "Taxonomia",
+      type: "articleTaxonomy",
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "excerpt",
-      title: "Resumo",
-      type: "text",
-      rows: 3,
-      validation: (rule) => rule.required().min(60).max(240),
-    }),
-    defineField({
-      name: "readTime",
-      title: "Tempo de leitura",
-      type: "string",
+      name: "publication",
+      title: "Publicacao",
+      type: "articlePublication",
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "publishedAt",
-      title: "Publicado em",
-      type: "datetime",
+      name: "seo",
+      title: "SEO",
+      type: "articleSeo",
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "featured",
-      title: "Destaque",
-      type: "boolean",
-      initialValue: false,
+      name: "hero",
+      title: "Hero",
+      type: "articleHero",
+      validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "author",
+      name: "authors",
       title: "Autoria",
-      type: "object",
-      validation: (rule) => rule.required(),
-      fields: [
-        defineField({
-          name: "name",
-          title: "Nome",
-          type: "string",
-          validation: (rule) => rule.required(),
-        }),
-        defineField({
-          name: "role",
-          title: "Cargo",
-          type: "string",
-          validation: (rule) => rule.required(),
-        }),
-      ],
+      type: "array",
+      of: [defineArrayMember({ type: "articleAuthor" })],
+      validation: (rule) => rule.required().min(1),
     }),
     defineField({
-      name: "coverImage",
-      title: "Imagem de capa",
-      type: "image",
-      options: {
-        hotspot: true,
-      },
-      fields: [
-        defineField({
-          name: "alt",
-          title: "Texto alternativo",
-          type: "string",
-          validation: (rule) => rule.required(),
-        }),
-      ],
+      name: "frontMatter",
+      title: "Abertura",
+      type: "articleFrontMatter",
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "body",
-      title: "Conteudo",
+      name: "sections",
+      title: "Secoes",
+      type: "array",
+      of: [defineArrayMember({ type: "articleSection" })],
+      validation: (rule) => rule.required().min(1),
+    }),
+    defineField({
+      name: "footnotes",
+      title: "Notas",
+      type: "array",
+      of: [defineArrayMember({ type: "articleFootnote" })],
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "references",
+      title: "Referencias",
       type: "array",
       validation: (rule) => rule.required().min(3),
-      of: [
-        defineArrayMember({
-          type: "block",
-          styles: [
-            { title: "Paragrafo", value: "normal" },
-            { title: "Titulo 2", value: "h2" },
-            { title: "Titulo 3", value: "h3" },
-            { title: "Citacao", value: "blockquote" },
-          ],
-          marks: {
-            decorators: [
-              { title: "Negrito", value: "strong" },
-              { title: "Italico", value: "em" },
-            ],
-            annotations: [
-              {
-                name: "link",
-                title: "Link",
-                type: "object",
-                fields: [
-                  defineField({
-                    name: "href",
-                    title: "URL",
-                    type: "url",
-                    validation: (rule) =>
-                      rule.required().uri({ allowRelative: true, scheme: ["http", "https"] }),
-                  }),
-                ],
-              },
-            ],
-          },
-        }),
-      ],
+      of: [defineArrayMember({ type: "articleReference" })],
     }),
   ],
   preview: {
     select: {
       title: "title",
-      subtitle: "category",
-      media: "coverImage",
+      primaryAuthor: "authors.0.name",
+      displayMode: "hero.displayMode",
+      media: "hero.coverImage",
+    },
+    prepare({ title, primaryAuthor, displayMode, media }) {
+      const subtitleParts = [primaryAuthor, displayMode].filter(Boolean);
+
+      return {
+        title,
+        subtitle: subtitleParts.join(" • "),
+        media,
+      };
     },
   },
 });

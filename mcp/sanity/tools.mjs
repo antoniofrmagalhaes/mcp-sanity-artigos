@@ -59,6 +59,20 @@ export const tools = [
     },
   },
   {
+    name: 'sanity.articles.delete',
+    description: 'Exclui todos os documentos da colecao article no Sanity.',
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        dryRun: {
+          type: 'boolean',
+          description: 'Se true, apenas lista quantos artigos seriam excluidos.',
+        },
+      },
+    },
+  },
+  {
     name: 'sanity.document.query',
     description: 'Consulta documentos no Sanity via GROQ.',
     inputSchema: {
@@ -98,6 +112,7 @@ export async function callTool(name, args) {
   try {
     if (name === 'sanity.media.seed') return await seedMediaAppearances(args)
     if (name === 'sanity.articles.seed') return await seedArticles(args)
+    if (name === 'sanity.articles.delete') return await deleteArticles(args)
     if (name === 'sanity.document.query') return await queryDocuments(args)
     if (name === 'sanity.document.get') return await getDocument(args)
 
@@ -310,33 +325,107 @@ function normalizeSeedItem(raw, index) {
 
 function normalizeArticleSeedItem(raw, index) {
   const slug = requireString(raw?.slug, `items[${index}].slug`)
-  const authorName = requireString(raw?.author?.name, `items[${index}].author.name`)
-  const authorRole = requireString(raw?.author?.role, `items[${index}].author.role`)
-  const coverImagePath = requireString(
-    raw?.coverImagePath,
-    `items[${index}].coverImagePath`,
-  )
-
-  if (!Array.isArray(raw?.body) || raw.body.length === 0) {
-    throw new Error(`items[${index}].body must be a non-empty array`)
+  if (!Array.isArray(raw?.authors) || raw.authors.length === 0) {
+    throw new Error(`items[${index}].authors must be a non-empty array`)
   }
+
+  if (!Array.isArray(raw?.sections) || raw.sections.length === 0) {
+    throw new Error(`items[${index}].sections must be a non-empty array`)
+  }
+
+  const authors = raw.authors.map((author, authorIndex) => ({
+    name: requireString(author?.name, `items[${index}].authors[${authorIndex}].name`),
+    role: requireString(author?.role, `items[${index}].authors[${authorIndex}].role`),
+    credentials: requireString(
+      author?.credentials,
+      `items[${index}].authors[${authorIndex}].credentials`,
+    ),
+    bio: requireString(author?.bio, `items[${index}].authors[${authorIndex}].bio`),
+    ...(typeof author?.location === 'string' && author.location.trim()
+      ? {location: author.location.trim()}
+      : {}),
+    isPrimary: author?.isPrimary === true,
+  }))
 
   return {
     id: typeof raw?.id === 'string' ? raw.id : `article-${slug}`,
     slug,
-    category: requireString(raw?.category, `items[${index}].category`),
     title: requireString(raw?.title, `items[${index}].title`),
-    excerpt: requireString(raw?.excerpt, `items[${index}].excerpt`),
-    readTime: requireString(raw?.readTime, `items[${index}].readTime`),
-    publishedAt: requireString(raw?.publishedAt, `items[${index}].publishedAt`),
-    coverImagePath,
-    coverImageAlt: requireString(raw?.coverImageAlt, `items[${index}].coverImageAlt`),
-    featured: raw?.featured === true,
-    author: {
-      name: authorName,
-      role: authorRole,
+    taxonomy: {
+      primaryTopic: requireString(
+        raw?.taxonomy?.primaryTopic,
+        `items[${index}].taxonomy.primaryTopic`,
+      ),
+      secondaryTopics: Array.isArray(raw?.taxonomy?.secondaryTopics)
+        ? raw.taxonomy.secondaryTopics.map((topic, topicIndex) =>
+            requireString(topic, `items[${index}].taxonomy.secondaryTopics[${topicIndex}]`),
+          )
+        : [],
     },
-    body: raw.body,
+    publication: {
+      publishedAt: requireString(
+        raw?.publication?.publishedAt,
+        `items[${index}].publication.publishedAt`,
+      ),
+      ...(typeof raw?.publication?.originalPublication === 'string' &&
+      raw.publication.originalPublication.trim()
+        ? {originalPublication: raw.publication.originalPublication.trim()}
+        : {}),
+      ...(typeof raw?.publication?.journalOrSource === 'string' &&
+      raw.publication.journalOrSource.trim()
+        ? {journalOrSource: raw.publication.journalOrSource.trim()}
+        : {}),
+      ...(typeof raw?.publication?.edition === 'string' && raw.publication.edition.trim()
+        ? {edition: raw.publication.edition.trim()}
+        : {}),
+      ...(typeof raw?.publication?.volume === 'string' && raw.publication.volume.trim()
+        ? {volume: raw.publication.volume.trim()}
+        : {}),
+      ...(typeof raw?.publication?.pages === 'string' && raw.publication.pages.trim()
+        ? {pages: raw.publication.pages.trim()}
+        : {}),
+    },
+    seo: {
+      excerpt: requireString(raw?.seo?.excerpt, `items[${index}].seo.excerpt`),
+      featured: raw?.seo?.featured === true,
+    },
+    hero: {
+      ...(typeof raw?.hero?.coverImagePath === 'string' && raw.hero.coverImagePath.trim()
+        ? {coverImagePath: raw.hero.coverImagePath.trim()}
+        : {}),
+      ...(typeof raw?.hero?.coverImageAlt === 'string' && raw.hero.coverImageAlt.trim()
+        ? {coverImageAlt: raw.hero.coverImageAlt.trim()}
+        : {}),
+      displayMode:
+        raw?.hero?.displayMode === 'cover' ||
+        raw?.hero?.displayMode === 'minimal' ||
+        raw?.hero?.displayMode === 'editorial-header'
+          ? raw.hero.displayMode
+          : 'editorial-header',
+    },
+    authors,
+    frontMatter: {
+      ...(typeof raw?.frontMatter?.kicker === 'string' && raw.frontMatter.kicker.trim()
+        ? {kicker: raw.frontMatter.kicker.trim()}
+        : {}),
+      ...(typeof raw?.frontMatter?.subtitle === 'string' && raw.frontMatter.subtitle.trim()
+        ? {subtitle: raw.frontMatter.subtitle.trim()}
+        : {}),
+      abstract: requireString(raw?.frontMatter?.abstract, `items[${index}].frontMatter.abstract`),
+      titleNote: requireString(
+        raw?.frontMatter?.titleNote,
+        `items[${index}].frontMatter.titleNote`,
+      ),
+      summaryItems: Array.isArray(raw?.frontMatter?.summaryItems)
+        ? raw.frontMatter.summaryItems.map((item, summaryIndex) =>
+            requireString(item, `items[${index}].frontMatter.summaryItems[${summaryIndex}]`),
+          )
+        : [],
+      lead: requireString(raw?.frontMatter?.lead, `items[${index}].frontMatter.lead`),
+    },
+    sections: raw.sections,
+    footnotes: Array.isArray(raw?.footnotes) ? raw.footnotes : [],
+    references: Array.isArray(raw?.references) ? raw.references : [],
   }
 }
 
@@ -465,10 +554,10 @@ async function seedArticles(args) {
   for (const item of items) {
     let coverImage
 
-    if (uploadImages) {
-      const absolutePath = path.resolve(repoRoot, item.coverImagePath)
+    if (uploadImages && item.hero.coverImagePath) {
+      const absolutePath = path.resolve(repoRoot, item.hero.coverImagePath)
       if (!fs.existsSync(absolutePath)) {
-        throw new Error(`Cover image not found: ${item.coverImagePath}`)
+        throw new Error(`Cover image not found: ${item.hero.coverImagePath}`)
       }
 
       const uploaded = await uploadImageAsset({
@@ -487,7 +576,6 @@ async function seedArticles(args) {
 
       coverImage = {
         _type: 'image',
-        alt: item.coverImageAlt,
         asset: {
           _type: 'reference',
           _ref: uploaded.assetId,
@@ -503,14 +591,19 @@ async function seedArticles(args) {
         _type: 'slug',
         current: item.slug,
       },
-      category: item.category,
-      excerpt: item.excerpt,
-      readTime: item.readTime,
-      publishedAt: item.publishedAt,
-      featured: item.featured,
-      author: item.author,
-      body: item.body,
-      ...(coverImage ? {coverImage} : {}),
+      taxonomy: item.taxonomy,
+      publication: item.publication,
+      seo: item.seo,
+      hero: {
+        displayMode: item.hero.displayMode,
+        ...(item.hero.coverImageAlt ? {coverImageAlt: item.hero.coverImageAlt} : {}),
+        ...(coverImage ? {coverImage} : {}),
+      },
+      authors: item.authors,
+      frontMatter: item.frontMatter,
+      sections: item.sections,
+      footnotes: item.footnotes,
+      references: item.references,
     }
 
     mutations.push(
@@ -535,6 +628,55 @@ async function seedArticles(args) {
     transactionId: result?.transactionId,
     documentIds: items.map((item) => item.id),
     assets: uploadedAssets,
+  })
+}
+
+async function deleteArticles(args) {
+  const {apiBaseUrl, dataset, token} = getSanityConfig()
+  const writeToken = requireSanityToken(token)
+  const dryRun = args?.dryRun === true
+
+  const queryResult = await sanityRequest({
+    method: 'GET',
+    apiBaseUrl,
+    apiPath: `/data/query/${dataset}`,
+    token: writeToken,
+    query: {
+      query: '*[_type == "article"]._id',
+    },
+  })
+
+  const documentIds = Array.isArray(queryResult?.result) ? queryResult.result : []
+
+  if (dryRun || documentIds.length === 0) {
+    return jsonResult({
+      ok: true,
+      dryRun,
+      deleted: 0,
+      total: documentIds.length,
+      documentIds,
+    })
+  }
+
+  const result = await sanityRequest({
+    method: 'POST',
+    apiBaseUrl,
+    apiPath: `/data/mutate/${dataset}`,
+    token: writeToken,
+    json: {
+      mutations: documentIds.map((id) => ({
+        delete: {id},
+      })),
+    },
+  })
+
+  return jsonResult({
+    ok: true,
+    dryRun: false,
+    deleted: documentIds.length,
+    total: documentIds.length,
+    documentIds,
+    transactionId: result?.transactionId,
   })
 }
 

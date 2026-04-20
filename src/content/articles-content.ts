@@ -1,8 +1,3 @@
-export type ArticleAuthor = {
-  name: string;
-  role: string;
-};
-
 export type ArticleLinkMark = {
   _key: string;
   _type: "link";
@@ -16,7 +11,7 @@ export type ArticleTextSpan = {
   marks?: string[];
 };
 
-export type ArticleBodyBlock = {
+export type ArticlePortableTextBlock = {
   _key: string;
   _type: "block";
   style?: "normal" | "h2" | "h3" | "blockquote";
@@ -24,24 +19,109 @@ export type ArticleBodyBlock = {
   markDefs?: ArticleLinkMark[];
 };
 
+export type ArticleAuthor = {
+  name: string;
+  role: string;
+  credentials: string;
+  bio: string;
+  location?: string;
+  isPrimary?: boolean;
+};
+
 export type ArticleListItem = {
+  id: string;
   slug: string;
-  category: string;
   title: string;
   excerpt: string;
-  readTime: string;
   publishedAt: string;
-  featured?: boolean;
+  featured: boolean;
+  primaryTopic: string;
+  secondaryTopics: string[];
+  primaryAuthor: ArticleAuthor;
+  authors: ArticleAuthor[];
+  journalOrSource?: string;
+  displayMode: "cover" | "editorial-header" | "minimal";
   coverImage?: string;
   coverImageAlt?: string;
-  author?: ArticleAuthor;
+};
+
+export type ArticleFrontMatter = {
+  kicker?: string;
+  subtitle?: string;
+  abstract: string;
+  titleNote: string;
+  summaryItems: string[];
+  lead: string;
+};
+
+export type ArticleRichTextBlock = {
+  _key: string;
+  _type: "articleRichTextBlock";
+  content: ArticlePortableTextBlock[];
+};
+
+export type ArticlePullQuoteBlock = {
+  _key: string;
+  _type: "articlePullQuoteBlock";
+  quote: string;
+  attribution?: string;
+};
+
+export type ArticleLegalExcerptBlock = {
+  _key: string;
+  _type: "articleLegalExcerptBlock";
+  source: string;
+  citation?: string;
+  excerpt: string;
+};
+
+export type ArticleCalloutBlock = {
+  _key: string;
+  _type: "articleCalloutBlock";
+  tone: "note" | "warning";
+  title?: string;
+  body: ArticlePortableTextBlock[];
+};
+
+export type ArticleSectionBlock =
+  | ArticleRichTextBlock
+  | ArticlePullQuoteBlock
+  | ArticleLegalExcerptBlock
+  | ArticleCalloutBlock;
+
+export type ArticleSection = {
+  _key?: string;
+  id: string;
+  number: string;
+  title: string;
+  content: ArticleSectionBlock[];
+};
+
+export type ArticleFootnote = {
+  _key?: string;
+  label: string;
+  content: ArticlePortableTextBlock[];
+};
+
+export type ArticleReference = {
+  _key?: string;
+  label: string;
+  citation: string;
+  href?: string;
 };
 
 export type ArticleDetail = ArticleListItem & {
-  author: ArticleAuthor;
-  coverImage: string;
-  coverImageAlt: string;
-  body: ArticleBodyBlock[];
+  frontMatter: ArticleFrontMatter;
+  publication: {
+    originalPublication?: string;
+    journalOrSource?: string;
+    edition?: string;
+    volume?: string;
+    pages?: string;
+  };
+  sections: ArticleSection[];
+  footnotes: ArticleFootnote[];
+  references: ArticleReference[];
 };
 
 export function formatArticleDate(value: string) {
@@ -53,4 +133,8 @@ export function formatArticleDate(value: string) {
   });
 
   return formatter.format(new Date(value)).replace(".", "").toLowerCase();
+}
+
+export function getPrimaryAuthor(authors: ArticleAuthor[]) {
+  return authors.find((author) => author.isPrimary) ?? authors[0];
 }

@@ -27,16 +27,13 @@ export default function ArticlesIndexClient() {
       <section className="bg-[var(--color-trust)]">
         <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:px-10">
           <div className="max-w-[760px]">
-            <p className="type-kicker-centered text-[#d8b68a]">
-              Conteúdo editorial
-            </p>
+            <p className="type-kicker-centered text-[#d8b68a]">Acervo editorial</p>
             <h1 className="mt-4 font-serif text-[48px] leading-[0.92] tracking-[-0.05em] text-[#f7f4ef]">
-              Artigos jurídicos para informar e aprofundar com clareza
+              Artigos jurídicos em formato editorial-acadêmico
             </h1>
-            <p className="mt-6 max-w-[620px] text-[18px] leading-[1.7] text-[rgba(247,244,239,0.78)]">
-              Conteúdos para tirar dúvidas do dia a dia, reunidos a publicações
-              técnicas e científicas que aprofundam temas de família e sucessões
-              de quem entende do assunto.
+            <p className="mt-6 max-w-[640px] text-[18px] leading-[1.7] text-[rgba(247,244,239,0.78)]">
+              Textos autorais estruturados para leitura pública, consulta inicial e
+              aprofundamento em família, sucessões e organização patrimonial.
             </p>
           </div>
 
@@ -55,7 +52,7 @@ export default function ArticlesIndexClient() {
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Ex.: inventário, guarda, partilha..."
+                  placeholder="Ex.: inventário, sucessões, Nathália..."
                   className="w-full bg-transparent text-[15px] text-[var(--color-trust)] outline-none placeholder:text-[rgba(36,68,62,0.38)]"
                 />
               </div>
@@ -82,7 +79,7 @@ export default function ArticlesIndexClient() {
             <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
               <div className="max-w-[720px]">
                 <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                  Destaque
+                  Destaque editorial
                 </p>
                 <h2 className="mt-4 font-serif text-[56px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
                   {featuredArticle.title}
@@ -92,9 +89,9 @@ export default function ArticlesIndexClient() {
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-4 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                  <span>{featuredArticle.category}</span>
+                  <span>{featuredArticle.primaryTopic}</span>
                   <span>{featuredArticle.publishedAt}</span>
-                  <span>{featuredArticle.readTime}</span>
+                  <span>{featuredArticle.primaryAuthor.name}</span>
                 </div>
 
                 <Link
@@ -106,16 +103,36 @@ export default function ArticlesIndexClient() {
               </div>
 
               <div className="flex items-end justify-start lg:justify-end">
-                <div className="w-full max-w-[340px] border border-[rgba(36,68,62,0.08)] bg-white p-6">
+                <div className="w-full max-w-[360px] border border-[rgba(36,68,62,0.08)] bg-white p-6">
                   <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-                    Temas recorrentes
+                    Metadados
                   </p>
-                  <ul className="mt-5 space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
-                    <li>Estratégia para decisões jurídicas complexas</li>
-                    <li>Leitura preventiva de riscos e cenários</li>
-                    <li>Organização patrimonial e familiar</li>
-                    <li>Critérios práticos para atuação segura</li>
-                  </ul>
+                  <div className="mt-5 space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
+                    <p>
+                      <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                        Autoria principal
+                      </span>
+                      <span className="mt-1 block">{featuredArticle.primaryAuthor.name}</span>
+                    </p>
+                    {featuredArticle.journalOrSource ? (
+                      <p>
+                        <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                          Fonte
+                        </span>
+                        <span className="mt-1 block">{featuredArticle.journalOrSource}</span>
+                      </p>
+                    ) : null}
+                    {featuredArticle.secondaryTopics.length > 0 ? (
+                      <p>
+                        <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                          Temas associados
+                        </span>
+                        <span className="mt-1 block">
+                          {featuredArticle.secondaryTopics.join(" • ")}
+                        </span>
+                      </p>
+                    ) : null}
+                  </div>
                 </div>
               </div>
             </article>
@@ -191,7 +208,7 @@ export default function ArticlesIndexClient() {
                       className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
                     >
                       <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                        <span>{article.category}</span>
+                        <span>{article.primaryTopic}</span>
                         <span>{article.publishedAt}</span>
                       </div>
 
@@ -203,10 +220,10 @@ export default function ArticlesIndexClient() {
                         {article.excerpt}
                       </p>
 
-                      <div className="mt-6 flex items-center justify-between gap-4">
-                        <span className="type-action-label text-[var(--color-lightness)]">
-                          {article.readTime}
-                        </span>
+                      <div className="mt-6 space-y-4">
+                        <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                          {article.primaryAuthor.name}
+                        </p>
                         <Link
                           href={`/artigos/${article.slug}`}
                           className="action-base type-action-label action-text-warm"
@@ -222,11 +239,11 @@ export default function ArticlesIndexClient() {
                   {articles.map((article) => (
                     <article
                       key={article.slug}
-                      className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_180px] lg:items-end"
+                      className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-end"
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                          <span>{article.category}</span>
+                          <span>{article.primaryTopic}</span>
                           <span>{article.publishedAt}</span>
                         </div>
 
@@ -241,7 +258,7 @@ export default function ArticlesIndexClient() {
 
                       <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:justify-end">
                         <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                          {article.readTime}
+                          {article.primaryAuthor.name}
                         </span>
                         <Link
                           href={`/artigos/${article.slug}`}

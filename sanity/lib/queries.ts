@@ -1,17 +1,97 @@
 import { groq } from "next-sanity";
 
-const articleProjection = groq`
+const articleAuthorProjection = groq`
+  name,
+  role,
+  credentials,
+  bio,
+  location,
+  isPrimary
+`;
+
+const portableTextProjection = groq`
+  ...,
+  markDefs[]{
+    ...,
+    _type == "link" => {
+      ...,
+      href
+    }
+  }
+`;
+
+const articleListProjection = groq`
   _id,
-  featured,
-  category,
   title,
-  excerpt,
-  readTime,
-  publishedAt,
   "slug": slug.current,
-  "coverImage": coverImage.asset->url,
-  "coverImageAlt": coalesce(coverImage.alt, title),
-  author
+  "excerpt": seo.excerpt,
+  "featured": seo.featured,
+  "publishedAt": publication.publishedAt,
+  "primaryTopic": taxonomy.primaryTopic,
+  "secondaryTopics": coalesce(taxonomy.secondaryTopics, []),
+  "displayMode": hero.displayMode,
+  "coverImage": hero.coverImage.asset->url,
+  "coverImageAlt": hero.coverImageAlt,
+  "journalOrSource": publication.journalOrSource,
+  "authors": authors[]{
+    ${articleAuthorProjection}
+  }
+`;
+
+const articleSectionProjection = groq`
+  ...,
+  content[]{
+    ...,
+    _type == "articleRichTextBlock" => {
+      ...,
+      content[]{
+        ${portableTextProjection}
+      }
+    },
+    _type == "articleCalloutBlock" => {
+      ...,
+      body[]{
+        ${portableTextProjection}
+      }
+    }
+  }
+`;
+
+const articleDetailProjection = groq`
+  ${articleListProjection},
+  frontMatter,
+  publication{
+    originalPublication,
+    journalOrSource,
+    edition,
+    volume,
+    pages
+  },
+  sections[]{
+    ${articleSectionProjection}
+  },
+  footnotes[]{
+    ...,
+    content[]{
+      ${portableTextProjection}
+    }
+  },
+  references[]{
+    label,
+    citation,
+    href
+  }
+`;
+
+const articleSearchFilter = `
+  _type == "article" &&
+  ($search == "" ||
+    lower(title) match $search ||
+    lower(seo.excerpt) match $search ||
+    lower(coalesce(taxonomy.primaryTopic, "")) match $search ||
+    lower(array::join(coalesce(taxonomy.secondaryTopics, []), " ")) match $search ||
+    lower(array::join(coalesce(authors[].name, []), " ")) match $search ||
+    lower(coalesce(publication.journalOrSource, "")) match $search)
 `;
 
 export const mediaAppearancesPageQuery = groq`
@@ -30,45 +110,46 @@ export const mediaAppearancesPageQuery = groq`
   }
 `;
 
-export const articlesPageQuery = groq`
-  {
-    "featuredArticle": *[
-      _type == "article" &&
-      ($search == "" || lower(title) match $search || lower(excerpt) match $search || lower(category) match $search)
-    ] | order(featured desc, publishedAt desc, _createdAt desc)[0] {
-      ${articleProjection}
-    },
-    "items": *[
-      _type == "article" &&
-      ($search == "" || lower(title) match $search || lower(excerpt) match $search || lower(category) match $search)
-    ] | order(featured desc, publishedAt desc, _createdAt desc)[$listStart...$listEnd] {
-      ${articleProjection}
-    },
-    "total": count(*[
-      _type == "article" &&
-      ($search == "" || lower(title) match $search || lower(excerpt) match $search || lower(category) match $search)
-    ])
+export const featuredArticleQuery = groq`
+  *[
+    ${articleSearchFilter} &&
+    seo.featured == true
+  ] | order(publication.publishedAt desc, _createdAt desc)[0] {
+    ${articleListProjection}
   }
+`;
+
+export const articlesListQuery = groq`
+  *[
+    ${articleSearchFilter} &&
+    (!defined($featuredArticleId) || _id != $featuredArticleId)
+  ] | order(publication.publishedAt desc, _createdAt desc)[$start...$end] {
+    ${articleListProjection}
+  }
+`;
+
+export const articlesCountQuery = groq`
+  count(*[
+    ${articleSearchFilter} &&
+    (!defined($featuredArticleId) || _id != $featuredArticleId)
+  ])
 `;
 
 export const articleBySlugQuery = groq`
   *[_type == "article" && slug.current == $slug][0] {
-    ${articleProjection},
-    body[]{
-      ...,
-      markDefs[]{
-        ...,
-        _type == "link" => {
-          ...,
-          href
-        }
-      }
-    }
+    ${articleDetailProjection}
   }
 `;
 
 export const relatedArticlesQuery = groq`
-  *[_type == "article" && slug.current != $slug] | order(publishedAt desc, _createdAt desc)[0...3] {
-    ${articleProjection}
+  *[
+    _type == "article" &&
+    slug.current != $slug &&
+    (
+      taxonomy.primaryTopic == $primaryTopic ||
+      $primaryTopic == ""
+    )
+  ] | order(publication.publishedAt desc, _createdAt desc)[0...3] {
+    ${articleListProjection}
   }
 `;

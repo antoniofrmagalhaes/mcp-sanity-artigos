@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import type { ArticleListItem } from "@/content/articles-content";
-import { formatArticleDate } from "@/content/articles-content";
+import type { ArticleAuthor, ArticleListItem } from "@/content/articles-content";
+import { formatArticleDate, getPrimaryAuthor } from "@/content/articles-content";
 import { sanityClient } from "@/sanity/lib/client";
-import { articlesPageQuery } from "@/sanity/lib/queries";
+import {
+  articlesCountQuery,
+  articlesListQuery,
+  featuredArticleQuery,
+} from "@/sanity/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -10,22 +14,19 @@ const DEFAULT_PAGE_SIZE = 6;
 const MAX_PAGE_SIZE = 24;
 
 type ArticleQueryItem = {
+  _id?: string;
   slug?: string;
-  category?: string;
   title?: string;
   excerpt?: string;
-  readTime?: string;
   publishedAt?: string;
   featured?: boolean;
+  primaryTopic?: string;
+  secondaryTopics?: string[];
+  authors?: ArticleAuthor[];
+  journalOrSource?: string;
+  displayMode?: ArticleListItem["displayMode"];
   coverImage?: string;
   coverImageAlt?: string;
-  author?: ArticleListItem["author"];
-};
-
-type ArticlesPageQueryResult = {
-  featuredArticle: ArticleQueryItem | null;
-  items: ArticleQueryItem[];
-  total: number;
 };
 
 function parsePositiveInteger(value: string | null, fallback: number) {
@@ -42,27 +43,39 @@ function normalizeArticle(
   item: ArticleQueryItem | null | undefined,
 ): ArticleListItem | null {
   if (
-    !item?.slug ||
-    !item.category ||
+    !item?._id ||
+    !item.slug ||
     !item.title ||
     !item.excerpt ||
-    !item.readTime ||
-    !item.publishedAt
+    !item.publishedAt ||
+    !item.primaryTopic ||
+    !Array.isArray(item.authors) ||
+    item.authors.length === 0
   ) {
     return null;
   }
 
+  const primaryAuthor = getPrimaryAuthor(item.authors);
+
+  if (!primaryAuthor) {
+    return null;
+  }
+
   return {
+    id: item._id,
     slug: item.slug,
-    category: item.category,
     title: item.title,
     excerpt: item.excerpt,
-    readTime: item.readTime,
     publishedAt: formatArticleDate(item.publishedAt),
     featured: item.featured ?? false,
+    primaryTopic: item.primaryTopic,
+    secondaryTopics: Array.isArray(item.secondaryTopics) ? item.secondaryTopics : [],
+    authors: item.authors,
+    primaryAuthor,
+    journalOrSource: item.journalOrSource,
+    displayMode: item.displayMode ?? "editorial-header",
     coverImage: item.coverImage,
     coverImageAlt: item.coverImageAlt,
-    author: item.author,
   };
 }
 
@@ -103,20 +116,32 @@ export async function GET(request: NextRequest) {
   const search = toSearchPattern(request.nextUrl.searchParams.get("query") ?? "");
   const start = (page - 1) * pageSize;
   const end = start + pageSize;
-  const listStart = start + 1;
-  const listEnd = end + 1;
 
   try {
-    const result = await sanityClient.fetch<ArticlesPageQueryResult>(
-      articlesPageQuery,
-      { search, listStart, listEnd },
+    const featuredResult = await sanityClient.fetch<ArticleQueryItem | null>(
+      featuredArticleQuery,
+      { search },
     );
-    const featuredArticle = normalizeArticle(result?.featuredArticle);
-    const items = (Array.isArray(result?.items) ? result.items : [])
+    const featuredArticle = normalizeArticle(featuredResult);
+    const featuredArticleId = featuredArticle?.id;
+
+    const [listResult, listTotal] = await Promise.all([
+      sanityClient.fetch<ArticleQueryItem[]>(articlesListQuery, {
+        search,
+        start,
+        end,
+        featuredArticleId,
+      }),
+      sanityClient.fetch<number>(articlesCountQuery, {
+        search,
+        featuredArticleId,
+      }),
+    ]);
+
+    const items = (Array.isArray(listResult) ? listResult : [])
       .map((item) => normalizeArticle(item))
       .filter((item): item is ArticleListItem => item !== null);
-    const total = typeof result?.total === "number" ? result.total : 0;
-    const listTotal = Math.max(total - (featuredArticle ? 1 : 0), 0);
+    const total = listTotal + (featuredArticle ? 1 : 0);
     const loadedCount = start + items.length;
 
     return NextResponse.json({
