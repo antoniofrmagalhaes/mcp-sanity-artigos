@@ -45,9 +45,7 @@ export default function RootLayout({
       className={`${sora.variable} ${arponaSans.variable}`}
     >
       <body className="min-h-screen overflow-x-hidden">
-        <div className="site-shell flex min-h-screen flex-col">
-          <div aria-hidden="true" className="site-pattern-layer site-pattern-layer-primary" />
-          <div aria-hidden="true" className="site-pattern-layer site-pattern-layer-secondary" />
+        <div className="site-shell pattern-main flex min-h-screen flex-col">
           <div className="site-shell-content flex min-h-screen flex-col">
             <SiteHeader />
             <main className="flex-1">{children}</main>

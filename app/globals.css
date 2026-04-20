@@ -100,87 +100,51 @@ body {
   isolation: isolate;
 }
 
+.pattern-main,
+.pattern-surface {
+  position: relative;
+  isolation: isolate;
+}
+
 .site-shell-content {
   position: relative;
   z-index: 1;
 }
 
-.site-pattern-layer {
-  position: fixed;
-  inset: -12vh -10vw;
+.pattern-main::before,
+.pattern-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-  z-index: 2;
   opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+html[data-pattern-preview="none"] .pattern-main::before,
+html[data-pattern-preview="none"] .pattern-surface::before {
+  opacity: 0;
+}
+
+html[data-pattern-parallax="true"] .pattern-main::before,
+.pattern-surface[data-pattern-parallax="true"]::before {
+  background-attachment: fixed;
+}
+
+html[data-pattern-preview="identidade-visual"] .pattern-main::before,
+.pattern-surface[data-pattern-preview="identidade-visual"]::before {
+  opacity: 0.09;
   background-image: url("/icon.svg");
   background-repeat: repeat;
-  mix-blend-mode: multiply;
-  transition: opacity 240ms ease;
-}
-
-.site-pattern-layer-primary {
-  background-position: left top;
-  background-size: 228px auto;
-  opacity: 0.048;
-  mask-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.78) 10%,
-    rgba(0, 0, 0, 0.78) 90%,
-    transparent 100%
-  );
-}
-
-.site-pattern-layer-secondary {
-  inset: -18vh -14vw;
-  background-position: 120px 72px;
-  background-size: 306px auto;
-  opacity: 0.03;
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.82), transparent 78%);
-}
-
-html[data-pattern-preview="none"] .site-pattern-layer {
-  opacity: 0;
-}
-
-html[data-pattern-preview="identidade-visual"] .site-pattern-layer-primary {
-  opacity: 0.048;
-}
-
-html[data-pattern-preview="identidade-visual"] .site-pattern-layer-secondary {
-  opacity: 0.03;
-}
-
-html[data-pattern-parallax="true"] .site-pattern-layer-primary {
-  animation: site-pattern-drift-primary 34s ease-in-out infinite alternate;
-}
-
-html[data-pattern-parallax="true"] .site-pattern-layer-secondary {
-  animation: site-pattern-drift-secondary 46s ease-in-out infinite alternate;
-}
-
-@keyframes site-pattern-drift-primary {
-  from {
-    transform: translate3d(0, -2.5%, 0);
-  }
-
-  to {
-    transform: translate3d(-1.25%, 2.5%, 0);
-  }
-}
-
-@keyframes site-pattern-drift-secondary {
-  from {
-    transform: translate3d(0, 2%, 0);
-  }
-
-  to {
-    transform: translate3d(1.5%, -2%, 0);
-  }
+  background-size: 54px auto;
+  background-position: center top;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-pattern-layer {
-    animation: none !important;
+  html[data-pattern-parallax="true"] .pattern-main::before,
+  .pattern-surface[data-pattern-parallax="true"]::before {
+    background-attachment: scroll;
   }
 }
 
