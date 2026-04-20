@@ -31,6 +31,7 @@ export default function SharedProfileIntroSection({
   const safeVariant = normalizeProfileIntroVariant(variant);
   const profile = siteContent.pages.home.profileSplit;
   const profileIntro = profile.intro;
+  const profileImageSrc = simplified ? '/about_pic_1.jpeg' : profile.imageSrc;
 
   return (
     <section
@@ -92,7 +93,7 @@ export default function SharedProfileIntroSection({
                 <div className="absolute bottom-0 left-1/2 z-10 h-24 w-3/4 -translate-x-1/2 bg-[radial-gradient(circle,rgba(36,68,62,0.14),rgba(36,68,62,0))]" />
 
                 <Image
-                  src={profile.imageSrc}
+                  src={profileImageSrc}
                   alt={profile.imageAlt}
                   width={1042}
                   height={1600}
