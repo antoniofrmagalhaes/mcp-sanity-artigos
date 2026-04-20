@@ -59,6 +59,14 @@ export type MediaAppearanceItem = {
   ctaLabel: string;
 };
 
+export type AboutPresenceItem = {
+  alt: string;
+  height: number;
+  label: string;
+  src: string;
+  width: number;
+};
+
 export type SiteContent = {
   layout: {
     metadata: {
@@ -235,6 +243,54 @@ export type SiteContent = {
         };
       };
     };
+    about: {
+      metadata: {
+        title: string;
+        description: string;
+      };
+      intro: {
+        eyebrow: string;
+        title: string;
+        summary: string;
+        extendedSummary: string;
+        links: ContentLinkItem[];
+      };
+      book: {
+        eyebrow: string;
+        title: string;
+        paragraphs: string[];
+        purchaseLink: {
+          label: string;
+          href: string;
+        };
+        image: {
+          src: string;
+          alt: string;
+          badgeLabel: string;
+          supportingLabel: string;
+        };
+      };
+      presence: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: AboutPresenceItem[];
+        overlayCloseLabel: string;
+      };
+      cta: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        primaryCta: {
+          label: string;
+          href: string;
+        };
+        secondaryCta: {
+          label: string;
+          href: string;
+        };
+      };
+    };
     article: {
       dummy: {
         eyebrow: string;
@@ -310,6 +366,65 @@ const serviceItems: ServiceItem[] = [
       label: 'Falar sobre acompanhamento integral',
       href: '/#contato',
     },
+  },
+];
+
+const aboutPresenceItems: AboutPresenceItem[] = [
+  {
+    src: '/atua1.jpeg',
+    alt: 'Participação em conteúdo institucional',
+    label: 'Institucional',
+    width: 1080,
+    height: 1920,
+  },
+  {
+    src: '/atua2.jpeg',
+    alt: 'Atuação em contexto acadêmico',
+    label: 'Acadêmico',
+    width: 1080,
+    height: 1920,
+  },
+  {
+    src: '/atua3.jpeg',
+    alt: 'Participação em mídia jurídica',
+    label: 'Mídia',
+    width: 1080,
+    height: 1920,
+  },
+  {
+    src: '/atua4.jpeg',
+    alt: 'Contribuição em evento da área jurídica',
+    label: 'Eventos',
+    width: 736,
+    height: 1280,
+  },
+  {
+    src: '/atua5.jpeg',
+    alt: 'Presença em atividade profissional pública',
+    label: 'Presença pública',
+    width: 1200,
+    height: 1600,
+  },
+  {
+    src: '/atua6.jpeg',
+    alt: 'Registro de atuação docente',
+    label: 'Docência',
+    width: 810,
+    height: 1080,
+  },
+  {
+    src: '/atua7.jpeg',
+    alt: 'Participação institucional em direito de família',
+    label: 'IBDFAM',
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: '/atua8.jpeg',
+    alt: 'Contribuição em produção e debate jurídico',
+    label: 'Debate jurídico',
+    width: 894,
+    height: 1114,
   },
 ];
 
@@ -727,6 +842,72 @@ export const siteContent = {
             message: 'Descreva brevemente sua necessidade.',
           },
           submitLabel: 'Enviar mensagem',
+        },
+      },
+    },
+    about: {
+      metadata: {
+        title: 'Sobre | Nathália Valadares',
+        description:
+          'Conheça a atuação de Nathália Valadares em Direito de Família e Sucessões, com abordagem estratégica, humana e tecnicamente rigorosa.',
+      },
+      intro: {
+        eyebrow: 'Sobre a advogada',
+        title: 'Atuação qualificada em Direito de Família e Sucessões',
+        summary:
+          'É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.',
+        extendedSummary:
+          'Com atuação dedicada ao Direito de Família e Sucessões, possui formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.',
+        links: [
+          {
+            label: 'LinkedIn',
+            href: 'https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/',
+          },
+          {
+            label: 'Currículo Lattes',
+            href: 'http://lattes.cnpq.br/2654924105669407',
+          },
+        ],
+      },
+      book: {
+        eyebrow: 'Produção jurídica',
+        title: 'Produção jurídica de destaque',
+        paragraphs: [
+          'A obra Famílias Coparentais conta com prefácio de Rodrigo da Cunha Pereira, Presidente Nacional do IBDFAM e uma das principais referências do Direito de Família no país, com quem mantém atuação profissional.',
+          'No prefácio, o autor destaca o caráter inovador e inédito da obra no cenário jurídico brasileiro, ressaltando a relevância de um trabalho que se propõe a enfrentar paradigmas e dar visibilidade a novas configurações familiares ainda em consolidação no Direito.',
+          'A apresentação evidencia não apenas a solidez da pesquisa desenvolvida, mas também a conexão direta com a prática jurídica, reconhecendo a contribuição para a construção de novas perspectivas no Direito de Família contemporâneo. Trata-se de um reconhecimento qualificado, vindo de uma das vozes mais influentes da área, que reforça o compromisso com a evolução do pensamento jurídico e com a abertura de novos caminhos na compreensão das relações familiares.',
+        ],
+        purchaseLink: {
+          label: 'Adquiria o livro',
+          href: 'https://www.jurua.com.br/shop_item.asp?id=29706&srsltid=AfmBOoqXHpfHVGwnZ75tilfWklttcLUOk6SJBeVSMLan5RFN1jCPGIYa',
+        },
+        image: {
+          src: '/book2.png',
+          alt: 'Retrato de Nathália Valadares para seção sobre o livro Famílias Coparentais',
+          badgeLabel: 'Famílias Coparentais',
+          supportingLabel: 'Prefácio de Rodrigo da Cunha Pereira',
+        },
+      },
+      presence: {
+        eyebrow: 'Atuação institucional',
+        title: 'Atuação para além do processo',
+        description:
+          'Presença e contribuição no cenário jurídico, acadêmico e institucional',
+        items: aboutPresenceItems,
+        overlayCloseLabel: 'Fechar imagem ampliada',
+      },
+      cta: {
+        eyebrow: 'Próximo passo',
+        title: 'Uma decisão bem conduzida começa com orientação jurídica precisa',
+        description:
+          'Casos que envolvem família, patrimônio e sucessão exigem análise cuidadosa e definição estratégica desde o início.',
+        primaryCta: {
+          label: 'Agendar Consulta',
+          href: '/agendar-consulta',
+        },
+        secondaryCta: {
+          label: 'Entrar em contato',
+          href: '/contato',
         },
       },
     },

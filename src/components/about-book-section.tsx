@@ -6,18 +6,8 @@ import type {
   SectionBackgroundStyle,
   SiteSectionVariant,
 } from './site-style';
+import { siteContent } from '@/content/site-content';
 import { getSectionBackgroundClassName } from './site-style';
-
-const aboutBookTopicTitle = 'Produção jurídica de destaque';
-
-const aboutBookTopicParagraphs = [
-  'A obra Famílias Coparentais conta com prefácio de Rodrigo da Cunha Pereira, Presidente Nacional do IBDFAM e uma das principais referências do Direito de Família no país, com quem mantém atuação profissional.',
-  'No prefácio, o autor destaca o caráter inovador e inédito da obra no cenário jurídico brasileiro, ressaltando a relevância de um trabalho que se propõe a enfrentar paradigmas e dar visibilidade a novas configurações familiares ainda em consolidação no Direito.',
-  'A apresentação evidencia não apenas a solidez da pesquisa desenvolvida, mas também a conexão direta com a prática jurídica, reconhecendo a contribuição para a construção de novas perspectivas no Direito de Família contemporâneo. Trata-se de um reconhecimento qualificado, vindo de uma das vozes mais influentes da área, que reforça o compromisso com a evolução do pensamento jurídico e com a abertura de novos caminhos na compreensão das relações familiares.',
-] as const;
-
-const bookPurchaseUrl =
-  'https://www.jurua.com.br/shop_item.asp?id=29706&srsltid=AfmBOoqXHpfHVGwnZ75tilfWklttcLUOk6SJBeVSMLan5RFN1jCPGIYa';
 
 type AboutBookVariant = 'default' | 'v1' | 'v2' | 'v3' | 'v9';
 
@@ -38,14 +28,16 @@ function normalizeAboutBookVariant(
 }
 
 function BookPurchaseLink() {
+  const content = siteContent.pages.about.book.purchaseLink;
+
   return (
     <a
-      href={bookPurchaseUrl}
+      href={content.href}
       target="_blank"
       rel="noreferrer"
       className="action-base type-action-label action-text-warm group mt-7 justify-start"
     >
-      Adquiria o livro
+      {content.label}
       <ArrowUpRight
         className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
         strokeWidth={1.8}
@@ -62,13 +54,12 @@ export default function AboutBookSection({
   variant?: SiteSectionVariant;
 }>) {
   const safeVariant = normalizeAboutBookVariant(variant);
+  const content = siteContent.pages.about.book;
   const isAuthorityBanner =
     safeVariant === 'default' ||
     safeVariant === 'v1' ||
     safeVariant === 'v2' ||
     safeVariant === 'v3';
-  const bookImageAlt =
-    'Retrato de Nathália Valadares para seção sobre o livro Famílias Coparentais';
 
   if (isAuthorityBanner) {
     return (
@@ -81,13 +72,13 @@ export default function AboutBookSection({
             <div className="grid gap-8 border border-[rgba(247,244,239,0.2)] px-7 py-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.52fr)] lg:px-10 lg:py-10">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-                  Produção jurídica
+                  {content.eyebrow}
                 </p>
                 <h2 className="type-section-title mt-5 max-w-[760px] text-[var(--color-transparency)]">
-                  {aboutBookTopicTitle}
+                  {content.title}
                 </h2>
                 <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(247,244,239,0.82)]">
-                  {aboutBookTopicParagraphs.map((paragraph) => (
+                  {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
@@ -96,15 +87,15 @@ export default function AboutBookSection({
 
               <div className="relative overflow-hidden border border-[rgba(247,244,239,0.24)] bg-[rgba(247,244,239,0.04)] p-3">
                 <Image
-                  src="/book2.png"
-                  alt={bookImageAlt}
+                  src={content.image.src}
+                  alt={content.image.alt}
                   width={1042}
                   height={1600}
                   sizes="(max-width: 1024px) 100vw, 360px"
                   className="h-full w-full object-cover"
                 />
                 <p className="absolute bottom-3 left-3 border border-[rgba(247,244,239,0.26)] bg-[rgba(36,68,62,0.64)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-transparency)]">
-                  Famílias Coparentais
+                  {content.image.badgeLabel}
                 </p>
               </div>
             </div>
@@ -114,8 +105,8 @@ export default function AboutBookSection({
             <div className="grid gap-6 border-y border-[rgba(247,244,239,0.24)] py-8 lg:grid-cols-[minmax(280px,0.52fr)_minmax(0,0.95fr)] lg:py-10">
               <div className="relative overflow-hidden border border-[rgba(247,244,239,0.24)]">
                 <Image
-                  src="/book2.png"
-                  alt={bookImageAlt}
+                  src={content.image.src}
+                  alt={content.image.alt}
                   width={1042}
                   height={1600}
                   sizes="(max-width: 1024px) 100vw, 420px"
@@ -126,13 +117,13 @@ export default function AboutBookSection({
 
               <div className="px-1 lg:px-5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-                  Produção jurídica
+                  {content.eyebrow}
                 </p>
                 <h2 className="mt-4 text-[42px] leading-[0.92] tracking-[-0.045em] text-[var(--color-transparency)] lg:text-[48px]">
-                  {aboutBookTopicTitle}
+                  {content.title}
                 </h2>
                 <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(247,244,239,0.82)]">
-                  {aboutBookTopicParagraphs.map((paragraph) => (
+                  {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
@@ -145,8 +136,8 @@ export default function AboutBookSection({
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <article className="relative overflow-hidden border border-[rgba(247,244,239,0.22)] bg-[rgba(247,244,239,0.04)] p-3">
                 <Image
-                  src="/book2.png"
-                  alt={bookImageAlt}
+                  src={content.image.src}
+                  alt={content.image.alt}
                   width={1042}
                   height={1600}
                   sizes="(max-width: 1024px) 100vw, 520px"
@@ -155,13 +146,13 @@ export default function AboutBookSection({
               </article>
               <article className="border border-[rgba(247,244,239,0.22)] px-7 py-8 lg:px-9 lg:py-9">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
-                  Produção jurídica
+                  {content.eyebrow}
                 </p>
                 <h2 className="type-section-title mt-6 text-[var(--color-transparency)]">
-                  {aboutBookTopicTitle}
+                  {content.title}
                 </h2>
                 <div className="mt-8 space-y-5 border-l border-[rgba(247,244,239,0.2)] pl-6 text-[16px] leading-[1.82] text-[rgba(247,244,239,0.82)]">
-                  {aboutBookTopicParagraphs.map((paragraph) => (
+                  {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
@@ -175,13 +166,13 @@ export default function AboutBookSection({
               <div className="grid lg:grid-cols-[minmax(0,0.95fr)_minmax(320px,0.5fr)]">
                 <div className="px-7 py-8 lg:px-10 lg:py-10">
                   <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
-                    Produção jurídica
+                    {content.eyebrow}
                   </p>
                   <h2 className="type-section-title mt-5 text-[var(--color-transparency)]">
-                    {aboutBookTopicTitle}
+                    {content.title}
                   </h2>
                   <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(247,244,239,0.82)]">
-                    {aboutBookTopicParagraphs.map((paragraph) => (
+                    {content.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
                   </div>
@@ -189,15 +180,15 @@ export default function AboutBookSection({
                 </div>
                 <div className="relative min-h-[300px] border-t border-[rgba(247,244,239,0.22)] lg:border-l lg:border-t-0">
                   <Image
-                    src="/book2.png"
-                    alt={bookImageAlt}
+                    src={content.image.src}
+                    alt={content.image.alt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 360px"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(36,68,62,0.08),rgba(36,68,62,0.55))]" />
                   <p className="absolute bottom-4 left-4 max-w-[240px] text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-transparency)]">
-                    Prefácio de Rodrigo da Cunha Pereira
+                    {content.image.supportingLabel}
                   </p>
                 </div>
               </div>
@@ -220,8 +211,8 @@ export default function AboutBookSection({
             <div className="grid gap-6 px-7 py-8 lg:grid-cols-[minmax(280px,0.42fr)_minmax(0,1fr)] lg:px-10 lg:py-10">
               <article className="card-surface-warm overflow-hidden p-3">
                 <Image
-                  src="/book2.png"
-                  alt={bookImageAlt}
+                  src={content.image.src}
+                  alt={content.image.alt}
                   width={1042}
                   height={1600}
                   sizes="(max-width: 1024px) 100vw, 340px"
@@ -230,13 +221,13 @@ export default function AboutBookSection({
               </article>
               <article>
                 <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
-                  Produção jurídica
+                  {content.eyebrow}
                 </p>
                 <h2 className="type-section-title mt-5 text-[var(--color-trust)]">
-                  {aboutBookTopicTitle}
+                  {content.title}
                 </h2>
                 <div className="mt-8 space-y-5 text-[16px] leading-[1.82] text-[rgba(36,68,62,0.76)]">
-                  {aboutBookTopicParagraphs.map((paragraph) => (
+                  {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { siteContent, type AboutPresenceItem } from "@/content/site-content";
 import type {
   SectionBackgroundStyle,
   SiteSectionVariant,
@@ -9,32 +10,7 @@ import type {
 import SharedOverlay from "./shared-overlay";
 import { getSectionBackgroundClassName } from "./site-style";
 
-type PresenceItem = {
-  alt: string;
-  height: number;
-  label: string;
-  src: string;
-  width: number;
-};
-
 type AboutPresenceVariant = "default" | "v3" | "v5";
-
-const presenceTitle = "Atuação para além do processo";
-const presenceDescription =
-  "Presença e contribuição no cenário jurídico, acadêmico e institucional";
-
-const presenceItems: PresenceItem[] = [
-  { src: "/atua1.jpeg", alt: "Participação em conteúdo institucional", label: "Institucional", width: 1080, height: 1920 },
-  { src: "/atua2.jpeg", alt: "Atuação em contexto acadêmico", label: "Acadêmico", width: 1080, height: 1920 },
-  { src: "/atua3.jpeg", alt: "Participação em mídia jurídica", label: "Mídia", width: 1080, height: 1920 },
-  { src: "/atua4.jpeg", alt: "Contribuição em evento da área jurídica", label: "Eventos", width: 736, height: 1280 },
-  { src: "/atua5.jpeg", alt: "Presença em atividade profissional pública", label: "Presença pública", width: 1200, height: 1600 },
-  { src: "/atua6.jpeg", alt: "Registro de atuação docente", label: "Docência", width: 810, height: 1080 },
-  { src: "/atua7.jpeg", alt: "Participação institucional em direito de família", label: "IBDFAM", width: 960, height: 1280 },
-  { src: "/atua8.jpeg", alt: "Contribuição em produção e debate jurídico", label: "Debate jurídico", width: 894, height: 1114 },
-];
-
-const repeatedPresenceItems = [...presenceItems, ...presenceItems];
 
 function normalizeAboutPresenceVariant(
   variant: SiteSectionVariant,
@@ -46,21 +22,27 @@ function normalizeAboutPresenceVariant(
   return "default";
 }
 
-function SectionIntro({ centered = true }: Readonly<{ centered?: boolean }>) {
+function SectionIntro({
+  centered = true,
+  content,
+}: Readonly<{
+  centered?: boolean;
+  content: typeof siteContent.pages.about.presence;
+}>) {
   return (
     <div className={centered ? "mx-auto max-w-[820px] text-center" : "max-w-[540px]"}>
       {centered ? (
-        <p className="type-kicker-centered text-[var(--color-humanity)]">Atuação institucional</p>
+        <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
       ) : (
         <div className="section-kicker-inline">
-          <p className="section-kicker-inline-label">Atuação institucional</p>
+          <p className="section-kicker-inline-label">{content.eyebrow}</p>
         </div>
       )}
 
-      <h2 className="type-section-title mt-5 text-[var(--color-trust)]">{presenceTitle}</h2>
+      <h2 className="type-section-title mt-5 text-[var(--color-trust)]">{content.title}</h2>
 
       <p className="type-section-body mt-6 text-[rgba(36,68,62,0.74)]">
-        {presenceDescription}
+        {content.description}
       </p>
     </div>
   );
@@ -75,12 +57,12 @@ function PresenceImageCard({
   onOpen,
   sizes,
 }: Readonly<{
-  item: PresenceItem;
+  item: AboutPresenceItem;
   className?: string;
   centerImageVertically?: boolean;
   imageClassName?: string;
   label?: boolean;
-  onOpen: (item: PresenceItem) => void;
+  onOpen: (item: AboutPresenceItem) => void;
   sizes: string;
 }>) {
   return (
@@ -114,12 +96,16 @@ function PresenceImageCard({
 
 function V2DualParallaxGallery({
   onOpen,
+  content,
 }: Readonly<{
-  onOpen: (item: PresenceItem) => void;
+  onOpen: (item: AboutPresenceItem) => void;
+  content: typeof siteContent.pages.about.presence;
 }>) {
+  const repeatedPresenceItems = [...content.items, ...content.items];
+
   return (
     <>
-      <SectionIntro />
+      <SectionIntro content={content} />
 
       <div className="mt-14 space-y-4">
         <div className="about-presence-viewport relative overflow-hidden">
@@ -170,17 +156,19 @@ function V2DualParallaxGallery({
 
 function V3SplitVerticalGallery({
   onOpen,
+  content,
 }: Readonly<{
-  onOpen: (item: PresenceItem) => void;
+  onOpen: (item: AboutPresenceItem) => void;
+  content: typeof siteContent.pages.about.presence;
 }>) {
-  const leftColumnItems = presenceItems.slice(0, 5);
-  const rightColumnItems = presenceItems.slice(5);
+  const leftColumnItems = content.items.slice(0, 5);
+  const rightColumnItems = content.items.slice(5);
   const repeatedLeftColumnItems = [...leftColumnItems, ...leftColumnItems];
   const repeatedRightColumnItems = [...rightColumnItems, ...rightColumnItems];
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.92fr)] lg:items-center">
-      <SectionIntro centered={false} />
+      <SectionIntro centered={false} content={content} />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="about-presence-viewport-y relative h-[560px] overflow-hidden">
@@ -229,12 +217,16 @@ function V3SplitVerticalGallery({
 
 function V5InstitutionalTimeline({
   onOpen,
+  content,
 }: Readonly<{
-  onOpen: (item: PresenceItem) => void;
+  onOpen: (item: AboutPresenceItem) => void;
+  content: typeof siteContent.pages.about.presence;
 }>) {
+  const repeatedPresenceItems = [...content.items, ...content.items];
+
   return (
     <>
-      <SectionIntro />
+      <SectionIntro content={content} />
 
       <div className="about-presence-viewport relative mt-14 overflow-hidden">
         <div className="pointer-events-none absolute left-0 right-0 top-[7.25rem] z-0 hidden h-px bg-[rgba(160,128,93,0.32)] md:block" />
@@ -270,7 +262,8 @@ export default function AboutPresenceSection({
   variant?: SiteSectionVariant;
 }>) {
   const safeVariant = normalizeAboutPresenceVariant(variant);
-  const [activeItem, setActiveItem] = useState<PresenceItem | null>(null);
+  const content = siteContent.pages.about.presence;
+  const [activeItem, setActiveItem] = useState<AboutPresenceItem | null>(null);
 
   return (
     <>
@@ -280,10 +273,14 @@ export default function AboutPresenceSection({
       >
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           {safeVariant === "default" && (
-            <V2DualParallaxGallery onOpen={setActiveItem} />
+            <V2DualParallaxGallery onOpen={setActiveItem} content={content} />
           )}
-          {safeVariant === "v3" && <V3SplitVerticalGallery onOpen={setActiveItem} />}
-          {safeVariant === "v5" && <V5InstitutionalTimeline onOpen={setActiveItem} />}
+          {safeVariant === "v3" && (
+            <V3SplitVerticalGallery onOpen={setActiveItem} content={content} />
+          )}
+          {safeVariant === "v5" && (
+            <V5InstitutionalTimeline onOpen={setActiveItem} content={content} />
+          )}
         </div>
       </section>
 
@@ -291,7 +288,7 @@ export default function AboutPresenceSection({
         isOpen={Boolean(activeItem)}
         onClose={() => setActiveItem(null)}
         ariaLabel={activeItem?.alt ?? "Imagem ampliada"}
-        closeButtonLabel="Fechar imagem ampliada"
+        closeButtonLabel={content.overlayCloseLabel}
         containerClassName="max-w-[1200px]"
       >
         {activeItem ? (

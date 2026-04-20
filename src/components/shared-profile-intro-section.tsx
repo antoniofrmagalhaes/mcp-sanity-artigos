@@ -30,7 +30,9 @@ export default function SharedProfileIntroSection({
 }>) {
   const safeVariant = normalizeProfileIntroVariant(variant);
   const profile = siteContent.pages.home.profileSplit;
-  const profileIntro = profile.intro;
+  const profileIntro = simplified
+    ? siteContent.pages.home.profileSplit.intro
+    : siteContent.pages.about.intro;
   const profileImageSrc = simplified ? '/about_pic_1.jpeg' : profile.imageSrc;
   const sectionClassName = simplified
     ? `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden bg-[linear-gradient(180deg,rgba(246,240,231,0.82)_0%,rgba(251,248,242,0.68)_95%,rgba(251,248,242,0)_100%)] backdrop-blur-[1px]`
@@ -44,7 +46,7 @@ export default function SharedProfileIntroSection({
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(255,255,255,0.26),rgba(255,255,255,0))]" />
       <div className="pointer-events-none absolute right-[-6rem] top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.2),rgba(203,170,139,0))] blur-3xl" />
 
-      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-14 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:px-10 lg:py-24">
+      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-14 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:px-10 lg:py-28">
         <div className="relative z-10 max-w-[720px]">
           <div className="section-kicker-inline">
             <p className="section-kicker-inline-label">{profileIntro.eyebrow}</p>

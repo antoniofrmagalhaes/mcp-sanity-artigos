@@ -3,13 +3,13 @@ import CtaButton from "./cta-button";
 import { siteContent } from "@/content/site-content";
 
 export default function AboutCtaSection() {
-  const cta = siteContent.pages.home.backgroundCta;
+  const cta = siteContent.pages.about.cta;
 
   return (
     <section className="pb-18 lg:pb-24">
       <div className="mx-auto w-full max-w-[1180px] px-6 lg:px-10">
         <div className="card-surface-warm px-7 py-10 text-center lg:px-12 lg:py-12">
-          <p className="type-kicker-centered text-[var(--color-humanity)]">Próximo passo</p>
+          <p className="type-kicker-centered text-[var(--color-humanity)]">{cta.eyebrow}</p>
           <h2 className="type-section-title mt-6 text-[var(--color-trust)]">
             {cta.title}
           </h2>
@@ -17,12 +17,12 @@ export default function AboutCtaSection() {
             {cta.description}
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <CtaButton href={cta.cta.href}>{cta.cta.label}</CtaButton>
+            <CtaButton href={cta.primaryCta.href}>{cta.primaryCta.label}</CtaButton>
             <Link
-              href="/contato"
+              href={cta.secondaryCta.href}
               className="action-base type-action-label cta-outline-light px-6"
             >
-              Entrar em contato
+              {cta.secondaryCta.label}
             </Link>
           </div>
         </div>

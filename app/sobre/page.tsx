@@ -3,11 +3,13 @@ import AboutBookSection from "@/components/about-book-section";
 import AboutCtaSection from "@/components/about-cta-section";
 import AboutPresenceSection from "@/components/about-presence-section";
 import SharedProfileIntroSection from "@/components/shared-profile-intro-section";
+import { siteContent } from "@/content/site-content";
+
+const aboutMetadata = siteContent.pages.about.metadata;
 
 export const metadata: Metadata = {
-  title: "Sobre | Nathália Valadares",
-  description:
-    "Conheça a atuação de Nathália Valadares em Direito de Família e Sucessões, com abordagem estratégica, humana e tecnicamente rigorosa.",
+  title: aboutMetadata.title,
+  description: aboutMetadata.description,
 };
 
 export default function AboutPage() {
