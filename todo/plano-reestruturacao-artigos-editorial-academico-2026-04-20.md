@@ -3,6 +3,19 @@
 ## Objetivo
 Adequar o schema de `article` ao tipo de conteudo que a cliente efetivamente produz: textos longos, autorais, com estrutura proxima de artigo cientifico e necessidade de hierarquia editorial mais precisa do que o modelo atual permite.
 
+## Decisao Atual de Escopo
+Este plano passa a assumir ruptura deliberada com o modelo atual.
+
+Premissas atualizadas:
+- o site ainda nao foi para producao;
+- os artigos atuais nao precisam ser preservados;
+- nao ha necessidade de compatibilidade com seeds, schema, queries ou renderizacao legados;
+- a unica linha editorial que importa daqui para frente e o tipo de conteudo efetivamente escrito pela cliente.
+
+Consequencia pratica:
+- antes da nova implementacao, os artigos atuais devem ser excluidos;
+- o novo schema deve nascer limpo, sem carregar compromissos herdados de um formato de blog que nao representa o acervo real.
+
 ## Problema Atual
 Hoje o documento `article` foi desenhado para um post institucional simples:
 - metadados minimos (`category`, `excerpt`, `readTime`, um unico `author`);
@@ -167,29 +180,40 @@ Com essa modelagem, a pagina de artigo pode migrar de um layout "hero de blog + 
 
 Isso fica mais coerente com o material da cliente e reduz a gambiarra de tentar representar tudo apenas com `blockquote`.
 
-## Compatibilidade e Migracao
-Nao vale quebrar o acervo atual de uma vez. A migracao deve ser progressiva.
+## Reflexao de Produto e Escopo
+Manter compatibilidade com o formato atual seria um erro de direcao.
 
-### Estrategia recomendada
-1. Introduzir os novos tipos mantendo leitura retrocompativel do `body` atual.
-2. Adaptar a query para aceitar tanto artigos legados quanto artigos no novo formato.
-3. Atualizar a tipagem de `ArticleDetail` para suportar as duas estruturas durante a transicao.
-4. Migrar seeds e conteudos existentes em lote.
-5. Remover o formato legado apenas depois que o acervo estiver normalizado.
+Razoes:
+- o schema vigente nasceu para post institucional curto, nao para artigo juridico autoral;
+- qualquer tentativa de compatibilizacao manteria campos, validacoes e fluxos que ja estao conceitualmente errados para o uso real;
+- como nao existe obrigacao de preservar producao, o custo de carregar legado e maior do que o beneficio;
+- modelar do zero deixa o Studio, os seeds e a renderizacao mais coerentes e mais simples de operar.
+
+Portanto, a recomendacao deixa de ser migracao progressiva. A recomendacao correta passa a ser substituicao integral do modelo.
+
+## Descontinuidade do Modelo Atual
+Antes da nova implementacao, remover:
+- seeds atuais em `mcp/sanity/seeds/articles.json`;
+- campos legados do schema atual de `article`;
+- normalizadores, tipos e suposicoes de UI pensados para `category + excerpt + readTime + coverImage obrigatoria + body unico`;
+- qualquer logica de compatibilidade temporaria.
+
+O projeto deve passar a considerar apenas um tipo de artigo: o editorial-academico da cliente.
 
 ## Plano de Implementacao
 ### Fase 1 - Fundacao do schema no Sanity
-1. Extrair tipos reutilizaveis para `authorProfile`, `articleSection`, `richTextBlock`, `pullQuoteBlock`, `legalExcerptBlock`, `referenceEntry` e `footnoteEntry`.
-2. Atualizar `sanity/schemaTypes/articleType.ts` para:
+1. Excluir o modelo operacional atual de artigos, inclusive seeds e pressupostos de preenchimento.
+2. Extrair tipos reutilizaveis para `authorProfile`, `articleSection`, `richTextBlock`, `pullQuoteBlock`, `legalExcerptBlock`, `referenceEntry` e `footnoteEntry`.
+3. Reescrever `sanity/schemaTypes/articleType.ts` para:
    - trocar `author` por `authors[]`;
    - tornar `coverImage` opcional e movida para um grupo editorial mais claro;
    - adicionar `frontMatter`;
    - adicionar `sections[]`;
    - adicionar `footnotes[]` e `references[]`.
-3. Configurar previews do Studio para exibir titulo, autoria principal e modo de exibicao.
+4. Configurar previews do Studio para exibir titulo, autoria principal e modo de exibicao.
 
-### Fase 2 - Queries e normalizacao
-1. Revisar `sanity/lib/queries.ts` para projetar os novos campos.
+### Fase 2 - Queries, tipos e contratos novos
+1. Revisar `sanity/lib/queries.ts` para projetar apenas o novo formato.
 2. Atualizar `src/content/articles-content.ts` com novos tipos:
    - `ArticleAuthorProfile`
    - `ArticleFrontMatter`
@@ -197,7 +221,8 @@ Nao vale quebrar o acervo atual de uma vez. A migracao deve ser progressiva.
    - `ArticleContentBlock`
    - `ArticleFootnote`
    - `ArticleReference`
-3. Ajustar normalizadores para aceitar legado e novo schema sem quebrar a rota existente.
+3. Remover normalizadores e tipos de compatibilidade que so existem por causa do legado.
+4. Redefinir os contratos de listagem e detalhe com base no novo schema.
 
 ### Fase 3 - Renderizacao editorial
 1. Refatorar `app/artigos/[slug]/page.tsx` para renderizar:
@@ -215,7 +240,7 @@ Nao vale quebrar o acervo atual de uma vez. A migracao deve ser progressiva.
    - destaque com dourado/areia apenas como suporte.
 
 ### Fase 4 - Seeds e conteudo
-1. Atualizar `mcp/sanity/seeds/articles.json` para o novo formato.
+1. Excluir os artigos atuais e substituir `mcp/sanity/seeds/articles.json` por seeds no novo formato.
 2. Criar pelo menos um seed-modelo baseado no tipo de artigo entregue pela cliente.
 3. Definir regra editorial minima para preenchimento:
    - quando usar `abstract`;
@@ -223,9 +248,9 @@ Nao vale quebrar o acervo atual de uma vez. A migracao deve ser progressiva.
    - quando usar `legalExcerptBlock`;
    - como registrar notas e referencias.
 
-### Fase 5 - Fechamento da migracao
-1. Validar o comportamento com artigos antigos e novos.
-2. Remover campos legados apenas quando nao houver mais dependencia operacional.
+### Fase 5 - Fechamento da substituicao
+1. Validar o comportamento apenas com o novo acervo editorial.
+2. Remover qualquer resquicio de estrutura herdada do formato anterior.
 3. Revisar se a listagem `/artigos` precisa exibir metadados diferentes para esse novo posicionamento editorial.
 
 ## Riscos
@@ -236,7 +261,7 @@ Nao vale quebrar o acervo atual de uma vez. A migracao deve ser progressiva.
   Mitigacao: restringir estilos e deslocar variacoes para blocos semanticos dedicados.
 
 - Risco: migracao quebrar a rota atual de artigo.
-  Mitigacao: suportar modelo legado e novo em paralelo durante a transicao.
+  Mitigacao: assumir ruptura controlada e alinhar todo o fluxo ao novo schema desde o inicio.
 
 ## Recomendacao Final
 A melhor mudanca nao e apenas "adicionar mais estilos no rich text". Isso continuaria tratando um artigo academico como se fosse um post de blog com mais adornos.
@@ -246,4 +271,6 @@ A mudanca correta e:
 - cercar esse texto por blocos editoriais semanticos;
 - promover autoria, sumario, citacoes destacadas, notas e referencias ao nivel de schema.
 
-Essa abordagem respeita o tipo de escrita da cliente e deixa o projeto preparado para um acervo juridico autoral mais serio e consistente.
+Como o site ainda nao entrou em producao, a decisao mais correta e nao migrar o modelo atual, e sim descartá-lo.
+
+Essa abordagem respeita o tipo de escrita da cliente e deixa o projeto preparado para um acervo juridico autoral mais serio e consistente, sem carregar um legado conceitualmente errado.
