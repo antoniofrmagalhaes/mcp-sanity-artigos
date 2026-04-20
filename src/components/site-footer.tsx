@@ -4,13 +4,14 @@ import { siteContent } from "@/content/site-content";
 
 export default function SiteFooter() {
   const content = siteContent.layout.footer;
+  const footerLogoSrc = "/logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg";
 
   return (
     <footer className="site-bottom-root bg-[var(--color-trust)] text-[#f2ebe2]">
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_200px_180px_291px] lg:px-10">
         <div className="max-w-[450px] md:col-span-2 lg:order-1 lg:col-span-3 xl:order-none xl:col-span-1 lg:max-w-[550px]">
           <img
-            src="/logo.svg"
+            src={footerLogoSrc}
             alt={content.logoAlt}
             className="mb-6 h-24 w-auto"
           />
