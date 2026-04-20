@@ -371,7 +371,7 @@ const serviceItems: ServiceItem[] = [
 
 const aboutPresenceItems: AboutPresenceItem[] = [
   {
-    src: '/atua1.jpeg',
+    src: '/atua1.png',
     alt: 'Participação em conteúdo institucional',
     label: 'Institucional',
     width: 1080,
@@ -425,6 +425,13 @@ const aboutPresenceItems: AboutPresenceItem[] = [
     label: 'Debate jurídico',
     width: 894,
     height: 1114,
+  },
+  {
+    src: '/atua9.png',
+    alt: 'Participação em atividade institucional e acadêmica',
+    label: 'Atuação institucional',
+    width: 892,
+    height: 1116,
   },
 ];
 
