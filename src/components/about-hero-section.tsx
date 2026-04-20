@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowUpRight, BookOpenText } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type {
   SectionBackgroundStyle,
   SiteSectionVariant,
@@ -14,7 +14,6 @@ const aboutHeroTitle = 'Atuação qualificada em Direito de Família e Sucessõe
 const aboutHeroSummary =
   'É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.';
 
-const bookPublisherUrl = 'https://www.jurua.com.br/shop_item.asp?id=29706';
 const linkedinUrl = 'https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/';
 const lattesUrl = 'http://lattes.cnpq.br/2654924105669407';
 
@@ -108,37 +107,6 @@ export default function AboutHeroSection({
                   sizes="(max-width: 768px) 92vw, (max-width: 1280px) 34vw, 420px"
                   className="relative z-0 h-auto w-full object-cover"
                 />
-              </div>
-            </div>
-
-            <div className="card-surface-warm relative -mt-10 ml-auto max-w-[320px] px-5 py-5">
-              <div className="flex items-start gap-4">
-                <div className="card-accent-frame flex h-13 w-13 shrink-0 items-center justify-center self-start">
-                  <BookOpenText
-                    className="h-6 w-6 text-[var(--color-elegance)]"
-                    strokeWidth={1.7}
-                  />
-                </div>
-
-                <div>
-                  <p className="text-[16px] leading-[1.6] text-[var(--color-trust)]">
-                    Autora do livro{' '}
-                    <span className="font-medium">Famílias Coparentais</span>,
-                    que pode ser adquirido no link da editora.
-                  </p>
-                  <a
-                    href={bookPublisherUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="action-base type-action-label action-text-warm group mt-3 justify-start"
-                  >
-                    Link da editora
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                      strokeWidth={1.8}
-                    />
-                  </a>
-                </div>
               </div>
             </div>
           </div>
