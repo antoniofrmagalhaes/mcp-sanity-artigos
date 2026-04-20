@@ -179,6 +179,8 @@ export function ServicesMainSection({
               <div className="mt-10">
                 <Link
                   href={selectedService.cta.href}
+                  target="_blank"
+                  rel="noreferrer"
                   className="action-base type-action-label action-text-warm"
                 >
                   {selectedService.cta.label}

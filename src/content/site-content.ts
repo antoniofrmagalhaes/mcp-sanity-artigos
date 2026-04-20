@@ -22,6 +22,7 @@ export type ServiceItem = {
   highlights: string[];
   cta: {
     label: string;
+    message: string;
     href: string;
   };
 };
@@ -396,6 +397,13 @@ export type SiteContent = {
   };
 };
 
+const officePhone = '+55 67 99127-8331';
+
+function buildWhatsAppHref(phone: string, message: string) {
+  const sanitizedPhone = phone.replace(/\D/g, '');
+  return `https://wa.me/${sanitizedPhone}?text=${encodeURIComponent(message)}`;
+}
+
 const serviceItems: ServiceItem[] = [
   {
     slug: 'conducao-de-conflitos-familiares',
@@ -412,7 +420,12 @@ const serviceItems: ServiceItem[] = [
     ],
     cta: {
       label: 'Solicitar orientação sobre este serviço',
-      href: '/#contato',
+      message:
+        'Olá, gostaria de solicitar orientação sobre condução de conflitos familiares.',
+      href: buildWhatsAppHref(
+        officePhone,
+        'Olá, gostaria de solicitar orientação sobre condução de conflitos familiares.'
+      ),
     },
   },
   {
@@ -431,7 +444,12 @@ const serviceItems: ServiceItem[] = [
     ],
     cta: {
       label: 'Conversar sobre planejamento sucessório',
-      href: '/#contato',
+      message:
+        'Olá, gostaria de conversar sobre planejamento sucessório.',
+      href: buildWhatsAppHref(
+        officePhone,
+        'Olá, gostaria de conversar sobre planejamento sucessório.'
+      ),
     },
   },
   {
@@ -450,7 +468,11 @@ const serviceItems: ServiceItem[] = [
     ],
     cta: {
       label: 'Falar sobre acompanhamento integral',
-      href: '/#contato',
+      message: 'Olá, gostaria de falar sobre acompanhamento integral.',
+      href: buildWhatsAppHref(
+        officePhone,
+        'Olá, gostaria de falar sobre acompanhamento integral.'
+      ),
     },
   },
 ];
@@ -529,7 +551,7 @@ export const siteContent = {
         'Advogada de Família e Sucessões em Belo Horizonte/MG, com atendimento online e nacional para divórcio, guarda, inventário e planejamento sucessório.',
     },
     announcementBar: {
-      phone: '+55 67 99127-8331',
+      phone: officePhone,
       email: 'contato@nathaliavaladares.adv.br',
     },
     header: {
@@ -580,7 +602,7 @@ export const siteContent = {
       },
       contactItems: [
         { label: 'Horário', value: 'Seg-Sex 08:00-18:00' },
-        { label: 'Telefone', value: '+55 67 99127-8331' },
+        { label: 'Telefone', value: officePhone },
         { label: 'Email', value: 'contato@nathaliavaladares.adv.br' },
         { label: 'Localização', value: 'Belo Horizonte/MG' },
         { label: 'Atendimento', value: 'Presencial e online em todo o Brasil' },
