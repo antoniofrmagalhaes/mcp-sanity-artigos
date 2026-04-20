@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import ConsultationBookingPageContent from "@/components/consultation-booking-page-content";
+import { siteContent } from "@/content/site-content";
+
+const consultationBookingMetadata = siteContent.pages.consultationBooking.metadata;
 
 export const metadata: Metadata = {
-  title: "Agendar Consulta | Nathália Valadares",
-  description:
-    "Solicite seu agendamento de consulta com data e horário preferenciais e continue pelo WhatsApp.",
+  title: consultationBookingMetadata.title,
+  description: consultationBookingMetadata.description,
 };
 
 export const dynamic = "force-dynamic";

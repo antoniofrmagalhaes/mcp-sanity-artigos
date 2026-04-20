@@ -197,13 +197,14 @@ export function ServicesCtaSection({
   backgroundStyle = "none",
 }: ServicesPageSectionProps) {
   const content = siteContent.pages.home.services;
+  const pageContent = siteContent.pages.services;
 
   return (
     <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 lg:py-20`.trim()}>
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <div className="max-w-[700px]">
           <p className="text-[13px] font-medium uppercase tracking-[0.26em] text-[var(--color-humanity)]">
-            Direcionamento inicial
+            {pageContent.cta.eyebrow}
           </p>
 
           <h2 className="type-section-title mt-4 text-[var(--color-trust)]">
@@ -219,7 +220,7 @@ export function ServicesCtaSection({
           href="/#contato"
           className="action-base type-action-label cta-solid-dark px-8 py-4"
         >
-          Agendar uma conversa
+          {pageContent.cta.buttonLabel}
           <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
         </Link>
       </div>

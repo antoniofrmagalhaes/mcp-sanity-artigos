@@ -49,6 +49,11 @@ export type ContentLinkItem = {
   href: string;
 };
 
+export type MetadataContent = {
+  title: string;
+  description: string;
+};
+
 export type MediaAppearanceItem = {
   category: 'news' | 'video';
   title: string;
@@ -65,6 +70,40 @@ export type AboutPresenceItem = {
   label: string;
   src: string;
   width: number;
+};
+
+export type BookingInfoItem = {
+  label: string;
+  value: string;
+};
+
+export type BookingFieldLabels = {
+  fullName: string;
+  email: string;
+  phone: string;
+  preferredDate: string;
+  preferredTime: string;
+  notes: string;
+};
+
+export type BookingFormDefaults = {
+  fullName: string;
+  email: string;
+  phone: string;
+  preferredTime: string;
+  notes: string;
+};
+
+export type PrivacyPolicyFactItem = {
+  label: string;
+  value: string;
+};
+
+export type PrivacyPolicySection = {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  listItems?: string[];
 };
 
 export type SiteContent = {
@@ -299,6 +338,53 @@ export type SiteContent = {
         backLabel: string;
         backHref: string;
       };
+    };
+    services: {
+      metadata: MetadataContent;
+      cta: {
+        eyebrow: string;
+        buttonLabel: string;
+      };
+    };
+    consultationBooking: {
+      metadata: MetadataContent;
+      eyebrow: string;
+      title: string;
+      description: string;
+      infoItems: BookingInfoItem[];
+      timeSlots: string[];
+      form: {
+        fields: BookingFieldLabels;
+        placeholders: BookingFieldLabels;
+        summaryTitle: string;
+        summaryPrefix: string;
+        summaryFallback: string;
+        submitLabel: string;
+        submittingLabel: string;
+        submitHelpText: string;
+        defaultValues: BookingFormDefaults;
+      };
+    };
+    privacyPolicy: {
+      metadata: MetadataContent;
+      hero: {
+        eyebrow: string;
+        title: string;
+        description: string;
+      };
+      facts: PrivacyPolicyFactItem[];
+      indexTitle: string;
+      contactCard: {
+        eyebrow: string;
+        description: string;
+        primaryValue: string;
+        secondaryValue: string;
+        ctaLabel: string;
+        ctaHref: string;
+      };
+      sections: PrivacyPolicySection[];
+      lastUpdatedLabel: string;
+      lastUpdatedText: string;
     };
     mediaAppearances: {
       eyebrow: string;
@@ -926,6 +1012,182 @@ export const siteContent = {
         backLabel: 'Voltar para a home',
         backHref: '/',
       },
+    },
+    services: {
+      metadata: {
+        title: 'Serviços | Nathália Valadares',
+        description:
+          'Conheça os serviços jurídicos em família e sucessões, com detalhamento centralizado em uma única página.',
+      },
+      cta: {
+        eyebrow: 'Direcionamento inicial',
+        buttonLabel: 'Agendar uma conversa',
+      },
+    },
+    consultationBooking: {
+      metadata: {
+        title: 'Agendar Consulta | Nathália Valadares',
+        description:
+          'Solicite seu agendamento de consulta com data e horário preferenciais e continue pelo WhatsApp.',
+      },
+      eyebrow: 'Agendamento',
+      title: 'Solicite seu agendamento com data e horario preferenciais.',
+      description:
+        'Preencha seus dados, escolha a melhor data e o horario desejado. Ao continuar, o WhatsApp será aberto com a mensagem pronta para envio.',
+      infoItems: [
+        {
+          label: 'Atendimento',
+          value: 'Consultas entre 09h e 18h, de segunda a sexta.',
+        },
+        {
+          label: 'Canal',
+          value: 'Solicitação enviada diretamente pelo WhatsApp.',
+        },
+        {
+          label: 'Resposta',
+          value: 'Retorno inicial em até 1 dia útil.',
+        },
+        {
+          label: 'Telefone',
+          value: '+55 67 99127-8331',
+        },
+      ],
+      timeSlots: [
+        '09:00',
+        '10:00',
+        '11:00',
+        '12:00',
+        '13:00',
+        '14:00',
+        '15:00',
+        '16:00',
+        '17:00',
+        '18:00',
+      ],
+      form: {
+        fields: {
+          fullName: 'Nome completo',
+          email: 'E-mail',
+          phone: 'Telefone',
+          preferredDate: 'Data preferencial',
+          preferredTime: 'Horário preferencial',
+          notes: 'Observações',
+        },
+        placeholders: {
+          fullName: 'Seu nome',
+          email: 'voce@exemplo.com',
+          phone: '(00) 00000-0000',
+          preferredDate: '',
+          preferredTime: '',
+          notes: 'Se desejar, informe brevemente o contexto do atendimento.',
+        },
+        summaryTitle: 'Resumo da solicitação',
+        summaryPrefix: 'Data selecionada:',
+        summaryFallback: 'Escolha uma data para montar a mensagem de agendamento.',
+        submitLabel: 'Continuar pelo WhatsApp',
+        submittingLabel: 'Preparando...',
+        submitHelpText:
+          'O WhatsApp será aberto com a mensagem pronta para envio ao número do escritório.',
+        defaultValues: {
+          fullName: 'Cliente Teste',
+          email: 'cliente.teste@exemplo.com',
+          phone: '(11) 99999-1234',
+          preferredTime: '10:00',
+          notes:
+            'Gostaria de uma conversa inicial para entender a melhor orientação jurídica para o meu caso.',
+        },
+      },
+    },
+    privacyPolicy: {
+      metadata: {
+        title: 'Política de Privacidade | Nathália Valadares',
+        description:
+          'Entenda como os dados pessoais são coletados, utilizados, compartilhados e protegidos neste site, com base na LGPD.',
+      },
+      hero: {
+        eyebrow: 'Transparência e proteção de dados',
+        title: 'Política de Privacidade',
+        description:
+          'Esta política descreve, de forma clara e objetiva, como tratamos dados pessoais em nosso site e nos canais de contato vinculados a ele.',
+      },
+      facts: [
+        { label: 'Controlador dos dados', value: '[NOME DA EMPRESA]' },
+        {
+          label: 'Canal para direitos do titular',
+          value: '[EMAIL DE CONTATO]',
+        },
+        { label: 'Site de referência', value: '[URL DO SITE]' },
+        { label: 'Atendimento', value: '[CANAL DE ATENDIMENTO]' },
+      ],
+      indexTitle: 'Índice da política',
+      contactCard: {
+        eyebrow: 'Canal de contato',
+        description:
+          'Para dúvidas sobre dados pessoais ou para exercer seus direitos de titular, utilize:',
+        primaryValue: '[EMAIL DE CONTATO]',
+        secondaryValue: '[CANAL DE ATENDIMENTO]',
+        ctaLabel: 'Ir para página de contato',
+        ctaHref: '/contato',
+      },
+      sections: [
+        {
+          id: 'introducao',
+          title: '1. Introdução',
+          paragraphs: [
+            'Esta Política de Privacidade explica como tratamos dados pessoais de quem acessa e utiliza este site, inclusive em contatos feitos por formulários e canais digitais.',
+            'Nosso compromisso é conduzir esse tratamento com transparência, finalidade definida e respeito aos direitos previstos na Lei Geral de Proteção de Dados Pessoais (LGPD - Lei nº 13.709/2018).',
+          ],
+        },
+        {
+          id: 'controlador',
+          title: '2. Quem somos e quem é o controlador',
+          paragraphs: [
+            'O controlador dos dados pessoais tratados neste site é [NOME DA EMPRESA].',
+            'Para assuntos relacionados a dados pessoais, solicitações de titulares ou dúvidas sobre esta política, utilize o canal:',
+          ],
+          listItems: [
+            'E-mail: [EMAIL DE CONTATO]',
+            'Site: [URL DO SITE]',
+            'Atendimento: [CANAL DE ATENDIMENTO]',
+          ],
+        },
+        {
+          id: 'dados-coletados',
+          title: '3. Quais dados coletamos',
+          paragraphs: [
+            'Podemos tratar dados fornecidos diretamente por você e dados coletados de forma automática durante a navegação.',
+          ],
+          listItems: [
+            'Dados informados em formulários: nome, e-mail, telefone e conteúdo de mensagens enviadas.',
+            'Dados de navegação: endereço IP, tipo de dispositivo, navegador, páginas acessadas, data e hora de acesso e dados técnicos semelhantes.',
+            'Dados de cookies e tecnologias correlatas quando necessários para funcionamento, medição de desempenho e melhoria da experiência.',
+          ],
+        },
+        {
+          id: 'finalidades',
+          title: '4. Finalidades do tratamento',
+          paragraphs: [
+            'Tratamos dados pessoais para finalidades legítimas e específicas, como responder solicitações, prestar atendimento, aprimorar segurança e cumprir obrigações legais.',
+          ],
+        },
+        {
+          id: 'direitos',
+          title: '5. Direitos do titular',
+          paragraphs: [
+            'Nos termos da LGPD, você pode solicitar, quando cabível, confirmação da existência de tratamento, acesso, correção, anonimização, bloqueio, eliminação, portabilidade e informações sobre compartilhamento.',
+          ],
+        },
+        {
+          id: 'alteracoes',
+          title: '6. Alterações desta política',
+          paragraphs: [
+            'Esta política pode ser atualizada para refletir melhorias de processo, mudanças legais ou evoluções operacionais.',
+            'A versão vigente estará sempre disponível nesta página, com a indicação da data da última atualização.',
+          ],
+        },
+      ],
+      lastUpdatedLabel: 'Data da última atualização',
+      lastUpdatedText: 'Esta política foi atualizada em 15 de abril de 2026.',
     },
     mediaAppearances: {
       eyebrow: 'Imprensa',

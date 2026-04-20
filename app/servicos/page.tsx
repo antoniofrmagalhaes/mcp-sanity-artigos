@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import ContactSection from "@/components/contact-section";
 import ServicesPageContent from "@/components/services-page-content";
+import { siteContent } from "@/content/site-content";
+
+const servicesMetadata = siteContent.pages.services.metadata;
 
 export const metadata: Metadata = {
-  title: "Serviços | Nathália Valadares",
-  description:
-    "Conheça os serviços jurídicos em família e sucessões, com detalhamento centralizado em uma única página.",
+  title: servicesMetadata.title,
+  description: servicesMetadata.description,
 };
 
 export default function ServicesPage() {

@@ -6,19 +6,6 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { siteContent } from "@/content/site-content";
 
-const TIME_SLOTS = [
-  "09:00",
-  "10:00",
-  "11:00",
-  "12:00",
-  "13:00",
-  "14:00",
-  "15:00",
-  "16:00",
-  "17:00",
-  "18:00",
-] as const;
-
 const bookingFormSchema = z.object({
   fullName: z.string().trim().min(3, "Informe seu nome completo."),
   email: z.email("Informe um e-mail valido."),
@@ -50,6 +37,7 @@ function normalizePhone(phone: string) {
 }
 
 export default function ConsultationBookingPageContent() {
+  const content = siteContent.pages.consultationBooking;
   const officePhone = siteContent.layout.announcementBar.phone;
   const whatsappPhone = normalizePhone(officePhone);
   const today = useMemo(() => new Date().toISOString().split("T")[0], []);
@@ -70,13 +58,12 @@ export default function ConsultationBookingPageContent() {
       )
     ),
     defaultValues: {
-      fullName: "Cliente Teste",
-      email: "cliente.teste@exemplo.com",
-      phone: "(11) 99999-1234",
+      fullName: content.form.defaultValues.fullName,
+      email: content.form.defaultValues.email,
+      phone: content.form.defaultValues.phone,
       preferredDate: today,
-      preferredTime: "10:00",
-      notes:
-        "Gostaria de uma conversa inicial para entender a melhor orientação jurídica para o meu caso.",
+      preferredTime: content.form.defaultValues.preferredTime,
+      notes: content.form.defaultValues.notes,
     },
     mode: "onBlur",
   });
@@ -112,58 +99,56 @@ export default function ConsultationBookingPageContent() {
         <div className="max-w-[560px]">
           <div className="section-kicker-inline mb-8">
             <p className="section-kicker-inline-label">
-              Agendamento
+              {content.eyebrow}
             </p>
           </div>
 
           <h1 className="type-section-title max-w-[560px] text-[var(--color-trust)]">
-            Solicite seu agendamento com data e horario preferenciais.
+            {content.title}
           </h1>
 
           <div className="mt-8 max-w-[520px] border-l border-[rgba(160,128,93,0.28)] pl-5">
             <p className="type-section-body text-[rgba(36,68,62,0.82)]">
-              Preencha seus dados, escolha a melhor data e o horario desejado. Ao
-              continuar, o WhatsApp será aberto com a mensagem pronta para envio.
+              {content.description}
             </p>
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            <BookingInfoItem
-              label="Atendimento"
-              value="Consultas entre 09h e 18h, de segunda a sexta."
-            />
-            <BookingInfoItem
-              label="Canal"
-              value="Solicitação enviada diretamente pelo WhatsApp."
-            />
-            <BookingInfoItem
-              label="Resposta"
-              value="Retorno inicial em até 1 dia útil."
-            />
-            <BookingInfoItem
-              label="Telefone"
-              value={officePhone}
-            />
+            {content.infoItems.map((item) => (
+              <BookingInfoItem
+                key={item.label}
+                label={item.label}
+                value={item.label === "Telefone" ? officePhone : item.value}
+              />
+            ))}
           </div>
         </div>
 
         <div className="border border-[rgba(36,68,62,0.08)] bg-[#f9f9f6] p-6 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:p-8">
           <form className="grid gap-6" noValidate onSubmit={handleSubmit(onSubmit)}>
             <div className="grid gap-5 md:grid-cols-2">
-              <BookingField label="Nome completo" error={errors.fullName?.message} required>
+              <BookingField
+                label={content.form.fields.fullName}
+                error={errors.fullName?.message}
+                required
+              >
                 <input
                   type="text"
-                  placeholder="Seu nome"
+                  placeholder={content.form.placeholders.fullName}
                   aria-invalid={Boolean(errors.fullName)}
                   {...register("fullName")}
                   className={inputClassName(Boolean(errors.fullName))}
                 />
               </BookingField>
 
-              <BookingField label="Telefone" error={errors.phone?.message} required>
+              <BookingField
+                label={content.form.fields.phone}
+                error={errors.phone?.message}
+                required
+              >
                 <input
                   type="tel"
-                  placeholder="(00) 00000-0000"
+                  placeholder={content.form.placeholders.phone}
                   aria-invalid={Boolean(errors.phone)}
                   {...register("phone")}
                   className={inputClassName(Boolean(errors.phone))}
@@ -171,10 +156,14 @@ export default function ConsultationBookingPageContent() {
               </BookingField>
             </div>
 
-            <BookingField label="E-mail" error={errors.email?.message} required>
+            <BookingField
+              label={content.form.fields.email}
+              error={errors.email?.message}
+              required
+            >
               <input
                 type="email"
-                placeholder="voce@exemplo.com"
+                placeholder={content.form.placeholders.email}
                 aria-invalid={Boolean(errors.email)}
                 {...register("email")}
                 className={inputClassName(Boolean(errors.email))}
@@ -183,7 +172,7 @@ export default function ConsultationBookingPageContent() {
 
             <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
               <BookingField
-                label="Data preferencial"
+                label={content.form.fields.preferredDate}
                 error={errors.preferredDate?.message}
                 required
               >
@@ -198,11 +187,11 @@ export default function ConsultationBookingPageContent() {
 
               <div className="grid gap-2">
                 <span className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-lightness)]">
-                  Horário preferencial
+                  {content.form.fields.preferredTime}
                   <span className="ml-1 text-[#b85c4b]">*</span>
                 </span>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {TIME_SLOTS.map((slot) => {
+                  {content.timeSlots.map((slot) => {
                     const isSelected = selectedTime === slot;
 
                     return (
@@ -235,10 +224,10 @@ export default function ConsultationBookingPageContent() {
               </div>
             </div>
 
-            <BookingField label="Observações" error={errors.notes?.message}>
+            <BookingField label={content.form.fields.notes} error={errors.notes?.message}>
               <textarea
                 rows={7}
-                placeholder="Se desejar, informe brevemente o contexto do atendimento."
+                placeholder={content.form.placeholders.notes}
                 aria-invalid={Boolean(errors.notes)}
                 {...register("notes")}
                 className={`${textareaClassName(Boolean(errors.notes))} resize-y`}
@@ -247,12 +236,12 @@ export default function ConsultationBookingPageContent() {
 
             <div className="border border-[rgba(36,68,62,0.08)] bg-white px-5 py-4">
               <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                Resumo da solicitação
+                {content.form.summaryTitle}
               </p>
               <p className="mt-3 text-[15px] leading-[1.65] text-[rgba(36,68,62,0.72)]">
                 {selectedDate
-                  ? `Data selecionada: ${formatDateForMessage(selectedDate)}`
-                  : "Escolha uma data para montar a mensagem de agendamento."}
+                  ? `${content.form.summaryPrefix} ${formatDateForMessage(selectedDate)}`
+                  : content.form.summaryFallback}
                 {selectedTime ? ` Horário preferencial: ${selectedTime}.` : ""}
               </p>
             </div>
@@ -263,12 +252,11 @@ export default function ConsultationBookingPageContent() {
                 disabled={isSubmitting}
                 className="action-base type-action-label cta-solid-dark min-w-[260px] cursor-pointer px-8 py-4 disabled:cursor-default disabled:opacity-70"
               >
-                {isSubmitting ? "Preparando..." : "Continuar pelo WhatsApp"}
+                {isSubmitting ? content.form.submittingLabel : content.form.submitLabel}
               </button>
 
               <p className="text-[14px] leading-[1.6] text-[rgba(36,68,62,0.58)]">
-                O WhatsApp será aberto com a mensagem pronta para envio ao número
-                do escritório.
+                {content.form.submitHelpText}
               </p>
             </div>
           </form>
