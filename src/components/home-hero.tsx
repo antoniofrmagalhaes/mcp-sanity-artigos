@@ -187,7 +187,6 @@ export default function HomeHero() {
   const content = siteContent.pages.home.hero;
   const isEditorialVariant = false;
   const isVideoBackgroundVariant = true;
-  const heroVideoSource = "/C0113_compressed.mp4";
   const videoOverlayClassName = "bg-[rgba(247,244,239,0.72)]";
   const usesEditorialLayout = isEditorialVariant || isVideoBackgroundVariant;
   const heroDividerClasses = getHeroDividerClasses(HOME_HERO_DIVIDER_STYLE, usesEditorialLayout);
@@ -221,7 +220,7 @@ export default function HomeHero() {
               playsInline
               aria-hidden="true"
             >
-              <source src={heroVideoSource} type="video/mp4" />
+              <source src={content.media.videoSrc} type="video/mp4" />
             </video>
             <div className={`hero-video-overlay absolute inset-0 ${videoOverlayClassName}`} />
           </>
@@ -244,9 +243,7 @@ export default function HomeHero() {
             }`}
           >
             <div className="hero-kicker section-kicker-inline">
-              <p className="section-kicker-inline-label">
-                Advocacia em fami&#769;lia e sucess&#245;es
-              </p>
+              <p className="section-kicker-inline-label">{content.eyebrow}</p>
             </div>
 
             <h1
@@ -282,7 +279,7 @@ export default function HomeHero() {
           <div className="hero-visual relative z-10 hidden shrink-0 justify-end lg:flex">
             <div className="hero-visual-frame relative max-w-[420px]">
               <img
-                src="/hero_no_bg.png"
+                src={content.media.imageSrc}
                 alt=""
                 aria-hidden="true"
                 className="hero-visual-image h-full w-auto object-contain"

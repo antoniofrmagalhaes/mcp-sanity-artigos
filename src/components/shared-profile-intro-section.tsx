@@ -9,17 +9,6 @@ import type {
 import { siteContent } from "@/content/site-content";
 import { getSectionBackgroundClassName } from './site-style';
 
-const aboutHeroTitle = 'Atuação qualificada em Direito de Família e Sucessões';
-
-const aboutHeroSummary =
-  'É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.';
-
-const aboutHeroExtendedSummary =
-  'Com atuação dedicada ao Direito de Família e Sucessões, possui formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.';
-
-const linkedinUrl = 'https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/';
-const lattesUrl = 'http://lattes.cnpq.br/2654924105669407';
-
 type ProfileIntroVariant = 'default' | 'v1';
 
 function normalizeProfileIntroVariant(variant: SiteSectionVariant): ProfileIntroVariant {
@@ -41,6 +30,7 @@ export default function SharedProfileIntroSection({
 }>) {
   const safeVariant = normalizeProfileIntroVariant(variant);
   const profile = siteContent.pages.home.profileSplit;
+  const profileIntro = profile.intro;
 
   return (
     <section
@@ -53,48 +43,39 @@ export default function SharedProfileIntroSection({
       <div className="mx-auto grid w-full max-w-[1280px] items-center gap-14 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:px-10 lg:py-24">
         <div className="relative z-10 max-w-[720px]">
           <div className="section-kicker-inline">
-            <p className="section-kicker-inline-label">Sobre a advogada</p>
+            <p className="section-kicker-inline-label">{profileIntro.eyebrow}</p>
           </div>
 
           <h1 className="type-section-title mt-6 max-w-[760px] text-[var(--color-trust)]">
-            {aboutHeroTitle}
+            {profileIntro.title}
           </h1>
 
           <p className="type-section-body mt-6 max-w-[620px] text-[rgba(36,68,62,0.76)]">
-            {aboutHeroSummary}
+            {profileIntro.summary}
           </p>
 
           {!simplified ? (
             <p className="type-section-body mt-5 max-w-[620px] text-[rgba(36,68,62,0.76)]">
-              {aboutHeroExtendedSummary}
+              {profileIntro.extendedSummary}
             </p>
           ) : null}
 
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
-            <a
-              href={linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="action-base type-action-label action-text-warm group justify-start"
-            >
-              LinkedIn
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                strokeWidth={1.8}
-              />
-            </a>
-            <a
-              href={lattesUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="action-base type-action-label action-text-warm group justify-start"
-            >
-              Currículo Lattes
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                strokeWidth={1.8}
-              />
-            </a>
+            {profileIntro.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="action-base type-action-label action-text-warm group justify-start"
+              >
+                {link.label}
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  strokeWidth={1.8}
+                />
+              </a>
+            ))}
           </div>
         </div>
 
@@ -111,7 +92,7 @@ export default function SharedProfileIntroSection({
                 <div className="absolute bottom-0 left-1/2 z-10 h-24 w-3/4 -translate-x-1/2 bg-[radial-gradient(circle,rgba(36,68,62,0.14),rgba(36,68,62,0))]" />
 
                 <Image
-                  src="/about_pic_2.jpg"
+                  src={profile.imageSrc}
                   alt={profile.imageAlt}
                   width={1042}
                   height={1600}

@@ -13,7 +13,7 @@ export default function HomeBackgroundCtaSection() {
       <div
         className="relative min-h-[440px] bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/image_3.png')",
+          backgroundImage: `url('${content.backgroundImageSrc}')`,
           backgroundPosition: "center 80%",
         }}
       >

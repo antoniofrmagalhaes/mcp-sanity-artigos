@@ -44,6 +44,11 @@ export type ArticlePreviewItem = {
   excerpt: string;
 };
 
+export type ContentLinkItem = {
+  label: string;
+  href: string;
+};
+
 export type MediaAppearanceItem = {
   category: 'news' | 'video';
   title: string;
@@ -86,6 +91,7 @@ export type SiteContent = {
   pages: {
     home: {
       hero: {
+        eyebrow: string;
         title: string;
         description: string;
         cta: {
@@ -93,18 +99,35 @@ export type SiteContent = {
           href: string;
         };
         highlights: string[];
+        media: {
+          videoSrc: string;
+          imageSrc: string;
+        };
       };
       featureCards: {
         eyebrow: string;
         title: string;
         items: FeatureItem[];
+        cta: {
+          label: string;
+          href: string;
+          ariaLabelPrefix: string;
+        };
       };
       profileSplit: {
         name: string;
         role: string;
         summary: string;
         paragraphs: string[];
+        imageSrc: string;
         imageAlt: string;
+        intro: {
+          eyebrow: string;
+          title: string;
+          summary: string;
+          extendedSummary: string;
+          links: ContentLinkItem[];
+        };
       };
       asymmetricServiceGrid: {
         topLeft: FeatureItem;
@@ -129,12 +152,37 @@ export type SiteContent = {
         eyebrow: string;
         title: string;
         description: string;
+        cta: {
+          label: string;
+          href: string;
+        };
       };
       testimonials: {
         eyebrow: string;
         title: string;
         description: string;
         items: TestimonialItem[];
+        ui: {
+          expandLabel: string;
+          collapseLabel: string;
+          editorialBadgeLabel: string;
+          accentColumnLabel: string;
+          quotePanelLabel: string;
+          statementBandLabel: string;
+          signatureFooterLabel: string;
+          eyebrowChipLabel: string;
+          sideKickerLabel: string;
+          framedQuoteLabel: string;
+          metaCardTitle: string;
+          metaCardDescription: string;
+          metaCardLabel: string;
+          cornerEmphasisLabel: string;
+          floatingSealLabel: string;
+          serviceRibbonTitle: string;
+          serviceRibbonLabel: string;
+          minimalArchiveTitle: string;
+          minimalArchiveLabel: string;
+        };
       };
       faq: {
         eyebrow: string;
@@ -157,6 +205,7 @@ export type SiteContent = {
         eyebrow: string;
         title: string;
         description: string;
+        backgroundImageSrc: string;
         cta: {
           label: string;
           href: string;
@@ -331,6 +380,7 @@ export const siteContent = {
   pages: {
     home: {
       hero: {
+        eyebrow: 'Advocacia em família e sucessões',
         title: 'Família e sucessões tratadas com firmeza, cuidado e clareza.',
         description:
           'Condução jurídica estratégica para momentos sensíveis da vida familiar e da organização patrimonial.',
@@ -343,6 +393,10 @@ export const siteContent = {
           'Estratégia Patrimonial',
           'Rigor Técnico',
         ],
+        media: {
+          videoSrc: '/C0113_compressed.mp4',
+          imageSrc: '/hero_no_bg.png',
+        },
       },
       featureCards: {
         eyebrow: 'Como podemos ajudar',
@@ -369,6 +423,11 @@ export const siteContent = {
               'Estruturação jurídica orientada à proteção do patrimônio e à perpetuidade da empresa.',
           },
         ],
+        cta: {
+          label: 'Saiba mais',
+          href: '/servicos',
+          ariaLabelPrefix: 'Saiba mais sobre',
+        },
       },
       profileSplit: {
         name: 'Nathália de Campos Valadares',
@@ -381,7 +440,26 @@ export const siteContent = {
           'A condução do caso ocorre com acompanhamento próximo ao longo de todas as etapas, garantindo clareza nas decisões, previsibilidade nos próximos passos e proteção dos interesses envolvidos, seja em demandas como divórcio, guarda, pensão alimentícia, inventário, partilha de bens ou planejamento sucessório.',
           'A atuação também se estende ao planejamento patrimonial, com estruturação de soluções jurídicas voltadas à organização (como holdings), proteção e continuidade do patrimônio, especialmente em contextos que exigem definição estratégica e segurança jurídica.'
         ],
+        imageSrc: '/about_pic_2.jpg',
         imageAlt: 'Retrato profissional de Nathália Valadares',
+        intro: {
+          eyebrow: 'Sobre a advogada',
+          title: 'Atuação qualificada em Direito de Família e Sucessões',
+          summary:
+            'É autora do livro Famílias Coparentais, Pós Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.',
+          extendedSummary:
+            'Com atuação dedicada ao Direito de Família e Sucessões, possui formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.',
+          links: [
+            {
+              label: 'LinkedIn',
+              href: 'https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/',
+            },
+            {
+              label: 'Currículo Lattes',
+              href: 'http://lattes.cnpq.br/2654924105669407',
+            },
+          ],
+        },
       },
       asymmetricServiceGrid: {
         topLeft: {
@@ -414,6 +492,10 @@ export const siteContent = {
         eyebrow: 'Cada caso exige estratégia.',
         title: 'Agende uma conversa inicial para compreender o seu cenário.',
         description: '',
+        cta: {
+          label: 'Fale conosco',
+          href: '/contato',
+        },
       },
       testimonials: {
         eyebrow: 'Depoimentos',
@@ -481,6 +563,28 @@ export const siteContent = {
               'Da minha parte, ficou perfeito Dra Nathalia. Abraços e uma boa noite!!',
           },
         ],
+        ui: {
+          expandLabel: 'Ver mais',
+          collapseLabel: 'Ver menos',
+          editorialBadgeLabel: 'Relato',
+          accentColumnLabel: 'Confiança',
+          quotePanelLabel: 'Depoimento',
+          statementBandLabel: 'Atendimento',
+          signatureFooterLabel: 'Cliente atendido',
+          eyebrowChipLabel: 'Caso conduzido',
+          sideKickerLabel: 'Escuta',
+          framedQuoteLabel: 'Confiança',
+          metaCardTitle: 'Registro',
+          metaCardDescription:
+            'Atendimento jurídico com foco em clareza e condução segura.',
+          metaCardLabel: 'Relato real',
+          cornerEmphasisLabel: 'Análise',
+          floatingSealLabel: 'Validado',
+          serviceRibbonTitle: 'Atuação',
+          serviceRibbonLabel: 'Família e patrimônio',
+          minimalArchiveTitle: 'Arquivo',
+          minimalArchiveLabel: 'Testemunho selecionado',
+        },
       },
       faq: {
         eyebrow: 'Perguntas frequentes',
@@ -589,6 +693,7 @@ export const siteContent = {
           'Uma decisão bem conduzida começa com orientação jurídica precisa',
         description:
           'Casos que envolvem família, patrimônio e sucessão exigem análise cuidadosa e definição estratégica desde o início.',
+        backgroundImageSrc: '/image_3.png',
         cta: {
           label: 'Agendar Consulta',
           href: '/agendar-consulta',

@@ -51,6 +51,7 @@ const warmLayoutByVariant: Record<HomeSectionVariant, WarmTestimonialLayout> = {
 function renderWarmTestimonialCard(
   testimonial: TestimonialItem,
   layout: WarmTestimonialLayout,
+  ui: typeof siteContent.pages.home.testimonials.ui,
   quoteConfig: {
     isTruncationEnabled: boolean;
     isExpanded: boolean;
@@ -103,7 +104,7 @@ function renderWarmTestimonialCard(
             quoteConfig.isExpanded ? 'mt-5 pt-1' : 'mt-3'
           }`}
         >
-          {quoteConfig.isExpanded ? 'Ver menos' : 'Ver mais'}
+          {quoteConfig.isExpanded ? ui.collapseLabel : ui.expandLabel}
         </button>
       ) : null}
     </div>
@@ -136,7 +137,7 @@ function renderWarmTestimonialCard(
         <>
           <div className="relative z-[1] flex items-start justify-between gap-5">
             <span className="type-kicker-centered text-[12px] text-[var(--color-elegance)]">
-              Relato
+              {ui.editorialBadgeLabel}
             </span>
 
             <div className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-[rgba(160,128,93,0.28)] bg-[rgba(160,128,93,0.08)] text-[26px] leading-none text-[var(--color-elegance)]">
@@ -158,7 +159,7 @@ function renderWarmTestimonialCard(
           <div className="flex flex-col justify-between py-1">
             <div className="h-14 w-px bg-[rgba(160,128,93,0.32)]" />
             <div className="type-kicker-centered rotate-180 text-[11px] text-[var(--color-humanity)] [writing-mode:vertical-rl]">
-              Confiança
+              {ui.accentColumnLabel}
             </div>
             <div className="h-14 w-px bg-[rgba(160,128,93,0.32)]" />
           </div>
@@ -175,7 +176,7 @@ function renderWarmTestimonialCard(
         <>
           <div className="relative z-[1] flex-1 rounded-[22px] border border-[rgba(160,128,93,0.22)] bg-[rgba(247,244,239,0.38)] px-5 py-5">
             <span className="type-kicker-centered text-[12px] text-[var(--color-humanity)]">
-              Depoimento
+              {ui.quotePanelLabel}
             </span>
 
             {renderQuote('mt-4')}
@@ -191,7 +192,7 @@ function renderWarmTestimonialCard(
           <div className="relative z-[1] flex items-center gap-3">
             <div className="h-px flex-1 bg-[rgba(160,128,93,0.34)]" />
             <span className="type-kicker-centered text-[12px] text-[var(--color-elegance)]">
-              Atendimento
+              {ui.statementBandLabel}
             </span>
             <div className="h-px flex-1 bg-[rgba(160,128,93,0.34)]" />
           </div>
@@ -219,7 +220,7 @@ function renderWarmTestimonialCard(
               </div>
 
               <div className="rounded-full border border-[rgba(160,128,93,0.24)] bg-[rgba(160,128,93,0.08)] px-3 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-elegance)]">
-                Cliente atendido
+                {ui.signatureFooterLabel}
               </div>
             </div>
           )}
@@ -231,7 +232,7 @@ function renderWarmTestimonialCard(
         <>
           <div className="relative z-[1] flex items-center justify-between gap-4">
             <div className="rounded-full border border-[rgba(160,128,93,0.24)] bg-[rgba(160,128,93,0.08)] px-3 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-elegance)]">
-              Caso conduzido
+              {ui.eyebrowChipLabel}
             </div>
 
             <div className="h-px w-16 bg-[rgba(160,128,93,0.28)]" />
@@ -256,7 +257,7 @@ function renderWarmTestimonialCard(
           <div className="flex flex-col items-center justify-between rounded-[18px] border border-[rgba(160,128,93,0.2)] bg-[rgba(247,244,239,0.3)] px-3 py-4">
             <div className="h-10 w-px bg-[rgba(160,128,93,0.28)]" />
             <span className="type-kicker-centered text-[11px] text-[var(--color-humanity)] [writing-mode:vertical-rl]">
-              Escuta
+              {ui.sideKickerLabel}
             </span>
             <div className="h-10 w-px bg-[rgba(160,128,93,0.28)]" />
           </div>
@@ -270,7 +271,7 @@ function renderWarmTestimonialCard(
             <div className="mb-4 flex items-center gap-3">
               <div className="h-px w-10 bg-[rgba(160,128,93,0.32)]" />
               <span className="type-kicker-centered text-[12px] text-[var(--color-humanity)]">
-                Confiança
+                {ui.framedQuoteLabel}
               </span>
             </div>
 
@@ -306,16 +307,16 @@ function renderWarmTestimonialCard(
           <div className="relative z-[1] mb-6 grid grid-cols-[minmax(0,1fr)_120px] gap-4 rounded-[18px] border border-[rgba(160,128,93,0.18)] bg-[rgba(247,244,239,0.28)] px-4 py-4">
             <div>
               <p className="type-kicker-centered text-[11px] text-[var(--color-humanity)]">
-                Registro
+                {ui.metaCardTitle}
               </p>
               <p className="mt-2 text-[13px] leading-[1.5] text-[rgba(36,68,62,0.64)]">
-                Atendimento juridico com foco em clareza e condução segura.
+                {ui.metaCardDescription}
               </p>
             </div>
 
             <div className="border-l border-[rgba(160,128,93,0.18)] pl-4 text-right">
               <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--color-elegance)]">
-                Relato real
+                {ui.metaCardLabel}
               </p>
               <p className="mt-3 text-[28px] leading-none text-[var(--color-humanity)]">
                 01
@@ -337,7 +338,7 @@ function renderWarmTestimonialCard(
           <div className="relative z-[1] flex-1 border-t border-[rgba(160,128,93,0.22)] pt-6">
             <div className="mb-5 flex items-center justify-between">
               <span className="type-kicker-centered text-[12px] text-[var(--color-elegance)]">
-                Analise
+                {ui.cornerEmphasisLabel}
               </span>
               <div className="h-12 w-12 rounded-bl-[18px] border border-[rgba(160,128,93,0.2)] bg-[rgba(160,128,93,0.08)]" />
             </div>
@@ -354,7 +355,7 @@ function renderWarmTestimonialCard(
         <>
           <div className="relative z-[1] flex-1 pt-5">
             <div className="absolute top-0 right-0 rounded-full border border-[rgba(160,128,93,0.22)] bg-[rgba(247,244,239,0.78)] px-3 py-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-elegance)]">
-              validado
+              {ui.floatingSealLabel}
             </div>
 
             {renderQuote('pr-[4.5rem]')}
@@ -369,10 +370,10 @@ function renderWarmTestimonialCard(
         <>
           <div className="relative z-[1] mb-6 inline-flex items-center gap-3 border-b border-[rgba(160,128,93,0.22)] pb-3 pr-8">
             <span className="type-kicker-centered text-[12px] text-[var(--color-elegance)]">
-              Atuação
+              {ui.serviceRibbonTitle}
             </span>
             <span className="text-[13px] leading-none text-[rgba(36,68,62,0.62)]">
-              Familia e Patrimonio
+              {ui.serviceRibbonLabel}
             </span>
           </div>
 
@@ -390,10 +391,10 @@ function renderWarmTestimonialCard(
           <div className="relative z-[1] mb-6 flex items-end justify-between gap-4 border-b border-[rgba(160,128,93,0.2)] pb-4">
             <div>
               <p className="type-kicker-centered text-[11px] text-[var(--color-humanity)]">
-                Arquivo
+                {ui.minimalArchiveTitle}
               </p>
               <p className="mt-2 text-[13px] text-[rgba(36,68,62,0.62)]">
-                Testemunho selecionado
+                {ui.minimalArchiveLabel}
               </p>
             </div>
 
@@ -434,6 +435,7 @@ const HOME_ENABLE_FIXED_HEIGHT_TRUNCATION = true;
 
 export default function HomeTestimonialCarouselSection() {
   const content = siteContent.pages.home.testimonials;
+  const testimonialUi = content.ui;
   const selectedWarmLayout = warmLayoutByVariant[HOME_TESTIMONIAL_VARIANT] ?? 'classic';
   const [expandedTestimonials, setExpandedTestimonials] = useState<
     Record<number, boolean>
@@ -504,6 +506,7 @@ export default function HomeTestimonialCarouselSection() {
                       {renderWarmTestimonialCard(
                         testimonial,
                         selectedWarmLayout,
+                        testimonialUi,
                         {
                           isTruncationEnabled: HOME_ENABLE_FIXED_HEIGHT_TRUNCATION,
                           isExpanded: Boolean(expandedTestimonials[index]),

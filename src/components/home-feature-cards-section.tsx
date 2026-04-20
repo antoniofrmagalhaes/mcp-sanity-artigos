@@ -3,9 +3,6 @@ import { ArrowUpRight, CircleAlert, HandCoins, HousePlus, Link2 } from "lucide-r
 import { siteContent } from "@/content/site-content";
 
 const icons = [CircleAlert, Link2, HandCoins, HousePlus];
-const featureCardsHref = "/servicos";
-const featureCardsCtaLabel = "Saiba mais";
-
 export default function HomeFeatureCardsSection() {
   const content = siteContent.pages.home.featureCards;
 
@@ -29,8 +26,8 @@ export default function HomeFeatureCardsSection() {
             return (
               <Link
                 key={title}
-                href={featureCardsHref}
-                aria-label={`${featureCardsCtaLabel} sobre ${title}`}
+                href={content.cta.href}
+                aria-label={`${content.cta.ariaLabelPrefix} ${title}`}
                 className="card-surface-warm-interactive group min-h-[250px] px-5 py-6"
               >
                 <div className="flex h-full flex-col">
@@ -48,7 +45,7 @@ export default function HomeFeatureCardsSection() {
                   </p>
 
                   <span className="action-base type-action-label action-text-warm mt-6 self-end">
-                    {featureCardsCtaLabel}
+                    {content.cta.label}
                     <ArrowUpRight
                       className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
                       strokeWidth={1.8}

@@ -39,10 +39,10 @@ export default function HomeTexturedMessageBand() {
 
         <div className="mt-8 flex justify-center">
           <Link
-            href="/contato"
+            href={content.cta.href}
             className="action-base type-action-label cta-outline-dark-surface"
           >
-            Fale conosco
+            {content.cta.label}
           </Link>
         </div>
       </div>
