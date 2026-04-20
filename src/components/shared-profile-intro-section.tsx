@@ -30,7 +30,7 @@ function normalizeProfileIntroVariant(variant: SiteSectionVariant): ProfileIntro
   return 'default';
 }
 
-export default function ProfileIntroSection({
+export default function SharedProfileIntroSection({
   backgroundStyle = 'none',
   simplified = false,
   variant = 'default',
