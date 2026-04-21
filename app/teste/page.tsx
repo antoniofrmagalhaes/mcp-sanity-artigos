@@ -355,13 +355,53 @@ function escapeRegex(value: string) {
 }
 
 function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
+  const urlRegex = /https?:\/\/[^\s)]+/g;
+  const renderAutoLinkedText = () => {
+    const nodes: ReactNode[] = [];
+    let cursor = 0;
+    let occurrence = 0;
+    let found = urlRegex.exec(text);
+
+    while (found) {
+      const matchedText = found[0];
+      const start = found.index;
+      const end = start + matchedText.length;
+
+      if (start > cursor) {
+        nodes.push(text.slice(cursor, start));
+      }
+
+      nodes.push(
+        <a
+          key={`auto-match-${occurrence}-${start}`}
+          href={matchedText}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="break-all font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+        >
+          {matchedText}
+        </a>,
+      );
+
+      cursor = end;
+      occurrence += 1;
+      found = urlRegex.exec(text);
+    }
+
+    if (cursor < text.length) {
+      nodes.push(text.slice(cursor));
+    }
+
+    return nodes.length > 0 ? nodes : text;
+  };
+
   if (!Array.isArray(matches) || matches.length === 0) {
-    return text;
+    return renderAutoLinkedText();
   }
 
   const validMatches = matches.filter((item) => item.match && item.url);
   if (validMatches.length === 0) {
-    return text;
+    return renderAutoLinkedText();
   }
 
   const sortedMatches = [...validMatches].sort((a, b) => b.match.length - a.match.length);
