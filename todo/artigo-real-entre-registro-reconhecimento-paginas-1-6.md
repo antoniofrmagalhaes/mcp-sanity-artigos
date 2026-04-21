@@ -105,37 +105,50 @@ E, muitas vezes, tais práticas são reproduzidas de forma aparentemente natural
 
 A hipótese que atravessa este trabalho sustenta que, enquanto a sociedade brasileira não se dispuser a enfrentar criticamente suas bases raciais e a promover um letramento racial capaz de desnaturalizar os sistemas de poder herdados da colonização, as promessas modernas de igualdade e dignidade permanecerão operando de forma seletiva. A subalternização dos grupos negros não exige mais, necessariamente, a violência aberta ou a exclusão explícita, ela se reproduz de maneira sofisticada, por meio da administração da linguagem, da identidade e do acesso ao estatuto de sujeito. O controle do nome, nesse contexto, não constitui um detalhe burocrático, mas um sintoma eloquente da permanência de uma racionalidade colonial que insiste em regular quem pode existir plenamente, em seus próprios termos, no espaço social brasileiro.
 
-## Notas e Referências (rodapé consolidado)
+## 6 REFERÊNCIAS
 
-1. Este trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES) – Código de Financiamento 001.
-2. SOUZA, Neusa Santos. *Torna-se negro: as vicissitudes da identidade do negro brasileiro em ascensão social*. Rio de Janeiro: Edições Graal, 1983.
-3. BRASIL. Lei n. 10.406, de 10 de janeiro de 2002. Institui o Código Civil.
-4. BRASIL. Lei n. 6.015, de 31 de dezembro de 1973. Dispõe sobre os registros públicos, e dá outras providências.
-5. CARVALHO, Leandro. “Faraós negros do Egito Antigo”. Brasil Escola.
-6. BELO HORIZONTE. Vara de Registros Públicos da Comarca de Belo Horizonte – Justiça de Primeira Instância. Processo nº 52179/30-03.2024.8.13.0024.
-7. SILVA, Cristiane. Após Defensoria Pública reverter decisão judicial, pais registram o filho Piíê em homenagem ao primeiro faraó negro.
-8. CAROLAINE, Késsia. Pais enfrentam dificuldades para registrar filha com nome de origem africana. *Revista Afirmativa – História e Memória*.
-9. CAROLAINE, Késsia. Pais enfrentam dificuldades para registrar filha com nome de origem africana. *Revista Afirmativa – História e Memória*.
-10. VICENTE, Fábio Rodrigo. Pais enfrentam dificuldades para registrar filha com nome de origem africana. *Revista Afirmativa – História e Memória*.
-11. INSTITUTO Brasileiro de Direito das Famílias e Sucessões – IBDFAM. Justiça mineira autoriza registro de prenome de origem africana, mas proíbe nome composto.
-12. CAROLAINE, Késsia. Pais registram filha com nome de origem africana no Rio de Janeiro, após impasses em Minas Gerais. *Revista Afirmativa – História e Memória*.
-13. ASSOCIAÇÃO dos Jornais Registradores do Brasil – ANOREG/BR. Cartório impede registro de nome africano para criança.
-14. NITAHARA, Akemi. Família recorre à justiça para registrar filha com nome africano. Agência Brasil.
-15. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. *Brasil: uma biografia*. São Paulo: Companhia das Letras, 2015.
-16. BRASIL. Ministério da Igualdade Racial. Secretaria de Gestão do Sistema Nacional de Promoção da Igualdade Racial.
-17. OLIVEIRA, Flávia. Em nome de quem: a presença ínfima de nomes indígenas e africanos revela o sequestro da identidade nacional. Geledés – Instituto da Mulher Negra.
-18. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. *Brasil: uma biografia*. São Paulo: Companhia das Letras, 2015, p. 86.
-19. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. *Brasil: uma biografia*. São Paulo: Companhia das Letras, 2015, p. 86-87.
-20. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. *Brasil: uma biografia*. São Paulo: Companhia das Letras, 2015, p. 90-91.
-21. HOOKS, bell. *Erguer a voz: pensar como feminista, pensar como negra*. São Paulo, Elefante, 2019, p.43.
-22. Se refere a um padrão de poder que emerge como resultado do colonialismo moderno.
-23. MIGNOLO, Walter D. Colonialidade: o lado mais escuro da modernidade. Trad. Marco Oliveira. *Revista Sociedade e Estado*, Brasília, v. 32, n. 1, p. 11-23, jan./abr. 2017.
-24. DUSSEL, Enrique. Europa, modernidade e eurocentrismo. In: LANDER, Edgardo (org.). *A colonialidade do saber: eurocentrismo e ciências sociais. Perspectivas latino-americanas*. Buenos Aires – Argentina: CLACSO, set. 2005.
-25. MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022.
-26. MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022, p. 131.
-27. FANON, Frantz. *Pele negra, máscaras brancas*. Salvador: EDUFBA, 2008.
-28. MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022, p. 129.
-29. KILOMBA, Grada. *Memórias da plantação: episódios de racismo cotidiano*. Trad. Jess Oliveira. Rio de Janeiro: Cobogó, 2019.
-30. FANON, Frantz. *Pele negra, máscaras brancas*. Salvador: EDUFBA, 2008, p. 98.
-31. MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022, p. 129.
-32. KILOMBA, Grada. *Memórias da plantação: episódios de racismo cotidiano*. Trad. Jess Oliveira. Rio de Janeiro: Cobogó, 2019, p. 56.
+ASSOCIAÇÃO dos Notários e Registradores do Brasil - ANOREG/BR. *Cartório impede registro de nome africano para criança*. Brasília, 2007. Disponível em: https://www.anoreg.org.br/site/imported_9032/. Acesso em: 2 fev. 2026.
+
+BELO HORIZONTE. Vara de Registros Públicos da Comarca de Belo Horizonte – Justiça de Primeira Instância. *Processo nº 5219030-03.2024.8.13.0024*. Belo Horizonte, 2024.
+
+BORGES, Roxana Cardoso Brasileiro. Direito ao nome africano, preconceito e afirmação da identidade cultural no Brasil. *Revista Fórum de Direito Civil - RFDC*. Belo Horizonte, 2014. Disponível em: https://dwqtxts1xzle7.cloudfront.net/51511744/Direito_ao_nome_africano__preconceito_e_afirmacao_de_identidade_cultural_no_Brasil-libre.pdf?1485390085=&response-content-disposition=inline%3B+filename%3DDireito_ao_nome_africano_preconceito_e_a.pdf&Expires=1767071948&Signature=VnK1JG5q860YbGNi-E9AIVq7B~ST-Rs8skoB8ZUsHCr13fyyUE5ZrXJ1hc2QBTg6nafO6G78t-KfjktlovAzL5~nl5konzVgLJVYIElW6SEOd57NO2-0r6llNKv~B8Jh381LC9I0871L2f7~YWiPWQypD2cj9Chik0k9CDTq8T4GMHGcLHMaqUOfHXwDGH0IuCR-2wyGeRzEd72~6xSjK7MT1ndOcPXStFM9zidhBIaSlQ5qMynsVpBDe7wvg8Jxv3-lcOgwRRA4py0jWHoZlYq-TDOGWFdBSuQy9stoYjimqp67OQyz5rEZLy1EThpBHKGp47xZLxSpyIaiZ2QQ__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA . Acesso em: 4 jan. 2026.
+
+BRASIL. [Constituição (1988)]. *Constituição da República Federativa do Brasil de 1988*. Brasília, DF: Presidência da República, [2024]. Disponível em: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm. Acesso em: 4 jan. 2026.
+
+BRASIL. *Lei nº 10.406, de 10 de janeiro de 2002*. Institui o Código Civil. Brasília, DF: Presidência da República, [2024]. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm. Acesso em: 4 jan. 2026.
+
+BRASIL. *Lei nº 6.015, de 31 de dezembro de 1973*. Dispõe sobre os registros públicos, e dá outras providências. Brasília, DF: Presidente da República, [2025]. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm . Acesso em: 4 jan. 2026.
+
+BRASIL. Ministério da Igualdade Racial. Secretaria de Gestão do Sistema Nacional de Promoção da Igualdade Racial. Diretoria de Avaliação, Monitoramento e Gestão da Informação. *Censo Demográfico 2022*. Brasília, DF, [2022]. Disponível em: https://www.gov.br/igualdaderacial/pt-br/composicao/secretaria-de-gestao-do-sistema-nacional-de-promocao-da-igualdade-racial/diretoria-de-avaliacao-monitoramento-e-gestao-da-informacao/informativos/Informe-edicao-censo-demogrfico2022.pdf. Acesso em: 4 jan. 2026.
+
+CAROLAINE, Késsia. Pais enfrentam dificuldades para registrar filha com nome de origem africana. *Revista Afirmativa – História e Memória*. 2025a. Disponível em: https://revistaafirmativa.com.br/pais-enfrentam-dificuldades-para-registrar-filha-com-nome-de-origem-africana/. Acesso em: 4 jan. 2026.
+
+CAROLAINE, Késsia. Pais registram filha com nome de origem africana no Rio de Janeiro, após impasses em Minas Gerais. *Revista Afirmativa – História e Memória*. 2025b. Disponível em: https://revistaafirmativa.com.br/pais-registram-filha-com-nome-africano/. Acesso em: 4 jan. 2026.
+
+CARVALHO, Leandro. “Faraós negros do Egito Antigo”. *Brasil Escola*, [s.d.] Disponível em: https://brasilescola.uol.com.br/historia/faraos-negros-egito-antigo.htm. Acesso em: 4 jan. 2026.
+
+DUSSEL, Enrique. Europa, modernidade e eurocentrismo. *In:* LANDER, Edgardo (org). *A colonialidade do saber: eurocentrismo e ciências sociais. Perspectivas latino-americanas*. Buenos Aires – Argentina: CLACSO, setembro 2005. (Colección Sur Sur). Disponível em: https://urfb.edu.br/educacaodocampocfp/images/Edgardo-Lander-org-A-Colonialidade-do-Saber-eurocentrismo-e-ciC3AAncias-sociais-perspectivas-latinoamericanas-LIVRO.pdf. Acesso em: 5 jan. 2026.
+
+HOOKS, bell. *Erguer a voz: pensar como feminista, pensar como negra*. São Paulo, Elefante, 2019.
+
+INSTITUTO Brasileiro de Direito das Famílias e Sucessões – IBDFAM. *Justiça mineira autoriza registro de prenome de origem africana, mas proíbe nome composto*. 2025. Disponível em: https://ibdfam.org.br/noticias/13292/Justi%C3%A7a+mineira+autoriza+registro+de+prenome+de+origem+africana%2C+mas+pro%C3%ADbe+nome+composto. Acesso em: 4 jan. 2026.
+
+KILOMBA, Grada. *Memórias da plantação: episódios de racismo cotidiano*. Trad. Jess Oliveira. Rio de Janeiro: Cobogó, 2019.
+
+MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022.
+
+MIGNOLO, Walter D. Colonialidade: o lado mais escuro da modernidade. Trad. Marco Oliveira. *Revista Sociedade e Estado*, Brasília, v. 32, n. 1, p. 11-23, jan./abr. 2017. Disponível em: https://www.scielo.br/j/rbcsoc/a/nKwQNPrx5Zr3yrMjh7tCZVk/?format=pdf&lang=pt. Acesso em: 5 jan. 2026.
+
+NITAHARA, Akemi. Família recorre à justiça para registrar filha com nome africano. *Agência Brasil*, Rio de Janeiro, 10 jun. 2016. Disponível em: https://agenciabrasil.ebc.com.br/geral/noticia/2016-06/familia-recorre-justica-para-registrar-filha-com-nome-africano. Acesso em: 2 fev. 2026.
+
+OLIVEIRA, Flávia. Em nome de quem: a presença ínfima de nomes indígenas e africanos revela o sequestro da identidade nacional. *Geledés Instituto da mulher negra*. 2016. Disponível em: https://www.geledes.org.br/presenca-infima-de-nomes-indigenas-e-africanos-revela-o-sequestro-da-identidade-nacional/. Acesso em: 5 jan. 2026.
+
+SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. *Brasil: uma biografia*. São Paulo: Companhia das Letras, 2015.
+
+SILVA, Cristiane. *Após Defensoria Pública reverter decisão judicial, pais registram o filho Piíê em homenagem ao primeiro faraó negro*. Defensoria Pública do Estado de Minas Gerais: Assessoria de Comunicação – Notícias. 2024. Disponível em: https://defensoria.mg.def.br/apos-defensoria-publica-reverter-decisao-judicial-pais-registram-o-filho-piie-em-homenagem-ao-primeiro-farao-negro/. Acesso em: 4 jan. 2026.
+
+SOUZA, Neusa Santos. *Torna-se negro: as vicissitudes da identidade do negro brasileiro em ascensão social*. Rio de Janeiro: Edições Graal, 1983. Disponível em: https://files.cercomp.ufg.br/weby/up/1154/o/Neusa_Santos_Souza_-_Tornar-se_Negro.pdf?1599239573. Acesso em: 2 jan. 2026.
+
+TENENTE, Luiza. Eu só queria escolher um nome africano para o meu filho: congolês relata constrangimento ao registrar bebê em cartório da Grande SP. *G1 - Educação*, 30 out. 2025. Disponível em: https://g1.globo.com/educacao/noticia/2025/10/30/eu-so-queria-escolher-um-nome-africano-para-o-meu-filho-congoles-relata-constrangimento-ao-registrar-bebe-em-cartorio-da-grande-sp.ghtml. Acesso em: 2 jan. 2026.
+
+VICENTE, Fábio Rodrigo. Pais enfrentam dificuldades para registrar filha com nome de origem africana. [Entrevista concedida a Késsia Carolaine]. *Revista Afirmativa – História e Memória*, 1º out. 2025. Disponível em: https://revistaafirmativa.com.br/pais-enfrentam-dificuldades-para-registrar-filha-com-nome-de-origem-africana/. Acesso em: 4 jan. 2026.
