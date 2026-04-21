@@ -62,14 +62,14 @@ export const articleAuthorType = defineType({
       title: "Mini bio",
       type: "text",
       rows: 3,
-      validation: (rule) => rule.required().min(40).max(280),
+      validation: (rule) => rule.required().min(40).max(1200),
     }),
     defineField({
       name: "description",
       title: "Descricao editorial",
       type: "text",
       rows: 3,
-      validation: (rule) => rule.max(320),
+      validation: (rule) => rule.max(1200),
     }),
     defineField({
       name: "location",

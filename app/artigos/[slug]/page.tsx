@@ -1,29 +1,40 @@
-import Image from "next/image";
-import Link from "next/link";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { PortableText } from "next-sanity";
+import TestArticleNavSlider from "@/components/test-article-nav-slider";
 import type {
   ArticleAuthor,
-  ArticleCalloutBlock,
   ArticleDetail,
   ArticleFootnote,
-  ArticleLegalExcerptBlock,
   ArticleListItem,
   ArticlePortableTextBlock,
-  ArticlePullQuoteBlock,
   ArticleReference,
-  ArticleRichTextBlock,
   ArticleSection,
 } from "@/content/articles-content";
 import { formatArticleDate, getPrimaryAuthor } from "@/content/articles-content";
 import { sanityClient } from "@/sanity/lib/client";
-import { articleBySlugQuery, relatedArticlesQuery } from "@/sanity/lib/queries";
+import { articleBySlugQuery } from "@/sanity/lib/queries";
 
 export const dynamic = "force-dynamic";
 
 type ArticlePageProps = Readonly<{
   params: Promise<{ slug: string }>;
 }>;
+
+type ArticleBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "citation"; text: string }
+  | { type: "sectionTitle"; id: string; number: string; title: string };
+
+type ReferenceMatch = {
+  pattern: string;
+  url: string;
+  isRegex?: boolean;
+};
+
+type SummaryItem = {
+  label: string;
+  href: string;
+};
 
 type SanityArticle = {
   _id?: string;
@@ -47,9 +58,114 @@ type SanityArticle = {
   references?: ArticleReference[];
 };
 
-function normalizeArticleListItem(
-  item: SanityArticle | null | undefined,
-): ArticleListItem | null {
+type ArticlePageData = ArticleDetail & {
+  blocks: ArticleBlock[];
+  legends: string[];
+  referencesNormalized: Array<{
+    text: string;
+    matches?: ReferenceMatch[];
+  }>;
+  collaborators: Array<{ name: string; description: string }>;
+};
+
+function getPortableTextPlain(blocks: ArticlePortableTextBlock[]) {
+  return blocks
+    .map((block) => block.children?.map((child) => child.text).join("")?.trim() ?? "")
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function normalizeReferenceMatches(references: ArticleReference[]) {
+  const urlRegex = /https?:\/\/[^\s)]+/g;
+
+  return references.map((reference) => {
+    const text = reference.text;
+    const autoMatches = text.match(urlRegex) ?? [];
+    const matches = Array.isArray(reference.matches)
+      ? reference.matches
+          .filter((item) => item?.pattern && item?.url)
+          .map((item) => ({
+            pattern: item.pattern,
+            url: item.url,
+            isRegex: item.isRegex,
+          }))
+      : autoMatches.map((url) => {
+          const normalizedUrl = url.replace(/[.]+$/, "");
+          return {
+            pattern: normalizedUrl,
+            url: normalizedUrl,
+            isRegex: false,
+          };
+        });
+
+    return {
+      text,
+      matches,
+    };
+  });
+}
+
+function flattenSectionBlocks(sections: ArticleSection[]) {
+  const blocks: ArticleBlock[] = [];
+
+  for (const section of sections) {
+    blocks.push({
+      type: "sectionTitle",
+      id: section.id,
+      number: section.number,
+      title: section.title,
+    });
+
+    for (const contentBlock of section.content) {
+      if (contentBlock._type === "articleRichTextBlock") {
+        for (const richBlock of contentBlock.content) {
+          const text = richBlock.children.map((child) => child.text).join("").trim();
+          if (!text) {
+            continue;
+          }
+
+          blocks.push({
+            type: richBlock.style === "blockquote" ? "citation" : "paragraph",
+            text,
+          });
+        }
+        continue;
+      }
+
+      if (contentBlock._type === "articlePullQuoteBlock") {
+        const text = contentBlock.attribution
+          ? `${contentBlock.quote} (${contentBlock.attribution})`
+          : contentBlock.quote;
+
+        if (text.trim()) {
+          blocks.push({ type: "citation", text });
+        }
+        continue;
+      }
+
+      if (contentBlock._type === "articleLegalExcerptBlock") {
+        const text =
+          contentBlock.citation && contentBlock.citation.trim()
+            ? `${contentBlock.excerpt} (${contentBlock.citation})`
+            : contentBlock.excerpt;
+
+        if (text.trim()) {
+          blocks.push({ type: "citation", text });
+        }
+        continue;
+      }
+
+      const calloutText = getPortableTextPlain(contentBlock.body).trim();
+      if (calloutText) {
+        blocks.push({ type: "paragraph", text: calloutText });
+      }
+    }
+  }
+
+  return blocks;
+}
+
+function normalizeArticleListItem(item: SanityArticle | null | undefined): ArticleListItem | null {
   if (
     !item?._id ||
     !item.slug ||
@@ -88,7 +204,7 @@ function normalizeArticleListItem(
   };
 }
 
-function normalizeArticle(item: SanityArticle | null | undefined): ArticleDetail | null {
+function normalizeArticle(item: SanityArticle | null | undefined): ArticlePageData | null {
   const listItem = normalizeArticleListItem(item);
 
   if (
@@ -101,6 +217,22 @@ function normalizeArticle(item: SanityArticle | null | undefined): ArticleDetail
     return null;
   }
 
+  const legends = item.footnotes
+    .map((footnote) => {
+      const content = getPortableTextPlain(footnote.content).trim();
+      if (!content) {
+        return "";
+      }
+
+      return `${footnote.label}. ${content}`;
+    })
+    .filter(Boolean);
+
+  const collaborators = listItem.authors.map((author) => ({
+    name: author.name,
+    description: author.description?.trim() || author.bio,
+  }));
+
   return {
     ...listItem,
     frontMatter: item.frontMatter,
@@ -108,135 +240,159 @@ function normalizeArticle(item: SanityArticle | null | undefined): ArticleDetail
     sections: item.sections,
     footnotes: item.footnotes,
     references: item.references,
+    blocks: flattenSectionBlocks(item.sections),
+    legends,
+    referencesNormalized: normalizeReferenceMatches(item.references),
+    collaborators,
   };
 }
 
-function renderPortableText(value: ArticlePortableTextBlock[]) {
-  return (
-    <PortableText
-      value={value}
-      components={{
-        block: {
-          normal: ({ children }) => (
-            <p className="mt-6 text-[18px] leading-[1.85] text-[rgba(36,68,62,0.76)]">
-              {children}
-            </p>
-          ),
-          h2: ({ children }) => (
-            <h2 className="mt-12 font-serif text-[42px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
-              {children}
-            </h2>
-          ),
-          h3: ({ children }) => (
-            <h3 className="mt-10 font-serif text-[30px] leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)]">
-              {children}
-            </h3>
-          ),
-          blockquote: ({ children }) => (
-            <blockquote className="mt-8 border-l border-[rgba(203,170,139,0.65)] pl-6 font-serif text-[24px] leading-[1.5] tracking-[-0.02em] text-[var(--color-trust)]">
-              {children}
-            </blockquote>
-          ),
-        },
-        marks: {
-          strong: ({ children }) => (
-            <strong className="font-semibold text-[var(--color-trust)]">{children}</strong>
-          ),
-          em: ({ children }) => <em className="italic">{children}</em>,
-          link: ({ children, value }) => (
-            <Link
-              href={value?.href ?? "#"}
-              className="font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
-            >
-              {children}
-            </Link>
-          ),
-        },
-      }}
-    />
-  );
+function escapeRegex(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function RichTextSectionBlock({ block }: Readonly<{ block: ArticleRichTextBlock }>) {
-  return <div>{renderPortableText(block.content)}</div>;
-}
+function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
+  const urlRegex = /https?:\/\/[^\s)]+/g;
+  const renderAutoLinkedText = () => {
+    const nodes: ReactNode[] = [];
+    let cursor = 0;
+    let occurrence = 0;
+    let found = urlRegex.exec(text);
 
-function PullQuoteSectionBlock({ block }: Readonly<{ block: ArticlePullQuoteBlock }>) {
-  return (
-    <div className="mt-8 border-y border-[rgba(203,170,139,0.45)] py-8">
-      <blockquote className="font-serif text-[32px] leading-[1.3] tracking-[-0.03em] text-[var(--color-trust)]">
-        “{block.quote}”
-      </blockquote>
-      {block.attribution ? (
-        <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-          {block.attribution}
-        </p>
-      ) : null}
-    </div>
-  );
-}
+    while (found) {
+      const matchedText = found[0];
+      const start = found.index;
+      const end = start + matchedText.length;
 
-function LegalExcerptSectionBlock({
-  block,
-}: Readonly<{
-  block: ArticleLegalExcerptBlock;
-}>) {
-  return (
-    <div className="mt-8 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
-      <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-        Trecho de apoio
-      </p>
-      <p className="mt-4 font-serif text-[28px] leading-[1.35] tracking-[-0.03em] text-[var(--color-trust)]">
-        {block.source}
-      </p>
-      {block.citation ? (
-        <p className="mt-2 text-[14px] leading-[1.6] text-[rgba(36,68,62,0.64)]">
-          {block.citation}
-        </p>
-      ) : null}
-      <p className="mt-5 whitespace-pre-line text-[17px] leading-[1.8] text-[rgba(36,68,62,0.78)]">
-        {block.excerpt}
-      </p>
-    </div>
-  );
-}
+      if (start > cursor) {
+        nodes.push(text.slice(cursor, start));
+      }
 
-function CalloutSectionBlock({ block }: Readonly<{ block: ArticleCalloutBlock }>) {
-  const toneClass =
-    block.tone === "warning"
-      ? "border-[rgba(160,128,93,0.42)] bg-[rgba(232,220,203,0.52)]"
-      : "border-[rgba(36,68,62,0.08)] bg-white";
+      nodes.push(
+        <a
+          key={`auto-match-${occurrence}-${start}`}
+          href={matchedText}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="break-all font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+        >
+          {matchedText}
+        </a>,
+      );
 
-  return (
-    <div className={`mt-8 border p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)] ${toneClass}`}>
-      {block.title ? (
-        <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-          {block.title}
-        </p>
-      ) : null}
-      <div className={block.title ? "mt-4" : ""}>{renderPortableText(block.body)}</div>
-    </div>
-  );
-}
+      cursor = end;
+      occurrence += 1;
+      found = urlRegex.exec(text);
+    }
 
-function SectionBlock({
-  block,
-}: Readonly<{
-  block: ArticleSection["content"][number];
-}>) {
-  if (block._type === "articleRichTextBlock") {
-    return <RichTextSectionBlock block={block} />;
+    if (cursor < text.length) {
+      nodes.push(text.slice(cursor));
+    }
+
+    return nodes.length > 0 ? nodes : text;
+  };
+
+  if (!Array.isArray(matches) || matches.length === 0) {
+    return renderAutoLinkedText();
   }
 
-  if (block._type === "articlePullQuoteBlock") {
-    return <PullQuoteSectionBlock block={block} />;
+  const validMatches = matches.filter((item) => item.pattern && item.url);
+  if (validMatches.length === 0) {
+    return renderAutoLinkedText();
   }
 
-  if (block._type === "articleLegalExcerptBlock") {
-    return <LegalExcerptSectionBlock block={block} />;
+  const sortedMatches = [...validMatches].sort((a, b) => b.pattern.length - a.pattern.length);
+  const matchByText = new Map(sortedMatches.map((item) => [item.pattern, item.url]));
+  const pattern = sortedMatches
+    .map((item) => (item.isRegex ? item.pattern : escapeRegex(item.pattern)))
+    .join("|");
+
+  let regex: RegExp;
+  try {
+    regex = new RegExp(pattern, "g");
+  } catch {
+    return renderAutoLinkedText();
   }
 
-  return <CalloutSectionBlock block={block} />;
+  const nodes: ReactNode[] = [];
+
+  let cursor = 0;
+  let occurrence = 0;
+  let found = regex.exec(text);
+
+  while (found) {
+    const matchedText = found[0];
+    const start = found.index;
+    const end = start + matchedText.length;
+
+    if (start > cursor) {
+      nodes.push(text.slice(cursor, start));
+    }
+
+    const href = matchByText.get(matchedText);
+    if (href) {
+      nodes.push(
+        <a
+          key={`match-${occurrence}-${start}`}
+          href={href}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+        >
+          {matchedText}
+        </a>,
+      );
+    } else {
+      nodes.push(matchedText);
+    }
+
+    cursor = end;
+    occurrence += 1;
+    found = regex.exec(text);
+  }
+
+  if (cursor < text.length) {
+    nodes.push(text.slice(cursor));
+  }
+
+  return nodes;
+}
+
+function renderTextWithFootnoteIndices(text: string) {
+  const markerRegex = /([)\]”"'.])(\d{1,2})(?=$|[\s,.;:])/g;
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+  let occurrence = 0;
+  let found = markerRegex.exec(text);
+
+  while (found) {
+    const fullMatch = found[0];
+    const prefix = found[1];
+    const marker = found[2];
+    const start = found.index;
+    const end = start + fullMatch.length;
+
+    if (start > cursor) {
+      nodes.push(text.slice(cursor, start));
+    }
+
+    nodes.push(prefix);
+    nodes.push(
+      <sup key={`footnote-marker-${occurrence}-${start}`} className="align-super text-[0.7em]">
+        {marker}
+      </sup>,
+    );
+
+    cursor = end;
+    occurrence += 1;
+    found = markerRegex.exec(text);
+  }
+
+  if (cursor < text.length) {
+    nodes.push(text.slice(cursor));
+  }
+
+  return nodes.length > 0 ? nodes : text;
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
@@ -254,281 +410,136 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const relatedResult = await sanityClient.fetch<SanityArticle[]>(relatedArticlesQuery, {
-    slug,
-    primaryTopic: article.primaryTopic,
-  });
-  const relatedArticles = relatedResult
-    .map((item) => normalizeArticleListItem(item))
-    .filter((item): item is ArticleListItem => item !== null)
-    .slice(0, 3);
+  const summaryItems: SummaryItem[] = article.sections
+    .map((section) => ({
+      label: `${section.number}. ${section.title.toLowerCase()}.`,
+      href: `#${section.id}`,
+    }))
+    .concat({
+      label: `${article.sections.length + 1}. referências.`,
+      href: "#sec-referencias",
+    });
+
+  const sideNavItems = summaryItems.map((item) => ({ href: item.href, label: item.label }));
 
   return (
-    <div className="bg-white pb-24">
-      <section className="bg-[var(--color-trust)]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 py-18 lg:px-10 lg:py-20">
-          <Link
-            href="/artigos"
-            className="inline-flex items-center text-[13px] font-medium uppercase tracking-[0.14em] text-[#d8b68a] transition-opacity duration-200 hover:opacity-80"
-          >
-            Voltar para artigos
-          </Link>
+    <div className="min-h-screen bg-[var(--color-background)] py-12 lg:py-16">
+      <TestArticleNavSlider items={sideNavItems} />
+      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+        <article className="mx-auto w-full max-w-[860px] border border-[rgba(36,68,62,0.12)] bg-[#f2f0ed] px-8 py-12 shadow-[0_14px_30px_rgba(15,23,42,0.08)] lg:px-14 lg:py-16">
+          <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
-            <div className="max-w-[720px]">
-              {article.frontMatter.kicker ? (
-                <p className="type-kicker-centered text-left text-[#d8b68a]">
-                  {article.frontMatter.kicker}
-                </p>
-              ) : null}
-              <h1 className="mt-4 font-serif text-[62px] leading-[0.92] tracking-[-0.05em] text-[#f7f4ef]">
-                {article.title}
-              </h1>
-              {article.frontMatter.subtitle ? (
-                <p className="mt-5 text-[20px] leading-[1.65] text-[rgba(247,244,239,0.78)]">
-                  {article.frontMatter.subtitle}
-                </p>
-              ) : null}
-            </div>
+          <header className="flex min-h-[72vh] flex-col justify-between pt-12 text-right lg:min-h-[78vh] lg:pt-14">
+            <h1 className="mx-auto max-w-[650px] pt-24 text-center font-sans text-[22px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)] lg:pt-28">
+              {article.title}
+            </h1>
+            <p className="mx-auto mt-5 max-w-[650px] text-center font-mono text-[12px] uppercase tracking-[0.08em] text-[rgba(36,68,62,0.6)]">
+              CID {article.cid ?? "sem-cid"}
+            </p>
 
-            <div className="grid gap-5 border border-white/10 bg-[rgba(247,244,239,0.06)] p-6 text-[#f7f4ef] backdrop-blur-sm sm:grid-cols-3">
-              <MetaItem label="Tema central" value={article.primaryTopic} />
-              <MetaItem label="Publicação" value={article.publishedAt} />
-              <MetaItem label="Autoria" value={article.primaryAuthor.name} />
-            </div>
-          </div>
-
-          {article.secondaryTopics.length > 0 ? (
-            <div className="mt-8 flex flex-wrap gap-3">
-              {article.secondaryTopics.map((topic) => (
-                <span
-                  key={topic}
-                  className="border border-white/12 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[rgba(247,244,239,0.78)]"
-                >
-                  {topic}
-                </span>
+            <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
+              {article.collaborators.map((collaborator) => (
+                <div key={collaborator.name}>
+                  <p className="font-serif text-[22px] font-semibold leading-[1.15]">{collaborator.name}</p>
+                  <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
+                    {collaborator.description}
+                  </p>
+                </div>
               ))}
             </div>
-          ) : null}
-        </div>
-      </section>
 
-      <section className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 lg:grid-cols-[minmax(0,760px)_320px] lg:px-10">
-        <article className="min-w-0">
-          {article.displayMode === "cover" && article.coverImage ? (
-            <div className="mb-12 overflow-hidden border border-[rgba(36,68,62,0.08)] shadow-[0_18px_44px_rgba(15,23,42,0.08)]">
-              <Image
-                src={article.coverImage}
-                alt={article.coverImageAlt ?? article.title}
-                width={1600}
-                height={900}
-                sizes="(max-width: 1024px) 100vw, 760px"
-                className="h-auto w-full object-cover"
-              />
-            </div>
-          ) : null}
-
-          <div className="border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
-            <div className="section-kicker-inline">
-              <p className="section-kicker-inline-label">Resumo</p>
-            </div>
-            <p className="mt-6 text-[18px] leading-[1.85] text-[rgba(36,68,62,0.76)]">
-              {article.frontMatter.abstract}
-            </p>
-            <p className="mt-6 text-[15px] leading-[1.7] text-[rgba(36,68,62,0.58)]">
-              {article.frontMatter.titleNote}
-            </p>
-          </div>
-
-          <div className="mt-10 border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
-            <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-              Abertura
-            </p>
-            <p className="mt-5 text-[18px] leading-[1.85] text-[rgba(36,68,62,0.76)]">
-              {article.frontMatter.lead}
-            </p>
-          </div>
-
-          {article.sections.map((section) => (
-            <section
-              key={section.id}
-              id={section.id}
-              className="mt-14 border-t border-[rgba(36,68,62,0.08)] pt-10"
-            >
-              <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-                Seção {section.number}
-              </p>
-              <h2 className="mt-3 font-serif text-[46px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
-                {section.title}
+            <section className="mx-auto mt-14 w-full max-w-[720px] text-center">
+              <h2 className="font-serif text-[22px] uppercase leading-[1.1] tracking-[0.03em] text-[var(--color-trust)]">
+                Sumário
               </h2>
-              {section.content.map((block) => (
-                <SectionBlock key={block._key} block={block} />
-              ))}
-            </section>
-          ))}
-
-          <section className="mt-16 border-t border-[rgba(36,68,62,0.08)] pt-10">
-            <h2 className="font-serif text-[40px] leading-[1] tracking-[-0.04em] text-[var(--color-trust)]">
-              Fechamento editorial
-            </h2>
-
-            {article.footnotes.length > 0 ? (
-              <div className="mt-8">
-                <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-                  Notas
-                </p>
-                <div className="mt-5 space-y-6">
-                  {article.footnotes.map((footnote) => (
-                    <div key={footnote.label} className="border-l border-[rgba(36,68,62,0.08)] pl-5">
-                      <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-elegance)]">
-                        Nota {footnote.label}
-                      </p>
-                      <div className="mt-3">{renderPortableText(footnote.content)}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-
-            {article.references.length > 0 ? (
-              <div className="mt-10">
-                <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-                  Referências
-                </p>
-                <div className="mt-5 space-y-4">
-                  {article.references.map((reference) => (
-                    <div
-                      key={`${reference.label ?? "ref"}-${reference.text}`}
-                      className="border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-5"
-                    >
-                      <p className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-elegance)]">
-                        {reference.label ?? "Referência"}
-                      </p>
-                      <p className="mt-3 text-[16px] leading-[1.7] text-[rgba(36,68,62,0.76)]">
-                        {reference.text}
-                      </p>
-                      {reference.matches?.[0]?.url ? (
-                        <Link
-                          href={reference.matches[0].url}
-                          className="mt-3 inline-flex text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
-                        >
-                          Consultar fonte
-                        </Link>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </section>
-        </article>
-
-        <aside className="space-y-6">
-          <div className="border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-6 shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
-            <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-              Neste artigo
-            </p>
-            <ul className="mt-5 space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
-              {article.frontMatter.summaryItems.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="border border-[rgba(36,68,62,0.08)] bg-white p-6 shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
-            <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-              Estrutura
-            </p>
-            <ul className="mt-5 space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
-              {article.sections.map((section) => (
-                <li key={section.id}>
+              <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+              <p className="mx-auto mt-5 max-w-[690px] text-left font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
+                {summaryItems.map((item) => (
                   <a
-                    href={`#${section.id}`}
-                    className="transition-opacity duration-200 hover:opacity-80"
+                    key={item.label}
+                    href={item.href}
+                    className="mr-1 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
                   >
-                    {section.number}. {section.title}
+                    {item.label}
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="border border-[rgba(36,68,62,0.08)] bg-white p-6 shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
-            <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-              Autoria
-            </p>
-            <div className="mt-5 space-y-5">
-              {article.authors.map((author) => (
-                <div
-                  key={`${author.name}-${author.role}`}
-                  className="border-t border-[rgba(36,68,62,0.08)] pt-5 first:border-t-0 first:pt-0"
-                >
-                  <p className="font-serif text-[26px] leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)]">
-                    {author.name}
-                  </p>
-                  <p className="mt-2 text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-elegance)]">
-                    {author.role}
-                  </p>
-                  <p className="mt-3 text-[15px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
-                    {author.credentials}
-                  </p>
-                  <p className="mt-3 text-[15px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
-                    {author.bio}
-                  </p>
-                  {author.location ? (
-                    <p className="mt-3 text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--color-humanity)]">
-                      {author.location}
-                    </p>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {relatedArticles.length > 0 ? (
-            <div className="border border-[rgba(36,68,62,0.08)] bg-white p-6 shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
-              <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-                Artigos relacionados
+                ))}
               </p>
-              <div className="mt-5 space-y-5">
-                {relatedArticles.map((relatedArticle) => (
-                  <div
-                    key={relatedArticle.slug}
-                    className="border-t border-[rgba(36,68,62,0.08)] pt-5 first:border-t-0 first:pt-0"
+              <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+            </section>
+          </header>
+
+          <div className="mt-14 space-y-9">
+            {article.blocks.map((block, index) => {
+              if (block.type === "sectionTitle") {
+                return (
+                  <h2
+                    key={`${block.id}-${block.number}-${block.title}`}
+                    id={block.id}
+                    className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.01em] text-[var(--color-trust)]"
                   >
-                    <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                      {relatedArticle.primaryTopic}
-                    </p>
-                    <Link
-                      href={`/artigos/${relatedArticle.slug}`}
-                      className="mt-2 block font-serif text-[27px] leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)] transition-opacity duration-200 hover:opacity-80"
-                    >
-                      {relatedArticle.title}
-                    </Link>
-                  </div>
+                    <span className="mr-3">{block.number}</span>
+                    {block.title}
+                  </h2>
+                );
+              }
+
+              if (block.type === "citation") {
+                return (
+                  <blockquote
+                    key={`citation-${index}`}
+                    className="ml-[250px] border-l border-[rgba(36,68,62,0.38)] pl-4 font-serif text-[0.875rem] leading-[1.45] text-[rgba(36,68,62,0.92)]"
+                  >
+                    {renderTextWithFootnoteIndices(block.text)}
+                  </blockquote>
+                );
+              }
+
+              return (
+                <p
+                  key={`paragraph-${index}`}
+                  className="font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.95)]"
+                >
+                  {renderTextWithFootnoteIndices(block.text)}
+                </p>
+              );
+            })}
+          </div>
+
+          {article.legends.length > 0 ? (
+            <section className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
+              <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
+                Legendas e Menções Consolidadas
+              </h3>
+              <div className="mt-5 space-y-4">
+                {article.legends.map((item) => (
+                  <p
+                    key={item}
+                    className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
+                  >
+                    {item}
+                  </p>
                 ))}
               </div>
-            </div>
+            </section>
           ) : null}
-        </aside>
-      </section>
-    </div>
-  );
-}
 
-function MetaItem({
-  label,
-  value,
-}: Readonly<{
-  label: string;
-  value: string;
-}>) {
-  return (
-    <div>
-      <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#d8b68a]">
-        {label}
-      </p>
-      <p className="mt-2 text-[16px] leading-[1.55] text-[#f7f4ef]">{value}</p>
+          <section id="sec-referencias" className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
+            <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
+              {article.sections.length + 1} REFERÊNCIAS
+            </h3>
+            <div className="mt-5 space-y-5">
+              {article.referencesNormalized.map((item) => (
+                <p
+                  key={item.text}
+                  className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
+                >
+                  {renderTextWithMatches(item.text, item.matches)}
+                </p>
+              ))}
+            </div>
+          </section>
+        </article>
+      </div>
     </div>
   );
 }

@@ -341,6 +341,9 @@ function normalizeArticleSeedItem(raw, index) {
       `items[${index}].authors[${authorIndex}].credentials`,
     ),
     bio: requireString(author?.bio, `items[${index}].authors[${authorIndex}].bio`),
+    ...(typeof author?.description === 'string' && author.description.trim()
+      ? {description: author.description.trim()}
+      : {}),
     ...(typeof author?.location === 'string' && author.location.trim()
       ? {location: author.location.trim()}
       : {}),

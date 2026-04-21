@@ -5,6 +5,7 @@ const articleAuthorProjection = groq`
   role,
   credentials,
   bio,
+  description,
   location,
   isPrimary
 `;
