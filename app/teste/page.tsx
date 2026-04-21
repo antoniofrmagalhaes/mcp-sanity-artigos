@@ -203,12 +203,12 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
 }
 
 const summaryItems = [
-  { label: "O direito ao nome.", href: "#sec-1" },
-  { label: "Estudos de casos em Minas Gerais – Piiê e Tumi.", href: "#sec-2" },
-  { label: "A estrutura da identidade familiar no Brasil colonial.", href: "#sec-3" },
-  { label: "Colonialidade do ser e a identificação do negro na sociedade moderna.", href: "#sec-4" },
-  { label: "Considerações finais.", href: "#sec-5" },
-  { label: "Referências.", href: "#sec-referencias" },
+  { label: "1. O direito ao nome.", href: "#sec-1" },
+  { label: "2. Estudos de casos em Minas Gerais – Piiê e Tumi.", href: "#sec-2" },
+  { label: "3. A estrutura da identidade familiar no Brasil colonial.", href: "#sec-3" },
+  { label: "4. Colonialidade do ser e a identificação do negro na sociedade moderna.", href: "#sec-4" },
+  { label: "5. Considerações finais.", href: "#sec-5" },
+  { label: "6. Referências.", href: "#sec-referencias" },
 ];
 
 export const metadata: Metadata = {
@@ -258,19 +258,17 @@ export default function TestArticlePage() {
                 Sumário
               </h2>
               <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-              <ol className="mx-auto mt-5 max-w-[690px] list-none space-y-2 text-left font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
-                {summaryItems.map((item, index) => (
-                  <li key={item.href} className="flex items-start gap-2">
-                    <span className="inline-block min-w-[1.5rem]">{index + 1}.</span>
-                    <a
-                      href={item.href}
-                      className="block min-w-0 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
+              <p className="mx-auto mt-5 max-w-[690px] text-left font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
+                {summaryItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="mr-1 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+                  >
+                    {item.label}
+                  </a>
                 ))}
-              </ol>
+              </p>
               <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
             </section>
           </header>
