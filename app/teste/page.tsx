@@ -78,27 +78,27 @@ export default function TestArticlePage() {
           <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
 
           <header className="pt-12 text-center lg:pt-14">
-            <h1 className="mx-auto max-w-[760px] font-sans text-[34px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)] lg:text-[44px]">
+            <h1 className="mx-auto max-w-[760px] font-sans text-[22px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)]">
               ENTRE O REGISTRO E O RECONHECIMENTO: COLONIALIDADE DO SER E O DIREITO AO NOME NA
               SOCIEDADE BRASILEIRA
             </h1>
 
             <div className="mx-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
               <div>
-                <p className="font-serif text-[33px] font-semibold leading-[1.15]">
+                <p className="font-serif text-[22px] font-semibold leading-[1.15]">
                   Isadora de Oliveira Costa e Silva
                 </p>
-                <p className="mx-auto mt-4 max-w-[680px] font-serif text-[29px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
+                <p className="mx-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
                   Mestranda em Direito pelo Programa de Pós-Graduação da Pontifícia Universidade
                   Católica de Minas Gerais na linha Teorias do Direito e da Justiça. Advogada.
                 </p>
               </div>
 
               <div>
-                <p className="font-serif text-[33px] font-semibold leading-[1.15]">
+                <p className="font-serif text-[22px] font-semibold leading-[1.15]">
                   Nathália de Campos Valadares
                 </p>
-                <p className="mx-auto mt-4 max-w-[680px] font-serif text-[29px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
+                <p className="mx-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
                   Mestra <em>cum laude</em> em Direito Privado. Pós-Graduada em Direito Civil.
                   Autora do livro <em>Famílias Coparentais</em>. Professora. Advogada Especialista
                   em Direito de Família, Sucessões e Infância e Juventude.
@@ -107,11 +107,11 @@ export default function TestArticlePage() {
             </div>
 
             <section className="mx-auto mt-14 w-full max-w-[720px]">
-              <h2 className="font-serif text-[33px] uppercase leading-[1.1] tracking-[0.03em] text-[var(--color-trust)]">
+              <h2 className="font-serif text-[22px] uppercase leading-[1.1] tracking-[0.03em] text-[var(--color-trust)]">
                 Sumário
               </h2>
               <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-              <p className="mx-auto mt-5 max-w-[690px] text-left font-serif text-[28px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
+              <p className="mx-auto mt-5 max-w-[690px] text-left font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
                 1. O direito ao nome. 2. Estudos de casos em Minas Gerais – Piiê e Tumi. 3. A
                 estrutura da identidade familiar no Brasil colonial. 4. Colonialidade do ser e a
                 identificação do negro na sociedade moderna. 5. Considerações finais. 6.
@@ -127,7 +127,7 @@ export default function TestArticlePage() {
                 return (
                   <h2
                     key={`${block.number}-${block.title}`}
-                    className="font-serif text-[38px] uppercase leading-[1.2] tracking-[0.01em] text-[var(--color-trust)] lg:text-[44px]"
+                    className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.01em] text-[var(--color-trust)]"
                   >
                     <span className="mr-3">{block.number}</span>
                     {block.title}
@@ -139,7 +139,7 @@ export default function TestArticlePage() {
                 return (
                   <blockquote
                     key={`citation-${index}`}
-                    className="border-l border-[rgba(36,68,62,0.38)] pl-7 font-serif text-[31px] leading-[1.45] text-[rgba(36,68,62,0.92)]"
+                    className="border-l border-[rgba(36,68,62,0.38)] pl-7 font-serif text-[15px] leading-[1.45] text-[rgba(36,68,62,0.92)]"
                   >
                     {block.text}
                   </blockquote>
@@ -149,7 +149,7 @@ export default function TestArticlePage() {
               return (
                 <p
                   key={`paragraph-${index}`}
-                  className="font-serif text-[33px] leading-[1.45] text-[rgba(36,68,62,0.95)]"
+                  className="font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.95)]"
                 >
                   {block.text}
                 </p>
@@ -158,14 +158,14 @@ export default function TestArticlePage() {
           </div>
 
           <section className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
-            <h3 className="font-serif text-[32px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)] lg:text-[36px]">
+            <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
               Notas e Referências Consolidadas
             </h3>
             <div className="mt-5 space-y-5">
               {consolidatedNotes.map((item) => (
                 <p
                   key={item}
-                  className="font-serif text-[25px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
+                  className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
                 >
                   {item}
                 </p>
