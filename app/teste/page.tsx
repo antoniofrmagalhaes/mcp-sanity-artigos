@@ -258,7 +258,7 @@ export default function TestArticlePage() {
                 Sumário
               </h2>
               <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-              <ol className="mx-auto mt-5 flex max-w-[690px] flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
+              <ol className="mx-auto mt-5 max-w-[690px] list-decimal space-y-2 pl-6 text-left font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
                 {summaryItems.map((item) => (
                   <li key={item.href}>
                     <a
