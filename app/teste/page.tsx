@@ -73,7 +73,62 @@ const articleBlocks: ArticleBlock[] = [
   {
     type: "paragraph",
     text:
-      "Nos últimos anos, a cidade de Belo Horizonte foi palco de grande repercussão midiática quando duas famílias tentaram, em um curto espaço de tempo, registrar os nomes de seus filhos com marcas identitárias afro-brasileiras.",
+      "Nos últimos anos, a cidade de Belo Horizonte foi palco de grande repercussão midiática quando duas famílias tentaram, em um curto espaço de tempo, registrar seus recém-nascidos com nome ou sobrenomes de origens africanas, recebendo a negativa dos cartórios de Registro Civil e das Pessoas Naturais e, posteriormente, do Poder Judiciário. O conflito que vem sendo apresentado na sociedade mineira revela-se, com base em um olhar atento, mais profundo do que o simples debate entre autonomia familiar x critérios de admissibilidade jurídica.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "O primeiro caso, ocorrido em agosto de 2024, envolveu a família que escolheu por registrar o filho em homenagem ao primeiro faraó negro do Egito, Piiê, sendo o nome adaptado para a língua portuguesa como “Piíê”. De acordo com o portal digital de educação Brasil Escola, o faraó “governou o reino da Núbia (região da África que fica situada no atual território do Sudão) e se intitulou como verdadeiro Senhor do Egito, ou seja, o herdeiro das tradições espirituais dos faraós”. Os pais da criança, Danilo Prímola e Catarina Massena, receberam a primeira negativa de registro pelo Cartório do 2º Ofício de Registro Civil das Pessoas Naturais de Belo Horizonte, que argumentou que a grafia com dois “is” não poderia ser registrada, informando aos pais a necessidade de solicitar a aprovação ao Poder Judiciário e justificando a escolha do nome. Seguindo o trâmite administrativo previsto em lei, os genitores fizeram a solicitação ao juízo da Vara de Registros Públicos de Belo Horizonte, recebendo a negativa pela magistrada responsável com a seguinte justificativa:",
+  },
+  {
+    type: "citation",
+    text:
+      "Apesar da origem do nome demonstrada pelos genitores, tenho que a grafia e a pronúncia, em especial pela grande proximidade com um conhecido passo de ballet (piê), certamente, na atualidade, será apto a expor a criança a ridículo, em especial na fase escolar, seja na infância e adolescência, em que a prática do bullying é cruel, não podendo ser desconsiderado, ainda, a grande dificuldade que o menor enfrentaria no dia a dia, pela dificuldade da compreensão acerca de seu nome. Assim, INDEFIRO O REGISTRO NA FORMA PRETENDIDA, facultando aos pais, caso insistam no mesmo nome, a sua utilização como segundo prenome, de modo a possibilitar que o filho se identifique com aquele que melhor se ajustar.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Com a negativa, o casal apresentou recurso e, em segunda instância, o Tribunal de Justiça do Estado de Minas Gerais manteve a negativa, com fundamento na Lei n. 6.015/1973. Após ambas negativas, o casal vinculou a situação a canais de ampla repercussão midiática e, com o apoio da Defensoria Pública do Estado de Minas Gerais, por meio de um pedido de reconsideração em primeira instância, demonstrando novamente o contexto cultural e histórico da escolha do nome, conseguiram registrar o filho com o nome Piiê. Segundo informações divulgadas pela Defensoria, a magistrada “mesmo convicta que o menino estará sujeito, pela dificuldade da grafia e pela pronúncia, a constrangimentos (...) autorizou o registro na forma pretendida”.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Em setembro de 2025, outro casal escolheu para a filha o nome Tumi Mboup, como um movimento de “reafricanização”. Segundo entrevista concedida pelos pais, o nome tem origem senegalesa e busca “reconectar a criança à sua ancestralidade (...) funcionando como um gesto de resistência cultural e histórica contra o legado da colonização que sistematicamente apagou as origens e tradições africanas”. Os pais da recém-nascida, mãe historiadora e pai sociólogo, tentaram registrar a filha no Cartório de Venda Nova, que fica dentro do hospital que a criança nasceu, recebendo a primeira recusa sob a justificativa de que “Mboup seria um sobrenome e, portanto, não poderia compor o prenome da criança”. Ao sair do hospital, tentaram o registro no Cartório de Registro Civil do 3º Subdistrito de Belo Horizonte, que também recusou o registro, sendo protocolado em sequência o pedido judicial.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Desde o início, os pais defenderam a escolha do nome pela significância ancestral que ele carrega. Em entrevista à Revista Afirmativa o pai assim se posicionou:",
+  },
+  {
+    type: "citation",
+    text:
+      "Queremos que, ao olhar para nós, Tumi Mboup saiba que nossa origem é a África. E não se trata de uma questão apenas afetiva. O nome é político, tanto para mim quanto para Kelly, que é historiadora e estuda questões raciais. Não podemos, nesta altura, aceitar o processo colonizador.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Após ambas negativas cartorárias, a família também recebeu a negativa da Vara de Registros Públicos em primeira instância que, segundo informado pelo Instituto Brasileiro de Direito das Famílias e Sucessões (IBDFAM), permitiu o primeiro nome “Tumi”, mas negou o segundo, sob o argumento de que",
+  },
+  {
+    type: "citation",
+    text:
+      "[...] o nome composto não deixa claro se se trata de um prenome ou de sobrenome, o que gera confusão, considerando a estrutura tradicional de nomes adotada em nosso ordenamento jurídico, apresentando, ainda, uma ambiguidade que não pode ser simplesmente ignorada.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Ao apresentar o recurso competente, os pais afirmaram na entrevista concedida que o TJMG fundamentou que “além da questão do sobrenome, que a pronúncia do nome seria ‘difícil’”. Estrategicamente, e como o pai reside no Rio de Janeiro, tentaram registrar a filha na capital e lá obtiveram sucesso.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "A ilustração dos episódios acima, em primeiro plano, se vistos isolados, podem não parecer ter relação ou, ainda, parecer não significar uma falha sistemática na adoção de nomes não europeus, todavia, quando observados em conjunto, alcançam fortes indicativos de um sistema de apagamento identitário que opera no Brasil há longas décadas. Não apenas os casos de Tumi e Piiê, mas na história recente, Iyami Ayodele, em 2007; Makeda Foluke, em 2016; e Zion Nzobale, também em 2025 foram crianças que enfrentaram, logo ao nascer, longa burocracia e diversas negativas do Estado (nas instâncias administrativas e judiciais), para poderem existir na sociedade afirmando a sua relação com ancestralidade negra.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "O que se observa é que há de maneira eminente a atuação de uma engrenagem administrativa e jurídica que opera segundo parâmetros previamente estabelecidos vinculados a uma tradição eurocentrada, que tem forte dificuldade em reconhecer nomes de origem africana, mesmo o Brasil sendo um país composto por uma população majoritariamente negra",
   },
 ];
 
@@ -112,6 +167,46 @@ const consolidatedReferences: ReferenceItem[] = [
         url: "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
       },
     ],
+  },
+  {
+    text:
+      "5. CARVALHO, Leandro. “Faraós negros do Egito Antigo”. Brasil Escola, [s.d.].",
+  },
+  {
+    text:
+      "6. BELO HORIZONTE. Vara de Registros Públicos da Comarca de Belo Horizonte – Justiça de Primeira Instância. Processo nº 52179/30-03.2024.8.13.0024.",
+  },
+  {
+    text:
+      "7. SILVA, Cristiane. Após Defensoria Pública reverter decisão judicial, pais registram o filho Piíê em homenagem ao primeiro faraó negro. Defensoria Pública do Estado de Minas Gerais.",
+  },
+  {
+    text:
+      "8. CAROLAINE, Késsia. Pais enfrentam dificuldades para registrar filha com nome de origem africana. Revista Afirmativa – História e Memória.",
+  },
+  {
+    text:
+      "9. CAROLAINE, Késsia. Pais enfrentam dificuldades para registrar filha com nome de origem africana. Revista Afirmativa – História e Memória.",
+  },
+  {
+    text:
+      "10. VICENTE, Fábio Rodrigo. Pais enfrentam dificuldades para registrar filha com nome de origem africana. [Entrevista concedida à Késsia Carolaine]. Revista Afirmativa – História e Memória.",
+  },
+  {
+    text:
+      "11. INSTITUTO Brasileiro de Direito das Famílias e Sucessões – IBDFAM. Justiça mineira autoriza registro de prenome de origem africana, mas proíbe nome composto.",
+  },
+  {
+    text:
+      "12. CAROLAINE, Késsia. Pais registram filha com nome de origem africana no Rio de Janeiro, após impasses em Minas Gerais. Revista Afirmativa – História e Memória.",
+  },
+  {
+    text:
+      "13. ASSOCIAÇÃO dos Jornais Registradores do Brasil – ANOREG/BR. Cartório impede registro de nome africano para criança. Brasília.",
+  },
+  {
+    text:
+      "14. NITAHARA, Akemi. Família recorre à justiça para registrar filha com nome africano. Agência Brasil.",
   },
 ];
 
