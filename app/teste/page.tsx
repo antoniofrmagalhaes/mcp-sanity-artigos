@@ -293,7 +293,7 @@ export default function TestArticlePage() {
                 return (
                   <blockquote
                     key={`citation-${index}`}
-                    className="ml-[250px] border-l border-[rgba(36,68,62,0.38)] pl-4 font-serif text-[1rem] leading-[1.45] text-[rgba(36,68,62,0.92)]"
+                    className="ml-[250px] border-l border-[rgba(36,68,62,0.38)] pl-4 font-serif text-[0.875rem] leading-[1.45] text-[rgba(36,68,62,0.92)]"
                   >
                     {block.text}
                   </blockquote>
