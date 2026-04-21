@@ -148,7 +148,7 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
           href={href}
           target="_blank"
           rel="noreferrer noopener"
-          className="underline decoration-[rgba(160,128,93,0.55)] underline-offset-4 transition-opacity duration-150 hover:opacity-80"
+          className="font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
         >
           {matchedText}
         </a>,
