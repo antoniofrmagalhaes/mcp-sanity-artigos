@@ -15,6 +15,7 @@ const MAX_PAGE_SIZE = 24;
 
 type ArticleQueryItem = {
   _id?: string;
+  cid?: string;
   slug?: string;
   title?: string;
   excerpt?: string;
@@ -63,6 +64,7 @@ function normalizeArticle(
 
   return {
     id: item._id,
+    cid: item.cid,
     slug: item.slug,
     title: item.title,
     excerpt: item.excerpt,

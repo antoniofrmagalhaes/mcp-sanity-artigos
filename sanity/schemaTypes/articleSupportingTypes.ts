@@ -65,6 +65,13 @@ export const articleAuthorType = defineType({
       validation: (rule) => rule.required().min(40).max(280),
     }),
     defineField({
+      name: "description",
+      title: "Descricao editorial",
+      type: "text",
+      rows: 3,
+      validation: (rule) => rule.max(320),
+    }),
+    defineField({
       name: "location",
       title: "Localizacao",
       type: "string",
@@ -72,6 +79,34 @@ export const articleAuthorType = defineType({
     defineField({
       name: "isPrimary",
       title: "Autoria principal",
+      type: "boolean",
+      initialValue: false,
+    }),
+  ],
+});
+
+export const articleReferenceMatchType = defineType({
+  name: "articleReferenceMatch",
+  title: "Match de referencia",
+  type: "object",
+  fields: [
+    defineField({
+      name: "pattern",
+      title: "Padrao",
+      type: "string",
+      description: "Texto literal ou regex para localizar o trecho linkavel.",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "url",
+      title: "URL",
+      type: "url",
+      validation: (rule) =>
+        rule.required().uri({ allowRelative: false, scheme: ["http", "https"] }),
+    }),
+    defineField({
+      name: "isRegex",
+      title: "Usar regex",
       type: "boolean",
       initialValue: false,
     }),
@@ -428,20 +463,20 @@ export const articleReferenceType = defineType({
       name: "label",
       title: "Rotulo",
       type: "string",
-      validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "citation",
-      title: "Citacao",
+      name: "text",
+      title: "Texto",
       type: "text",
-      rows: 3,
+      rows: 4,
       validation: (rule) => rule.required().min(20),
     }),
     defineField({
-      name: "href",
-      title: "Link",
-      type: "url",
-      validation: (rule) => rule.uri({ allowRelative: false, scheme: ["http", "https"] }),
+      name: "matches",
+      title: "Matches",
+      type: "array",
+      of: [defineArrayMember({ type: "articleReferenceMatch" })],
+      validation: (rule) => rule.max(8),
     }),
   ],
 });

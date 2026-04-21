@@ -22,6 +22,7 @@ const portableTextProjection = groq`
 
 const articleListProjection = groq`
   _id,
+  cid,
   title,
   "slug": slug.current,
   "excerpt": seo.excerpt,
@@ -78,8 +79,12 @@ const articleDetailProjection = groq`
   },
   references[]{
     label,
-    citation,
-    href
+    text,
+    matches[]{
+      pattern,
+      url,
+      isRegex
+    }
   }
 `;
 

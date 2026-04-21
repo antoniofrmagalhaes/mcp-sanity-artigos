@@ -24,12 +24,14 @@ export type ArticleAuthor = {
   role: string;
   credentials: string;
   bio: string;
+  description?: string;
   location?: string;
   isPrimary?: boolean;
 };
 
 export type ArticleListItem = {
   id: string;
+  cid?: string;
   slug: string;
   title: string;
   excerpt: string;
@@ -105,12 +107,18 @@ export type ArticleFootnote = {
 
 export type ArticleReference = {
   _key?: string;
-  label: string;
-  citation: string;
-  href?: string;
+  label?: string;
+  text: string;
+  matches?: Array<{
+    _key?: string;
+    pattern: string;
+    url: string;
+    isRegex?: boolean;
+  }>;
 };
 
 export type ArticleDetail = ArticleListItem & {
+  cid?: string;
   frontMatter: ArticleFrontMatter;
   publication: {
     originalPublication?: string;

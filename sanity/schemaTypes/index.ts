@@ -9,6 +9,7 @@ import {
   articleLegalExcerptBlockType,
   articlePublicationType,
   articlePullQuoteBlockType,
+  articleReferenceMatchType,
   articleReferenceType,
   articleRichTextBlockType,
   articleSectionType,
@@ -31,6 +32,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   articleCalloutBlockType,
   articleSectionType,
   articleFootnoteType,
+  articleReferenceMatchType,
   articleReferenceType,
   articleType,
 ];

@@ -2,6 +2,7 @@
   {
     "id": "article-inventario-judicial-ou-extrajudicial",
     "slug": "inventario-judicial-ou-extrajudicial",
+    "cid": "cidv1-63d7f0f16d77f5945075ee2d56ef0d75d76fdd87",
     "title": "Inventário judicial ou extrajudicial: quando cada caminho é indicado",
     "taxonomy": {
       "primaryTopic": "Inventário",
@@ -181,18 +182,24 @@
       {
         "_key": "reference-1",
         "label": "BRASIL. Código Civil",
-        "citation": "BRASIL. Lei nº 10.406, de 10 de janeiro de 2002. Institui o Código Civil. Disposições sobre sucessão e inventário."
+        "text": "BRASIL. Lei nº 10.406, de 10 de janeiro de 2002. Institui o Código Civil. Disposições sobre sucessão e inventário."
       },
       {
         "_key": "reference-2",
         "label": "BRASIL. Código de Processo Civil",
-        "citation": "BRASIL. Lei nº 13.105, de 16 de março de 2015. Código de Processo Civil. Regras processuais aplicáveis às hipóteses em que o inventário exige apreciação judicial."
+        "text": "BRASIL. Lei nº 13.105, de 16 de março de 2015. Código de Processo Civil. Regras processuais aplicáveis às hipóteses em que o inventário exige apreciação judicial."
       },
       {
         "_key": "reference-3",
         "label": "Conselho Nacional de Justiça",
-        "citation": "CONSELHO NACIONAL DE JUSTIÇA. Atos normativos e orientações de regularização extrajudicial e tramitação notarial aplicáveis à sucessão patrimonial.",
-        "href": "https://www.cnj.jus.br/"
+        "text": "CONSELHO NACIONAL DE JUSTIÇA. Atos normativos e orientações de regularização extrajudicial e tramitação notarial aplicáveis à sucessão patrimonial. Disponível em: https://www.cnj.jus.br/",
+        "matches": [
+          {
+            "pattern": "https://www.cnj.jus.br/",
+            "url": "https://www.cnj.jus.br/",
+            "isRegex": false
+          }
+        ]
       }
     ]
   }

@@ -22,6 +22,13 @@ export const articleType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "cid",
+      title: "CID",
+      type: "string",
+      description: "Identificador de conteúdo estável para publicação editorial.",
+      validation: (rule) => rule.regex(/^cidv1-[a-f0-9]{16,64}$/).warning("Formato esperado: cidv1-<hash>."),
+    }),
+    defineField({
       name: "taxonomy",
       title: "Taxonomia",
       type: "articleTaxonomy",
@@ -50,7 +57,7 @@ export const articleType = defineType({
       title: "Autoria",
       type: "array",
       of: [defineArrayMember({ type: "articleAuthor" })],
-      validation: (rule) => rule.required().min(1),
+      validation: (rule) => rule.required().min(1).max(5),
     }),
     defineField({
       name: "frontMatter",

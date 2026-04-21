@@ -27,6 +27,7 @@ type ArticlePageProps = Readonly<{
 
 type SanityArticle = {
   _id?: string;
+  cid?: string;
   slug?: string;
   title?: string;
   excerpt?: string;
@@ -70,6 +71,7 @@ function normalizeArticleListItem(
 
   return {
     id: item._id,
+    cid: item.cid,
     slug: item.slug,
     title: item.title,
     excerpt: item.excerpt,
@@ -396,18 +398,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <div className="mt-5 space-y-4">
                   {article.references.map((reference) => (
                     <div
-                      key={reference.label}
+                      key={`${reference.label ?? "ref"}-${reference.text}`}
                       className="border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-5"
                     >
                       <p className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-elegance)]">
-                        {reference.label}
+                        {reference.label ?? "Referência"}
                       </p>
                       <p className="mt-3 text-[16px] leading-[1.7] text-[rgba(36,68,62,0.76)]">
-                        {reference.citation}
+                        {reference.text}
                       </p>
-                      {reference.href ? (
+                      {reference.matches?.[0]?.url ? (
                         <Link
-                          href={reference.href}
+                          href={reference.matches[0].url}
                           className="mt-3 inline-flex text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
                         >
                           Consultar fonte

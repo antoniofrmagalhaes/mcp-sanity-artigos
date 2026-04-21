@@ -347,8 +347,66 @@ function normalizeArticleSeedItem(raw, index) {
     isPrimary: author?.isPrimary === true,
   }))
 
+  const references = Array.isArray(raw?.references)
+    ? raw.references.map((reference, referenceIndex) => {
+        const textSource =
+          typeof reference?.text === 'string' && reference.text.trim()
+            ? reference.text
+            : reference?.citation
+
+        const text = requireString(
+          textSource,
+          `items[${index}].references[${referenceIndex}].text`,
+        )
+
+        const matchesFromRaw = Array.isArray(reference?.matches)
+          ? reference.matches
+              .map((matchItem, matchIndex) => {
+                if (!matchItem || typeof matchItem !== 'object') {
+                  return null
+                }
+
+                return {
+                  pattern: requireString(
+                    matchItem.pattern,
+                    `items[${index}].references[${referenceIndex}].matches[${matchIndex}].pattern`,
+                  ),
+                  url: requireString(
+                    matchItem.url,
+                    `items[${index}].references[${referenceIndex}].matches[${matchIndex}].url`,
+                  ),
+                  isRegex: matchItem.isRegex === true,
+                }
+              })
+              .filter(Boolean)
+          : []
+
+        const matches =
+          matchesFromRaw.length > 0
+            ? matchesFromRaw
+            : typeof reference?.href === 'string' && reference.href.trim()
+              ? [
+                  {
+                    pattern: reference.href.trim(),
+                    url: reference.href.trim(),
+                    isRegex: false,
+                  },
+                ]
+              : []
+
+        return {
+          ...(typeof reference?.label === 'string' && reference.label.trim()
+            ? {label: reference.label.trim()}
+            : {}),
+          text,
+          ...(matches.length > 0 ? {matches} : {}),
+        }
+      })
+    : []
+
   return {
     id: typeof raw?.id === 'string' ? raw.id : `article-${slug}`,
+    ...(typeof raw?.cid === 'string' && raw.cid.trim() ? {cid: raw.cid.trim()} : {}),
     slug,
     title: requireString(raw?.title, `items[${index}].title`),
     taxonomy: {
@@ -425,7 +483,7 @@ function normalizeArticleSeedItem(raw, index) {
     },
     sections: raw.sections,
     footnotes: Array.isArray(raw?.footnotes) ? raw.footnotes : [],
-    references: Array.isArray(raw?.references) ? raw.references : [],
+    references,
   }
 }
 
@@ -591,6 +649,7 @@ async function seedArticles(args) {
         _type: 'slug',
         current: item.slug,
       },
+      ...(item.cid ? {cid: item.cid} : {}),
       taxonomy: item.taxonomy,
       publication: item.publication,
       seo: item.seo,

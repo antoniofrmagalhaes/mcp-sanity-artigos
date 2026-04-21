@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createHash } from "node:crypto";
 import type { ReactNode } from "react";
 import TestArticleNavSlider from "@/components/test-article-nav-slider";
 
@@ -8,8 +9,9 @@ type ArticleBlock =
   | { type: "sectionTitle"; id: string; number: string; title: string };
 
 type ReferenceMatch = {
-  match: string;
+  pattern: string;
   url: string;
+  isRegex?: boolean;
 };
 
 type ReferenceItem = {
@@ -17,9 +19,23 @@ type ReferenceItem = {
   matches?: ReferenceMatch[];
 };
 
-type SummaryItem = {
+type ArticleCollaborator = {
+  name: string;
+  description: string;
+};
+
+type ArticleTestData = {
+  cid: string;
+  title: string;
+  collaborators: ArticleCollaborator[];
+  blocks: ArticleBlock[];
+  legends: string[];
+  references: ReferenceItem[];
+};
+
+type SummaryItem = Required<Pick<ArticleBlock, "id" | "number" | "title">> & {
   label: string;
-  href?: string;
+  href: string;
 };
 
 const articleBlocks: ArticleBlock[] = [
@@ -385,6 +401,80 @@ const consolidatedLegends = [
   "32. KILOMBA, Grada. Memórias da plantação: episódios de racismo cotidiano. Trad. Jess Oliveira. Rio de Janeiro: Cobogó, 2019, p. 56.",
 ];
 
+const articleCollaborators: ArticleCollaborator[] = [
+  {
+    name: "Isadora de Oliveira Costa e Silva",
+    description:
+      "Mestranda em Direito pelo Programa de Pós-Graduação da Pontifícia Universidade Católica de Minas Gerais na linha Teorias do Direito e da Justiça. Advogada.",
+  },
+  {
+    name: "Nathália de Campos Valadares",
+    description:
+      "Mestra cum laude em Direito Privado. Pós-Graduada em Direito Civil. Autora do livro Famílias Coparentais. Professora. Advogada Especialista em Direito de Família, Sucessões e Infância e Juventude.",
+  },
+];
+
+function createContentCid(payload: Omit<ArticleTestData, "cid">) {
+  const digest = createHash("sha256").update(JSON.stringify(payload)).digest("hex");
+  return `cidv1-${digest.slice(0, 40)}`;
+}
+
+function normalizeReferenceMatches(references: ReferenceItem[]) {
+  const regex = /https?:\/\/[^\s)]+/g;
+  return references.map((reference) => {
+    const found = reference.text.match(regex) ?? [];
+    const matches =
+      reference.matches && reference.matches.length > 0
+        ? reference.matches
+        : found.map((value) => ({
+            pattern: value.replace(/[.]+$/, ""),
+            url: value.replace(/[.]+$/, ""),
+          }));
+
+    return {
+      ...reference,
+      matches,
+    };
+  });
+}
+
+const articleDataInput: Omit<ArticleTestData, "cid"> = {
+  title:
+    "ENTRE O REGISTRO E O RECONHECIMENTO: COLONIALIDADE DO SER E O DIREITO AO NOME NA SOCIEDADE BRASILEIRA",
+  collaborators: articleCollaborators,
+  blocks: articleBlocks,
+  legends: consolidatedLegends,
+  references: normalizeReferenceMatches(consolidatedReferences),
+};
+
+if (articleDataInput.collaborators.length > 5) {
+  throw new Error("O artigo /teste permite no máximo 5 colaboradores.");
+}
+
+const articleData: ArticleTestData = {
+  ...articleDataInput,
+  cid: createContentCid(articleDataInput),
+};
+
+const summaryItems: SummaryItem[] = articleData.blocks
+  .filter((block): block is Extract<ArticleBlock, { type: "sectionTitle" }> => block.type === "sectionTitle")
+  .map((block) => ({
+    id: block.id,
+    number: block.number,
+    title: block.title,
+    label: `${block.number}. ${block.title.toLowerCase()}.`,
+    href: `#${block.id}`,
+  }))
+  .concat({
+    id: "sec-referencias",
+    number: "6",
+    title: "REFERÊNCIAS",
+    label: "6. referências.",
+    href: "#sec-referencias",
+  });
+
+const sideNavItems = summaryItems.map((item) => ({ href: item.href, label: item.label }));
+
 function escapeRegex(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -434,14 +524,16 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
     return renderAutoLinkedText();
   }
 
-  const validMatches = matches.filter((item) => item.match && item.url);
+  const validMatches = matches.filter((item) => item.pattern && item.url);
   if (validMatches.length === 0) {
     return renderAutoLinkedText();
   }
 
-  const sortedMatches = [...validMatches].sort((a, b) => b.match.length - a.match.length);
-  const matchByText = new Map(sortedMatches.map((item) => [item.match, item.url]));
-  const pattern = sortedMatches.map((item) => escapeRegex(item.match)).join("|");
+  const sortedMatches = [...validMatches].sort((a, b) => b.pattern.length - a.pattern.length);
+  const matchByText = new Map(sortedMatches.map((item) => [item.pattern, item.url]));
+  const pattern = sortedMatches
+    .map((item) => (item.isRegex ? item.pattern : escapeRegex(item.pattern)))
+    .join("|");
   const regex = new RegExp(pattern, "g");
   const nodes: ReactNode[] = [];
 
@@ -524,19 +616,6 @@ function renderTextWithFootnoteIndices(text: string) {
   return nodes.length > 0 ? nodes : text;
 }
 
-const summaryItems: SummaryItem[] = [
-  { label: "1. O direito ao nome.", href: "#sec-1" },
-  { label: "2. Estudos de casos em Minas Gerais – Piiê e Tumi.", href: "#sec-2" },
-  { label: "3. A estrutura da identidade familiar no Brasil colonial.", href: "#sec-3" },
-  { label: "4. Colonialidade do ser e a identificação do negro na sociedade moderna.", href: "#sec-4" },
-  { label: "5. Considerações finais.", href: "#sec-5" },
-  { label: "6. Referências.", href: "#sec-referencias" },
-];
-
-const sideNavItems = summaryItems
-  .filter((item): item is Required<Pick<SummaryItem, "href" | "label">> => Boolean(item.href))
-  .map((item) => ({ href: item.href, label: item.label }));
-
 export const metadata: Metadata = {
   title: "Teste | Artigo Acadêmico",
   description: "Página de teste para layout de artigo acadêmico em fluxo contínuo.",
@@ -552,31 +631,23 @@ export default function TestArticlePage() {
 
           <header className="flex min-h-[72vh] flex-col justify-between pt-12 text-right lg:min-h-[78vh] lg:pt-14">
             <h1 className="mx-auto max-w-[650px] pt-24 text-center font-sans text-[22px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)] lg:pt-28">
-              ENTRE O REGISTRO E O RECONHECIMENTO: COLONIALIDADE DO SER E O DIREITO AO NOME NA
-              SOCIEDADE BRASILEIRA
+              {articleData.title}
             </h1>
+            <p className="mx-auto mt-5 max-w-[650px] text-center font-mono text-[12px] uppercase tracking-[0.08em] text-[rgba(36,68,62,0.6)]">
+              CID {articleData.cid}
+            </p>
 
             <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
-              <div>
-                <p className="font-serif text-[22px] font-semibold leading-[1.15]">
-                  Isadora de Oliveira Costa e Silva
-                </p>
-                <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
-                  Mestranda em Direito pelo Programa de Pós-Graduação da Pontifícia Universidade
-                  Católica de Minas Gerais na linha Teorias do Direito e da Justiça. Advogada.
-                </p>
-              </div>
-
-              <div>
-                <p className="font-serif text-[22px] font-semibold leading-[1.15]">
-                  Nathália de Campos Valadares
-                </p>
-                <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
-                  Mestra <em>cum laude</em> em Direito Privado. Pós-Graduada em Direito Civil.
-                  Autora do livro <em>Famílias Coparentais</em>. Professora. Advogada Especialista
-                  em Direito de Família, Sucessões e Infância e Juventude.
-                </p>
-              </div>
+              {articleData.collaborators.map((collaborator) => (
+                <div key={collaborator.name}>
+                  <p className="font-serif text-[22px] font-semibold leading-[1.15]">
+                    {collaborator.name}
+                  </p>
+                  <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
+                    {collaborator.description}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <section className="mx-auto mt-14 w-full max-w-[720px] text-center">
@@ -585,28 +656,22 @@ export default function TestArticlePage() {
               </h2>
               <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
               <p className="mx-auto mt-5 max-w-[690px] text-left font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
-                {summaryItems.map((item) =>
-                  item.href ? (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      className="mr-1 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <span key={item.label} className="mr-1">
-                      {item.label}
-                    </span>
-                  ),
-                )}
+                {summaryItems.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="mr-1 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+                  >
+                    {item.label}
+                  </a>
+                ))}
               </p>
               <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
             </section>
           </header>
 
           <div className="mt-14 space-y-9">
-            {articleBlocks.map((block, index) => {
+            {articleData.blocks.map((block, index) => {
               if (block.type === "sectionTitle") {
                 return (
                   <h2
@@ -647,7 +712,7 @@ export default function TestArticlePage() {
               Legendas e Menções Consolidadas
             </h3>
             <div className="mt-5 space-y-4">
-              {consolidatedLegends.map((item) => (
+              {articleData.legends.map((item) => (
                 <p
                   key={item}
                   className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
@@ -663,7 +728,7 @@ export default function TestArticlePage() {
               6 REFERÊNCIAS
             </h3>
             <div className="mt-5 space-y-5">
-              {consolidatedReferences.map((item) => (
+              {articleData.references.map((item) => (
                 <p
                   key={item.text}
                   className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
