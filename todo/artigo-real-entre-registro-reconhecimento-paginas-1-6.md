@@ -107,6 +107,29 @@ A hipótese que atravessa este trabalho sustenta que, enquanto a sociedade brasi
 
 ## Legendas e Menções Consolidadas
 
+1. Este trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES) – Código de Financiamento 001.
+2. SOUZA, Neusa Santos. *Torna-se negro: as vicissitudes da identidade do negro brasileiro em ascensão social*. Rio de Janeiro: Edições Graal, 1983.
+3. BRASIL. Lei n. 10.406, de 10 de janeiro de 2002. Institui o Código Civil. Brasília, DF: Presidência da República.
+4. BRASIL. Lei n. 6.015, de 31 de dezembro de 1973. Dispõe sobre os registros públicos, e dá outras providências. Brasília, DF: Presidente da República.
+5. CARVALHO, Leandro. Faraós negros do Egito Antigo. Brasil Escola, [s.d.].
+6. BELO HORIZONTE. Vara de Registros Públicos da Comarca de Belo Horizonte – Justiça de Primeira Instância. Processo nº 52179/30-03.2024.8.13.0024.
+7. SILVA, Cristiane. Após Defensoria Pública reverter decisão judicial, pais registram o filho Piíê em homenagem ao primeiro faraó negro. Defensoria Pública do Estado de Minas Gerais.
+8. CAROLAINE, Késsia. Pais enfrentam dificuldades para registrar filha com nome de origem africana. *Revista Afirmativa – História e Memória*.
+9. CAROLAINE, Késsia. Pais enfrentam dificuldades para registrar filha com nome de origem africana. *Revista Afirmativa – História e Memória*.
+10. VICENTE, Fábio Rodrigo. Pais enfrentam dificuldades para registrar filha com nome de origem africana. [Entrevista concedida à Késsia Carolaine]. *Revista Afirmativa – História e Memória*.
+11. INSTITUTO Brasileiro de Direito das Famílias e Sucessões – IBDFAM. Justiça mineira autoriza registro de prenome de origem africana, mas proíbe nome composto.
+12. CAROLAINE, Késsia. Pais registram filha com nome de origem africana no Rio de Janeiro, após impasses em Minas Gerais. *Revista Afirmativa – História e Memória*.
+13. ASSOCIAÇÃO dos Jornais Registradores do Brasil – ANOREG/BR. Cartório impede registro de nome africano para criança. Brasília.
+14. NITAHARA, Akemi. Família recorre à justiça para registrar filha com nome africano. Agência Brasil.
+15. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. *Brasil: uma biografia*. São Paulo: Companhia das Letras, 2015.
+16. BRASIL. Ministério da Igualdade Racial. Secretaria de Gestão do Sistema Nacional de Promoção da Igualdade Racial.
+17. OLIVEIRA, Flávia. Em nome de quem: a presença ínfima de nomes indígenas e africanos revela o sequestro da identidade nacional. Geledés – Instituto da Mulher Negra.
+18. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. *Brasil: uma biografia*. São Paulo: Companhia das Letras, 2015, p. 86.
+19. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. *Brasil: uma biografia*. São Paulo: Companhia das Letras, 2015, p. 86-87.
+20. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. *Brasil: uma biografia*. São Paulo: Companhia das Letras, 2015, p. 90-91.
+21. HOOKS, bell. *Erguer a voz: pensar como feminista, pensar como negra*. São Paulo, Elefante, 2019, p. 43.
+22. Se refere a um padrão de poder que emerge como resultado do colonialismo moderno.
+23. MIGNOLO, Walter D. Colonialidade: o lado mais escuro da modernidade. Trad. Marco Oliveira. *Revista Sociedade e Estado*, Brasília, v. 32, n. 1, p. 11-23, jan./abr. 2017.
 24. DUSSEL, Enrique. Europa, modernidade e eurocentrismo. In: LANDER, Edgardo (org.). *A colonialidade do saber: eurocentrismo e ciências sociais. Perspectivas latino-americanas*. Buenos Aires – Argentina: CLACSO, setembro 2005.
 25. MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022.
 26. MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022, p. 131.
