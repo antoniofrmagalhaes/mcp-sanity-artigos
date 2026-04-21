@@ -105,6 +105,18 @@ E, muitas vezes, tais práticas são reproduzidas de forma aparentemente natural
 
 A hipótese que atravessa este trabalho sustenta que, enquanto a sociedade brasileira não se dispuser a enfrentar criticamente suas bases raciais e a promover um letramento racial capaz de desnaturalizar os sistemas de poder herdados da colonização, as promessas modernas de igualdade e dignidade permanecerão operando de forma seletiva. A subalternização dos grupos negros não exige mais, necessariamente, a violência aberta ou a exclusão explícita, ela se reproduz de maneira sofisticada, por meio da administração da linguagem, da identidade e do acesso ao estatuto de sujeito. O controle do nome, nesse contexto, não constitui um detalhe burocrático, mas um sintoma eloquente da permanência de uma racionalidade colonial que insiste em regular quem pode existir plenamente, em seus próprios termos, no espaço social brasileiro.
 
+## Legendas e Menções Consolidadas
+
+24. DUSSEL, Enrique. Europa, modernidade e eurocentrismo. In: LANDER, Edgardo (org.). *A colonialidade do saber: eurocentrismo e ciências sociais. Perspectivas latino-americanas*. Buenos Aires – Argentina: CLACSO, setembro 2005.
+25. MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022.
+26. MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022, p. 131.
+27. FANON, Frantz. *Pele negra, máscaras brancas*. Salvador: EDUFBA, 2008.
+28. MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022, p. 129.
+29. FANON, Frantz. *Pele negra, máscaras brancas*. Salvador: EDUFBA, 2008, p. 98.
+30. ALMEIDA, Silvio Luiz de. *Racismo estrutural*. São Paulo: Pólen, 2019, p. 32.
+31. MALDONATO-TORRES, Nelson. *Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito*. Rio de Janeiro: Via Verita, 2022, p. 129.
+32. KILOMBA, Grada. *Memórias da plantação: episódios de racismo cotidiano*. Trad. Jess Oliveira. Rio de Janeiro: Cobogó, 2019, p. 56.
+
 ## 6 REFERÊNCIAS
 
 ASSOCIAÇÃO dos Notários e Registradores do Brasil - ANOREG/BR. *Cartório impede registro de nome africano para criança*. Brasília, 2007. Disponível em: https://www.anoreg.org.br/site/imported_9032/. Acesso em: 2 fev. 2026.

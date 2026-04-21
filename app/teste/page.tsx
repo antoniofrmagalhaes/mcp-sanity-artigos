@@ -350,6 +350,18 @@ const consolidatedReferences: ReferenceItem[] = [
   },
 ];
 
+const consolidatedLegends = [
+  "24. DUSSEL, Enrique. Europa, modernidade e eurocentrismo. In: LANDER, Edgardo (org.). A colonialidade do saber: eurocentrismo e ciências sociais. Perspectivas latino-americanas. Buenos Aires – Argentina: CLACSO, setembro 2005.",
+  "25. MALDONATO-TORRES, Nelson. Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito. Rio de Janeiro: Via Verita, 2022.",
+  "26. MALDONATO-TORRES, Nelson. Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito. Rio de Janeiro: Via Verita, 2022, p. 131.",
+  "27. FANON, Frantz. Pele negra, máscaras brancas. Salvador: EDUFBA, 2008.",
+  "28. MALDONATO-TORRES, Nelson. Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito. Rio de Janeiro: Via Verita, 2022, p. 129.",
+  "29. FANON, Frantz. Pele negra, máscaras brancas. Salvador: EDUFBA, 2008, p. 98.",
+  "30. ALMEIDA, Silvio Luiz de. Racismo estrutural. São Paulo: Pólen, 2019, p. 32.",
+  "31. MALDONATO-TORRES, Nelson. Sobre a colonialidade do ser: contribuições para o desenvolvimento de um conceito. Rio de Janeiro: Via Verita, 2022, p. 129.",
+  "32. KILOMBA, Grada. Memórias da plantação: episódios de racismo cotidiano. Trad. Jess Oliveira. Rio de Janeiro: Cobogó, 2019, p. 56.",
+];
+
 function escapeRegex(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -569,6 +581,22 @@ export default function TestArticlePage() {
               );
             })}
           </div>
+
+          <section className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
+            <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
+              Legendas e Menções Consolidadas
+            </h3>
+            <div className="mt-5 space-y-4">
+              {consolidatedLegends.map((item) => (
+                <p
+                  key={item}
+                  className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
+                >
+                  {item}
+                </p>
+              ))}
+            </div>
+          </section>
 
           <section id="sec-referencias" className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
             <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
