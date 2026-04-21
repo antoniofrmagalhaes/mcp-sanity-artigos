@@ -487,6 +487,43 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
   return nodes;
 }
 
+function renderTextWithFootnoteIndices(text: string) {
+  const markerRegex = /([)\]”"'.])(\d{1,2})(?=$|[\s,.;:])/g;
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+  let occurrence = 0;
+  let found = markerRegex.exec(text);
+
+  while (found) {
+    const fullMatch = found[0];
+    const prefix = found[1];
+    const marker = found[2];
+    const start = found.index;
+    const end = start + fullMatch.length;
+
+    if (start > cursor) {
+      nodes.push(text.slice(cursor, start));
+    }
+
+    nodes.push(prefix);
+    nodes.push(
+      <sup key={`footnote-marker-${occurrence}-${start}`} className="align-super text-[0.7em]">
+        {marker}
+      </sup>,
+    );
+
+    cursor = end;
+    occurrence += 1;
+    found = markerRegex.exec(text);
+  }
+
+  if (cursor < text.length) {
+    nodes.push(text.slice(cursor));
+  }
+
+  return nodes.length > 0 ? nodes : text;
+}
+
 const summaryItems: SummaryItem[] = [
   { label: "1. O direito ao nome.", href: "#sec-1" },
   { label: "2. Estudos de casos em Minas Gerais – Piiê e Tumi.", href: "#sec-2" },
@@ -589,7 +626,7 @@ export default function TestArticlePage() {
                     key={`citation-${index}`}
                     className="ml-[250px] border-l border-[rgba(36,68,62,0.38)] pl-4 font-serif text-[0.875rem] leading-[1.45] text-[rgba(36,68,62,0.92)]"
                   >
-                    {block.text}
+                    {renderTextWithFootnoteIndices(block.text)}
                   </blockquote>
                 );
               }
@@ -599,7 +636,7 @@ export default function TestArticlePage() {
                   key={`paragraph-${index}`}
                   className="font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.95)]"
                 >
-                  {block.text}
+                  {renderTextWithFootnoteIndices(block.text)}
                 </p>
               );
             })}
