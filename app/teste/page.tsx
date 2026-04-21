@@ -17,6 +17,11 @@ type ReferenceItem = {
   matches?: ReferenceMatch[];
 };
 
+type SummaryItem = {
+  label: string;
+  href?: string;
+};
+
 const articleBlocks: ArticleBlock[] = [
   {
     type: "sectionTitle",
@@ -37,7 +42,7 @@ const articleBlocks: ArticleBlock[] = [
   {
     type: "paragraph",
     text:
-      "No ordenamento jurídico brasileiro, o nome recebe especial proteção na Constituição de 1988 por meio dos princípios da dignidade da pessoa humana e da autodeterminação dos povos, resguardando que cada cidadão possui seu espaço na sociedade pela sua forma de identificar. O Código Civil de 2002, ao estabelecer os “direitos da personalidade”, estrutura no artigo 16 que “toda pessoa tem direito ao nome, nele compreendidos o prenome e o sobrenome”, definindo especificamente o direito de os indivíduos se identificarem a partir da estrutura completa de reconhecimento estabelecida na sociedade brasileira. Já a Lei de Registros Públicos (Lei n. 6.015/1973) estrutura de forma específica e detalhada o registro civil de nascimento como ato constitutivo da personalidade jurídica, estabelecendo aos pais ou responsáveis a escolha do nome de recém-nascido. É nessa normativa que estabelece também os limites relacionados à proteção do titular do nome ao qual os pais escolheram em face de arbitrariedades que possam expor, futuramente, a criança “ao ridículo”, conforme estabelece o artigo 55, o qual se transcreve:",
+      "No ordenamento jurídico brasileiro, o nome recebe especial proteção na Constituição de 1988 por meio dos princípios da dignidade da pessoa humana e da autodeterminação dos povos, resguardando que cada cidadão possui seu espaço na sociedade pela sua forma de identificar. O Código Civil de 2002, ao estabelecer os “direitos da personalidade”, estrutura no artigo 16 que “toda pessoa tem direito ao nome, nele compreendidos o prenome e o sobrenome”, definindo especificamente o direito de os indivíduos se identificarem a partir da estrutura completa de reconhecimento estabelecida na sociedade brasileira. Já a Lei de Registros Públicos (Lei n. 6.015/1973) estrutura de forma específica e detalhada o registro civil de nascimento como ato constitutivo da personalidade jurídica, estabelecendo aos pais ou responsáveis a escolha do nome do recém-nascido. É nessa normativa que se estabelecem também os limites relacionados à proteção do titular do nome ao qual os pais escolheram em face de arbitrariedades que possam expor, futuramente, a criança “ao ridículo”, conforme estabelece o artigo 55, o qual se transcreve:",
   },
   {
     type: "citation",
@@ -57,7 +62,7 @@ const articleBlocks: ArticleBlock[] = [
   {
     type: "paragraph",
     text:
-      "O problema da subjetividade nos dizeres legislativos certamente não será superado com a escrita desse texto, tão pouco é o objetivo que se procura, o que se propõe a reflexão nesse trabalho é, primordialmente, o fato de que, na sociedade moderna, o ato de conceder o nome vem-se tornando um regate à ancestralidade e afirmação da identidade étnica-cultural daqueles povos que se apresentam como historicamente subalternizados, de maneira que, a estrutura estratificada da sociedade brasileira importe no momento em que o poder de exercício da subjetividade de uma autoridade, concebida pelo Estado, perpetua um movimento colonial de silenciamento e controle das subjetividades identitárias dos povos afrodescendentes/afro-brasileiros.",
+      "O problema da subjetividade nos dizeres legislativos certamente não será superado com a escrita desse texto, tão pouco é o objetivo que se procura, o que se propõe a reflexão nesse trabalho é, primordialmente, o fato de que, na sociedade moderna, o ato de conceder o nome vem-se tornando um resgate à ancestralidade e afirmação da identidade étnica-cultural daqueles povos que se apresentam como historicamente subalternizados, de maneira que, a estrutura estratificada da sociedade brasileira importe no momento em que o poder de exercício da subjetividade de uma autoridade, concebida pelo Estado, perpetua um movimento colonial de silenciamento e controle das subjetividades identitárias dos povos afrodescendentes/afro-brasileiros.",
   },
   {
     type: "sectionTitle",
@@ -69,36 +74,6 @@ const articleBlocks: ArticleBlock[] = [
     type: "paragraph",
     text:
       "Nos últimos anos, a cidade de Belo Horizonte foi palco de grande repercussão midiática quando duas famílias tentaram, em um curto espaço de tempo, registrar os nomes de seus filhos com marcas identitárias afro-brasileiras.",
-  },
-  {
-    type: "sectionTitle",
-    id: "sec-3",
-    number: "3",
-    title: "A ESTRUTURA DA IDENTIDADE FAMILIAR NO BRASIL COLONIAL",
-  },
-  {
-    type: "paragraph",
-    text: "Trecho de continuidade desta seção será integrado conforme as próximas páginas do documento original.",
-  },
-  {
-    type: "sectionTitle",
-    id: "sec-4",
-    number: "4",
-    title: "COLONIALIDADE DO SER E A IDENTIFICAÇÃO DO NEGRO NA SOCIEDADE MODERNA",
-  },
-  {
-    type: "paragraph",
-    text: "Trecho de continuidade desta seção será integrado conforme as próximas páginas do documento original.",
-  },
-  {
-    type: "sectionTitle",
-    id: "sec-5",
-    number: "5",
-    title: "CONSIDERAÇÕES FINAIS",
-  },
-  {
-    type: "paragraph",
-    text: "Trecho de continuidade desta seção será integrado conforme as próximas páginas do documento original.",
   },
 ];
 
@@ -202,14 +177,18 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
   return nodes;
 }
 
-const summaryItems = [
+const summaryItems: SummaryItem[] = [
   { label: "1. O direito ao nome.", href: "#sec-1" },
   { label: "2. Estudos de casos em Minas Gerais – Piiê e Tumi.", href: "#sec-2" },
-  { label: "3. A estrutura da identidade familiar no Brasil colonial.", href: "#sec-3" },
-  { label: "4. Colonialidade do ser e a identificação do negro na sociedade moderna.", href: "#sec-4" },
-  { label: "5. Considerações finais.", href: "#sec-5" },
+  { label: "3. A estrutura da identidade familiar no Brasil colonial." },
+  { label: "4. Colonialidade do ser e a identificação do negro na sociedade moderna." },
+  { label: "5. Considerações finais." },
   { label: "6. Referências.", href: "#sec-referencias" },
 ];
+
+const sideNavItems = summaryItems
+  .filter((item): item is Required<Pick<SummaryItem, "href" | "label">> => Boolean(item.href))
+  .map((item) => ({ href: item.href, label: item.label }));
 
 export const metadata: Metadata = {
   title: "Teste | Artigo Acadêmico",
@@ -219,7 +198,7 @@ export const metadata: Metadata = {
 export default function TestArticlePage() {
   return (
     <div className="min-h-screen bg-[var(--color-background)] py-12 lg:py-16">
-      <TestArticleNavSlider items={summaryItems} />
+      <TestArticleNavSlider items={sideNavItems} />
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <article className="mx-auto w-full max-w-[860px] border border-[rgba(36,68,62,0.12)] bg-[#f2f0ed] px-8 py-12 shadow-[0_14px_30px_rgba(15,23,42,0.08)] lg:px-14 lg:py-16">
           <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
@@ -259,15 +238,21 @@ export default function TestArticlePage() {
               </h2>
               <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
               <p className="mx-auto mt-5 max-w-[690px] text-left font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
-                {summaryItems.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="mr-1 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
-                  >
-                    {item.label}
-                  </a>
-                ))}
+                {summaryItems.map((item) =>
+                  item.href ? (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className="mr-1 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <span key={item.label} className="mr-1">
+                      {item.label}
+                    </span>
+                  ),
+                )}
               </p>
               <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
             </section>
