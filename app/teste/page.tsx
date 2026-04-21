@@ -181,18 +181,18 @@ export default function TestArticlePage() {
         <article className="mx-auto w-full max-w-[860px] border border-[rgba(36,68,62,0.12)] bg-[#f2f0ed] px-8 py-12 shadow-[0_14px_30px_rgba(15,23,42,0.08)] lg:px-14 lg:py-16">
           <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
 
-          <header className="pt-12 text-center lg:pt-14">
-            <h1 className="mx-auto max-w-[760px] font-sans text-[22px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)]">
+          <header className="flex min-h-[72vh] flex-col justify-between pt-12 text-right lg:min-h-[78vh] lg:pt-14">
+            <h1 className="ml-auto max-w-[760px] font-sans text-[22px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)]">
               ENTRE O REGISTRO E O RECONHECIMENTO: COLONIALIDADE DO SER E O DIREITO AO NOME NA
               SOCIEDADE BRASILEIRA
             </h1>
 
-            <div className="mx-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
+            <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
               <div>
                 <p className="font-serif text-[22px] font-semibold leading-[1.15]">
                   Isadora de Oliveira Costa e Silva
                 </p>
-                <p className="mx-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
+                <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
                   Mestranda em Direito pelo Programa de Pós-Graduação da Pontifícia Universidade
                   Católica de Minas Gerais na linha Teorias do Direito e da Justiça. Advogada.
                 </p>
@@ -202,7 +202,7 @@ export default function TestArticlePage() {
                 <p className="font-serif text-[22px] font-semibold leading-[1.15]">
                   Nathália de Campos Valadares
                 </p>
-                <p className="mx-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
+                <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
                   Mestra <em>cum laude</em> em Direito Privado. Pós-Graduada em Direito Civil.
                   Autora do livro <em>Famílias Coparentais</em>. Professora. Advogada Especialista
                   em Direito de Família, Sucessões e Infância e Juventude.
@@ -210,18 +210,18 @@ export default function TestArticlePage() {
               </div>
             </div>
 
-            <section className="mx-auto mt-14 w-full max-w-[720px]">
+            <section className="ml-auto mt-14 w-full max-w-[720px]">
               <h2 className="font-serif text-[22px] uppercase leading-[1.1] tracking-[0.03em] text-[var(--color-trust)]">
                 Sumário
               </h2>
-              <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-              <p className="mx-auto mt-5 max-w-[690px] text-left font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
+              <div className="ml-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+              <p className="ml-auto mt-5 max-w-[690px] text-right font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
                 1. O direito ao nome. 2. Estudos de casos em Minas Gerais – Piiê e Tumi. 3. A
                 estrutura da identidade familiar no Brasil colonial. 4. Colonialidade do ser e a
                 identificação do negro na sociedade moderna. 5. Considerações finais. 6.
                 Referências.
               </p>
-              <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+              <div className="ml-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
             </section>
           </header>
 
