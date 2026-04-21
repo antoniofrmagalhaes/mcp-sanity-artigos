@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 type ArticleBlock =
   | { type: "paragraph"; text: string }
   | { type: "citation"; text: string }
   | { type: "sectionTitle"; number: string; title: string };
+
+type ReferenceMatch = {
+  match: string;
+  url: string;
+};
+
+type ReferenceItem = {
+  text: string;
+  matches?: ReferenceMatch[];
+};
 
 const articleBlocks: ArticleBlock[] = [
   {
@@ -60,10 +71,103 @@ const articleBlocks: ArticleBlock[] = [
 
 const consolidatedNotes = [
   "1. Este trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES) – Código de Financiamento 001.",
-  "2. SOUZA, Neusa Santos. Torna-se negro: as vicissitudes da identidade do negro brasileiro em ascensão social. Rio de Janeiro: Edições Graal, 1983. Disponível em: https://files.cercomp.ufg.br/weby/up/1154/o/Neusa_Santos_Souza_-_Tornar-se_Negro.pdf?1599239573. Acesso em: 2 jan. 2026.",
-  "3. BRASIL. Lei n. 10.406, de 10 de janeiro de 2002. Institui o Código Civil. Brasília, DF: Presidência da República. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm. Acesso em: 4 jan. 2026.",
-  "4. BRASIL. Lei n. 6.015, de 31 de dezembro de 1973. Dispõe sobre os registros públicos, e dá outras providências. Brasília, DF: Presidente da República, [2025]. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm. Acesso em: 4 jan. 2026.",
 ];
+
+const consolidatedReferences: ReferenceItem[] = [
+  {
+    text:
+      "2. SOUZA, Neusa Santos. Torna-se negro: as vicissitudes da identidade do negro brasileiro em ascensão social. Rio de Janeiro: Edições Graal, 1983. Disponível em: https://files.cercomp.ufg.br/weby/up/1154/o/Neusa_Santos_Souza_-_Tornar-se_Negro.pdf?1599239573. Acesso em: 2 jan. 2026.",
+    matches: [
+      {
+        match:
+          "https://files.cercomp.ufg.br/weby/up/1154/o/Neusa_Santos_Souza_-_Tornar-se_Negro.pdf?1599239573",
+        url: "https://files.cercomp.ufg.br/weby/up/1154/o/Neusa_Santos_Souza_-_Tornar-se_Negro.pdf?1599239573",
+      },
+    ],
+  },
+  {
+    text:
+      "3. BRASIL. Lei n. 10.406, de 10 de janeiro de 2002. Institui o Código Civil. Brasília, DF: Presidência da República. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm. Acesso em: 4 jan. 2026.",
+    matches: [
+      {
+        match: "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+      },
+    ],
+  },
+  {
+    text:
+      "4. BRASIL. Lei n. 6.015, de 31 de dezembro de 1973. Dispõe sobre os registros públicos, e dá outras providências. Brasília, DF: Presidente da República, [2025]. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm. Acesso em: 4 jan. 2026.",
+    matches: [
+      {
+        match: "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm",
+      },
+    ],
+  },
+];
+
+function escapeRegex(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
+  if (!Array.isArray(matches) || matches.length === 0) {
+    return text;
+  }
+
+  const validMatches = matches.filter((item) => item.match && item.url);
+  if (validMatches.length === 0) {
+    return text;
+  }
+
+  const sortedMatches = [...validMatches].sort((a, b) => b.match.length - a.match.length);
+  const matchByText = new Map(sortedMatches.map((item) => [item.match, item.url]));
+  const pattern = sortedMatches.map((item) => escapeRegex(item.match)).join("|");
+  const regex = new RegExp(pattern, "g");
+  const nodes: ReactNode[] = [];
+
+  let cursor = 0;
+  let occurrence = 0;
+  let found = regex.exec(text);
+
+  while (found) {
+    const matchedText = found[0];
+    const start = found.index;
+    const end = start + matchedText.length;
+
+    if (start > cursor) {
+      nodes.push(text.slice(cursor, start));
+    }
+
+    const href = matchByText.get(matchedText);
+    if (href) {
+      nodes.push(
+        <a
+          key={`match-${occurrence}-${start}`}
+          href={href}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="underline decoration-[rgba(160,128,93,0.55)] underline-offset-4 transition-opacity duration-150 hover:opacity-80"
+        >
+          {matchedText}
+        </a>,
+      );
+    } else {
+      nodes.push(matchedText);
+    }
+
+    cursor = end;
+    occurrence += 1;
+    found = regex.exec(text);
+  }
+
+  if (cursor < text.length) {
+    nodes.push(text.slice(cursor));
+  }
+
+  return nodes;
+}
 
 export const metadata: Metadata = {
   title: "Teste | Artigo Acadêmico",
@@ -168,6 +272,14 @@ export default function TestArticlePage() {
                   className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
                 >
                   {item}
+                </p>
+              ))}
+              {consolidatedReferences.map((item) => (
+                <p
+                  key={item.text}
+                  className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
+                >
+                  {renderTextWithMatches(item.text, item.matches)}
                 </p>
               ))}
             </div>
