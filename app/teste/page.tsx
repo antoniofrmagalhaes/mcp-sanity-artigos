@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import TestArticleNavSlider from "@/components/test-article-nav-slider";
 
 type ArticleBlock =
   | { type: "paragraph"; text: string }
@@ -218,6 +219,7 @@ export const metadata: Metadata = {
 export default function TestArticlePage() {
   return (
     <div className="min-h-screen bg-[var(--color-background)] py-12 lg:py-16">
+      <TestArticleNavSlider items={summaryItems} />
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <article className="mx-auto w-full max-w-[860px] border border-[rgba(36,68,62,0.12)] bg-[#f2f0ed] px-8 py-12 shadow-[0_14px_30px_rgba(15,23,42,0.08)] lg:px-14 lg:py-16">
           <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
