@@ -130,6 +130,78 @@ const articleBlocks: ArticleBlock[] = [
     text:
       "O que se observa é que há de maneira eminente a atuação de uma engrenagem administrativa e jurídica que opera segundo parâmetros previamente estabelecidos vinculados a uma tradição eurocentrada, que tem forte dificuldade em reconhecer nomes de origem africana, mesmo o Brasil sendo um país composto por uma população majoritariamente negra",
   },
+  {
+    type: "paragraph",
+    text:
+      "(55,4%). As justificativas apontadas como dificuldade de grafia, risco de constrangimento, ambiguidade estrutural do nome ou inadequação à tradição onomástica, reiteram critérios que se pretendem neutros, mas que se reproduzem de maneira recorrente diante de escolhas que escapam aos padrões historicamente consolidados no ordenamento jurídico brasileiro.",
+  },
+  {
+    type: "citation",
+    text:
+      "Mais de 11 milhões de meninas e mulheres chamam-se Maria, em denominações simples ou compostas. Nenhum nome é mais popular que o da santa, mãe de Jesus Cristo, referência nacional em todas as décadas, desde os anos 1930. Há quase seis milhões de Josés, líder absoluto até os anos 1980, mas que perdeu a primeira posição para Lucas e João, entre o fim do século XX e o início do XXI, respectivamente. Relacionam-se a figuras bíblicas todos os demais nomes que completam o rol dos dez mais: Ana, João, Antônio, Francisco, Carlos, Paulo, Pedro e Lucas. Eles batizam, ao todo, quase 35 milhões de brasileiros. (...) Em 2013, o portal Geledés Instituto da Mulher Negra publicou uma extensa lista de nomes masculinos e femininos de origem africana para, nas palavras da coordenadora-executiva Sueli Carneiro, “ajudar a resgatar a negritude do povo”. Não é tarefa simples. Ela própria e o então marido, 36 anos atrás, tiveram dificuldade para batizar a filha de Luanda, em referência à independência do país, em 1975. O escrivão alegava que o nome era “desconhecido, esquisito”.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Com base neste contexto sociocultural, a barreira enfrentada pelas famílias não se limita ao plano da convicção pessoal do agente público responsável pelo ato registral ou pela decisão judicial, mas se insere em um sistema mais amplo de produção de normalidade, no qual determinadas expressões culturais e identitárias encontram resistência institucional para serem reconhecidas. A dificuldade em se autorizar o registro de nomes de matriz africana evidencia os limites de uma estrutura administrativa e social fundada em uma experiência histórica marcada por desigualdades raciais historicamente enraizadas, na qual o aparato jurídico se mostra pouco preparado para acolher escolhas parentais que tensionam o repertório hegemônico de nomes e identidades. É nesse entrelaçamento entre prática institucional, tradição normativa e estrutura social que se localiza o conflito analisado, deslocando o debate do campo da exceção para o da reprodução sistemática de critérios que regulam o acesso ao direito ao nome.",
+  },
+  {
+    type: "sectionTitle",
+    id: "sec-3",
+    number: "3",
+    title: "A ESTRUTURA DA IDENTIDADE FAMILIAR NO BRASIL COLONIAL",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Uma das estratégias centrais do projeto colonial no Brasil consistiu na desestruturação sistemática das formas de vida, organização social e vínculos familiares dos povos indígenas que ocupavam o território e africanos trazidos compulsoriamente em condição de escravização. Tal violência não se limitou à exploração do trabalho, mas operou também no plano simbólico e cultural, por meio da imposição da religião cristã, da repressão às línguas e práticas culturais originárias, da dispersão deliberada de indivíduos de uma mesma etnia ou grupo familiar e da separação forçada de pais, mães e filhos. Nesse processo, a substituição dos nomes indígenas e africanos por nomes cristãos e portugueses constituiu mecanismo fundamental de apagamento identitário, por meio da negação da identidade e da condição de sujeito dos seres que, no momento da escravização, se tornavam objetos. Nessa medida, “os senhores brasileiros preferiam ter trabalhadores de diversas etnias e culturas para evitar comunicação entre eles e, desse modo, impedir rebeliões”.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "A reconfiguração colonial do ser, na medida em que afastava as características identitárias e culturais originárias, representou, na nomeação dos sujeitos, a mudança de paradigma da caracterização humana, enquanto os sujeitos escravizados não tinham nome ou passado familiar, estes estariam passíveis de se tornarem objeto. Nesse sentido, a dominação colonial não apenas alcançou a estrutura física, mas adentrou de forma visceral na estrutura psíquica e subjetiva, na medida em que a retirada de seus nomes, enquanto marca de pertencimento, memória e ancestralidade, era capturado pelo poder colonial como forma de dominação.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Com o objetivo de sustentar a produção agrícola de café, cana, extração de cana-de-açúcar e pau-brasil, a mão de obra indígena escravizada não foi suficiente, de maneira que o modelo escravo de trabalho fixou na sociedade a hierarquia de classes, mas, principalmente a de raça. Trazidos em milhares, as tribos, famílias, religiões, culturas e identidades africanas foram suprimidas pelo rótulo de “escravizado”, sendo uma das políticas coloniais a desestruturação das organizações sociais existentes nos territórios de origem e daquelas que se constituíam no território brasileiro.",
+  },
+  {
+    type: "citation",
+    text:
+      "Os escravizados que chegavam à América falavam línguas distintas, e com frequência as vendas finais no continente rompiam elos culturais e familiares entre eles, ou ao menos essa era a intenção dos clientes interessados em evitar possíveis insurreições e revoltas. As práticas religiosas trazidas na bagagem foram parcial ou alteradas, misturadas ao catolicismo e aos cultos populares. (...) No Brasil, sempre foi grande a mistura de povos que aqui chegavam: vinham do Senegal, de Angola, do Congo, da Costa da Mina e do golfo de Benim, mas também desembarcaram, aos milhares, jejes, nagôs (iorubás), tapas (nu pês), haussás, e grupos sudaneses. Cerca de um terço dos escravos, porém, provinha dos povos bantos de Angola e da África Central (Schwarcz; Starling, 2015).",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Nesse contexto, a identificação das pessoas submetidas à escravização passou a obedecer a critérios definidos pela administração colonial, nos quais o nome próprio era, em geral, limitado ao nome de batismo cristão concedido no momento da aquisição, acrescido de referências à cor da pele e ao local de procedência. Essa forma de identificação integrava os mecanismos de registro e classificação vigentes à época, operando como parte do sistema de organização social e jurídica do regime escravista.",
+  },
+  {
+    type: "citation",
+    text:
+      "Como havia muitos escravos chamados João, a prática mais comum foi diferenciá-los a partir da origem: João Angola, João Cabinda e João da Guiné. Também a propriedade podia ajudar a completar o nome; a ele se acrescentava “escravo de Antônio dos Santos”, por exemplo. Em caso de libertação e alforria, não era raro que o liberto levasse consigo o sobrenome de seu ex-proprietário – Felix Maciel foi escravo de Belchior Maciel. Por outro lado, ao adotar esse sobrenome, estendiam-se os laços de dependência, que não se esgotavam no momento em que se recebia a liberdade via alforria.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Esse sistema de administração e controle criava vínculos sociais, marcava a identificação da família e dos descendentes daquele sujeito de forma perpétua, de forma que, mesmo após a conquista de sua liberdade formal, carregava no nome o passado de controle e dominação ao qual foi submetido. Assim, as famílias brasileiras passam a se identificar, serem reconhecidas e reconstituídas a partir de sistemas de nomeação herdados do período colonial, nos quais o nome próprio, o sobrenome e os elementos agregados à identificação sustentavam simbolicamente as marcas da hierarquia social e das relações de dependência estabelecidas no regime escravista, que não se encerraram com a abolição formal da escravidão. A partir dessa perspectiva, a análise da nomeação ultrapassa o campo da história administrativa ou jurídica e se desloca para uma reflexão sobre como a colonialidade incide sobre a própria constituição do ser, afetando as possibilidades de existência, identificação e pertencimento.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Nesse horizonte, é preciso produzir um deslocamento do nome como instrumento administrativo de registro, para o nome como forma de produção de sujeitos, operando na transposição da qualidade de objeto para ser. Conforme explicita bell hooks, sujeitos são aqueles que “têm o direito de definir suas próprias realidades, estabelecer suas próprias identidades, de nomear suas histórias”, o que permite compreender o nome como dimensão constitutiva da existência social e não apenas como dado formal. Considerando o histórico de dominação e opressão da população negra e indígena no Brasil, a identidade não se circunscreve à esfera individual, mas se constrói socialmente, atravessada por relações de poder que delimitam quem pode nomear, ser nomeado e ter o entendimento de que a identificação surge para distingui-lo como sujeito.",
+  },
+  {
+    type: "sectionTitle",
+    id: "sec-4",
+    number: "4",
+    title: "COLONIALIDADE DO SER E A IDENTIFICAÇÃO DO NEGRO NA SOCIEDADE MODERNA",
+  },
+  {
+    type: "paragraph",
+    text:
+      "A partir da identidade que é atribuída pela tradição colonial, a modernidade deveria se tornar o espaço em que é oportunizado aos grupos historicamente subalternizados a construção de uma subjetividade, dando aos sujeitos ferramentas normativas que conferem status de igualdade plena. Acontece que, na ausência de mecanismos reparadores de desigualdade e de opressão, a sociedade moderna utiliza dos mecanismos coloniais para desenvolver aparatos mais sofisticados de subalternização dos sujeitos, apresentando-se paradoxalmente como espaço de autodeterminação enquanto administra negativamente a vida daqueles historicamente oprimidos. A modernidade possui um lado oculto, a colonialidade do ser de maneira que dentro do paradigma que se analisa, o registro de nomes de origem eurocêntrica não encontra a mesma dificuldade de afirmação quanto os de origem africana, mesmo todas as famílias usufruindo de forma igualitária do direito de nomear seus filhos.",
+  },
 ];
 
 const consolidatedNotes = [
@@ -208,6 +280,42 @@ const consolidatedReferences: ReferenceItem[] = [
     text:
       "14. NITAHARA, Akemi. Família recorre à justiça para registrar filha com nome africano. Agência Brasil.",
   },
+  {
+    text:
+      "15. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. Brasil: uma biografia. São Paulo: Companhia das Letras, 2015.",
+  },
+  {
+    text:
+      "16. BRASIL. Ministério da Igualdade Racial. Secretaria de Gestão do Sistema Nacional de Promoção da Igualdade Racial.",
+  },
+  {
+    text:
+      "17. OLIVEIRA, Flávia. Em nome de quem: a presença ínfima de nomes indígenas e africanos revela o sequestro da identidade nacional. Geledés – Instituto da Mulher Negra.",
+  },
+  {
+    text:
+      "18. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. Brasil: uma biografia. São Paulo: Companhia das Letras, 2015, p. 86.",
+  },
+  {
+    text:
+      "19. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. Brasil: uma biografia. São Paulo: Companhia das Letras, 2015, p. 86-87.",
+  },
+  {
+    text:
+      "20. SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. Brasil: uma biografia. São Paulo: Companhia das Letras, 2015, p. 90-91.",
+  },
+  {
+    text:
+      "21. HOOKS, bell. Erguer a voz: pensar como feminista, pensar como negra. São Paulo, Elefante, 2019, p. 43.",
+  },
+  {
+    text:
+      "22. Padrão de poder que emerge como resultado do colonialismo moderno.",
+  },
+  {
+    text:
+      "23. MIGNOLO, Walter D. Colonialidade: o lado mais escuro da modernidade. Trad. Marco Oliveira. Revista Sociedade e Estado, Brasília, v. 32, n. 1, p. 11-23, jan./abr. 2017.",
+  },
 ];
 
 function escapeRegex(value: string) {
@@ -275,8 +383,8 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
 const summaryItems: SummaryItem[] = [
   { label: "1. O direito ao nome.", href: "#sec-1" },
   { label: "2. Estudos de casos em Minas Gerais – Piiê e Tumi.", href: "#sec-2" },
-  { label: "3. A estrutura da identidade familiar no Brasil colonial." },
-  { label: "4. Colonialidade do ser e a identificação do negro na sociedade moderna." },
+  { label: "3. A estrutura da identidade familiar no Brasil colonial.", href: "#sec-3" },
+  { label: "4. Colonialidade do ser e a identificação do negro na sociedade moderna.", href: "#sec-4" },
   { label: "5. Considerações finais." },
   { label: "6. Referências.", href: "#sec-referencias" },
 ];
