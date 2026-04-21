@@ -149,7 +149,6 @@ export type SiteContent = {
         highlights: string[];
         media: {
           videoSrc: string;
-          imageSrc: string;
         };
       };
       featureCards: {
@@ -627,7 +626,6 @@ export const siteContent = {
         ],
         media: {
           videoSrc: '/C0113_compressed.mp4',
-          imageSrc: '/hero_no_bg.png',
         },
       },
       featureCards: {

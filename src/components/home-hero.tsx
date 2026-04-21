@@ -214,8 +214,6 @@ export default function HomeHero() {
         {isVideoBackgroundVariant ? (
           <>
             <HomeHeroBackgroundMedia
-              imageSrc={content.media.imageSrc}
-              imageAlt="Ambiente editorial que representa a atuação jurídica em família e sucessões"
               videoSrc={content.media.videoSrc}
             />
             <div className={`hero-video-overlay absolute inset-0 ${videoOverlayClassName}`} />
@@ -226,8 +224,8 @@ export default function HomeHero() {
           className={`hero-content-shell mx-auto grid min-h-[680px] w-full max-w-[1280px] items-center gap-10 px-6 pb-24 pt-18 lg:px-10 lg:pt-24 ${
             usesEditorialLayout
               ? usesFloatingDivider
-                ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.8fr)] lg:pb-32"
-                : "lg:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.8fr)] lg:pb-20"
+                ? "lg:pb-32"
+                : "lg:pb-20"
               : usesFloatingDivider
                 ? "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-32"
                 : "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-18"
@@ -270,17 +268,6 @@ export default function HomeHero() {
             </div>
 
             <div className="mt-10 h-px w-28 bg-[linear-gradient(90deg,var(--color-humanity),rgba(203,170,139,0))]" />
-          </div>
-
-          <div className="hero-visual relative z-10 hidden shrink-0 justify-end lg:flex">
-            <div className="hero-visual-frame relative max-w-[420px]">
-              <img
-                src={content.media.imageSrc}
-                alt=""
-                aria-hidden="true"
-                className="hero-visual-image h-full w-auto object-contain"
-              />
-            </div>
           </div>
         </div>
       </div>

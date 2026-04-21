@@ -1,11 +1,8 @@
 'use client';
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 
 type HomeHeroBackgroundMediaProps = {
-  imageSrc: string;
-  imageAlt: string;
   videoSrc: string;
 };
 
@@ -29,8 +26,6 @@ function shouldRenderVideo() {
 }
 
 export default function HomeHeroBackgroundMedia({
-  imageSrc,
-  imageAlt,
   videoSrc,
 }: Readonly<HomeHeroBackgroundMediaProps>) {
   const [showVideo, setShowVideo] = useState(false);
@@ -47,15 +42,6 @@ export default function HomeHeroBackgroundMedia({
 
   return (
     <>
-      <Image
-        src={imageSrc}
-        alt={imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-
       {showVideo ? (
         <video
           className="hero-video-background absolute inset-0 h-full w-full object-cover"
@@ -64,7 +50,6 @@ export default function HomeHeroBackgroundMedia({
           loop
           playsInline
           preload="none"
-          poster={imageSrc}
           aria-hidden="true"
         >
           <source src={videoSrc} type="video/mp4" />
