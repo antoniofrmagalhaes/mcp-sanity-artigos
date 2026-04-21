@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 type ArticleBlock =
   | { type: "paragraph"; text: string }
   | { type: "citation"; text: string }
-  | { type: "sectionTitle"; number: string; title: string };
+  | { type: "sectionTitle"; id: string; number: string; title: string };
 
 type ReferenceMatch = {
   match: string;
@@ -19,6 +19,7 @@ type ReferenceItem = {
 const articleBlocks: ArticleBlock[] = [
   {
     type: "sectionTitle",
+    id: "sec-1",
     number: "1",
     title: "O DIREITO AO NOME",
   },
@@ -59,6 +60,7 @@ const articleBlocks: ArticleBlock[] = [
   },
   {
     type: "sectionTitle",
+    id: "sec-2",
     number: "2",
     title: "ESTUDOS DE CASOS EM MINAS GERAIS – PIIÊ E TUMI",
   },
@@ -66,6 +68,36 @@ const articleBlocks: ArticleBlock[] = [
     type: "paragraph",
     text:
       "Nos últimos anos, a cidade de Belo Horizonte foi palco de grande repercussão midiática quando duas famílias tentaram, em um curto espaço de tempo, registrar os nomes de seus filhos com marcas identitárias afro-brasileiras.",
+  },
+  {
+    type: "sectionTitle",
+    id: "sec-3",
+    number: "3",
+    title: "A ESTRUTURA DA IDENTIDADE FAMILIAR NO BRASIL COLONIAL",
+  },
+  {
+    type: "paragraph",
+    text: "Trecho de continuidade desta seção será integrado conforme as próximas páginas do documento original.",
+  },
+  {
+    type: "sectionTitle",
+    id: "sec-4",
+    number: "4",
+    title: "COLONIALIDADE DO SER E A IDENTIFICAÇÃO DO NEGRO NA SOCIEDADE MODERNA",
+  },
+  {
+    type: "paragraph",
+    text: "Trecho de continuidade desta seção será integrado conforme as próximas páginas do documento original.",
+  },
+  {
+    type: "sectionTitle",
+    id: "sec-5",
+    number: "5",
+    title: "CONSIDERAÇÕES FINAIS",
+  },
+  {
+    type: "paragraph",
+    text: "Trecho de continuidade desta seção será integrado conforme as próximas páginas do documento original.",
   },
 ];
 
@@ -169,6 +201,15 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
   return nodes;
 }
 
+const summaryItems = [
+  { label: "1. O direito ao nome.", href: "#sec-1" },
+  { label: "2. Estudos de casos em Minas Gerais – Piiê e Tumi.", href: "#sec-2" },
+  { label: "3. A estrutura da identidade familiar no Brasil colonial.", href: "#sec-3" },
+  { label: "4. Colonialidade do ser e a identificação do negro na sociedade moderna.", href: "#sec-4" },
+  { label: "5. Considerações finais.", href: "#sec-5" },
+  { label: "6. Referências.", href: "#sec-referencias" },
+];
+
 export const metadata: Metadata = {
   title: "Teste | Artigo Acadêmico",
   description: "Página de teste para layout de artigo acadêmico em fluxo contínuo.",
@@ -210,18 +251,24 @@ export default function TestArticlePage() {
               </div>
             </div>
 
-            <section className="ml-auto mt-14 w-full max-w-[720px]">
+            <section className="mx-auto mt-14 w-full max-w-[720px] text-center">
               <h2 className="font-serif text-[22px] uppercase leading-[1.1] tracking-[0.03em] text-[var(--color-trust)]">
                 Sumário
               </h2>
-              <div className="ml-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-              <p className="ml-auto mt-5 max-w-[690px] text-right font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
-                1. O direito ao nome. 2. Estudos de casos em Minas Gerais – Piiê e Tumi. 3. A
-                estrutura da identidade familiar no Brasil colonial. 4. Colonialidade do ser e a
-                identificação do negro na sociedade moderna. 5. Considerações finais. 6.
-                Referências.
-              </p>
-              <div className="ml-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+              <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+              <ol className="mx-auto mt-5 flex max-w-[690px] flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
+                {summaryItems.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className="font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
             </section>
           </header>
 
@@ -230,7 +277,8 @@ export default function TestArticlePage() {
               if (block.type === "sectionTitle") {
                 return (
                   <h2
-                    key={`${block.number}-${block.title}`}
+                    key={`${block.id}-${block.number}-${block.title}`}
+                    id={block.id}
                     className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.01em] text-[var(--color-trust)]"
                   >
                     <span className="mr-3">{block.number}</span>
@@ -243,7 +291,7 @@ export default function TestArticlePage() {
                 return (
                   <blockquote
                     key={`citation-${index}`}
-                    className="border-l border-[rgba(36,68,62,0.38)] pl-10 font-serif text-[15px] leading-[1.45] text-[rgba(36,68,62,0.92)]"
+                    className="ml-[250px] border-l border-[rgba(36,68,62,0.38)] pl-4 font-serif text-[15px] leading-[1.45] text-[rgba(36,68,62,0.92)]"
                   >
                     {block.text}
                   </blockquote>
@@ -261,7 +309,7 @@ export default function TestArticlePage() {
             })}
           </div>
 
-          <section className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
+          <section id="sec-referencias" className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
             <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
               Notas e Referências Consolidadas
             </h3>
