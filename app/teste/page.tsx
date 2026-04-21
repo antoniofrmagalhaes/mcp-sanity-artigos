@@ -1,0 +1,179 @@
+import type { Metadata } from "next";
+
+type ArticleBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "citation"; text: string }
+  | { type: "sectionTitle"; number: string; title: string };
+
+const articleBlocks: ArticleBlock[] = [
+  {
+    type: "sectionTitle",
+    number: "1",
+    title: "O DIREITO AO NOME",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Uma das preocupações primárias de todas as famílias quando se espera uma nova criança é como este novo ser irá se chamar. O nome, sem sombra de dúvidas, é um importante marco identitário de um indivíduo na sociedade, desempenhando função crucial na constituição da identidade individual, comunitária e cultural, operando como um dos primeiros e mais duradouros marcadores de reconhecimento do sujeito no mundo social. Para além de sua função de distinção, o nome atua como mediador entre o indivíduo e as estruturas sociais as quais o sujeito está inserido, possibilitando a sua inscrição em redes de pertencimento familiar, comunitária e histórica. Nesse sentido, a nomeação não se limita a um ato formal ou administrativo, mas integra uma rede de processos simbólicos de constituição do ser, por meio dos quais os sujeitos passam a ser reconhecidos, interpelados e situados no mundo.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "A centralidade do nome na formação da identidade revela-se especialmente evidente em contextos marcados por assimetrias históricas de poder, nos quais os mecanismos de nomeação participam da produção social das diferenças. O nome pode operar como elemento de exercício de autonomia, continuidade cultural e de afirmação identitária, assim como pode ser atravessado por processos de classificação, controle e normalização. Pontua-se que, “uma das formas de exercer autonomia é possuir um discurso sobre si mesmo. Discurso que se faz muito mais significativo quanto mais fundamentado no conhecimento concreto da realidade”. Ao refletir relações sociais mais amplas, a prática de nomear articula dimensões individuais e coletivas da identidade, evidenciando que o reconhecimento do sujeito não se dá de forma neutra, mas é construído no interior de estruturas que ultrapassam a dinâmica familiar nuclear.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "No ordenamento jurídico brasileiro, o nome recebe especial proteção na Constituição de 1988 por meio dos princípios da dignidade da pessoa humana e da autodeterminação dos povos, resguardando que cada cidadão possui seu espaço na sociedade pela sua forma de identificar. O Código Civil de 2002, ao estabelecer os “direitos da personalidade”, estrutura no artigo 16 que “toda pessoa tem direito ao nome, nele compreendidos o prenome e o sobrenome”, definindo especificamente o direito de os indivíduos se identificarem a partir da estrutura completa de reconhecimento estabelecida na sociedade brasileira. Já a Lei de Registros Públicos (Lei n. 6.015/1973) estrutura de forma específica e detalhada o registro civil de nascimento como ato constitutivo da personalidade jurídica, estabelecendo aos pais ou responsáveis a escolha do nome de recém-nascido. É nessa normativa que estabelece também os limites relacionados à proteção do titular do nome ao qual os pais escolheram em face de arbitrariedades que possam expor, futuramente, a criança “ao ridículo”, conforme estabelece o artigo 55, o qual se transcreve:",
+  },
+  {
+    type: "citation",
+    text:
+      "Art. 55. Toda pessoa tem direito ao nome, nele compreendidos o prenome e o sobrenome, observado que ao prenome serão acrescidos os sobrenomes dos genitores ou de seus ascendentes, em qualquer ordem e, na hipótese de acréscimo de sobrenome de ascendente que não conste das certidões apresentadas, deverão ser apresentadas as certidões necessárias para comprovar a linha ascendente. (Redação dada pela Lei n. 14.382, de 2022)",
+  },
+  {
+    type: "citation",
+    text:
+      "§ 1º O oficial de registro civil não registrará prenomes suscetíveis de expor ao ridículo os seus portadores, observado que, quando os genitores não se conformarem com a recusa do oficial, este submeterá por escrito o caso à decisão do juiz competente, independentemente da cobrança de quaisquer emolumentos. (Incluído pela Lei n. 14.382, de 2022).",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Da análise superficial da referida lei, é possível averiguar que a negativa ao registro do nome da criança se dará a partir da subjetividade do registrador, que tem a prerrogativa legal de não fazê-lo quando entender que os genitores escolheram “prenomes suscetíveis de expor ao ridículo os seus portadores”, instaurando-se assim, caso seja de vontade dos pais, um procedimento administrativo após a recusa do oficial de registro civil, qual seja a submissão “por escrito o caso à decisão do juiz competente”. A subjetividade, portanto, está alocada tão somente ao que diz respeito à possibilidade de exposição da criança ao ridículo, imaginando-se evitar que este indivíduo sofra, a partir de sua identificação, qualquer tipo de constrangimento.",
+  },
+  {
+    type: "paragraph",
+    text:
+      "O problema da subjetividade nos dizeres legislativos certamente não será superado com a escrita desse texto, tão pouco é o objetivo que se procura, o que se propõe a reflexão nesse trabalho é, primordialmente, o fato de que, na sociedade moderna, o ato de conceder o nome vem-se tornando um regate à ancestralidade e afirmação da identidade étnica-cultural daqueles povos que se apresentam como historicamente subalternizados, de maneira que, a estrutura estratificada da sociedade brasileira importe no momento em que o poder de exercício da subjetividade de uma autoridade, concebida pelo Estado, perpetua um movimento colonial de silenciamento e controle das subjetividades identitárias dos povos afrodescendentes/afro-brasileiros.",
+  },
+  {
+    type: "sectionTitle",
+    number: "2",
+    title: "ESTUDOS DE CASOS EM MINAS GERAIS – PIIÊ E TUMI",
+  },
+  {
+    type: "paragraph",
+    text:
+      "Nos últimos anos, a cidade de Belo Horizonte foi palco de grande repercussão midiática quando duas famílias tentaram, em um curto espaço de tempo, registrar os nomes de seus filhos com marcas identitárias afro-brasileiras.",
+  },
+];
+
+const consolidatedNotes = [
+  "1. Este trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES) – Código de Financiamento 001.",
+  "2. SOUZA, Neusa Santos. Torna-se negro: as vicissitudes da identidade do negro brasileiro em ascensão social. Rio de Janeiro: Edições Graal, 1983. Disponível em: https://files.cercomp.ufg.br/weby/up/1154/o/Neusa_Santos_Souza_-_Tornar-se_Negro.pdf?1599239573. Acesso em: 2 jan. 2026.",
+  "3. BRASIL. Lei n. 10.406, de 10 de janeiro de 2002. Institui o Código Civil. Brasília, DF: Presidência da República. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm. Acesso em: 4 jan. 2026.",
+  "4. BRASIL. Lei n. 6.015, de 31 de dezembro de 1973. Dispõe sobre os registros públicos, e dá outras providências. Brasília, DF: Presidente da República, [2025]. Disponível em: https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm. Acesso em: 4 jan. 2026.",
+];
+
+export const metadata: Metadata = {
+  title: "Teste | Artigo Acadêmico",
+  description: "Página de teste para layout de artigo acadêmico em fluxo contínuo.",
+};
+
+export default function TestArticlePage() {
+  return (
+    <div className="min-h-screen bg-[var(--color-background)] py-12 lg:py-16">
+      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+        <article className="mx-auto w-full max-w-[860px] border border-[rgba(36,68,62,0.12)] bg-[#f2f0ed] px-8 py-12 shadow-[0_14px_30px_rgba(15,23,42,0.08)] lg:px-14 lg:py-16">
+          <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
+
+          <header className="pt-12 text-center lg:pt-14">
+            <h1 className="mx-auto max-w-[760px] font-sans text-[34px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)] lg:text-[44px]">
+              ENTRE O REGISTRO E O RECONHECIMENTO: COLONIALIDADE DO SER E O DIREITO AO NOME NA
+              SOCIEDADE BRASILEIRA
+            </h1>
+
+            <div className="mx-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
+              <div>
+                <p className="font-serif text-[33px] font-semibold leading-[1.15]">
+                  Isadora de Oliveira Costa e Silva
+                </p>
+                <p className="mx-auto mt-4 max-w-[680px] font-serif text-[29px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
+                  Mestranda em Direito pelo Programa de Pós-Graduação da Pontifícia Universidade
+                  Católica de Minas Gerais na linha Teorias do Direito e da Justiça. Advogada.
+                </p>
+              </div>
+
+              <div>
+                <p className="font-serif text-[33px] font-semibold leading-[1.15]">
+                  Nathália de Campos Valadares
+                </p>
+                <p className="mx-auto mt-4 max-w-[680px] font-serif text-[29px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
+                  Mestra <em>cum laude</em> em Direito Privado. Pós-Graduada em Direito Civil.
+                  Autora do livro <em>Famílias Coparentais</em>. Professora. Advogada Especialista
+                  em Direito de Família, Sucessões e Infância e Juventude.
+                </p>
+              </div>
+            </div>
+
+            <section className="mx-auto mt-14 w-full max-w-[720px]">
+              <h2 className="font-serif text-[33px] uppercase leading-[1.1] tracking-[0.03em] text-[var(--color-trust)]">
+                Sumário
+              </h2>
+              <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+              <p className="mx-auto mt-5 max-w-[690px] text-left font-serif text-[28px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
+                1. O direito ao nome. 2. Estudos de casos em Minas Gerais – Piiê e Tumi. 3. A
+                estrutura da identidade familiar no Brasil colonial. 4. Colonialidade do ser e a
+                identificação do negro na sociedade moderna. 5. Considerações finais. 6.
+                Referências.
+              </p>
+              <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+            </section>
+          </header>
+
+          <div className="mt-14 space-y-9">
+            {articleBlocks.map((block, index) => {
+              if (block.type === "sectionTitle") {
+                return (
+                  <h2
+                    key={`${block.number}-${block.title}`}
+                    className="font-serif text-[38px] uppercase leading-[1.2] tracking-[0.01em] text-[var(--color-trust)] lg:text-[44px]"
+                  >
+                    <span className="mr-3">{block.number}</span>
+                    {block.title}
+                  </h2>
+                );
+              }
+
+              if (block.type === "citation") {
+                return (
+                  <blockquote
+                    key={`citation-${index}`}
+                    className="border-l border-[rgba(36,68,62,0.38)] pl-7 font-serif text-[31px] leading-[1.45] text-[rgba(36,68,62,0.92)]"
+                  >
+                    {block.text}
+                  </blockquote>
+                );
+              }
+
+              return (
+                <p
+                  key={`paragraph-${index}`}
+                  className="font-serif text-[33px] leading-[1.45] text-[rgba(36,68,62,0.95)]"
+                >
+                  {block.text}
+                </p>
+              );
+            })}
+          </div>
+
+          <section className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
+            <h3 className="font-serif text-[32px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)] lg:text-[36px]">
+              Notas e Referências Consolidadas
+            </h3>
+            <div className="mt-5 space-y-5">
+              {consolidatedNotes.map((item) => (
+                <p
+                  key={item}
+                  className="font-serif text-[25px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
+                >
+                  {item}
+                </p>
+              ))}
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  );
+}
