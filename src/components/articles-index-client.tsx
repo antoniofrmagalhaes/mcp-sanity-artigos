@@ -143,26 +143,28 @@ export default function ArticlesIndexClient() {
               <button
                 type="button"
                 onClick={() => setViewMode("cards")}
-                className={`inline-flex flex-1 items-center justify-center gap-2 px-4 py-3 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 lg:min-w-36 ${
+                aria-label="Visualizar em cards"
+                title="Visualizar em cards"
+                className={`inline-flex h-11 w-11 items-center justify-center transition-colors duration-200 ${
                   viewMode === "cards"
                     ? "bg-[var(--color-trust)] text-white"
                     : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
                 }`}
               >
                 <LayoutGrid aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
-                Cards
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("list")}
-                className={`inline-flex flex-1 items-center justify-center gap-2 px-4 py-3 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 lg:min-w-36 ${
+                aria-label="Visualizar em lista"
+                title="Visualizar em lista"
+                className={`inline-flex h-11 w-11 items-center justify-center transition-colors duration-200 ${
                   viewMode === "list"
                     ? "bg-[var(--color-trust)] text-white"
                     : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
                 }`}
               >
                 <List aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
-                Lista
               </button>
             </div>
           </div>
