@@ -371,7 +371,6 @@ export type SiteContent = {
         summaryFallback: string;
         submitLabel: string;
         submittingLabel: string;
-        submitHelpText: string;
         defaultValues: BookingFormDefaults;
       };
     };
@@ -1069,8 +1068,7 @@ export const siteContent = {
       },
       eyebrow: "Agendamento",
       title: "Solicite seu agendamento com data e horario preferenciais.",
-      description:
-        "Preencha seus dados, escolha a melhor data e o horario desejado. Ao continuar, o WhatsApp será aberto com a mensagem pronta para envio.",
+      description: "Preencha seus dados, escolha a melhor data e o horario desejado.",
       infoItems: [
         {
           label: "Atendimento",
@@ -1112,8 +1110,6 @@ export const siteContent = {
         summaryFallback: "Escolha uma data para montar a mensagem de agendamento.",
         submitLabel: "AGENDAR CONSULTA",
         submittingLabel: "Preparando...",
-        submitHelpText:
-          "O WhatsApp será aberto com a mensagem pronta para envio ao número do escritório.",
         defaultValues: {
           fullName: "Cliente Teste",
           email: "cliente.teste@exemplo.com",

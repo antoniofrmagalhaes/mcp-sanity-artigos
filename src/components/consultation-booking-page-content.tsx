@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -49,13 +49,10 @@ export default function ConsultationBookingPageContent() {
     formState: { errors, isSubmitting },
   } = useForm<BookingFormValues>({
     resolver: zodResolver(
-      bookingFormSchema.refine(
-        (values) => values.preferredDate >= today,
-        {
-          path: ["preferredDate"],
-          message: "Escolha uma data de hoje em diante.",
-        }
-      )
+      bookingFormSchema.refine((values) => values.preferredDate >= today, {
+        path: ["preferredDate"],
+        message: "Escolha uma data de hoje em diante.",
+      }),
     ),
     defaultValues: {
       fullName: content.form.defaultValues.fullName,
@@ -87,7 +84,7 @@ export default function ConsultationBookingPageContent() {
     }
 
     const whatsappUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(
-      messageLines.join("\n")
+      messageLines.join("\n"),
     )}`;
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
@@ -98,9 +95,7 @@ export default function ConsultationBookingPageContent() {
       <div className="mx-auto grid w-full max-w-[1280px] gap-10 px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:px-10">
         <div className="max-w-[560px]">
           <div className="section-kicker-inline mb-8">
-            <p className="section-kicker-inline-label">
-              {content.eyebrow}
-            </p>
+            <p className="section-kicker-inline-label">{content.eyebrow}</p>
           </div>
 
           <h1 className="type-section-title max-w-[560px] text-[var(--color-trust)]">
@@ -108,9 +103,7 @@ export default function ConsultationBookingPageContent() {
           </h1>
 
           <div className="mt-8 max-w-[520px] border-l border-[rgba(160,128,93,0.28)] pl-5">
-            <p className="type-section-body text-[rgba(36,68,62,0.82)]">
-              {content.description}
-            </p>
+            <p className="type-section-body text-[rgba(36,68,62,0.82)]">{content.description}</p>
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
@@ -156,11 +149,7 @@ export default function ConsultationBookingPageContent() {
               </BookingField>
             </div>
 
-            <BookingField
-              label={content.form.fields.email}
-              error={errors.email?.message}
-              required
-            >
+            <BookingField label={content.form.fields.email} error={errors.email?.message} required>
               <input
                 type="email"
                 placeholder={content.form.placeholders.email}
@@ -254,10 +243,6 @@ export default function ConsultationBookingPageContent() {
               >
                 {isSubmitting ? content.form.submittingLabel : content.form.submitLabel}
               </button>
-
-              <p className="text-[14px] leading-[1.6] text-[rgba(36,68,62,0.58)]">
-                {content.form.submitHelpText}
-              </p>
             </div>
           </form>
         </div>
@@ -300,9 +285,7 @@ function BookingField({
         {required ? <span className="ml-1 text-[#b85c4b]">*</span> : null}
       </span>
       {children}
-      {error ? (
-        <span className="text-[13px] leading-[1.4] text-[#b85c4b]">{error}</span>
-      ) : null}
+      {error ? <span className="text-[13px] leading-[1.4] text-[#b85c4b]">{error}</span> : null}
     </label>
   );
 }
@@ -319,9 +302,7 @@ function BookingInfoItem({
       <p className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-humanity)]">
         {label}
       </p>
-      <p className="mt-2 text-[17px] leading-[1.45] text-[var(--color-trust)]">
-        {value}
-      </p>
+      <p className="mt-2 text-[17px] leading-[1.45] text-[var(--color-trust)]">{value}</p>
     </div>
   );
 }
