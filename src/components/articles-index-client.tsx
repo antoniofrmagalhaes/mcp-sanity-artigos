@@ -376,16 +376,17 @@ export default function ArticlesIndexClient() {
                   ) : (
                     <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
                       {articles.map((article) => (
-                        <article
+                        <Link
                           key={article.slug}
-                          className="border-b border-[rgba(36,68,62,0.08)] py-8"
+                          href={`/artigos/${article.slug}`}
+                          className="group block border-b border-[rgba(36,68,62,0.08)] py-8 opacity-[0.9] transition-all duration-200 hover:opacity-100"
                         >
                           <div className="min-w-0">
                             <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                               <span>{article.topics.join(" • ")}</span>
                             </div>
 
-                            <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+                            <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)] transition-[text-decoration-color] duration-200 group-hover:underline">
                               {article.title}
                             </h3>
 
@@ -402,15 +403,12 @@ export default function ArticlesIndexClient() {
                                   {article.publishedAt}
                                 </span>
                               </div>
-                              <Link
-                                href={`/artigos/${article.slug}`}
-                                className="action-base type-action-label action-text-warm"
-                              >
+                              <span className="action-base type-action-label action-text-warm">
                                 Ler artigo
-                              </Link>
+                              </span>
                             </div>
                           </div>
-                        </article>
+                        </Link>
                       ))}
                     </div>
                   )}
@@ -478,16 +476,17 @@ export default function ArticlesIndexClient() {
                 <>
                   <div className="mt-18 border-t border-[rgba(36,68,62,0.08)]">
                     {articles.map((article) => (
-                      <article
+                      <Link
                         key={article.slug}
-                        className="border-b border-[rgba(36,68,62,0.08)] py-8"
+                        href={`/artigos/${article.slug}`}
+                        className="group block border-b border-[rgba(36,68,62,0.08)] py-8 opacity-[0.9] transition-all duration-200 hover:opacity-100"
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                             <span>{article.topics.join(" • ")}</span>
                           </div>
 
-                          <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+                          <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)] transition-[text-decoration-color] duration-200 group-hover:underline">
                             {article.title}
                           </h3>
 
@@ -504,15 +503,12 @@ export default function ArticlesIndexClient() {
                                 {article.publishedAt}
                               </span>
                             </div>
-                            <Link
-                              href={`/artigos/${article.slug}`}
-                              className="action-base type-action-label action-text-warm"
-                            >
+                            <span className="action-base type-action-label action-text-warm">
                               Ler artigo
-                            </Link>
+                            </span>
                           </div>
                         </div>
-                      </article>
+                      </Link>
                     ))}
                   </div>
 
