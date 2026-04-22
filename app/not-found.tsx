@@ -8,7 +8,7 @@ export default function NotFound() {
         Esta página não foi encontrada.
       </h1>
       <p className="type-section-body mt-6 max-w-[720px] text-[var(--color-lightness)]">
-        O endereço pode estar desatualizado. Escolha uma ação rápida para continuar.
+        O conteúdo pode ter sido movido ou removido. Use os atalhos abaixo para seguir navegando.
       </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -16,14 +16,14 @@ export default function NotFound() {
           Ir para a página inicial
         </Link>
         <Link href="/contato" className="action-base type-action-label action-text-warm">
-          Falar com o escritório ↗
+          Fale conosco
         </Link>
       </div>
 
-      <div className="mt-14 border-y border-[var(--color-border)]">
-        <h2 className="type-action-label py-6 text-[var(--color-elegance)]">Acessos úteis</h2>
-        <ul>
-          <li className="border-t border-[var(--color-border)]">
+      <div className="mt-14">
+        <h2 className="type-action-label text-[var(--color-elegance)]">Acessos úteis</h2>
+        <ul className="mt-5 border-y border-[var(--color-border)]">
+          <li className="border-b border-[var(--color-border)] last:border-b-0">
             <Link
               href="/artigos"
               className="group flex items-center justify-between gap-4 py-6 transition-opacity duration-200 hover:opacity-90"
@@ -38,7 +38,7 @@ export default function NotFound() {
             </Link>
           </li>
 
-          <li className="border-t border-[var(--color-border)]">
+          <li className="border-b border-[var(--color-border)] last:border-b-0">
             <Link
               href="/servicos"
               className="group flex items-center justify-between gap-4 py-6 transition-opacity duration-200 hover:opacity-90"
@@ -53,7 +53,7 @@ export default function NotFound() {
             </Link>
           </li>
 
-          <li className="border-t border-[var(--color-border)]">
+          <li className="last:border-b-0">
             <Link
               href="/agendar-consulta"
               className="group flex items-center justify-between gap-4 py-6 transition-opacity duration-200 hover:opacity-90"
