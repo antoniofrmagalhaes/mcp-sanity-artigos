@@ -1,4 +1,3 @@
-import Link from "next/link";
 import CtaButton from "./cta-button";
 import { siteContent } from "@/content/site-content";
 
@@ -17,18 +16,20 @@ export default function AboutCtaSection() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <CtaButton
               href={cta.primaryCta.href}
-              variant="solid-dark"
+              variant="primary-gold"
               withIcon={false}
               className="px-6"
             >
               {cta.primaryCta.label}
             </CtaButton>
-            <Link
+            <CtaButton
               href={cta.secondaryCta.href}
-              className="action-base type-action-label cta-outline-light px-6"
+              variant="solid-dark"
+              withIcon={false}
+              className="px-6"
             >
               {cta.secondaryCta.label}
-            </Link>
+            </CtaButton>
           </div>
         </div>
       </div>

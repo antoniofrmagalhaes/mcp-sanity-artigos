@@ -1005,7 +1005,7 @@ export const siteContent = {
           href: "/agendar-consulta",
         },
         secondaryCta: {
-          label: "Falar com o escritório",
+          label: "Fale conosco",
           href: "/contato",
         },
       },
