@@ -99,8 +99,25 @@ export default function ArticlesIndexClient() {
                     <div className="mt-8 hidden h-11 w-56 animate-pulse bg-[rgba(36,68,62,0.8)] lg:block" />
                   </div>
                   <div className="flex items-end justify-start lg:justify-end">
-                    <div className="w-full max-w-[360px] border border-[rgba(247,244,239,0.16)] bg-[var(--color-trust)] p-6 shadow-[0_14px_30px_rgba(15,23,42,0.18)]">
-                      <div className="space-y-6">
+                    <div className="w-full max-w-none border border-[rgba(247,244,239,0.16)] bg-[var(--color-trust)] p-6 shadow-[0_14px_30px_rgba(15,23,42,0.18)] lg:max-w-[360px]">
+                      <div className="space-y-4 lg:hidden">
+                        <div className="flex items-start justify-between gap-6">
+                          <div className="w-[62%] space-y-3">
+                            <div className="h-3 w-20 animate-pulse bg-[rgba(203,170,139,0.55)]" />
+                            <div className="h-6 w-full animate-pulse bg-[rgba(247,244,239,0.2)]" />
+                            <div className="h-6 w-[86%] animate-pulse bg-[rgba(247,244,239,0.2)]" />
+                          </div>
+                          <div className="w-[34%] space-y-3">
+                            <div className="ml-auto h-3 w-24 animate-pulse bg-[rgba(203,170,139,0.55)]" />
+                            <div className="ml-auto h-7 w-full animate-pulse bg-[rgba(247,244,239,0.26)]" />
+                          </div>
+                        </div>
+                        <div className="space-y-3">
+                          <div className="h-3 w-24 animate-pulse bg-[rgba(203,170,139,0.55)]" />
+                          <div className="h-6 w-[58%] animate-pulse bg-[rgba(247,244,239,0.2)]" />
+                        </div>
+                      </div>
+                      <div className="hidden space-y-6 lg:block">
                         <div className="space-y-3">
                           <div className="h-3 w-40 animate-pulse bg-[rgba(203,170,139,0.55)]" />
                           <div className="h-7 w-[92%] animate-pulse bg-[rgba(247,244,239,0.26)]" />
