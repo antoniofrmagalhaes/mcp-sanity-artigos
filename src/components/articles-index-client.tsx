@@ -296,7 +296,7 @@ export default function ArticlesIndexClient() {
 
               {isLoading ? (
                 <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                  {Array.from({ length: 6 }).map((_, index) => (
+                  {Array.from({ length: 3 }).map((_, index) => (
                     <div
                       key={`article-skeleton-${index}`}
                       className="card-surface-warm flex min-h-[320px] flex-col p-7"
