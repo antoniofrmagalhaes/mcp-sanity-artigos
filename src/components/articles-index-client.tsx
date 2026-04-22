@@ -394,7 +394,7 @@ export default function ArticlesIndexClient() {
                       {articles.map((article) => (
                         <article
                           key={article.slug}
-                          className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-end"
+                          className="border-b border-[rgba(36,68,62,0.08)] py-8"
                         >
                           <div className="min-w-0">
                             <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
@@ -408,23 +408,23 @@ export default function ArticlesIndexClient() {
                             <p className="mt-4 max-w-[760px] text-[17px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
                               {article.excerpt}
                             </p>
-                          </div>
 
-                          <div className="flex w-full items-end justify-between gap-4 lg:h-full lg:w-auto lg:flex-col lg:items-end">
-                            <div className="space-y-3 text-left lg:text-right">
-                              <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                                {article.publishedAt}
-                              </span>
-                              <span className="block text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                                {article.author.name}
-                              </span>
+                            <div className="mt-6 flex items-end justify-between gap-4">
+                              <div className="space-y-3 text-left">
+                                <span className="block text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                                  {article.author.name}
+                                </span>
+                                <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                                  {article.publishedAt}
+                                </span>
+                              </div>
+                              <Link
+                                href={`/artigos/${article.slug}`}
+                                className="action-base type-action-label action-text-warm"
+                              >
+                                Ler artigo
+                              </Link>
                             </div>
-                            <Link
-                              href={`/artigos/${article.slug}`}
-                              className="action-base type-action-label action-text-warm"
-                            >
-                              Ler artigo
-                            </Link>
                           </div>
                         </article>
                       ))}
@@ -496,7 +496,7 @@ export default function ArticlesIndexClient() {
                     {articles.map((article) => (
                       <article
                         key={article.slug}
-                        className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-end"
+                        className="border-b border-[rgba(36,68,62,0.08)] py-8"
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
@@ -510,23 +510,23 @@ export default function ArticlesIndexClient() {
                           <p className="mt-4 max-w-[760px] text-[17px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
                             {article.excerpt}
                           </p>
-                        </div>
 
-                        <div className="flex w-full items-end justify-between gap-4 lg:h-full lg:w-auto lg:flex-col lg:items-end">
-                          <div className="space-y-3 text-left lg:text-right">
-                            <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                              {article.publishedAt}
-                            </span>
-                            <span className="block text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                              {article.author.name}
-                            </span>
+                          <div className="mt-6 flex items-end justify-between gap-4">
+                            <div className="space-y-3 text-left">
+                              <span className="block text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                                {article.author.name}
+                              </span>
+                              <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                                {article.publishedAt}
+                              </span>
+                            </div>
+                            <Link
+                              href={`/artigos/${article.slug}`}
+                              className="action-base type-action-label action-text-warm"
+                            >
+                              Ler artigo
+                            </Link>
                           </div>
-                          <Link
-                            href={`/artigos/${article.slug}`}
-                            className="action-base type-action-label action-text-warm"
-                          >
-                            Ler artigo
-                          </Link>
                         </div>
                       </article>
                     ))}
