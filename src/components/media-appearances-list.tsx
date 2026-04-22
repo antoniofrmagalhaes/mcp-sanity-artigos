@@ -1,11 +1,10 @@
-'use client';
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, Play } from "lucide-react";
 import { useState } from "react";
 import type { MediaAppearanceItem } from "@/content/site-content";
-import { useMediaAppearances } from "@/hooks/use-media-appearances";
 import SharedOverlay from "./shared-overlay";
 
 type ActiveVideoOverlay = {
@@ -13,6 +12,12 @@ type ActiveVideoOverlay = {
   embedUrl: string | null;
   originalHref: string;
 };
+
+type MediaAppearancesListProps = {
+  items: MediaAppearanceItem[];
+};
+
+const PAGE_SIZE = 6;
 
 function normalizeExternalHref(url: string) {
   const normalized = url.trim();
@@ -52,10 +57,7 @@ function getYoutubeVideoId(url: string) {
       return videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId) ? videoId : null;
     }
 
-    if (
-      hostname === "youtube.com" ||
-      hostname === "youtube-nocookie.com"
-    ) {
+    if (hostname === "youtube.com" || hostname === "youtube-nocookie.com") {
       const watchId = parsedUrl.searchParams.get("v") ?? parsedUrl.searchParams.get("vi");
 
       if (watchId && /^[a-zA-Z0-9_-]{11}$/.test(watchId)) {
@@ -91,10 +93,12 @@ function getYoutubeVideoId(url: string) {
   return null;
 }
 
-export default function MediaAppearancesList() {
-  const { items, isLoading, isLoadingMore, isEmpty, error, hasMore, loadMore } =
-    useMediaAppearances();
+export default function MediaAppearancesList({ items }: MediaAppearancesListProps) {
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeVideo, setActiveVideo] = useState<ActiveVideoOverlay | null>(null);
+  const isEmpty = items.length === 0;
+  const visibleItems = items.slice(0, visibleCount);
+  const hasMore = visibleCount < items.length;
 
   const openVideoOverlay = (item: MediaAppearanceItem) => {
     const videoId = getYoutubeVideoId(item.href);
@@ -109,22 +113,7 @@ export default function MediaAppearancesList() {
     });
   };
 
-  if (isLoading) {
-    return (
-      <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
-        <div className="grid gap-8 border-b border-[rgba(36,68,62,0.08)] py-10 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-center lg:gap-10">
-          <div className="h-[240px] animate-pulse bg-[rgba(36,68,62,0.08)] sm:h-[300px] lg:h-[320px]" />
-          <div>
-            <div className="h-3 w-40 animate-pulse bg-[rgba(36,68,62,0.08)]" />
-            <div className="mt-5 h-16 w-full max-w-[620px] animate-pulse bg-[rgba(36,68,62,0.08)]" />
-            <div className="mt-5 h-24 w-full max-w-[560px] animate-pulse bg-[rgba(36,68,62,0.06)]" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (isEmpty || error) {
+  if (isEmpty) {
     return (
       <div className="mt-10 flex min-h-[340px] items-center justify-center px-6 py-12 text-center sm:min-h-[380px] sm:px-8 lg:min-h-[408px] lg:px-12">
         <div className="mx-auto max-w-[760px]">
@@ -143,7 +132,7 @@ export default function MediaAppearancesList() {
     <>
       <div className="mt-10">
         <div className="border-t border-[rgba(36,68,62,0.08)]">
-          {items.map((item) => {
+          {visibleItems.map((item) => {
             const isVideo = item.category === "video";
 
             return (
@@ -233,13 +222,12 @@ export default function MediaAppearancesList() {
           <div className="mt-12 flex justify-center">
             <button
               type="button"
-              onClick={() => {
-                void loadMore();
-              }}
-              disabled={isLoadingMore}
+              onClick={() =>
+                setVisibleCount((current) => Math.min(current + PAGE_SIZE, items.length))
+              }
               className="action-base type-action-label cta-primary-gold cursor-pointer"
             >
-              {isLoadingMore ? "Carregando..." : "Mostrar mais"}
+              Mostrar mais
             </button>
           </div>
         ) : (
@@ -285,11 +273,7 @@ export default function MediaAppearancesList() {
                   className="action-base type-action-label cta-outline-light"
                 >
                   Abrir no YouTube
-                  <ExternalLink
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0"
-                    strokeWidth={1.8}
-                  />
+                  <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.8} />
                 </a>
               ) : null}
             </div>

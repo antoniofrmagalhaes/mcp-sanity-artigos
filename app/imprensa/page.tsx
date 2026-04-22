@@ -45,10 +45,16 @@ export default function MediaAppearancesPage() {
               </p>
               <div className="mt-5 grid gap-4 text-[15px] leading-[1.7] text-[rgba(247,244,239,0.82)]">
                 <p>Base em Belo Horizonte/MG, com atendimento online e nacional.</p>
-                <p>Participações em mídia, docência e atuação acadêmica reforçam contexto e autoridade.</p>
+                <p>
+                  Participações em mídia, docência e atuação acadêmica reforçam contexto e
+                  autoridade.
+                </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-4">
-                <Link href="/sobre" className="action-base type-action-label cta-outline-dark-surface">
+                <Link
+                  href="/sobre"
+                  className="action-base type-action-label cta-outline-dark-surface"
+                >
                   Conhecer trajetória
                 </Link>
                 <Link href="/contato" className="action-base type-action-label action-text-warm">
@@ -71,10 +77,11 @@ export default function MediaAppearancesPage() {
               Aparições editoriais que ampliam a relevância da atuação
             </h2>
             <p className="mt-5 text-[17px] leading-[1.8] text-[rgba(36,68,62,0.74)]">
-              Esta página reúne entrevistas, reportagens e vídeos usados como sinais públicos de autoridade, recorrência temática e presença institucional.
+              Esta página reúne entrevistas, reportagens e vídeos usados como sinais públicos de
+              autoridade, recorrência temática e presença institucional.
             </p>
           </div>
-          <MediaAppearancesList />
+          <MediaAppearancesList items={content.items} />
         </div>
       </section>
     </div>
