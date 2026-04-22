@@ -1121,7 +1121,7 @@ export const siteContent = {
         summaryTitle: "Resumo da solicitação",
         summaryPrefix: "Data selecionada:",
         summaryFallback: "Escolha uma data para montar a mensagem de agendamento.",
-        submitLabel: "Continuar pelo WhatsApp",
+        submitLabel: "AGENDAR CONSULTA",
         submittingLabel: "Preparando...",
         submitHelpText:
           "O WhatsApp será aberto com a mensagem pronta para envio ao número do escritório.",
