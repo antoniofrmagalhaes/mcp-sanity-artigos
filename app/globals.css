@@ -803,3 +803,7 @@ summary::-webkit-details-marker {
 .article-swiper .swiper-pagination-bullet-active {
   background: var(--color-elegance);
 }
+
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
