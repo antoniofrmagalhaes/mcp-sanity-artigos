@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Sora } from "next/font/google";
 // import AnnouncementBar from "@/components/announcement-bar";
+import TrackingLoader from "@/components/tracking-loader.client";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import WhatsAppFloatingButton from "@/components/whatsapp-floating-button";
@@ -26,13 +27,25 @@ const sora = Sora({
 const arponaSans = localFont({
   src: [
     { path: "../src/fonts/Fontspring-DEMO-arponasans-thin.otf", weight: "100", style: "normal" },
-    { path: "../src/fonts/Fontspring-DEMO-arponasans-extralight.otf", weight: "200", style: "normal" },
+    {
+      path: "../src/fonts/Fontspring-DEMO-arponasans-extralight.otf",
+      weight: "200",
+      style: "normal",
+    },
     { path: "../src/fonts/Fontspring-DEMO-arponasans-light.otf", weight: "300", style: "normal" },
     { path: "../src/fonts/Fontspring-DEMO-arponasans-regular.otf", weight: "400", style: "normal" },
     { path: "../src/fonts/Fontspring-DEMO-arponasans-medium.otf", weight: "500", style: "normal" },
-    { path: "../src/fonts/Fontspring-DEMO-arponasans-semibold.otf", weight: "600", style: "normal" },
+    {
+      path: "../src/fonts/Fontspring-DEMO-arponasans-semibold.otf",
+      weight: "600",
+      style: "normal",
+    },
     { path: "../src/fonts/Fontspring-DEMO-arponasans-bold.otf", weight: "700", style: "normal" },
-    { path: "../src/fonts/Fontspring-DEMO-arponasans-extrabold.otf", weight: "800", style: "normal" },
+    {
+      path: "../src/fonts/Fontspring-DEMO-arponasans-extrabold.otf",
+      weight: "800",
+      style: "normal",
+    },
   ],
   variable: "--font-arpona-sans",
 });
@@ -95,6 +108,7 @@ export default function RootLayout({
       className={`${sora.variable} ${arponaSans.variable}`}
     >
       <body className="min-h-screen overflow-x-hidden">
+        <TrackingLoader />
         <SeoJsonLd data={structuredData} />
         <div className="site-shell pattern-main flex min-h-screen flex-col">
           <div className="site-shell-content flex min-h-screen flex-col">

@@ -1,0 +1,112 @@
+"use client";
+
+import Script from "next/script";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useMemo } from "react";
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
+
+const sanitizeEnv = (value: string | undefined): string | null => {
+  if (!value) return null;
+  const normalized = value.trim();
+  return normalized.length > 0 ? normalized : null;
+};
+
+export default function TrackingLoader() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const gtmId = sanitizeEnv(process.env.NEXT_PUBLIC_GTM_ID);
+  const metaPixelId = sanitizeEnv(process.env.NEXT_PUBLIC_META_PIXEL_ID);
+  const googleAdsId = sanitizeEnv(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID);
+
+  const hasGtm = Boolean(gtmId);
+  const hasMetaPixel = Boolean(metaPixelId);
+  const hasGoogleAds = Boolean(googleAdsId);
+
+  const hasTrackingEnabled = useMemo(
+    () => hasGtm || hasMetaPixel || hasGoogleAds,
+    [hasGtm, hasMetaPixel, hasGoogleAds],
+  );
+
+  useEffect(() => {
+    if (!hasMetaPixel || !window.fbq) return;
+    window.fbq("track", "PageView");
+  }, [hasMetaPixel, pathname, searchParams]);
+
+  if (!hasTrackingEnabled) return null;
+
+  return (
+    <>
+      {hasGtm ? (
+        <>
+          <Script
+            id="gtm-loader"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `
+                (function(w,d,s,l,i){w[l]=w[l]||[];
+                w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+                var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+                j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                f.parentNode.insertBefore(j,f);
+                })(window,document,'script','dataLayer','${gtmId}');
+              `,
+            }}
+          />
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        </>
+      ) : hasGoogleAds ? (
+        <>
+          <Script
+            id="google-ads-lib"
+            src={`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`}
+            strategy="afterInteractive"
+          />
+          <Script
+            id="google-ads-config"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${googleAdsId}');
+              `,
+            }}
+          />
+        </>
+      ) : null}
+
+      {hasMetaPixel ? (
+        <Script
+          id="meta-pixel-loader"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+              n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+              n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+              t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+              (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+              fbq('init', '${metaPixelId}');
+              fbq('track', 'PageView');
+            `,
+          }}
+        />
+      ) : null}
+    </>
+  );
+}
