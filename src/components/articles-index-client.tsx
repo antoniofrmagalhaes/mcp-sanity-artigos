@@ -35,16 +35,6 @@ export default function ArticlesIndexClient() {
     }));
   }
 
-  const loadingState = (
-    <div className="mt-10 flex min-h-[320px] items-center justify-center sm:min-h-[420px] lg:min-h-[600px]">
-      <div
-        role="status"
-        aria-label="Carregando artigos"
-        className="h-14 w-14 animate-spin rounded-full border-4 border-[rgba(36,68,62,0.2)] border-t-[var(--color-trust)]"
-      />
-    </div>
-  );
-
   return (
     <div className="pb-24">
       <section className="bg-[var(--color-trust)]">
@@ -91,7 +81,16 @@ export default function ArticlesIndexClient() {
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           {!isSearching ? (
             <div data-view="view-1">
-              {!isLoading && featuredArticles.length > 0 ? (
+              {isLoading ? (
+                <article className="card-surface-warm grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                  <div className="max-w-[720px]">
+                    <div className="h-4 w-24 animate-pulse" />
+                    <div className="mt-4 h-32 animate-pulse" />
+                    <div className="mt-5 h-24 animate-pulse" />
+                  </div>
+                  <div className="h-56 animate-pulse" />
+                </article>
+              ) : featuredArticles.length > 0 ? (
                 <Swiper
                   modules={[Pagination]}
                   slidesPerView={1}
@@ -205,7 +204,18 @@ export default function ArticlesIndexClient() {
               </div>
 
               {isLoading ? (
-                loadingState
+                <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <div
+                      key={`article-skeleton-${index}`}
+                      className="card-surface-warm flex min-h-[320px] flex-col p-7"
+                    >
+                      <div className="h-4 w-40 animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                      <div className="mt-5 h-24 animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                      <div className="mt-5 flex-1 animate-pulse bg-[rgba(36,68,62,0.06)]" />
+                    </div>
+                  ))}
+                </div>
               ) : isEmpty || error ? (
                 <div className="mt-10 border border-[rgba(36,68,62,0.08)] px-6 py-12 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
                   <p className="font-serif text-[34px] leading-[1.05] text-[var(--color-trust)]">
@@ -350,7 +360,21 @@ export default function ArticlesIndexClient() {
               </div>
 
               {isLoading ? (
-                loadingState
+                <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
+                  {Array.from({ length: 4 }).map((_, index) => (
+                    <div
+                      key={`search-skeleton-${index}`}
+                      className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_220px]"
+                    >
+                      <div className="min-w-0">
+                        <div className="h-3 w-40 animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                        <div className="mt-4 h-10 animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                        <div className="mt-4 h-16 max-w-[760px] animate-pulse bg-[rgba(36,68,62,0.06)]" />
+                      </div>
+                      <div className="h-8 w-32 animate-pulse justify-self-start lg:justify-self-end" />
+                    </div>
+                  ))}
+                </div>
               ) : isEmpty || error ? (
                 <div className="mt-10 border border-[rgba(36,68,62,0.08)] px-6 py-12 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
                   <p className="font-serif text-[34px] leading-[1.05] text-[var(--color-trust)]">
