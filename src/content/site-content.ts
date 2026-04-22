@@ -603,7 +603,7 @@ export const siteContent = {
         ],
       },
       contactItems: [
-        { label: "Horário", value: "Seg-Sex 09:00-18:00" },
+        { label: "Horário", value: "Seg-Sex 10:00-18:00" },
         { label: "Telefone", value: officePhone },
         { label: "Email", value: "contato@nathaliavaladares.adv.br" },
         { label: "Localização", value: "Belo Horizonte/MG" },
@@ -1074,7 +1074,7 @@ export const siteContent = {
       infoItems: [
         {
           label: "Atendimento",
-          value: "Consultas entre 09h e 18h, de segunda a sexta.",
+          value: "Consultas entre 10h e 18h, de segunda a sexta.",
         },
         {
           label: "Canal",
