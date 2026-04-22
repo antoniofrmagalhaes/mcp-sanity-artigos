@@ -29,7 +29,9 @@ Entregar acervo editorial com descoberta rápida (busca + paginação), destaque
 - CMS: Sanity (`article`)
 - projeções e filtros: [`sanity/lib/queries.ts`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/sanity/lib/queries.ts)
 - schema: [`sanity/schemaTypes/articleType.ts`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/sanity/schemaTypes/articleType.ts)
-- seeds: [`mcp/sanity/seeds/articles.json`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/mcp/sanity/seeds/articles.json)
+- seed híbrido: [`mcp/sanity/seeds/articles-hybrid.json`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/mcp/sanity/seeds/articles-hybrid.json)
+- seed 10 destaques: [`mcp/sanity/seeds/articles-featured-10.json`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/mcp/sanity/seeds/articles-featured-10.json)
+- seed 10 não destaques: [`mcp/sanity/seeds/articles-non-featured-10.json`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/mcp/sanity/seeds/articles-non-featured-10.json)
 
 ## Camadas Principais
 
