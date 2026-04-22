@@ -2,7 +2,8 @@
 
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { readCookieConsent, subscribeCookieConsent } from "@/lib/cookie-consent";
 
 declare global {
   interface Window {
@@ -19,7 +20,8 @@ const sanitizeEnv = (value: string | undefined): string | null => {
 export default function TrackingLoader() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [shouldLoadTracking, setShouldLoadTracking] = useState(false);
+  const [isTrackingActivated, setIsTrackingActivated] = useState(false);
+  const consent = useSyncExternalStore(subscribeCookieConsent, readCookieConsent, () => null);
 
   const gtmId = sanitizeEnv(process.env.NEXT_PUBLIC_GTM_ID);
   const metaPixelId = sanitizeEnv(process.env.NEXT_PUBLIC_META_PIXEL_ID);
@@ -33,6 +35,7 @@ export default function TrackingLoader() {
     () => hasGtm || hasMetaPixel || hasGoogleAds,
     [hasGtm, hasMetaPixel, hasGoogleAds],
   );
+  const hasConsentForTracking = consent === "accepted";
 
   useEffect(() => {
     if (!hasTrackingEnabled) {
@@ -49,7 +52,7 @@ export default function TrackingLoader() {
       }
 
       isActivated = true;
-      setShouldLoadTracking(true);
+      setIsTrackingActivated(true);
       window.removeEventListener("pointerdown", activateTracking);
       window.removeEventListener("keydown", activateTracking);
       window.removeEventListener("scroll", activateTracking);
@@ -88,11 +91,11 @@ export default function TrackingLoader() {
   }, [hasTrackingEnabled]);
 
   useEffect(() => {
-    if (!hasMetaPixel || !shouldLoadTracking || !window.fbq) return;
+    if (!hasMetaPixel || !hasConsentForTracking || !isTrackingActivated || !window.fbq) return;
     window.fbq("track", "PageView");
-  }, [hasMetaPixel, pathname, searchParams, shouldLoadTracking]);
+  }, [hasMetaPixel, hasConsentForTracking, pathname, searchParams, isTrackingActivated]);
 
-  if (!hasTrackingEnabled || !shouldLoadTracking) return null;
+  if (!hasTrackingEnabled || !hasConsentForTracking || !isTrackingActivated) return null;
 
   return (
     <>

@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Sora } from "next/font/google";
 import { Suspense } from "react";
 // import AnnouncementBar from "@/components/announcement-bar";
+import CookieConsentBanner from "@/components/cookie-consent-banner";
 import TrackingLoader from "@/components/tracking-loader.client";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
@@ -123,6 +124,7 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
             <SiteFooter />
             <WhatsAppFloatingButton />
+            <CookieConsentBanner />
           </div>
         </div>
       </body>
