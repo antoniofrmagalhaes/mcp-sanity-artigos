@@ -31,33 +31,39 @@ export default function CookieConsentBanner() {
         <div className="max-w-[860px]">
           <p className="section-kicker-inline-label text-[var(--color-humanity)]">COOKIES</p>
           <p className="mt-3 max-w-[820px] text-[14px] leading-[1.65] text-[var(--color-transparency)] sm:text-[15px]">
-            Usamos cookies essenciais para o funcionamento do site e, com sua autorização, cookies
-            de medição para melhorar desempenho e conteúdo. Você pode escolher agora.
+            Utilizamos cookies essenciais para garantir o funcionamento do site. Com seu
+            consentimento, também usamos cookies de medição para analisar desempenho e aprimorar a
+            experiência de navegação.
           </p>
           <p className="mt-2 text-[12px] leading-[1.6] text-[rgba(247,244,239,0.74)]">
-            Detalhes na{" "}
             <Link
               href="/politica-de-privacidade"
               className="font-medium text-[var(--color-humanity)] underline decoration-[rgba(203,170,139,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
             >
               Política de Privacidade
             </Link>
-            .
+            {" · "}
+            <Link
+              href="/politica-de-cookies"
+              className="font-medium text-[var(--color-humanity)] underline decoration-[rgba(203,170,139,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+            >
+              Política de Cookies
+            </Link>
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
           <button
             type="button"
             onClick={() => setConsentChoice("essential")}
-            className="action-base type-action-label cta-outline-dark-surface w-full sm:w-auto"
+            className="action-base type-action-label cta-outline-dark-surface h-14 w-full whitespace-nowrap sm:min-w-[248px]"
           >
             Somente Essenciais
           </button>
           <button
             type="button"
             onClick={() => setConsentChoice("accepted")}
-            className="action-base type-action-label cta-primary-gold w-full sm:w-auto"
+            className="action-base type-action-label cta-primary-gold h-14 w-full whitespace-nowrap sm:min-w-[248px]"
           >
             Aceitar Cookies
           </button>
