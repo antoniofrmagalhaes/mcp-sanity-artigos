@@ -6,7 +6,7 @@ export default function ArticleLoading() {
           <div
             role="status"
             aria-label="Carregando artigo"
-            className="h-10 w-10 animate-[spin_0.67s_linear_infinite] rounded-full border-4 border-[rgba(36,68,62,0.2)] border-t-[var(--color-trust)]"
+            className="h-10 w-10 animate-[spin_0.335s_linear_infinite] rounded-full border-2 border-[rgba(36,68,62,0.2)] border-t-[var(--color-trust)]"
           />
         </div>
       </section>
