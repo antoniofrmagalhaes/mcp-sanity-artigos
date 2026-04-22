@@ -1,6 +1,7 @@
-import { cache, type ReactNode } from "react";
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import ArticlePageClient from "@/components/article-page-client";
 import SeoJsonLd from "@/components/seo-json-ld";
 import TestArticleNavSlider from "@/components/test-article-nav-slider";
 import type {
@@ -228,154 +229,6 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   };
 }
 
-function escapeRegex(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
-  const urlRegex = /https?:\/\/[^\s)]+/g;
-  const renderAutoLinkedText = () => {
-    const nodes: ReactNode[] = [];
-    let cursor = 0;
-    let occurrence = 0;
-    let found = urlRegex.exec(text);
-
-    while (found) {
-      const matchedText = found[0];
-      const start = found.index;
-      const end = start + matchedText.length;
-
-      if (start > cursor) {
-        nodes.push(text.slice(cursor, start));
-      }
-
-      nodes.push(
-        <a
-          key={`auto-match-${occurrence}-${start}`}
-          href={matchedText}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="break-all font-bold text-[var(--color-elegance)] underline-offset-4 transition-colors duration-200 hover:underline"
-        >
-          {matchedText}
-        </a>,
-      );
-
-      cursor = end;
-      occurrence += 1;
-      found = urlRegex.exec(text);
-    }
-
-    if (cursor < text.length) {
-      nodes.push(text.slice(cursor));
-    }
-
-    return nodes.length > 0 ? nodes : text;
-  };
-
-  if (!Array.isArray(matches) || matches.length === 0) {
-    return renderAutoLinkedText();
-  }
-
-  const validMatches = matches.filter((item) => item.pattern && item.url);
-  if (validMatches.length === 0) {
-    return renderAutoLinkedText();
-  }
-
-  const sortedMatches = [...validMatches].sort((a, b) => b.pattern.length - a.pattern.length);
-  const matchByText = new Map(sortedMatches.map((item) => [item.pattern, item.url]));
-  const pattern = sortedMatches
-    .map((item) => (item.isRegex ? item.pattern : escapeRegex(item.pattern)))
-    .join("|");
-
-  let regex: RegExp;
-  try {
-    regex = new RegExp(pattern, "g");
-  } catch {
-    return renderAutoLinkedText();
-  }
-
-  const nodes: ReactNode[] = [];
-
-  let cursor = 0;
-  let occurrence = 0;
-  let found = regex.exec(text);
-
-  while (found) {
-    const matchedText = found[0];
-    const start = found.index;
-    const end = start + matchedText.length;
-
-    if (start > cursor) {
-      nodes.push(text.slice(cursor, start));
-    }
-
-    const href = matchByText.get(matchedText);
-    if (href) {
-      nodes.push(
-        <a
-          key={`match-${occurrence}-${start}`}
-          href={href}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="break-words [overflow-wrap:anywhere] font-bold text-[var(--color-elegance)] underline-offset-4 transition-colors duration-200 hover:underline"
-        >
-          {matchedText}
-        </a>,
-      );
-    } else {
-      nodes.push(matchedText);
-    }
-
-    cursor = end;
-    occurrence += 1;
-    found = regex.exec(text);
-  }
-
-  if (cursor < text.length) {
-    nodes.push(text.slice(cursor));
-  }
-
-  return nodes;
-}
-
-function renderTextWithFootnoteIndices(text: string) {
-  const markerRegex = /([)\]”"'.])(\d{1,2})(?=$|[\s,.;:])/g;
-  const nodes: ReactNode[] = [];
-  let cursor = 0;
-  let occurrence = 0;
-  let found = markerRegex.exec(text);
-
-  while (found) {
-    const fullMatch = found[0];
-    const prefix = found[1];
-    const marker = found[2];
-    const start = found.index;
-    const end = start + fullMatch.length;
-
-    if (start > cursor) {
-      nodes.push(text.slice(cursor, start));
-    }
-
-    nodes.push(prefix);
-    nodes.push(
-      <sup key={`footnote-marker-${occurrence}-${start}`} className="align-super text-[0.7em]">
-        {marker}
-      </sup>,
-    );
-
-    cursor = end;
-    occurrence += 1;
-    found = markerRegex.exec(text);
-  }
-
-  if (cursor < text.length) {
-    nodes.push(text.slice(cursor));
-  }
-
-  return nodes.length > 0 ? nodes : text;
-}
-
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = await getArticlePageData(slug);
@@ -428,129 +281,20 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <SeoJsonLd data={articleJsonLd} />
       <TestArticleNavSlider items={sideNavItems} />
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <article className="mx-auto w-full max-w-[860px] border border-[rgba(36,68,62,0.12)] bg-[#f2f0ed] px-8 py-12 shadow-[0_14px_30px_rgba(15,23,42,0.08)] lg:px-14 lg:py-16">
-          <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
-
-          <header className="flex min-h-[72vh] flex-col justify-between pt-12 text-right lg:min-h-[78vh] lg:pt-14">
-            <h1 className="mx-auto max-w-[650px] py-24 text-center font-sans text-[22px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)] lg:pt-28">
-              {article.title}
-            </h1>
-            <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
-              <div>
-                <p className="font-serif text-[22px] font-semibold leading-[1.15]">
-                  {article.author.name}
-                </p>
-                <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
-                  {article.author.description}
-                </p>
-              </div>
-
-              {article.coAuthors.map((coAuthor) => (
-                <div key={coAuthor.name}>
-                  <p className="font-serif text-[22px] font-semibold leading-[1.15]">
-                    {coAuthor.name}
-                  </p>
-                  <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
-                    {coAuthor.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <section className="mx-auto mt-14 w-full max-w-[720px] text-center">
-              <h2 className="font-serif text-[22px] uppercase leading-[1.1] tracking-[0.03em] text-[var(--color-trust)]">
-                Sumário
-              </h2>
-              <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-              <p className="mx-auto mt-5 max-w-[690px] text-left font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
-                {summaryItems.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="mr-1 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </p>
-              <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-            </section>
-          </header>
-
-          <div className="mt-14 space-y-9">
-            {article.blocks.map((block, index) => {
-              if (block.type === "sectionTitle") {
-                return (
-                  <h2
-                    key={`${block.id}-${block.number}-${block.title}`}
-                    id={block.id}
-                    className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.01em] text-[var(--color-trust)]"
-                  >
-                    <span className="mr-3">{block.number}</span>
-                    {block.title}
-                  </h2>
-                );
-              }
-
-              if (block.type === "citation") {
-                return (
-                  <blockquote
-                    key={`citation-${index}`}
-                    className="ml-[250px] border-l border-[rgba(36,68,62,0.38)] pl-4 font-serif text-[0.875rem] leading-[1.45] text-[rgba(36,68,62,0.92)]"
-                  >
-                    {renderTextWithFootnoteIndices(block.text)}
-                  </blockquote>
-                );
-              }
-
-              return (
-                <p
-                  key={`paragraph-${index}`}
-                  className="font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.95)]"
-                >
-                  {renderTextWithFootnoteIndices(block.text)}
-                </p>
-              );
-            })}
-          </div>
-
-          {article.legends.length > 0 ? (
-            <section className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
-              <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
-                Legendas e Menções Consolidadas
-              </h3>
-              <div className="mt-5 space-y-4">
-                {article.legends.map((item) => (
-                  <p
-                    key={item}
-                    className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
-                  >
-                    {item}
-                  </p>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          <section
-            id="sec-referencias"
-            className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8"
-          >
-            <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
-              {article.sections.length + 1} REFERÊNCIAS
-            </h3>
-            <div className="mt-5 space-y-5">
-              {article.referencesNormalized.map((item) => (
-                <p
-                  key={item.text}
-                  className="break-words [overflow-wrap:anywhere] font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
-                >
-                  {renderTextWithMatches(item.text, item.matches)}
-                </p>
-              ))}
-            </div>
-          </section>
-        </article>
+        <ArticlePageClient
+          article={{
+            title: article.title,
+            publishedAt: article.publishedAt,
+            topics: article.topics,
+            author: article.author,
+            coAuthors: article.coAuthors,
+            blocks: article.blocks,
+            legends: article.legends,
+            referencesNormalized: article.referencesNormalized,
+            sectionsCount: article.sections.length,
+          }}
+          summaryItems={summaryItems}
+        />
       </div>
     </div>
   );
