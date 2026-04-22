@@ -46,7 +46,10 @@ type SanityArticle = {
   featured?: boolean;
   topics?: string[];
   authors?: ArticleAuthor[];
-  journalOrSource?: string;
+  publicationLink?: {
+    title?: string;
+    href?: string;
+  };
   displayMode?: ArticleListItem["displayMode"];
   coverImage?: string;
   coverImageAlt?: string;
@@ -169,6 +172,14 @@ function normalizeArticleListItem(item: SanityArticle | null | undefined): Artic
     ? item.topics.filter((topic): topic is string => typeof topic === "string" && topic.trim().length > 0)
     : [];
 
+  const normalizedPublicationLink =
+    item?.publicationLink?.title && item.publicationLink.href
+      ? {
+          title: item.publicationLink.title,
+          href: item.publicationLink.href,
+        }
+      : undefined;
+
   if (
     !item?._id ||
     !item.slug ||
@@ -199,7 +210,7 @@ function normalizeArticleListItem(item: SanityArticle | null | undefined): Artic
     topics: normalizedTopics,
     primaryAuthor,
     authors: item.authors,
-    journalOrSource: item.journalOrSource,
+    publicationLink: normalizedPublicationLink,
     displayMode: item.displayMode ?? "editorial-header",
     coverImage: item.coverImage,
     coverImageAlt: item.coverImageAlt,

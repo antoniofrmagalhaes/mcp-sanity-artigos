@@ -145,9 +145,24 @@ export const articlePublicationType = defineType({
       type: "string",
     }),
     defineField({
-      name: "journalOrSource",
-      title: "Periodico ou fonte",
-      type: "string",
+      name: "publicationLink",
+      title: "Publicacao",
+      type: "object",
+      fields: [
+        defineField({
+          name: "title",
+          title: "Titulo",
+          type: "string",
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: "href",
+          title: "Link",
+          type: "url",
+          validation: (rule) =>
+            rule.required().uri({ allowRelative: false, scheme: ["http", "https"] }),
+        }),
+      ],
     }),
     defineField({
       name: "edition",

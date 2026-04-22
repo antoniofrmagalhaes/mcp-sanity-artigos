@@ -105,12 +105,19 @@ export default function ArticlesIndexClient() {
                       </span>
                       <span className="mt-1 block">{featuredArticle.primaryAuthor.name}</span>
                     </p>
-                    {featuredArticle.journalOrSource ? (
+                    {featuredArticle.publicationLink ? (
                       <p>
                         <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                          Fonte
+                          Publicacao
                         </span>
-                        <span className="mt-1 block">{featuredArticle.journalOrSource}</span>
+                        <a
+                          href={featuredArticle.publicationLink.href}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="mt-1 block transition-opacity duration-200 hover:opacity-80"
+                        >
+                          {featuredArticle.publicationLink.title}
+                        </a>
                       </p>
                     ) : null}
                     {featuredArticle.topics.length > 0 ? (

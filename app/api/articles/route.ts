@@ -23,7 +23,10 @@ type ArticleQueryItem = {
   featured?: boolean;
   topics?: string[];
   authors?: ArticleAuthor[];
-  journalOrSource?: string;
+  publicationLink?: {
+    title?: string;
+    href?: string;
+  };
   displayMode?: ArticleListItem["displayMode"];
   coverImage?: string;
   coverImageAlt?: string;
@@ -45,6 +48,14 @@ function normalizeArticle(
   const normalizedTopics = Array.isArray(item?.topics)
     ? item.topics.filter((topic): topic is string => typeof topic === "string" && topic.trim().length > 0)
     : [];
+
+  const normalizedPublicationLink =
+    item?.publicationLink?.title && item.publicationLink.href
+      ? {
+          title: item.publicationLink.title,
+          href: item.publicationLink.href,
+        }
+      : undefined;
 
   if (
     !item?._id ||
@@ -76,7 +87,7 @@ function normalizeArticle(
     topics: normalizedTopics,
     authors: item.authors,
     primaryAuthor,
-    journalOrSource: item.journalOrSource,
+    publicationLink: normalizedPublicationLink,
     displayMode: item.displayMode ?? "editorial-header",
     coverImage: item.coverImage,
     coverImageAlt: item.coverImageAlt,

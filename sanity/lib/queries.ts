@@ -39,7 +39,7 @@ const articleListProjection = groq`
   "displayMode": hero.displayMode,
   "coverImage": hero.coverImage.asset->url,
   "coverImageAlt": hero.coverImageAlt,
-  "journalOrSource": publication.journalOrSource,
+  "publicationLink": publication.publicationLink,
   "authors": authors[]{
     ${articleAuthorProjection}
   }
@@ -69,7 +69,7 @@ const articleDetailProjection = groq`
   frontMatter,
   publication{
     originalPublication,
-    journalOrSource,
+    publicationLink,
     edition,
     volume,
     pages
@@ -101,7 +101,7 @@ const articleSearchFilter = `
     lower(seo.excerpt) match $search ||
     lower(array::join(coalesce(taxonomy.topics, [taxonomy.primaryTopic] + coalesce(taxonomy.secondaryTopics, []), []), " ")) match $search ||
     lower(array::join(coalesce(authors[].name, []), " ")) match $search ||
-    lower(coalesce(publication.journalOrSource, "")) match $search)
+    lower(coalesce(publication.publicationLink.title, publication.journalOrSource, "")) match $search)
 `;
 
 export const mediaAppearancesPageQuery = groq`

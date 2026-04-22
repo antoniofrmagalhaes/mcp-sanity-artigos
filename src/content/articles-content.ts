@@ -29,6 +29,11 @@ export type ArticleAuthor = {
   isPrimary?: boolean;
 };
 
+export type ArticlePublicationLink = {
+  title: string;
+  href: string;
+};
+
 export type ArticleListItem = {
   id: string;
   cid?: string;
@@ -40,7 +45,7 @@ export type ArticleListItem = {
   topics: string[];
   primaryAuthor: ArticleAuthor;
   authors: ArticleAuthor[];
-  journalOrSource?: string;
+  publicationLink?: ArticlePublicationLink;
   displayMode: "cover" | "editorial-header" | "minimal";
   coverImage?: string;
   coverImageAlt?: string;
@@ -121,7 +126,7 @@ export type ArticleDetail = ArticleListItem & {
   frontMatter: ArticleFrontMatter;
   publication: {
     originalPublication?: string;
-    journalOrSource?: string;
+    publicationLink?: ArticlePublicationLink;
     edition?: string;
     volume?: string;
     pages?: string;
