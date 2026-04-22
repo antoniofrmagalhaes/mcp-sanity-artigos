@@ -8,6 +8,7 @@ import { useArticles } from "@/hooks/use-articles";
 export default function ArticlesIndexClient() {
   const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
+  const [expandedTopicsBySlug, setExpandedTopicsBySlug] = useState<Record<string, boolean>>({});
   const deferredQuery = useDeferredValue(query);
   const normalizedQuery = deferredQuery.trim().toLowerCase();
   const isSearching = query.trim().length > 0;
@@ -22,6 +23,13 @@ export default function ArticlesIndexClient() {
     hasMore,
     loadMore,
   } = useArticles(normalizedQuery);
+
+  function toggleCardTopics(slug: string) {
+    setExpandedTopicsBySlug((current) => ({
+      ...current,
+      [slug]: !current[slug],
+    }));
+  }
 
   return (
     <div className="pb-24">
@@ -214,9 +222,33 @@ export default function ArticlesIndexClient() {
                             {article.title}
                           </h3>
 
-                          <p className="type-card-body mt-5 flex-1 text-[rgba(36,68,62,0.72)]">
-                            {article.topics.join(" • ")}
-                          </p>
+                          <div className="mt-5 flex-1">
+                            {article.topics.length <= 1 ? (
+                              <p className="type-card-body text-[rgba(36,68,62,0.72)]">
+                                {article.topics[0] ?? ""}
+                              </p>
+                            ) : (
+                              <div>
+                                <button
+                                  type="button"
+                                  onClick={() => toggleCardTopics(article.slug)}
+                                  aria-expanded={Boolean(expandedTopicsBySlug[article.slug])}
+                                  className="type-card-body cursor-pointer text-left text-[rgba(36,68,62,0.72)] transition-opacity duration-200 hover:opacity-80"
+                                >
+                                  {expandedTopicsBySlug[article.slug] ? (
+                                    <span>{article.topics.join(" • ")}</span>
+                                  ) : (
+                                    <span>
+                                      {article.topics[0]}{" "}
+                                      <span className="font-medium text-[var(--color-humanity)]">
+                                        +{article.topics.length - 1}
+                                      </span>
+                                    </span>
+                                  )}
+                                </button>
+                              </div>
+                            )}
+                          </div>
 
                           <div className="mt-6 space-y-4">
                             <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
