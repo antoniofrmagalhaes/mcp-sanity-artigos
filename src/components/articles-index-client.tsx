@@ -10,6 +10,7 @@ export default function ArticlesIndexClient() {
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
   const deferredQuery = useDeferredValue(query);
   const normalizedQuery = deferredQuery.trim().toLowerCase();
+  const isSearching = query.trim().length > 0;
   const {
     featuredArticle,
     articles,
@@ -66,225 +67,329 @@ export default function ArticlesIndexClient() {
 
       <section className="bg-white py-20">
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-          {isLoading ? (
-            <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
-              <div className="max-w-[720px]">
-                <div className="h-4 w-24 animate-pulse" />
-                <div className="mt-4 h-32 animate-pulse" />
-                <div className="mt-5 h-24 animate-pulse" />
-              </div>
-              <div className="h-56 animate-pulse" />
-            </article>
-          ) : featuredArticle ? (
-            <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
-              <div className="max-w-[720px]">
-                <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                  Artigo em destaque
-                </p>
-                <h2 className="mt-4 font-serif text-[42px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
-                  {featuredArticle.title}
-                </h2>
-                <p className="mt-5 text-[18px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
-                  {featuredArticle.excerpt}
-                </p>
-
-                <Link
-                  href={`/artigos/${featuredArticle.slug}`}
-                  className="action-base type-action-label cta-outline-light mt-8"
-                >
-                  Ler artigo completo
-                </Link>
-              </div>
-
-              <div className="flex items-end justify-start lg:justify-end">
-                <div className="w-full max-w-[360px] border border-[rgba(36,68,62,0.08)] bg-white p-6">
-                  <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
-                    <p>
-                      <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                        Autoria principal
-                      </span>
-                      <span className="mt-1 block">{featuredArticle.primaryAuthor.name}</span>
-                    </p>
-                    {featuredArticle.publicationLink ? (
-                      <p>
-                        <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                          Publicacao
-                        </span>
-                        <a
-                          href={featuredArticle.publicationLink.href}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className="mt-1 block transition-opacity duration-200 hover:opacity-80"
-                        >
-                          {featuredArticle.publicationLink.title}
-                        </a>
-                      </p>
-                    ) : null}
-                    {featuredArticle.topics.length > 0 ? (
-                      <p>
-                        <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                          Temas
-                        </span>
-                        <span className="mt-1 block">
-                          {featuredArticle.topics.join(" • ")}
-                        </span>
-                      </p>
-                    ) : null}
+          {!isSearching ? (
+            <div data-view="view-1">
+              {isLoading ? (
+                <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                  <div className="max-w-[720px]">
+                    <div className="h-4 w-24 animate-pulse" />
+                    <div className="mt-4 h-32 animate-pulse" />
+                    <div className="mt-5 h-24 animate-pulse" />
                   </div>
-                </div>
-              </div>
-            </article>
-          ) : null}
+                  <div className="h-56 animate-pulse" />
+                </article>
+              ) : featuredArticle ? (
+                <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                  <div className="max-w-[720px]">
+                    <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                      Artigo em destaque
+                    </p>
+                    <h2 className="mt-4 font-serif text-[42px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
+                      {featuredArticle.title}
+                    </h2>
+                    <p className="mt-5 text-[18px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
+                      {featuredArticle.excerpt}
+                    </p>
 
-          <div className="mt-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="type-kicker-centered text-[var(--color-humanity)]">
-                Todos os artigos
-              </p>
-              <h2 className="mt-3 font-serif text-[52px] leading-[0.96] tracking-[-0.04em] text-[var(--color-trust)]">
-                Listagem completa
-              </h2>
-            </div>
-
-            <div className="inline-flex w-full border border-[rgba(36,68,62,0.08)] p-1 lg:w-auto">
-              <button
-                type="button"
-                onClick={() => setViewMode("cards")}
-                aria-label="Visualizar em cards"
-                title="Visualizar em cards"
-                className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors duration-200 ${
-                  viewMode === "cards"
-                    ? "bg-[var(--color-trust)] text-white"
-                    : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
-                }`}
-              >
-                <LayoutGrid aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("list")}
-                aria-label="Visualizar em lista"
-                title="Visualizar em lista"
-                className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors duration-200 ${
-                  viewMode === "list"
-                    ? "bg-[var(--color-trust)] text-white"
-                    : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
-                }`}
-              >
-                <List aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
-              </button>
-            </div>
-          </div>
-
-          {isLoading ? (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, index) => (
-                <div
-                  key={`article-skeleton-${index}`}
-                  className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
-                >
-                  <div className="h-4 w-40 animate-pulse bg-[rgba(36,68,62,0.08)]" />
-                  <div className="mt-5 h-24 animate-pulse bg-[rgba(36,68,62,0.08)]" />
-                  <div className="mt-5 flex-1 animate-pulse bg-[rgba(36,68,62,0.06)]" />
-                </div>
-              ))}
-            </div>
-          ) : isEmpty || error ? (
-            <div className="mt-10 border border-[rgba(36,68,62,0.08)] px-6 py-12 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
-              <p className="font-serif text-[34px] leading-[1.05] text-[var(--color-trust)]">
-                Nenhum artigo encontrado.
-              </p>
-              <p className="mx-auto mt-4 max-w-[560px] text-[17px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
-                Ajuste a busca ou volte em breve para acompanhar novas publicações.
-              </p>
-            </div>
-          ) : (
-            <>
-              {viewMode === "cards" ? (
-                <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                  {articles.map((article) => (
-                    <article
-                      key={article.slug}
-                      className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
+                    <Link
+                      href={`/artigos/${featuredArticle.slug}`}
+                      className="action-base type-action-label cta-outline-light mt-8"
                     >
-                      <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                        <span>{article.publishedAt}</span>
-                      </div>
+                      Ler artigo completo
+                    </Link>
+                  </div>
 
-                      <h3 className="type-card-title mt-5 text-[var(--color-trust)] [--type-card-title-size:22px]">
-                        {article.title}
-                      </h3>
-
-                      <p className="type-card-body mt-5 flex-1 text-[rgba(36,68,62,0.72)]">
-                        {article.topics.join(" • ")}
-                      </p>
-
-                      <div className="mt-6 space-y-4">
-                        <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                          {article.primaryAuthor.name}
+                  <div className="flex items-end justify-start lg:justify-end">
+                    <div className="w-full max-w-[360px] border border-[rgba(36,68,62,0.08)] bg-white p-6">
+                      <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
+                        <p>
+                          <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                            Autoria principal
+                          </span>
+                          <span className="mt-1 block">{featuredArticle.primaryAuthor.name}</span>
                         </p>
-                        <Link
-                          href={`/artigos/${article.slug}`}
-                          className="action-base type-action-label action-text-warm"
-                        >
-                          Ler artigo
-                        </Link>
+                        {featuredArticle.publicationLink ? (
+                          <p>
+                            <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                              Publicacao
+                            </span>
+                            <a
+                              href={featuredArticle.publicationLink.href}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="mt-1 block transition-opacity duration-200 hover:opacity-80"
+                            >
+                              {featuredArticle.publicationLink.title}
+                            </a>
+                          </p>
+                        ) : null}
+                        {featuredArticle.topics.length > 0 ? (
+                          <p>
+                            <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                              Temas
+                            </span>
+                            <span className="mt-1 block">{featuredArticle.topics.join(" • ")}</span>
+                          </p>
+                        ) : null}
                       </div>
-                    </article>
-                  ))}
+                    </div>
+                  </div>
+                </article>
+              ) : null}
+
+              <div className="mt-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                <div>
+                  <p className="type-kicker-centered text-[var(--color-humanity)]">Todos os artigos</p>
+                  <h2 className="mt-3 font-serif text-[52px] leading-[0.96] tracking-[-0.04em] text-[var(--color-trust)]">
+                    Listagem completa
+                  </h2>
                 </div>
-              ) : (
-                <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
-                  {articles.map((article) => (
-                    <article
-                      key={article.slug}
-                      className="border-b border-[rgba(36,68,62,0.08)] py-8"
-                    >
-                      <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                        <span>{article.publishedAt}</span>
-                      </div>
 
-                      <h3 className="mt-7 max-w-[920px] font-serif text-[22px] leading-[1.15] tracking-[-0.02em] text-[var(--color-trust)]">
-                        {article.title}
-                      </h3>
-
-                      <div className="mt-9 flex flex-wrap items-center justify-between gap-4">
-                        <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                          {article.primaryAuthor.name}
-                        </span>
-                        <Link
-                          href={`/artigos/${article.slug}`}
-                          className="action-base type-action-label action-text-warm"
-                        >
-                          Ler artigo
-                        </Link>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
-
-              {hasMore ? (
-                <div className="mt-12 flex justify-center">
+                <div className="inline-flex w-full border border-[rgba(36,68,62,0.08)] p-1 lg:w-auto">
                   <button
                     type="button"
-                    onClick={() => {
-                      void loadMore();
-                    }}
-                    disabled={isLoadingMore}
-                    className="action-base type-action-label cta-primary-gold cursor-pointer"
+                    onClick={() => setViewMode("cards")}
+                    aria-label="Visualizar em cards"
+                    title="Visualizar em cards"
+                    className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors duration-200 ${
+                      viewMode === "cards"
+                        ? "bg-[var(--color-trust)] text-white"
+                        : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
+                    }`}
                   >
-                    {isLoadingMore ? "Carregando..." : "Mostrar mais"}
+                    <LayoutGrid aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("list")}
+                    aria-label="Visualizar em lista"
+                    title="Visualizar em lista"
+                    className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors duration-200 ${
+                      viewMode === "list"
+                        ? "bg-[var(--color-trust)] text-white"
+                        : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
+                    }`}
+                  >
+                    <List aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
                   </button>
                 </div>
-              ) : (
-                <div className="flex justify-center pt-8">
-                  <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[rgba(36,68,62,0.48)]">
-                    Fim dos artigos
+              </div>
+
+              {isLoading ? (
+                <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <div
+                      key={`article-skeleton-${index}`}
+                      className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
+                    >
+                      <div className="h-4 w-40 animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                      <div className="mt-5 h-24 animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                      <div className="mt-5 flex-1 animate-pulse bg-[rgba(36,68,62,0.06)]" />
+                    </div>
+                  ))}
+                </div>
+              ) : isEmpty || error ? (
+                <div className="mt-10 border border-[rgba(36,68,62,0.08)] px-6 py-12 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
+                  <p className="font-serif text-[34px] leading-[1.05] text-[var(--color-trust)]">
+                    Nenhum artigo encontrado.
+                  </p>
+                  <p className="mx-auto mt-4 max-w-[560px] text-[17px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
+                    Ajuste a busca ou volte em breve para acompanhar novas publicações.
                   </p>
                 </div>
+              ) : (
+                <>
+                  {viewMode === "cards" ? (
+                    <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                      {articles.map((article) => (
+                        <article
+                          key={article.slug}
+                          className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
+                        >
+                          <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                            <span>{article.publishedAt}</span>
+                          </div>
+
+                          <h3 className="type-card-title mt-5 text-[var(--color-trust)] [--type-card-title-size:22px]">
+                            {article.title}
+                          </h3>
+
+                          <p className="type-card-body mt-5 flex-1 text-[rgba(36,68,62,0.72)]">
+                            {article.topics.join(" • ")}
+                          </p>
+
+                          <div className="mt-6 space-y-4">
+                            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                              {article.primaryAuthor.name}
+                            </p>
+                            <Link
+                              href={`/artigos/${article.slug}`}
+                              className="action-base type-action-label action-text-warm"
+                            >
+                              Ler artigo
+                            </Link>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
+                      {articles.map((article) => (
+                        <article
+                          key={article.slug}
+                          className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-end"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                              <span>{article.topics.join(" • ")}</span>
+                              <span>{article.publishedAt}</span>
+                            </div>
+
+                            <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+                              {article.title}
+                            </h3>
+
+                            <p className="mt-4 max-w-[760px] text-[17px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
+                              {article.excerpt}
+                            </p>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:justify-end">
+                            <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                              {article.primaryAuthor.name}
+                            </span>
+                            <Link
+                              href={`/artigos/${article.slug}`}
+                              className="action-base type-action-label action-text-warm"
+                            >
+                              Ler artigo
+                            </Link>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+
+                  {hasMore ? (
+                    <div className="mt-12 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void loadMore();
+                        }}
+                        disabled={isLoadingMore}
+                        className="action-base type-action-label cta-primary-gold cursor-pointer"
+                      >
+                        {isLoadingMore ? "Carregando..." : "Mostrar mais"}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex justify-center pt-8">
+                      <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[rgba(36,68,62,0.48)]">
+                        Fim dos artigos
+                      </p>
+                    </div>
+                  )}
+                </>
               )}
-            </>
+            </div>
+          ) : (
+            <div data-view="view-2">
+              <div>
+                <p className="type-kicker-centered text-[var(--color-humanity)]">
+                  Resultado da busca
+                </p>
+                <h2 className="mt-3 font-serif text-[52px] leading-[0.96] tracking-[-0.04em] text-[var(--color-trust)]">
+                  Artigos encontrados
+                </h2>
+              </div>
+
+              {isLoading ? (
+                <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
+                  {Array.from({ length: 4 }).map((_, index) => (
+                    <div
+                      key={`search-skeleton-${index}`}
+                      className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_220px]"
+                    >
+                      <div className="min-w-0">
+                        <div className="h-3 w-40 animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                        <div className="mt-4 h-10 animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                        <div className="mt-4 h-16 max-w-[760px] animate-pulse bg-[rgba(36,68,62,0.06)]" />
+                      </div>
+                      <div className="h-8 w-32 animate-pulse justify-self-start lg:justify-self-end" />
+                    </div>
+                  ))}
+                </div>
+              ) : isEmpty || error ? (
+                <div className="mt-10 border border-[rgba(36,68,62,0.08)] px-6 py-12 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
+                  <p className="font-serif text-[34px] leading-[1.05] text-[var(--color-trust)]">
+                    Nenhum artigo encontrado.
+                  </p>
+                  <p className="mx-auto mt-4 max-w-[560px] text-[17px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
+                    A busca considera temas e trechos do conteúdo. Tente outro termo.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
+                    {articles.map((article) => (
+                      <article
+                        key={article.slug}
+                        className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-end"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                            <span>{article.topics.join(" • ")}</span>
+                            <span>{article.publishedAt}</span>
+                          </div>
+
+                          <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+                            {article.title}
+                          </h3>
+
+                          <p className="mt-4 max-w-[760px] text-[17px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
+                            {article.excerpt}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:justify-end">
+                          <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                            {article.primaryAuthor.name}
+                          </span>
+                          <Link
+                            href={`/artigos/${article.slug}`}
+                            className="action-base type-action-label action-text-warm"
+                          >
+                            Ler artigo
+                          </Link>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+
+                  {hasMore ? (
+                    <div className="mt-12 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void loadMore();
+                        }}
+                        disabled={isLoadingMore}
+                        className="action-base type-action-label cta-primary-gold cursor-pointer"
+                      >
+                        {isLoadingMore ? "Carregando..." : "Mostrar mais"}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex justify-center pt-8">
+                      <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[rgba(36,68,62,0.48)]">
+                        Fim dos resultados
+                      </p>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
           )}
         </div>
       </section>

@@ -100,6 +100,8 @@ const articleSearchFilter = `
     lower(title) match $search ||
     lower(seo.excerpt) match $search ||
     lower(array::join(coalesce(taxonomy.topics, [taxonomy.primaryTopic] + coalesce(taxonomy.secondaryTopics, []), []), " ")) match $search ||
+    lower(string(coalesce(sections, []))) match $search ||
+    lower(string(coalesce(footnotes, []))) match $search ||
     lower(array::join(coalesce(authors[].name, []), " ")) match $search ||
     lower(coalesce(publication.publicationLink.title, publication.journalOrSource, "")) match $search)
 `;
