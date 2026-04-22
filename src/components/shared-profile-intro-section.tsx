@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { IoLogoLinkedin } from "react-icons/io5";
 import type { SectionBackgroundStyle, SiteSectionVariant } from "./site-style";
 import { siteContent } from "@/content/site-content";
 import { getSectionBackgroundClassName } from "./site-style";
@@ -15,6 +16,27 @@ function normalizeProfileIntroVariant(variant: SiteSectionVariant): ProfileIntro
   }
 
   return "default";
+}
+
+function ProfileExternalLinkIcon({ href, label }: Readonly<{ href: string; label: string }>) {
+  if (href.includes("linkedin.com")) {
+    return <IoLogoLinkedin aria-hidden="true" className="h-4 w-4 shrink-0" />;
+  }
+
+  if (href.includes("lattes.cnpq.br") || label.toLowerCase().includes("lattes")) {
+    return (
+      <Image
+        src="/lattes.svg"
+        alt=""
+        aria-hidden="true"
+        width={14}
+        height={14}
+        className="h-[14px] w-[14px] shrink-0"
+      />
+    );
+  }
+
+  return null;
 }
 
 export default function SharedProfileIntroSection({
@@ -77,7 +99,10 @@ export default function SharedProfileIntroSection({
                 rel="noreferrer"
                 className="action-base type-action-label action-text-warm group justify-start"
               >
-                {link.label}
+                <span className="inline-flex items-center gap-2">
+                  <ProfileExternalLinkIcon href={link.href} label={link.label} />
+                  <span>{link.label}</span>
+                </span>
                 <ArrowUpRight
                   className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
                   strokeWidth={1.8}
