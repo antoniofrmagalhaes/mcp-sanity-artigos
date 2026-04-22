@@ -12,7 +12,8 @@
     "format": "node ./node_modules/prettier/bin/prettier.cjs --write .",
     "format:check": "node ./node_modules/prettier/bin/prettier.cjs --check .",
     "lint-staged": "node ./node_modules/lint-staged/bin/lint-staged.js",
-    "prepare": "node ./node_modules/husky/bin.js"
+    "prepare": "node ./node_modules/husky/bin.js",
+    "postinstall": "node ./scripts/repair-sanity-bin.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
