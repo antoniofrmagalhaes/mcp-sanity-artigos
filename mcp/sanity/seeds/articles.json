@@ -3213,5 +3213,1505 @@
         "description": "Dedica-se à teoria da prova e ao impacto de tecnologias de comunicação em disputas familiares, com atuação em planejamento probatório preventivo."
       }
     ]
+  },
+  {
+    "id": "article-alienacao-parental-prova-interdisciplinar",
+    "slug": "alienacao-parental-e-prova-interdisciplinar-criterios-de-decisao",
+    "title": "ALIENACAO PARENTAL E PROVA INTERDISCIPLINAR: CRITERIOS DE DECISAO, LIMITES DE INTERVENCAO E PROTECAO INTEGRAL",
+    "taxonomy": {
+      "primaryTopic": "Convivencia Familiar",
+      "secondaryTopics": ["Alienacao parental", "Prova interdisciplinar", "Protecao integral"]
+    },
+    "publication": {
+      "publishedAt": "2026-04-16T09:00:00.000Z",
+      "originalPublication": "Artigo editorial academico",
+      "journalOrSource": "Nathalia Valadares Advocacia",
+      "edition": "Edicao 78",
+      "volume": "Vol. 1",
+      "pages": "1-8"
+    },
+    "seo": {
+      "excerpt": "Criterios tecnicos para avaliacao de alienacao parental com integracao de prova psicossocial, contraditorio e medidas proporcionais.",
+      "featured": true
+    },
+    "hero": {
+      "displayMode": "editorial-header"
+    },
+    "frontMatter": {
+      "kicker": "Editorial academico",
+      "subtitle": "Parametros para distinguir conflito parental de bloqueio de vinculo e orientar respostas judiciais baseadas em evidencia.",
+      "abstract": "O debate sobre alienacao parental exige cautela metodologica para evitar tanto omissoes quanto intervencoes precipitadas. Este artigo propoe modelo de leitura interdisciplinar com foco em cadeia de prova, avaliacao contextual e protecao integral de criancas e adolescentes.",
+      "titleNote": "Texto tecnico orientado por pratica forense, prevencao de litigios e efetividade de direitos fundamentais.",
+      "summaryItems": [
+        "1. Fundamentos juridicos de convivencia familiar.",
+        "2. Diagnostico de risco e definicao de objetivos verificaveis.",
+        "3. Estrategia probatoria, contraditorio e proporcionalidade.",
+        "4. Governanca de cumprimento e revisao periodica.",
+        "5. Parametros praticos para prevencao de novos conflitos."
+      ],
+      "lead": "A qualificacao juridica de comportamentos parentais em disputa depende de evidencias robustas e de protocolo tecnico capaz de reduzir vieses interpretativos."
+    },
+    "sections": [
+      {
+        "_key": "alienacao-parental-prova-interdisciplinar-sec-1",
+        "id": "sec-1",
+        "number": "1",
+        "title": "FUNDAMENTOS JURIDICOS E DELIMITACAO DO PROBLEMA",
+        "content": [
+          {
+            "_key": "alienacao-parental-prova-interdisciplinar-rt-1",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No contencioso contemporaneo de familia, a leitura tecnica da alienacao parental deixou de ser um detalhe lateral e passou a ocupar o centro da estrategia juridica. A experiencia forense mostra que solucoes padronizadas tendem a ampliar custos emocionais, patrimoniais e processuais quando ignoram contexto relacional, distribuicao de responsabilidades e historico de cooperacao entre as partes. Uma leitura tecnicamente responsavel exige coordenar direito material, processo e evidencias praticas para produzir decisao util e executavel."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A abordagem preventiva e decisiva porque reduz incentivos ao litigo oportunista e melhora a qualidade da prova desde o inicio do conflito. Quando profissionais, familias e rede de apoio adotam protocolo claro de conduta, comunicacao e registro de fatos, o processo deixa de ser um espaco de improviso e passa a operar com previsibilidade. Isso diminui assimetria informacional, protege pessoas vulneraveis e favorece acordos sustentaveis sem renunciar a tutela jurisdicional quando necessaria."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "alienacao-parental-prova-interdisciplinar-sec-2",
+        "id": "sec-2",
+        "number": "2",
+        "title": "MODELO PREVENTIVO E GOVERNANCA DE DECISAO",
+        "content": [
+          {
+            "_key": "alienacao-parental-prova-interdisciplinar-rt-2",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Do ponto de vista metodologico, a construcao de medidas adequadas depende de diagnostico situacional, definicao de objetivos verificaveis e revisao periodica dos resultados. Nao basta peticionar bem: e preciso transformar tese em plano de implementacao com marcos objetivos, indicadores de cumprimento e mecanismos de correcao. Essa logica de governanca juridica reduz a distancia entre decisao formal e efetividade concreta, especialmente em relacoes de longa duracao."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em termos probatorios, a qualidade da informacao supera a quantidade de documentos juntados. Evidencias redundantes, descontextualizadas ou obtidas sem cadeia minima de confianca podem enfraquecer pedidos relevantes e deslocar o foco do juizo. Por isso, a estrategia deve priorizar fatos juridicamente significativos, origem verificavel dos registros e narrativa cronologica coerente, preservando contraditorio e proporcionalidade."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "alienacao-parental-prova-interdisciplinar-sec-3",
+        "id": "sec-3",
+        "number": "3",
+        "title": "PROVA, EXECUCAO E CONTROLE DE EFETIVIDADE",
+        "content": [
+          {
+            "_key": "alienacao-parental-prova-interdisciplinar-rt-3",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A pratica tambem revela que conflitos dessa natureza sao altamente sensiveis a comunicacao institucional e ao desenho de rotinas. Sempre que possivel, protocolos de convivio, registro de despesas, canais formais de comunicacao e revisoes programadas funcionam como ferramentas de estabilizacao. Eles nao eliminam divergencias, mas reduzem incerteza e permitem respostas rapidas quando surgem descumprimentos, protegendo continuidade de vinculos e seguranca juridica."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No plano normativo brasileiro, a interpretacao sistemica de principios constitucionais, legislacao infraconstitucional e precedentes recentes recomenda respostas calibradas por necessidade, adequacao e impacto real. O eixo nao deve ser punicao simbolica, mas protecao de direitos fundamentais, distribuicao equilibrada de encargos e prevencao de danos futuros. A tecnicidade, aqui, e instrumento de humanidade: organiza o conflito para que ele nao destrua as estruturas familiares que o direito pretende resguardar."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "alienacao-parental-prova-interdisciplinar-sec-4",
+        "id": "sec-4",
+        "number": "4",
+        "title": "GESTAO DE RISCO E AJUSTE DE MEDIDAS",
+        "content": [
+          {
+            "_key": "alienacao-parental-prova-interdisciplinar-rt-4",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Sob perspectiva de gestao de risco, cada decisao processual gera efeitos em cadeia sobre tempo, custo e legitimidade da solucao final. Medidas drásticas sem base empirica tendem a produzir resistencia e litigiosidade reativa; medidas timidas demais podem perpetuar assimetrias e vulnerabilidades. O ponto de equilibrio depende de monitoramento continuo, com parametros transparentes de avaliacao e possibilidade real de ajuste conforme a evolucao dos fatos."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A conclusao pratica e que a leitura tecnica da alienacao parental deve ser tratada como arquitetura de decisao, e nao como episodio isolado. Quando o sistema de justica, a advocacia e as familias operam com criterios tecnicos compartilhados, o processo ganha eficiencia sem perder sensibilidade. O resultado esperado e menor taxa de judicializacao repetitiva, maior previsibilidade e, principalmente, melhores condicoes para protecao de pessoas em situacao de dependencia afetiva ou economica."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "footnotes": [],
+    "references": [
+      {
+        "label": "REF-01",
+        "text": "BRASIL. Constituicao da Republica Federativa do Brasil de 1988. Disponivel em: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-02",
+        "text": "BRASIL. Codigo Civil (Lei n. 10.406/2002). Disponivel em: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-03",
+        "text": "BRASIL. Codigo de Processo Civil (Lei n. 13.105/2015). Disponivel em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-04",
+        "text": "CONSELHO NACIONAL DE JUSTICA. Politica Judiciaria Nacional de tratamento adequado de conflitos. Disponivel em: https://www.cnj.jus.br/. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.cnj.jus.br/",
+            "url": "https://www.cnj.jus.br/",
+            "isRegex": false
+          }
+        ]
+      }
+    ],
+    "cid": "cidv1-articlealienacaoparentalprovainterdiscip",
+    "author": {
+      "name": "Nathalia de Campos Valadares",
+      "description": "Advogada especialista em Direito de Familia, Sucessoes e Infancia, com atuacao em estrategia preventiva e contencioso de alta complexidade."
+    },
+    "coAuthors": [
+      {
+        "name": "Isadora de Oliveira Costa e Silva",
+        "description": "Pesquisadora em teoria do direito e justica, com foco em efetividade processual, desenho institucional e protecao de vulneraveis."
+      }
+    ]
+  },
+  {
+    "id": "article-guarda-compartilhada-alta-conflituosidade",
+    "slug": "guarda-compartilhada-em-cenarios-de-alta-conflituosidade",
+    "title": "GUARDA COMPARTILHADA EM CENARIOS DE ALTA CONFLITUOSIDADE: COORDENACAO PARENTAL, RISCO E EFETIVIDADE",
+    "taxonomy": {
+      "primaryTopic": "Guarda e Convivencia",
+      "secondaryTopics": ["Guarda compartilhada", "Alta conflituosidade", "Coordenacao parental"]
+    },
+    "publication": {
+      "publishedAt": "2026-04-15T09:00:00.000Z",
+      "originalPublication": "Artigo editorial academico",
+      "journalOrSource": "Nathalia Valadares Advocacia",
+      "edition": "Edicao 79",
+      "volume": "Vol. 1",
+      "pages": "1-8"
+    },
+    "seo": {
+      "excerpt": "Analise pratica sobre guarda compartilhada quando ha litigio intenso, com foco em estabilidade decisoria e protecao da rotina infantil.",
+      "featured": true
+    },
+    "hero": {
+      "displayMode": "editorial-header"
+    },
+    "frontMatter": {
+      "kicker": "Editorial academico",
+      "subtitle": "Como estruturar guarda compartilhada funcional sem banalizar descumprimentos recorrentes e comunicacao hostil.",
+      "abstract": "A guarda compartilhada nao e formula automatica de pacificacao. Em contextos de alta conflituosidade, sua efetividade depende de governanca de comunicacao, mecanismos de fiscalizacao e matriz clara de responsabilidades parentais.",
+      "titleNote": "Texto tecnico orientado por pratica forense, prevencao de litigios e efetividade de direitos fundamentais.",
+      "summaryItems": [
+        "1. Fundamentos juridicos de guarda e convivencia.",
+        "2. Diagnostico de risco e definicao de objetivos verificaveis.",
+        "3. Estrategia probatoria, contraditorio e proporcionalidade.",
+        "4. Governanca de cumprimento e revisao periodica.",
+        "5. Parametros praticos para prevencao de novos conflitos."
+      ],
+      "lead": "Modelos de guarda fracassam quando ignoram capacidade real de cooperacao entre adultos e impactos concretos na experiencia cotidiana da crianca."
+    },
+    "sections": [
+      {
+        "_key": "guarda-compartilhada-alta-conflituosidade-sec-1",
+        "id": "sec-1",
+        "number": "1",
+        "title": "FUNDAMENTOS JURIDICOS E DELIMITACAO DO PROBLEMA",
+        "content": [
+          {
+            "_key": "guarda-compartilhada-alta-conflituosidade-rt-1",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No contencioso contemporaneo de familia, o desenho da guarda compartilhada em contexto de litigo cronico deixou de ser um detalhe lateral e passou a ocupar o centro da estrategia juridica. A experiencia forense mostra que solucoes padronizadas tendem a ampliar custos emocionais, patrimoniais e processuais quando ignoram contexto relacional, distribuicao de responsabilidades e historico de cooperacao entre as partes. Uma leitura tecnicamente responsavel exige coordenar direito material, processo e evidencias praticas para produzir decisao util e executavel."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A abordagem preventiva e decisiva porque reduz incentivos ao litigo oportunista e melhora a qualidade da prova desde o inicio do conflito. Quando profissionais, familias e rede de apoio adotam protocolo claro de conduta, comunicacao e registro de fatos, o processo deixa de ser um espaco de improviso e passa a operar com previsibilidade. Isso diminui assimetria informacional, protege pessoas vulneraveis e favorece acordos sustentaveis sem renunciar a tutela jurisdicional quando necessaria."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "guarda-compartilhada-alta-conflituosidade-sec-2",
+        "id": "sec-2",
+        "number": "2",
+        "title": "MODELO PREVENTIVO E GOVERNANCA DE DECISAO",
+        "content": [
+          {
+            "_key": "guarda-compartilhada-alta-conflituosidade-rt-2",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Do ponto de vista metodologico, a construcao de medidas adequadas depende de diagnostico situacional, definicao de objetivos verificaveis e revisao periodica dos resultados. Nao basta peticionar bem: e preciso transformar tese em plano de implementacao com marcos objetivos, indicadores de cumprimento e mecanismos de correcao. Essa logica de governanca juridica reduz a distancia entre decisao formal e efetividade concreta, especialmente em relacoes de longa duracao."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em termos probatorios, a qualidade da informacao supera a quantidade de documentos juntados. Evidencias redundantes, descontextualizadas ou obtidas sem cadeia minima de confianca podem enfraquecer pedidos relevantes e deslocar o foco do juizo. Por isso, a estrategia deve priorizar fatos juridicamente significativos, origem verificavel dos registros e narrativa cronologica coerente, preservando contraditorio e proporcionalidade."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "guarda-compartilhada-alta-conflituosidade-sec-3",
+        "id": "sec-3",
+        "number": "3",
+        "title": "PROVA, EXECUCAO E CONTROLE DE EFETIVIDADE",
+        "content": [
+          {
+            "_key": "guarda-compartilhada-alta-conflituosidade-rt-3",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A pratica tambem revela que conflitos dessa natureza sao altamente sensiveis a comunicacao institucional e ao desenho de rotinas. Sempre que possivel, protocolos de convivio, registro de despesas, canais formais de comunicacao e revisoes programadas funcionam como ferramentas de estabilizacao. Eles nao eliminam divergencias, mas reduzem incerteza e permitem respostas rapidas quando surgem descumprimentos, protegendo continuidade de vinculos e seguranca juridica."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No plano normativo brasileiro, a interpretacao sistemica de principios constitucionais, legislacao infraconstitucional e precedentes recentes recomenda respostas calibradas por necessidade, adequacao e impacto real. O eixo nao deve ser punicao simbolica, mas protecao de direitos fundamentais, distribuicao equilibrada de encargos e prevencao de danos futuros. A tecnicidade, aqui, e instrumento de humanidade: organiza o conflito para que ele nao destrua as estruturas familiares que o direito pretende resguardar."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "guarda-compartilhada-alta-conflituosidade-sec-4",
+        "id": "sec-4",
+        "number": "4",
+        "title": "GESTAO DE RISCO E AJUSTE DE MEDIDAS",
+        "content": [
+          {
+            "_key": "guarda-compartilhada-alta-conflituosidade-rt-4",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Sob perspectiva de gestao de risco, cada decisao processual gera efeitos em cadeia sobre tempo, custo e legitimidade da solucao final. Medidas drásticas sem base empirica tendem a produzir resistencia e litigiosidade reativa; medidas timidas demais podem perpetuar assimetrias e vulnerabilidades. O ponto de equilibrio depende de monitoramento continuo, com parametros transparentes de avaliacao e possibilidade real de ajuste conforme a evolucao dos fatos."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A conclusao pratica e que o desenho da guarda compartilhada em contexto de litigo cronico deve ser tratada como arquitetura de decisao, e nao como episodio isolado. Quando o sistema de justica, a advocacia e as familias operam com criterios tecnicos compartilhados, o processo ganha eficiencia sem perder sensibilidade. O resultado esperado e menor taxa de judicializacao repetitiva, maior previsibilidade e, principalmente, melhores condicoes para protecao de pessoas em situacao de dependencia afetiva ou economica."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "footnotes": [],
+    "references": [
+      {
+        "label": "REF-01",
+        "text": "BRASIL. Constituicao da Republica Federativa do Brasil de 1988. Disponivel em: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-02",
+        "text": "BRASIL. Codigo Civil (Lei n. 10.406/2002). Disponivel em: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-03",
+        "text": "BRASIL. Codigo de Processo Civil (Lei n. 13.105/2015). Disponivel em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-04",
+        "text": "CONSELHO NACIONAL DE JUSTICA. Politica Judiciaria Nacional de tratamento adequado de conflitos. Disponivel em: https://www.cnj.jus.br/. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.cnj.jus.br/",
+            "url": "https://www.cnj.jus.br/",
+            "isRegex": false
+          }
+        ]
+      }
+    ],
+    "cid": "cidv1-articleguardacompartilhadaaltaconflituos",
+    "author": {
+      "name": "Nathalia de Campos Valadares",
+      "description": "Advogada especialista em Direito de Familia, Sucessoes e Infancia, com atuacao em estrategia preventiva e contencioso de alta complexidade."
+    },
+    "coAuthors": [
+      {
+        "name": "Isadora de Oliveira Costa e Silva",
+        "description": "Pesquisadora em teoria do direito e justica, com foco em efetividade processual, desenho institucional e protecao de vulneraveis."
+      }
+    ]
+  },
+  {
+    "id": "article-inventario-digital-ativos-cripto",
+    "slug": "inventario-digital-e-ativos-cripto-na-sucessao-familiar",
+    "title": "INVENTARIO DIGITAL E ATIVOS CRIPTO NA SUCESSAO FAMILIAR: RASTREABILIDADE, PROVA DE TITULARIDADE E GOVERNANCA",
+    "taxonomy": {
+      "primaryTopic": "Sucessoes",
+      "secondaryTopics": ["Inventario digital", "Ativos cripto", "Governanca patrimonial"]
+    },
+    "publication": {
+      "publishedAt": "2026-04-14T09:00:00.000Z",
+      "originalPublication": "Artigo editorial academico",
+      "journalOrSource": "Nathalia Valadares Advocacia",
+      "edition": "Edicao 80",
+      "volume": "Vol. 1",
+      "pages": "1-9"
+    },
+    "seo": {
+      "excerpt": "Diretrizes para tratar ativos digitais e criptoativos em inventario, com prova de titularidade, preservacao e continuidade patrimonial.",
+      "featured": true
+    },
+    "hero": {
+      "displayMode": "editorial-header"
+    },
+    "frontMatter": {
+      "kicker": "Editorial academico",
+      "subtitle": "Procedimentos para reduzir perda patrimonial e litigiosidade na transmissao de bens digitais e carteiras cripto.",
+      "abstract": "A sucessao de ativos digitais desafia praticas tradicionais de inventario por envolver custodia tecnica, prova de acesso e risco de irreversibilidade. O texto propoe protocolo juridico-operacional para mapear, preservar e transmitir esses ativos com seguranca.",
+      "titleNote": "Texto tecnico orientado por pratica forense, prevencao de litigios e efetividade de direitos fundamentais.",
+      "summaryItems": [
+        "1. Fundamentos juridicos de sucessoes.",
+        "2. Diagnostico de risco e definicao de objetivos verificaveis.",
+        "3. Estrategia probatoria, contraditorio e proporcionalidade.",
+        "4. Governanca de cumprimento e revisao periodica.",
+        "5. Parametros praticos para prevencao de novos conflitos."
+      ],
+      "lead": "Sem arquitetura documental e tecnica minima, ativos digitais podem se tornar economicamente inatingiveis mesmo quando juridicamente reconhecidos."
+    },
+    "sections": [
+      {
+        "_key": "inventario-digital-ativos-cripto-sec-1",
+        "id": "sec-1",
+        "number": "1",
+        "title": "FUNDAMENTOS JURIDICOS E DELIMITACAO DO PROBLEMA",
+        "content": [
+          {
+            "_key": "inventario-digital-ativos-cripto-rt-1",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No contencioso contemporaneo de familia, a incorporacao de ativos digitais no planejamento sucessorio deixou de ser um detalhe lateral e passou a ocupar o centro da estrategia juridica. A experiencia forense mostra que solucoes padronizadas tendem a ampliar custos emocionais, patrimoniais e processuais quando ignoram contexto relacional, distribuicao de responsabilidades e historico de cooperacao entre as partes. Uma leitura tecnicamente responsavel exige coordenar direito material, processo e evidencias praticas para produzir decisao util e executavel."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A abordagem preventiva e decisiva porque reduz incentivos ao litigo oportunista e melhora a qualidade da prova desde o inicio do conflito. Quando profissionais, familias e rede de apoio adotam protocolo claro de conduta, comunicacao e registro de fatos, o processo deixa de ser um espaco de improviso e passa a operar com previsibilidade. Isso diminui assimetria informacional, protege pessoas vulneraveis e favorece acordos sustentaveis sem renunciar a tutela jurisdicional quando necessaria."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "inventario-digital-ativos-cripto-sec-2",
+        "id": "sec-2",
+        "number": "2",
+        "title": "MODELO PREVENTIVO E GOVERNANCA DE DECISAO",
+        "content": [
+          {
+            "_key": "inventario-digital-ativos-cripto-rt-2",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Do ponto de vista metodologico, a construcao de medidas adequadas depende de diagnostico situacional, definicao de objetivos verificaveis e revisao periodica dos resultados. Nao basta peticionar bem: e preciso transformar tese em plano de implementacao com marcos objetivos, indicadores de cumprimento e mecanismos de correcao. Essa logica de governanca juridica reduz a distancia entre decisao formal e efetividade concreta, especialmente em relacoes de longa duracao."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em termos probatorios, a qualidade da informacao supera a quantidade de documentos juntados. Evidencias redundantes, descontextualizadas ou obtidas sem cadeia minima de confianca podem enfraquecer pedidos relevantes e deslocar o foco do juizo. Por isso, a estrategia deve priorizar fatos juridicamente significativos, origem verificavel dos registros e narrativa cronologica coerente, preservando contraditorio e proporcionalidade."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "inventario-digital-ativos-cripto-sec-3",
+        "id": "sec-3",
+        "number": "3",
+        "title": "PROVA, EXECUCAO E CONTROLE DE EFETIVIDADE",
+        "content": [
+          {
+            "_key": "inventario-digital-ativos-cripto-rt-3",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A pratica tambem revela que conflitos dessa natureza sao altamente sensiveis a comunicacao institucional e ao desenho de rotinas. Sempre que possivel, protocolos de convivio, registro de despesas, canais formais de comunicacao e revisoes programadas funcionam como ferramentas de estabilizacao. Eles nao eliminam divergencias, mas reduzem incerteza e permitem respostas rapidas quando surgem descumprimentos, protegendo continuidade de vinculos e seguranca juridica."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No plano normativo brasileiro, a interpretacao sistemica de principios constitucionais, legislacao infraconstitucional e precedentes recentes recomenda respostas calibradas por necessidade, adequacao e impacto real. O eixo nao deve ser punicao simbolica, mas protecao de direitos fundamentais, distribuicao equilibrada de encargos e prevencao de danos futuros. A tecnicidade, aqui, e instrumento de humanidade: organiza o conflito para que ele nao destrua as estruturas familiares que o direito pretende resguardar."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "inventario-digital-ativos-cripto-sec-4",
+        "id": "sec-4",
+        "number": "4",
+        "title": "GESTAO DE RISCO E AJUSTE DE MEDIDAS",
+        "content": [
+          {
+            "_key": "inventario-digital-ativos-cripto-rt-4",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Sob perspectiva de gestao de risco, cada decisao processual gera efeitos em cadeia sobre tempo, custo e legitimidade da solucao final. Medidas drásticas sem base empirica tendem a produzir resistencia e litigiosidade reativa; medidas timidas demais podem perpetuar assimetrias e vulnerabilidades. O ponto de equilibrio depende de monitoramento continuo, com parametros transparentes de avaliacao e possibilidade real de ajuste conforme a evolucao dos fatos."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A conclusao pratica e que a incorporacao de ativos digitais no planejamento sucessorio deve ser tratada como arquitetura de decisao, e nao como episodio isolado. Quando o sistema de justica, a advocacia e as familias operam com criterios tecnicos compartilhados, o processo ganha eficiencia sem perder sensibilidade. O resultado esperado e menor taxa de judicializacao repetitiva, maior previsibilidade e, principalmente, melhores condicoes para protecao de pessoas em situacao de dependencia afetiva ou economica."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "footnotes": [],
+    "references": [
+      {
+        "label": "REF-01",
+        "text": "BRASIL. Constituicao da Republica Federativa do Brasil de 1988. Disponivel em: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-02",
+        "text": "BRASIL. Codigo Civil (Lei n. 10.406/2002). Disponivel em: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-03",
+        "text": "BRASIL. Codigo de Processo Civil (Lei n. 13.105/2015). Disponivel em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-04",
+        "text": "CONSELHO NACIONAL DE JUSTICA. Politica Judiciaria Nacional de tratamento adequado de conflitos. Disponivel em: https://www.cnj.jus.br/. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.cnj.jus.br/",
+            "url": "https://www.cnj.jus.br/",
+            "isRegex": false
+          }
+        ]
+      }
+    ],
+    "cid": "cidv1-articleinventariodigitalativoscriptoaaaa",
+    "author": {
+      "name": "Nathalia de Campos Valadares",
+      "description": "Advogada especialista em Direito de Familia, Sucessoes e Infancia, com atuacao em estrategia preventiva e contencioso de alta complexidade."
+    },
+    "coAuthors": [
+      {
+        "name": "Isadora de Oliveira Costa e Silva",
+        "description": "Pesquisadora em teoria do direito e justica, com foco em efetividade processual, desenho institucional e protecao de vulneraveis."
+      }
+    ]
+  },
+  {
+    "id": "article-mediacao-familiar-pre-processual",
+    "slug": "mediacao-familiar-pre-processual-e-prevencao-de-litios-repetitivos",
+    "title": "MEDIACAO FAMILIAR PRE-PROCESSUAL E PREVENCAO DE LITIGIOS REPETITIVOS: DESENHO INSTITUCIONAL E METRICAS DE RESULTADO",
+    "taxonomy": {
+      "primaryTopic": "Resolucao de Conflitos",
+      "secondaryTopics": ["Mediacao familiar", "Pre-processual", "Prevencao de litigios"]
+    },
+    "publication": {
+      "publishedAt": "2026-04-13T09:00:00.000Z",
+      "originalPublication": "Artigo editorial academico",
+      "journalOrSource": "Nathalia Valadares Advocacia",
+      "edition": "Edicao 81",
+      "volume": "Vol. 1",
+      "pages": "1-8"
+    },
+    "seo": {
+      "excerpt": "Modelo de mediacao familiar pre-processual com indicadores de aderencia, qualidade de acordo e reducao de judicializacao repetitiva.",
+      "featured": true
+    },
+    "hero": {
+      "displayMode": "editorial-header"
+    },
+    "frontMatter": {
+      "kicker": "Editorial academico",
+      "subtitle": "A mediacao como infraestrutura de cuidado juridico, com protocolos de entrada, saida e monitoramento de cumprimento.",
+      "abstract": "A mediacao familiar pre-processual pode reduzir litigiosidade recorrente quando desenhada com criterios de triagem, assimetria de poder e acompanhamento posterior. Este artigo apresenta parametros para implementacao tecnicamente monitoravel.",
+      "titleNote": "Texto tecnico orientado por pratica forense, prevencao de litigios e efetividade de direitos fundamentais.",
+      "summaryItems": [
+        "1. Fundamentos juridicos de resolucao de conflitos.",
+        "2. Diagnostico de risco e definicao de objetivos verificaveis.",
+        "3. Estrategia probatoria, contraditorio e proporcionalidade.",
+        "4. Governanca de cumprimento e revisao periodica.",
+        "5. Parametros praticos para prevencao de novos conflitos."
+      ],
+      "lead": "Acordos sustentaveis nao surgem de boa vontade abstrata, mas de procedimento estruturado, informacao simetrica e supervisao proporcional."
+    },
+    "sections": [
+      {
+        "_key": "mediacao-familiar-pre-processual-sec-1",
+        "id": "sec-1",
+        "number": "1",
+        "title": "FUNDAMENTOS JURIDICOS E DELIMITACAO DO PROBLEMA",
+        "content": [
+          {
+            "_key": "mediacao-familiar-pre-processual-rt-1",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No contencioso contemporaneo de familia, a mediacao familiar como dispositivo de prevencao sistemica deixou de ser um detalhe lateral e passou a ocupar o centro da estrategia juridica. A experiencia forense mostra que solucoes padronizadas tendem a ampliar custos emocionais, patrimoniais e processuais quando ignoram contexto relacional, distribuicao de responsabilidades e historico de cooperacao entre as partes. Uma leitura tecnicamente responsavel exige coordenar direito material, processo e evidencias praticas para produzir decisao util e executavel."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A abordagem preventiva e decisiva porque reduz incentivos ao litigo oportunista e melhora a qualidade da prova desde o inicio do conflito. Quando profissionais, familias e rede de apoio adotam protocolo claro de conduta, comunicacao e registro de fatos, o processo deixa de ser um espaco de improviso e passa a operar com previsibilidade. Isso diminui assimetria informacional, protege pessoas vulneraveis e favorece acordos sustentaveis sem renunciar a tutela jurisdicional quando necessaria."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "mediacao-familiar-pre-processual-sec-2",
+        "id": "sec-2",
+        "number": "2",
+        "title": "MODELO PREVENTIVO E GOVERNANCA DE DECISAO",
+        "content": [
+          {
+            "_key": "mediacao-familiar-pre-processual-rt-2",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Do ponto de vista metodologico, a construcao de medidas adequadas depende de diagnostico situacional, definicao de objetivos verificaveis e revisao periodica dos resultados. Nao basta peticionar bem: e preciso transformar tese em plano de implementacao com marcos objetivos, indicadores de cumprimento e mecanismos de correcao. Essa logica de governanca juridica reduz a distancia entre decisao formal e efetividade concreta, especialmente em relacoes de longa duracao."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em termos probatorios, a qualidade da informacao supera a quantidade de documentos juntados. Evidencias redundantes, descontextualizadas ou obtidas sem cadeia minima de confianca podem enfraquecer pedidos relevantes e deslocar o foco do juizo. Por isso, a estrategia deve priorizar fatos juridicamente significativos, origem verificavel dos registros e narrativa cronologica coerente, preservando contraditorio e proporcionalidade."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "mediacao-familiar-pre-processual-sec-3",
+        "id": "sec-3",
+        "number": "3",
+        "title": "PROVA, EXECUCAO E CONTROLE DE EFETIVIDADE",
+        "content": [
+          {
+            "_key": "mediacao-familiar-pre-processual-rt-3",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A pratica tambem revela que conflitos dessa natureza sao altamente sensiveis a comunicacao institucional e ao desenho de rotinas. Sempre que possivel, protocolos de convivio, registro de despesas, canais formais de comunicacao e revisoes programadas funcionam como ferramentas de estabilizacao. Eles nao eliminam divergencias, mas reduzem incerteza e permitem respostas rapidas quando surgem descumprimentos, protegendo continuidade de vinculos e seguranca juridica."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No plano normativo brasileiro, a interpretacao sistemica de principios constitucionais, legislacao infraconstitucional e precedentes recentes recomenda respostas calibradas por necessidade, adequacao e impacto real. O eixo nao deve ser punicao simbolica, mas protecao de direitos fundamentais, distribuicao equilibrada de encargos e prevencao de danos futuros. A tecnicidade, aqui, e instrumento de humanidade: organiza o conflito para que ele nao destrua as estruturas familiares que o direito pretende resguardar."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "mediacao-familiar-pre-processual-sec-4",
+        "id": "sec-4",
+        "number": "4",
+        "title": "GESTAO DE RISCO E AJUSTE DE MEDIDAS",
+        "content": [
+          {
+            "_key": "mediacao-familiar-pre-processual-rt-4",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Sob perspectiva de gestao de risco, cada decisao processual gera efeitos em cadeia sobre tempo, custo e legitimidade da solucao final. Medidas drásticas sem base empirica tendem a produzir resistencia e litigiosidade reativa; medidas timidas demais podem perpetuar assimetrias e vulnerabilidades. O ponto de equilibrio depende de monitoramento continuo, com parametros transparentes de avaliacao e possibilidade real de ajuste conforme a evolucao dos fatos."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A conclusao pratica e que a mediacao familiar como dispositivo de prevencao sistemica deve ser tratada como arquitetura de decisao, e nao como episodio isolado. Quando o sistema de justica, a advocacia e as familias operam com criterios tecnicos compartilhados, o processo ganha eficiencia sem perder sensibilidade. O resultado esperado e menor taxa de judicializacao repetitiva, maior previsibilidade e, principalmente, melhores condicoes para protecao de pessoas em situacao de dependencia afetiva ou economica."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "footnotes": [],
+    "references": [
+      {
+        "label": "REF-01",
+        "text": "BRASIL. Constituicao da Republica Federativa do Brasil de 1988. Disponivel em: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-02",
+        "text": "BRASIL. Codigo Civil (Lei n. 10.406/2002). Disponivel em: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-03",
+        "text": "BRASIL. Codigo de Processo Civil (Lei n. 13.105/2015). Disponivel em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-04",
+        "text": "CONSELHO NACIONAL DE JUSTICA. Politica Judiciaria Nacional de tratamento adequado de conflitos. Disponivel em: https://www.cnj.jus.br/. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.cnj.jus.br/",
+            "url": "https://www.cnj.jus.br/",
+            "isRegex": false
+          }
+        ]
+      }
+    ],
+    "cid": "cidv1-articlemediacaofamiliarpreprocessualaaaa",
+    "author": {
+      "name": "Nathalia de Campos Valadares",
+      "description": "Advogada especialista em Direito de Familia, Sucessoes e Infancia, com atuacao em estrategia preventiva e contencioso de alta complexidade."
+    },
+    "coAuthors": [
+      {
+        "name": "Isadora de Oliveira Costa e Silva",
+        "description": "Pesquisadora em teoria do direito e justica, com foco em efetividade processual, desenho institucional e protecao de vulneraveis."
+      }
+    ]
+  },
+  {
+    "id": "article-multiparentalidade-sucessoes-criterios",
+    "slug": "multiparentalidade-e-sucessoes-criterios-para-equilibrio-distributivo",
+    "title": "MULTIPARENTALIDADE E SUCESSOES: CRITERIOS PARA EQUILIBRIO DISTRIBUTIVO, RECONHECIMENTO AFETIVO E SEGURANCA JURIDICA",
+    "taxonomy": {
+      "primaryTopic": "Familias Contemporaneas",
+      "secondaryTopics": ["Multiparentalidade", "Sucessoes", "Equilibrio distributivo"]
+    },
+    "publication": {
+      "publishedAt": "2026-04-12T09:00:00.000Z",
+      "originalPublication": "Artigo editorial academico",
+      "journalOrSource": "Nathalia Valadares Advocacia",
+      "edition": "Edicao 82",
+      "volume": "Vol. 1",
+      "pages": "1-9"
+    },
+    "seo": {
+      "excerpt": "Reflexoes praticas sobre efeitos sucessorios da multiparentalidade e criterios para harmonizar reconhecimento afetivo com previsibilidade juridica.",
+      "featured": true
+    },
+    "hero": {
+      "displayMode": "editorial-header"
+    },
+    "frontMatter": {
+      "kicker": "Editorial academico",
+      "subtitle": "Como estruturar resposta sucessoria para vinculos parentais multiplos sem ampliar incerteza e contencioso intergeracional.",
+      "abstract": "A multiparentalidade amplia o campo de reconhecimento juridico dos vinculos familiares e demanda respostas sucessorias tecnicamente calibradas. O artigo propoe criterios de distribuicao, prova de vontade e governanca preventiva para reduzir disputas patrimoniais.",
+      "titleNote": "Texto tecnico orientado por pratica forense, prevencao de litigios e efetividade de direitos fundamentais.",
+      "summaryItems": [
+        "1. Fundamentos juridicos de familias contemporaneas.",
+        "2. Diagnostico de risco e definicao de objetivos verificaveis.",
+        "3. Estrategia probatoria, contraditorio e proporcionalidade.",
+        "4. Governanca de cumprimento e revisao periodica.",
+        "5. Parametros praticos para prevencao de novos conflitos."
+      ],
+      "lead": "A pluralidade de vinculos parentais exige engenharia juridica fina para conciliar justica relacional, previsibilidade e efetividade patrimonial."
+    },
+    "sections": [
+      {
+        "_key": "multiparentalidade-sucessoes-criterios-sec-1",
+        "id": "sec-1",
+        "number": "1",
+        "title": "FUNDAMENTOS JURIDICOS E DELIMITACAO DO PROBLEMA",
+        "content": [
+          {
+            "_key": "multiparentalidade-sucessoes-criterios-rt-1",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No contencioso contemporaneo de familia, a traducao sucessoria de estruturas familiares multiparentais deixou de ser um detalhe lateral e passou a ocupar o centro da estrategia juridica. A experiencia forense mostra que solucoes padronizadas tendem a ampliar custos emocionais, patrimoniais e processuais quando ignoram contexto relacional, distribuicao de responsabilidades e historico de cooperacao entre as partes. Uma leitura tecnicamente responsavel exige coordenar direito material, processo e evidencias praticas para produzir decisao util e executavel."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A abordagem preventiva e decisiva porque reduz incentivos ao litigo oportunista e melhora a qualidade da prova desde o inicio do conflito. Quando profissionais, familias e rede de apoio adotam protocolo claro de conduta, comunicacao e registro de fatos, o processo deixa de ser um espaco de improviso e passa a operar com previsibilidade. Isso diminui assimetria informacional, protege pessoas vulneraveis e favorece acordos sustentaveis sem renunciar a tutela jurisdicional quando necessaria."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "multiparentalidade-sucessoes-criterios-sec-2",
+        "id": "sec-2",
+        "number": "2",
+        "title": "MODELO PREVENTIVO E GOVERNANCA DE DECISAO",
+        "content": [
+          {
+            "_key": "multiparentalidade-sucessoes-criterios-rt-2",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Do ponto de vista metodologico, a construcao de medidas adequadas depende de diagnostico situacional, definicao de objetivos verificaveis e revisao periodica dos resultados. Nao basta peticionar bem: e preciso transformar tese em plano de implementacao com marcos objetivos, indicadores de cumprimento e mecanismos de correcao. Essa logica de governanca juridica reduz a distancia entre decisao formal e efetividade concreta, especialmente em relacoes de longa duracao."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em termos probatorios, a qualidade da informacao supera a quantidade de documentos juntados. Evidencias redundantes, descontextualizadas ou obtidas sem cadeia minima de confianca podem enfraquecer pedidos relevantes e deslocar o foco do juizo. Por isso, a estrategia deve priorizar fatos juridicamente significativos, origem verificavel dos registros e narrativa cronologica coerente, preservando contraditorio e proporcionalidade."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "multiparentalidade-sucessoes-criterios-sec-3",
+        "id": "sec-3",
+        "number": "3",
+        "title": "PROVA, EXECUCAO E CONTROLE DE EFETIVIDADE",
+        "content": [
+          {
+            "_key": "multiparentalidade-sucessoes-criterios-rt-3",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A pratica tambem revela que conflitos dessa natureza sao altamente sensiveis a comunicacao institucional e ao desenho de rotinas. Sempre que possivel, protocolos de convivio, registro de despesas, canais formais de comunicacao e revisoes programadas funcionam como ferramentas de estabilizacao. Eles nao eliminam divergencias, mas reduzem incerteza e permitem respostas rapidas quando surgem descumprimentos, protegendo continuidade de vinculos e seguranca juridica."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No plano normativo brasileiro, a interpretacao sistemica de principios constitucionais, legislacao infraconstitucional e precedentes recentes recomenda respostas calibradas por necessidade, adequacao e impacto real. O eixo nao deve ser punicao simbolica, mas protecao de direitos fundamentais, distribuicao equilibrada de encargos e prevencao de danos futuros. A tecnicidade, aqui, e instrumento de humanidade: organiza o conflito para que ele nao destrua as estruturas familiares que o direito pretende resguardar."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "multiparentalidade-sucessoes-criterios-sec-4",
+        "id": "sec-4",
+        "number": "4",
+        "title": "GESTAO DE RISCO E AJUSTE DE MEDIDAS",
+        "content": [
+          {
+            "_key": "multiparentalidade-sucessoes-criterios-rt-4",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Sob perspectiva de gestao de risco, cada decisao processual gera efeitos em cadeia sobre tempo, custo e legitimidade da solucao final. Medidas drásticas sem base empirica tendem a produzir resistencia e litigiosidade reativa; medidas timidas demais podem perpetuar assimetrias e vulnerabilidades. O ponto de equilibrio depende de monitoramento continuo, com parametros transparentes de avaliacao e possibilidade real de ajuste conforme a evolucao dos fatos."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A conclusao pratica e que a traducao sucessoria de estruturas familiares multiparentais deve ser tratada como arquitetura de decisao, e nao como episodio isolado. Quando o sistema de justica, a advocacia e as familias operam com criterios tecnicos compartilhados, o processo ganha eficiencia sem perder sensibilidade. O resultado esperado e menor taxa de judicializacao repetitiva, maior previsibilidade e, principalmente, melhores condicoes para protecao de pessoas em situacao de dependencia afetiva ou economica."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "footnotes": [],
+    "references": [
+      {
+        "label": "REF-01",
+        "text": "BRASIL. Constituicao da Republica Federativa do Brasil de 1988. Disponivel em: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-02",
+        "text": "BRASIL. Codigo Civil (Lei n. 10.406/2002). Disponivel em: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-03",
+        "text": "BRASIL. Codigo de Processo Civil (Lei n. 13.105/2015). Disponivel em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-04",
+        "text": "CONSELHO NACIONAL DE JUSTICA. Politica Judiciaria Nacional de tratamento adequado de conflitos. Disponivel em: https://www.cnj.jus.br/. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.cnj.jus.br/",
+            "url": "https://www.cnj.jus.br/",
+            "isRegex": false
+          }
+        ]
+      }
+    ],
+    "cid": "cidv1-articlemultiparentalidadesucessoescriter",
+    "author": {
+      "name": "Nathalia de Campos Valadares",
+      "description": "Advogada especialista em Direito de Familia, Sucessoes e Infancia, com atuacao em estrategia preventiva e contencioso de alta complexidade."
+    },
+    "coAuthors": [
+      {
+        "name": "Isadora de Oliveira Costa e Silva",
+        "description": "Pesquisadora em teoria do direito e justica, com foco em efetividade processual, desenho institucional e protecao de vulneraveis."
+      }
+    ]
+  },
+  {
+    "id": "article-contratos-convivencia-planejamento-conjugal",
+    "slug": "contratos-de-convivencia-e-planejamento-conjugal-preventivo",
+    "title": "CONTRATOS DE CONVIVENCIA E PLANEJAMENTO CONJUGAL PREVENTIVO: AUTONOMIA PRIVADA, LIMITES E EFETIVIDADE",
+    "taxonomy": {
+      "primaryTopic": "Planejamento Familiar",
+      "secondaryTopics": ["Contrato de convivencia", "Autonomia privada", "Prevencao de disputas"]
+    },
+    "publication": {
+      "publishedAt": "2026-04-11T09:00:00.000Z",
+      "originalPublication": "Artigo editorial academico",
+      "journalOrSource": "Nathalia Valadares Advocacia",
+      "edition": "Edicao 83",
+      "volume": "Vol. 1",
+      "pages": "1-8"
+    },
+    "seo": {
+      "excerpt": "Guia de parametros para contratos de convivencia com foco em clareza obrigacional, revisao periodica e reducao de litigios futuros.",
+      "featured": false
+    },
+    "hero": {
+      "displayMode": "editorial-header"
+    },
+    "frontMatter": {
+      "kicker": "Editorial academico",
+      "subtitle": "Instrumentos negociais para organizar expectativas patrimoniais e parentais sem comprometer direitos indisponiveis.",
+      "abstract": "Contratos de convivencia podem funcionar como tecnologia juridica de prevencao quando redigidos com transparenica de riscos, limites legais e mecanismos de revisao. O texto detalha clausulas estruturantes e armadilhas recorrentes na pratica.",
+      "titleNote": "Texto tecnico orientado por pratica forense, prevencao de litigios e efetividade de direitos fundamentais.",
+      "summaryItems": [
+        "1. Fundamentos juridicos de planejamento familiar.",
+        "2. Diagnostico de risco e definicao de objetivos verificaveis.",
+        "3. Estrategia probatoria, contraditorio e proporcionalidade.",
+        "4. Governanca de cumprimento e revisao periodica.",
+        "5. Parametros praticos para prevencao de novos conflitos."
+      ],
+      "lead": "Planejamento conjugal eficiente nao busca prever tudo, mas explicitar regras decisivas para momentos de crise e transicao."
+    },
+    "sections": [
+      {
+        "_key": "contratos-convivencia-planejamento-conjugal-sec-1",
+        "id": "sec-1",
+        "number": "1",
+        "title": "FUNDAMENTOS JURIDICOS E DELIMITACAO DO PROBLEMA",
+        "content": [
+          {
+            "_key": "contratos-convivencia-planejamento-conjugal-rt-1",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No contencioso contemporaneo de familia, a contratualizacao preventiva da convivencia familiar deixou de ser um detalhe lateral e passou a ocupar o centro da estrategia juridica. A experiencia forense mostra que solucoes padronizadas tendem a ampliar custos emocionais, patrimoniais e processuais quando ignoram contexto relacional, distribuicao de responsabilidades e historico de cooperacao entre as partes. Uma leitura tecnicamente responsavel exige coordenar direito material, processo e evidencias praticas para produzir decisao util e executavel."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A abordagem preventiva e decisiva porque reduz incentivos ao litigo oportunista e melhora a qualidade da prova desde o inicio do conflito. Quando profissionais, familias e rede de apoio adotam protocolo claro de conduta, comunicacao e registro de fatos, o processo deixa de ser um espaco de improviso e passa a operar com previsibilidade. Isso diminui assimetria informacional, protege pessoas vulneraveis e favorece acordos sustentaveis sem renunciar a tutela jurisdicional quando necessaria."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "contratos-convivencia-planejamento-conjugal-sec-2",
+        "id": "sec-2",
+        "number": "2",
+        "title": "MODELO PREVENTIVO E GOVERNANCA DE DECISAO",
+        "content": [
+          {
+            "_key": "contratos-convivencia-planejamento-conjugal-rt-2",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Do ponto de vista metodologico, a construcao de medidas adequadas depende de diagnostico situacional, definicao de objetivos verificaveis e revisao periodica dos resultados. Nao basta peticionar bem: e preciso transformar tese em plano de implementacao com marcos objetivos, indicadores de cumprimento e mecanismos de correcao. Essa logica de governanca juridica reduz a distancia entre decisao formal e efetividade concreta, especialmente em relacoes de longa duracao."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em termos probatorios, a qualidade da informacao supera a quantidade de documentos juntados. Evidencias redundantes, descontextualizadas ou obtidas sem cadeia minima de confianca podem enfraquecer pedidos relevantes e deslocar o foco do juizo. Por isso, a estrategia deve priorizar fatos juridicamente significativos, origem verificavel dos registros e narrativa cronologica coerente, preservando contraditorio e proporcionalidade."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "contratos-convivencia-planejamento-conjugal-sec-3",
+        "id": "sec-3",
+        "number": "3",
+        "title": "PROVA, EXECUCAO E CONTROLE DE EFETIVIDADE",
+        "content": [
+          {
+            "_key": "contratos-convivencia-planejamento-conjugal-rt-3",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A pratica tambem revela que conflitos dessa natureza sao altamente sensiveis a comunicacao institucional e ao desenho de rotinas. Sempre que possivel, protocolos de convivio, registro de despesas, canais formais de comunicacao e revisoes programadas funcionam como ferramentas de estabilizacao. Eles nao eliminam divergencias, mas reduzem incerteza e permitem respostas rapidas quando surgem descumprimentos, protegendo continuidade de vinculos e seguranca juridica."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No plano normativo brasileiro, a interpretacao sistemica de principios constitucionais, legislacao infraconstitucional e precedentes recentes recomenda respostas calibradas por necessidade, adequacao e impacto real. O eixo nao deve ser punicao simbolica, mas protecao de direitos fundamentais, distribuicao equilibrada de encargos e prevencao de danos futuros. A tecnicidade, aqui, e instrumento de humanidade: organiza o conflito para que ele nao destrua as estruturas familiares que o direito pretende resguardar."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "contratos-convivencia-planejamento-conjugal-sec-4",
+        "id": "sec-4",
+        "number": "4",
+        "title": "GESTAO DE RISCO E AJUSTE DE MEDIDAS",
+        "content": [
+          {
+            "_key": "contratos-convivencia-planejamento-conjugal-rt-4",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Sob perspectiva de gestao de risco, cada decisao processual gera efeitos em cadeia sobre tempo, custo e legitimidade da solucao final. Medidas drásticas sem base empirica tendem a produzir resistencia e litigiosidade reativa; medidas timidas demais podem perpetuar assimetrias e vulnerabilidades. O ponto de equilibrio depende de monitoramento continuo, com parametros transparentes de avaliacao e possibilidade real de ajuste conforme a evolucao dos fatos."
+                  }
+                ]
+              },
+              {
+                "_type": "block",
+                "style": "normal",
+                "markDefs": [],
+                "children": [
+                  {
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A conclusao pratica e que a contratualizacao preventiva da convivencia familiar deve ser tratada como arquitetura de decisao, e nao como episodio isolado. Quando o sistema de justica, a advocacia e as familias operam com criterios tecnicos compartilhados, o processo ganha eficiencia sem perder sensibilidade. O resultado esperado e menor taxa de judicializacao repetitiva, maior previsibilidade e, principalmente, melhores condicoes para protecao de pessoas em situacao de dependencia afetiva ou economica."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "footnotes": [],
+    "references": [
+      {
+        "label": "REF-01",
+        "text": "BRASIL. Constituicao da Republica Federativa do Brasil de 1988. Disponivel em: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-02",
+        "text": "BRASIL. Codigo Civil (Lei n. 10.406/2002). Disponivel em: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-03",
+        "text": "BRASIL. Codigo de Processo Civil (Lei n. 13.105/2015). Disponivel em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+            "isRegex": false
+          }
+        ]
+      },
+      {
+        "label": "REF-04",
+        "text": "CONSELHO NACIONAL DE JUSTICA. Politica Judiciaria Nacional de tratamento adequado de conflitos. Disponivel em: https://www.cnj.jus.br/. Acesso em: 22 abr. 2026.",
+        "matches": [
+          {
+            "pattern": "https://www.cnj.jus.br/",
+            "url": "https://www.cnj.jus.br/",
+            "isRegex": false
+          }
+        ]
+      }
+    ],
+    "cid": "cidv1-articlecontratosconvivenciaplanejamentoc",
+    "author": {
+      "name": "Nathalia de Campos Valadares",
+      "description": "Advogada especialista em Direito de Familia, Sucessoes e Infancia, com atuacao em estrategia preventiva e contencioso de alta complexidade."
+    },
+    "coAuthors": [
+      {
+        "name": "Isadora de Oliveira Costa e Silva",
+        "description": "Pesquisadora em teoria do direito e justica, com foco em efetividade processual, desenho institucional e protecao de vulneraveis."
+      }
+    ]
   }
 ]
