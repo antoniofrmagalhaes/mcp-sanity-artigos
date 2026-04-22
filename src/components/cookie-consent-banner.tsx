@@ -35,14 +35,14 @@ export default function CookieConsentBanner() {
             consentimento, também usamos cookies de medição para analisar desempenho e aprimorar a
             experiência de navegação.
           </p>
-          <p className="mt-2 text-[12px] leading-[1.6] text-[rgba(247,244,239,0.74)]">
+          <p className="mt-2 flex items-center gap-3 text-[12px] leading-[1.6] text-[rgba(247,244,239,0.74)]">
             <Link
               href="/politica-de-privacidade"
               className="font-medium text-[var(--color-humanity)] underline decoration-[rgba(203,170,139,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
             >
               Política de Privacidade
             </Link>
-            {" · "}
+            <span aria-hidden="true">·</span>
             <Link
               href="/politica-de-cookies"
               className="font-medium text-[var(--color-humanity)] underline decoration-[rgba(203,170,139,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
