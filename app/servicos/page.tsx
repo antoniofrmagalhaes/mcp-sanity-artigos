@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import ContactSection from "@/components/contact-section";
 import SeoJsonLd from "@/components/seo-json-ld";
 import ServicesPageContent from "@/components/services-page-content";
 import { siteContent } from "@/content/site-content";
@@ -23,7 +22,6 @@ export default function ServicesPage() {
     <>
       <SeoJsonLd data={breadcrumbSchema} />
       <ServicesPageContent />
-      <ContactSection />
     </>
   );
 }
