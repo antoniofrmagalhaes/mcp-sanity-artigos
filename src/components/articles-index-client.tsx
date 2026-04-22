@@ -82,7 +82,7 @@ export default function ArticlesIndexClient() {
           {!isSearching ? (
             <div data-view="view-1">
               {isLoading ? (
-                <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] bg-white p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
                   <div className="max-w-[720px]">
                     <div className="h-4 w-24 animate-pulse" />
                     <div className="mt-4 h-32 animate-pulse" />
@@ -100,7 +100,7 @@ export default function ArticlesIndexClient() {
                 >
                   {featuredArticles.map((featuredArticle) => (
                     <SwiperSlide key={featuredArticle.id}>
-                      <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                      <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] bg-white p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
                         <div className="max-w-[720px]">
                           <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                             Artigo em destaque
