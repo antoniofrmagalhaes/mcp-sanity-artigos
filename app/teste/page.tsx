@@ -8,6 +8,8 @@ type ArticleBlock =
   | { type: "citation"; text: string }
   | { type: "sectionTitle"; id: string; number: string; title: string };
 
+type SectionTitleBlock = Extract<ArticleBlock, { type: "sectionTitle" }>;
+
 type ReferenceMatch = {
   pattern: string;
   url: string;
@@ -33,7 +35,7 @@ type ArticleTestData = {
   references: ReferenceItem[];
 };
 
-type SummaryItem = Required<Pick<ArticleBlock, "id" | "number" | "title">> & {
+type SummaryItem = Pick<SectionTitleBlock, "id" | "number" | "title"> & {
   label: string;
   href: string;
 };
