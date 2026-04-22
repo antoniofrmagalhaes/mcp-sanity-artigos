@@ -82,7 +82,7 @@ export default function ArticlesIndexClient() {
           {!isSearching ? (
             <div data-view="view-1">
               {isLoading ? (
-                <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] bg-white p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                <article className="card-surface-warm grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
                   <div className="max-w-[720px]">
                     <div className="h-4 w-24 animate-pulse" />
                     <div className="mt-4 h-32 animate-pulse" />
@@ -100,7 +100,7 @@ export default function ArticlesIndexClient() {
                 >
                   {featuredArticles.map((featuredArticle) => (
                     <SwiperSlide key={featuredArticle.id}>
-                      <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] bg-white p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                      <article className="card-surface-warm grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
                         <div className="max-w-[720px]">
                           <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                             Artigo em destaque
@@ -121,7 +121,7 @@ export default function ArticlesIndexClient() {
                         </div>
 
                         <div className="flex items-end justify-start lg:justify-end">
-                          <div className="w-full max-w-[360px] border border-[rgba(36,68,62,0.08)] bg-white p-6">
+                          <div className="card-surface-warm w-full max-w-[360px] p-6">
                             <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
                               <p>
                                 <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
@@ -208,7 +208,7 @@ export default function ArticlesIndexClient() {
                   {Array.from({ length: 6 }).map((_, index) => (
                     <div
                       key={`article-skeleton-${index}`}
-                      className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
+                      className="card-surface-warm flex min-h-[320px] flex-col p-7"
                     >
                       <div className="h-4 w-40 animate-pulse bg-[rgba(36,68,62,0.08)]" />
                       <div className="mt-5 h-24 animate-pulse bg-[rgba(36,68,62,0.08)]" />
@@ -232,7 +232,7 @@ export default function ArticlesIndexClient() {
                       {articles.map((article) => (
                         <article
                           key={article.slug}
-                          className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
+                          className="card-surface-warm flex min-h-[320px] flex-col p-7"
                         >
                           <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                             <span>{article.publishedAt}</span>
