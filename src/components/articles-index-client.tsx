@@ -211,7 +211,7 @@ export default function ArticlesIndexClient() {
                         <span>{article.publishedAt}</span>
                       </div>
 
-                      <h3 className="type-card-title mt-5 text-[var(--color-trust)]">
+                      <h3 className="type-card-title mt-5 text-[var(--color-trust)] [--type-card-title-size:22px]">
                         {article.title}
                       </h3>
 
