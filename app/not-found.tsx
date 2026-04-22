@@ -11,7 +11,7 @@ export default function NotFound() {
         O conteúdo pode ter sido movido ou removido. Use os atalhos abaixo para seguir navegando.
       </p>
 
-      <div className="mt-8 flex flex-wrap items-center gap-4">
+      <div className="mt-8 flex flex-wrap items-center gap-6">
         <Link href="/" className="action-base cta-solid-dark type-action-label w-fit">
           Ir para a página inicial
         </Link>
