@@ -84,11 +84,35 @@ export default function ArticlesIndexClient() {
               {isLoading ? (
                 <article className="card-surface-warm grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
                   <div className="max-w-[720px]">
-                    <div className="h-4 w-24 animate-pulse" />
-                    <div className="mt-4 h-32 animate-pulse" />
-                    <div className="mt-5 h-24 animate-pulse" />
+                    <div className="h-4 w-44 animate-pulse bg-[rgba(160,128,93,0.35)]" />
+                    <div className="mt-4 space-y-3">
+                      <div className="h-11 w-full animate-pulse bg-[rgba(36,68,62,0.12)]" />
+                      <div className="h-11 w-[94%] animate-pulse bg-[rgba(36,68,62,0.12)]" />
+                      <div className="h-11 w-[86%] animate-pulse bg-[rgba(36,68,62,0.12)]" />
+                      <div className="h-11 w-[74%] animate-pulse bg-[rgba(36,68,62,0.12)]" />
+                    </div>
+                    <div className="mt-6 space-y-3">
+                      <div className="h-6 w-full animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                      <div className="h-6 w-[96%] animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                      <div className="h-6 w-[88%] animate-pulse bg-[rgba(36,68,62,0.08)]" />
+                    </div>
+                    <div className="mt-8 h-11 w-56 animate-pulse bg-[rgba(36,68,62,0.8)]" />
                   </div>
-                  <div className="h-56 animate-pulse" />
+                  <div className="flex items-end justify-start lg:justify-end">
+                    <div className="w-full max-w-[360px] border border-[rgba(247,244,239,0.16)] bg-[var(--color-trust)] p-6 shadow-[0_14px_30px_rgba(15,23,42,0.18)]">
+                      <div className="space-y-6">
+                        <div className="space-y-3">
+                          <div className="h-3 w-40 animate-pulse bg-[rgba(203,170,139,0.55)]" />
+                          <div className="h-7 w-[92%] animate-pulse bg-[rgba(247,244,239,0.26)]" />
+                        </div>
+                        <div className="space-y-3">
+                          <div className="h-3 w-20 animate-pulse bg-[rgba(203,170,139,0.55)]" />
+                          <div className="h-6 w-full animate-pulse bg-[rgba(247,244,239,0.2)]" />
+                          <div className="h-6 w-[86%] animate-pulse bg-[rgba(247,244,239,0.2)]" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </article>
               ) : featuredArticles.length > 0 ? (
                 <Swiper
