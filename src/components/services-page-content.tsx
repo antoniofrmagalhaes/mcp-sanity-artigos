@@ -83,7 +83,7 @@ export function ServicesMainSection({ backgroundStyle = "foco" }: ServicesPageSe
                   className={`group border px-6 py-6 text-left transition-all duration-200 ${
                     isActive
                       ? "border-[var(--color-trust)] bg-[var(--color-trust)] text-[#f7f4ef] shadow-[0_18px_40px_rgba(36,68,62,0.16)]"
-                      : "border-[rgba(36,68,62,0.08)] bg-[#eff8fb] text-[var(--color-trust)] hover:border-[rgba(36,68,62,0.2)] hover:shadow-[0_12px_30px_rgba(15,23,42,0.06)]"
+                      : "border-[rgba(36,68,62,0.08)] bg-[var(--card-bg-warm)] text-[var(--color-trust)] hover:border-[rgba(36,68,62,0.2)] hover:shadow-[0_12px_30px_rgba(15,23,42,0.06)]"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-6">
