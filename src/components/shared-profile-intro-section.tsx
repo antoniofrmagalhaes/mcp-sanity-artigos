@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { IoLogoLinkedin } from "react-icons/io5";
 import type { SectionBackgroundStyle, SiteSectionVariant } from "./site-style";
@@ -50,13 +49,6 @@ export default function SharedProfileIntroSection({
     ? siteContent.pages.home.profileSplit.intro
     : siteContent.pages.about.intro;
   const profileImageSrc = simplified ? "/about_pic_1.jpeg" : profile.imageSrc;
-  const institutionalLinks = simplified
-    ? []
-    : [
-        { href: "/servicos", label: "Ver serviços" },
-        { href: "/imprensa", label: "Aparições na mídia" },
-        { href: "/contato", label: "Entrar em contato" },
-      ];
   const sectionClassName = simplified
     ? `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden bg-[linear-gradient(180deg,rgba(246,240,231,0.82)_0%,rgba(251,248,242,0.68)_95%,rgba(251,248,242,0)_100%)] backdrop-blur-[1px]`
     : `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(160,128,93,0.18)] bg-[linear-gradient(180deg,rgba(246,240,231,0.82)_0%,rgba(251,248,242,0.68)_100%)] backdrop-blur-[1px]`;
@@ -106,24 +98,6 @@ export default function SharedProfileIntroSection({
               </a>
             ))}
           </div>
-
-          {institutionalLinks.length > 0 ? (
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-t border-[rgba(160,128,93,0.18)] pt-6">
-              {institutionalLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="action-base type-action-label action-text-warm group justify-start"
-                >
-                  {link.label}
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                    strokeWidth={1.8}
-                  />
-                </Link>
-              ))}
-            </div>
-          ) : null}
         </div>
 
         <div className="relative z-10 flex justify-center lg:justify-end">
