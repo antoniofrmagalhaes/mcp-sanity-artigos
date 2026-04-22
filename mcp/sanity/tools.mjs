@@ -264,6 +264,89 @@ function requireSanityToken(token) {
   return token
 }
 
+function countWords(value) {
+  const text = String(value ?? '').trim()
+  if (!text) return 0
+  const tokens = text.split(/\s+/).filter(Boolean)
+  return tokens.length
+}
+
+function countWordsInPortableBlocks(blocks) {
+  if (!Array.isArray(blocks)) return 0
+  let total = 0
+  for (const block of blocks) {
+    if (!block || typeof block !== 'object') continue
+    if (Array.isArray(block.children)) {
+      for (const child of block.children) {
+        total += countWords(child?.text)
+      }
+    }
+  }
+  return total
+}
+
+function countWordsInArticleSeed(item) {
+  let total = 0
+  total += countWords(item?.title)
+  total += countWords(item?.seo?.excerpt)
+  total += countWords(item?.frontMatter?.abstract)
+  total += countWords(item?.frontMatter?.lead)
+  total += countWords(item?.frontMatter?.titleNote)
+
+  if (Array.isArray(item?.authors)) {
+    for (const author of item.authors) {
+      total += countWords(author?.name)
+      total += countWords(author?.role)
+      total += countWords(author?.credentials)
+      total += countWords(author?.bio)
+      total += countWords(author?.description)
+    }
+  }
+
+  if (Array.isArray(item?.sections)) {
+    for (const section of item.sections) {
+      total += countWords(section?.title)
+      if (!Array.isArray(section?.content)) continue
+
+      for (const block of section.content) {
+        if (!block || typeof block !== 'object') continue
+
+        if (block._type === 'articleRichTextBlock') {
+          total += countWordsInPortableBlocks(block.content)
+          continue
+        }
+
+        if (block._type === 'articleCalloutBlock') {
+          total += countWordsInPortableBlocks(block.body)
+          continue
+        }
+
+        total += countWords(block.quote)
+        total += countWords(block.attribution)
+        total += countWords(block.excerpt)
+        total += countWords(block.citation)
+        total += countWords(block.source)
+      }
+    }
+  }
+
+  if (Array.isArray(item?.footnotes)) {
+    for (const footnote of item.footnotes) {
+      total += countWords(footnote?.label)
+      total += countWordsInPortableBlocks(footnote?.content)
+    }
+  }
+
+  if (Array.isArray(item?.references)) {
+    for (const reference of item.references) {
+      total += countWords(reference?.label)
+      total += countWords(reference?.text)
+    }
+  }
+
+  return total
+}
+
 function readJsonFile(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'))
 }
@@ -609,6 +692,19 @@ async function seedArticles(args) {
 
   const items = rawItems.map((item, index) => normalizeArticleSeedItem(item, index))
 
+  const seenIds = new Set()
+  const seenSlugs = new Set()
+  for (const [index, item] of items.entries()) {
+    if (seenIds.has(item.id)) {
+      throw new Error(`Duplicate article id in seed at index ${index}: ${item.id}`)
+    }
+    if (seenSlugs.has(item.slug)) {
+      throw new Error(`Duplicate article slug in seed at index ${index}: ${item.slug}`)
+    }
+    seenIds.add(item.id)
+    seenSlugs.add(item.slug)
+  }
+
   const uploadedAssets = []
   const mutations = []
 
@@ -689,6 +785,11 @@ async function seedArticles(args) {
     seedFile: seedFileRelative,
     transactionId: result?.transactionId,
     documentIds: items.map((item) => item.id),
+    wordCounts: items.map((item) => ({
+      id: item.id,
+      slug: item.slug,
+      words: countWordsInArticleSeed(item),
+    })),
     assets: uploadedAssets,
   })
 }
