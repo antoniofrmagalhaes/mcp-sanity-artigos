@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Link from "next/link";
 import { LayoutGrid, List, Search } from "lucide-react";
@@ -45,8 +45,8 @@ export default function ArticlesIndexClient() {
               Artigos jurídicos em formato editorial-acadêmico
             </h1>
             <p className="mt-6 max-w-[640px] text-[18px] leading-[1.7] text-[rgba(247,244,239,0.78)]">
-              Textos autorais estruturados para leitura pública, consulta inicial e
-              aprofundamento em família, sucessões e organização patrimonial.
+              Textos autorais estruturados para leitura pública, consulta inicial e aprofundamento
+              em família, sucessões e organização patrimonial.
             </p>
           </div>
 
@@ -149,7 +149,9 @@ export default function ArticlesIndexClient() {
                                   <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                                     Temas
                                   </span>
-                                  <span className="mt-1 block">{featuredArticle.topics.join(" • ")}</span>
+                                  <span className="mt-1 block">
+                                    {featuredArticle.topics.join(" • ")}
+                                  </span>
                                 </p>
                               ) : null}
                             </div>
@@ -163,7 +165,9 @@ export default function ArticlesIndexClient() {
 
               <div className="mt-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                  <p className="type-kicker-centered text-[var(--color-humanity)]">Todos os artigos</p>
+                  <p className="type-kicker-centered text-[var(--color-humanity)]">
+                    Todos os artigos
+                  </p>
                   <h2 className="mt-3 font-serif text-[52px] leading-[0.96] tracking-[-0.04em] text-[var(--color-trust)]">
                     Artigos publicados
                   </h2>
@@ -234,7 +238,10 @@ export default function ArticlesIndexClient() {
                             <span>{article.publishedAt}</span>
                           </div>
 
-                          <h3 className="type-card-title mt-5 text-[var(--color-trust)] [--type-card-title-size:22px]">
+                          <h3
+                            title={article.title}
+                            className="type-card-title mt-5 overflow-hidden text-[var(--color-trust)] [--type-card-title-size:22px] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:4]"
+                          >
                             {article.title}
                           </h3>
 
