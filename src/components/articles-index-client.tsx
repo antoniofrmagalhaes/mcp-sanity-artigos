@@ -173,7 +173,7 @@ export default function ArticlesIndexClient() {
                   </h2>
                 </div>
 
-                <div className="inline-flex w-full border border-[rgba(36,68,62,0.08)] bg-white p-1 lg:w-auto">
+                <div className="card-surface-warm inline-flex w-full p-1 lg:w-auto">
                   <button
                     type="button"
                     onClick={() => setViewMode("cards")}
