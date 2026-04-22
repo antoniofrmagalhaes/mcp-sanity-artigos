@@ -152,7 +152,7 @@ export default function ArticlesIndexClient() {
                 onClick={() => setViewMode("cards")}
                 aria-label="Visualizar em cards"
                 title="Visualizar em cards"
-                className={`inline-flex h-11 w-11 items-center justify-center transition-colors duration-200 ${
+                className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors duration-200 ${
                   viewMode === "cards"
                     ? "bg-[var(--color-trust)] text-white"
                     : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
@@ -165,7 +165,7 @@ export default function ArticlesIndexClient() {
                 onClick={() => setViewMode("list")}
                 aria-label="Visualizar em lista"
                 title="Visualizar em lista"
-                className={`inline-flex h-11 w-11 items-center justify-center transition-colors duration-200 ${
+                className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors duration-200 ${
                   viewMode === "list"
                     ? "bg-[var(--color-trust)] text-white"
                     : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
