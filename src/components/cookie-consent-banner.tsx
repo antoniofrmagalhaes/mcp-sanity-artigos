@@ -25,7 +25,7 @@ export default function CookieConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Preferências de cookies"
-      className="fixed inset-x-0 bottom-0 z-[70] border-t border-[rgba(160,128,93,0.3)] bg-[var(--color-trust)]/98 px-6 py-5 shadow-[0_-16px_36px_rgba(15,29,26,0.28)] backdrop-blur-sm"
+      className="fixed inset-x-0 bottom-0 z-[70] border-t border-[rgba(160,128,93,0.3)] bg-[var(--color-trust)]/98 px-4 py-5 shadow-[0_-16px_36px_rgba(15,29,26,0.28)] backdrop-blur-sm sm:px-6"
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[860px]">
@@ -56,14 +56,14 @@ export default function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => setConsentChoice("essential")}
-            className="action-base type-action-label cta-outline-dark-surface h-14 w-full whitespace-nowrap sm:min-w-[248px]"
+            className="action-base type-action-label cta-outline-dark-surface h-14 w-full cursor-pointer whitespace-nowrap sm:min-w-[248px]"
           >
             Somente Essenciais
           </button>
           <button
             type="button"
             onClick={() => setConsentChoice("accepted")}
-            className="action-base type-action-label cta-primary-gold h-14 w-full whitespace-nowrap sm:min-w-[248px]"
+            className="action-base type-action-label cta-primary-gold h-14 w-full cursor-pointer whitespace-nowrap sm:min-w-[248px]"
           >
             Aceitar Cookies
           </button>
