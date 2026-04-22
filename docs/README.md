@@ -47,6 +47,15 @@ Recommended entrypoints:
 - [`GitHub Assistant`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/skills/github-assistant/SKILL.md)
 - [`GitHub Issue Assistant`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/skills/github-issue-assistant/SKILL.md)
 
+### `docs/features`
+Functional documentation grouped by product area.
+
+Use these docs to understand end-to-end behavior, data flow, states, and contracts for
+specific user-facing capabilities.
+
+Recommended entrypoint:
+- [`Articles Feature`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/features/articles/README.md)
+
 ### `docs/plans`
 Execution plans, implementation sequencing, and scoped rollout guidance.
 
@@ -68,6 +77,7 @@ Use these when work is split across multiple contexts/sessions and must resume w
 - Domain refactor: `AGENTS.md` -> domain organization guideline -> target code paths
 - GitHub workflow: `AGENTS.md` -> GitHub skill -> quality guideline
 - Report creation: `AGENTS.md` -> report-generator skill -> source evidence
+- Feature understanding: `AGENTS.md` -> feature doc -> related guideline/runbook when needed
 - Long-running execution: `AGENTS.md` -> relevant roadmap/report -> worker file for handoff state
 
 ## File Roles
