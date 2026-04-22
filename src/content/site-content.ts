@@ -1118,7 +1118,7 @@ export const siteContent = {
           preferredTime: "",
           notes: "Se desejar, informe brevemente o contexto do atendimento.",
         },
-        summaryTitle: "Resumo da solicitação",
+        summaryTitle: "Resumo",
         summaryPrefix: "Data selecionada:",
         summaryFallback: "Escolha uma data para montar a mensagem de agendamento.",
         submitLabel: "AGENDAR CONSULTA",
