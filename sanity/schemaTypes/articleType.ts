@@ -1,5 +1,21 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
+function createArticleCid() {
+  const hexLength = 40;
+
+  if (typeof globalThis.crypto !== "undefined" && "getRandomValues" in globalThis.crypto) {
+    const bytes = globalThis.crypto.getRandomValues(new Uint8Array(hexLength / 2));
+    const hash = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    return `cidv1-${hash}`;
+  }
+
+  const fallback = `${Date.now().toString(16)}${Math.random().toString(16).slice(2)}`.slice(
+    0,
+    hexLength,
+  );
+  return `cidv1-${fallback.padEnd(hexLength, "0")}`;
+}
+
 export const articleType = defineType({
   name: "article",
   title: "Artigo",
@@ -26,7 +42,9 @@ export const articleType = defineType({
       title: "CID",
       type: "string",
       description: "Identificador de conteúdo estável para publicação editorial.",
-      validation: (rule) => rule.regex(/^cidv1-[a-f0-9]{16,64}$/).warning("Formato esperado: cidv1-<hash>."),
+      initialValue: () => createArticleCid(),
+      validation: (rule) =>
+        rule.regex(/^cidv1-[a-f0-9]{16,64}$/).warning("Formato esperado: cidv1-<hash>."),
     }),
     defineField({
       name: "taxonomy",
