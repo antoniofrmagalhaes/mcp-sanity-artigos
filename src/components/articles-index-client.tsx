@@ -24,7 +24,7 @@ export default function ArticlesIndexClient() {
 
   return (
     <div className="pb-24">
-      <section className="bg-[var(--color-trust)]">
+      <section>
         <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:px-10">
           <div className="max-w-[760px]">
             <p className="type-kicker-centered text-[#d8b68a]">Acervo editorial</p>
@@ -37,12 +37,12 @@ export default function ArticlesIndexClient() {
             </p>
           </div>
 
-          <div className="border border-white/10 bg-[rgba(247,244,239,0.06)] p-6 backdrop-blur-sm">
+          <div className="border border-white/10 p-6 backdrop-blur-sm">
             <label className="block">
               <span className="text-[12px] font-medium uppercase tracking-[0.22em] text-[#d8b68a]">
                 Buscar artigo
               </span>
-              <div className="mt-3 flex items-center gap-3 border border-white/12 bg-white px-4 py-4">
+              <div className="mt-3 flex items-center gap-3 border border-white/12 px-4 py-4">
                 <Search
                   aria-hidden="true"
                   className="h-4.5 w-4.5 shrink-0 text-[var(--color-humanity)]"
@@ -53,7 +53,7 @@ export default function ArticlesIndexClient() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Ex.: inventário, sucessões, Nathália..."
-                  className="w-full bg-transparent text-[15px] text-[var(--color-trust)] outline-none placeholder:text-[rgba(36,68,62,0.38)]"
+                  className="w-full text-[15px] text-[var(--color-trust)] outline-none placeholder:text-[rgba(36,68,62,0.38)]"
                 />
               </div>
             </label>
@@ -64,19 +64,19 @@ export default function ArticlesIndexClient() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="py-20">
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           {isLoading ? (
-            <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+            <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
               <div className="max-w-[720px]">
-                <div className="h-4 w-24 animate-pulse bg-[rgba(36,68,62,0.08)]" />
-                <div className="mt-4 h-32 animate-pulse bg-[rgba(36,68,62,0.08)]" />
-                <div className="mt-5 h-24 animate-pulse bg-[rgba(36,68,62,0.06)]" />
+                <div className="h-4 w-24 animate-pulse" />
+                <div className="mt-4 h-32 animate-pulse" />
+                <div className="mt-5 h-24 animate-pulse" />
               </div>
-              <div className="h-56 animate-pulse bg-[rgba(36,68,62,0.05)]" />
+              <div className="h-56 animate-pulse" />
             </article>
           ) : featuredArticle ? (
-            <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+            <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
               <div className="max-w-[720px]">
                 <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                   Artigo em destaque
@@ -97,7 +97,7 @@ export default function ArticlesIndexClient() {
               </div>
 
               <div className="flex items-end justify-start lg:justify-end">
-                <div className="w-full max-w-[360px] border border-[rgba(36,68,62,0.08)] bg-white p-6">
+                <div className="w-full max-w-[360px] border border-[rgba(36,68,62,0.08)] p-6">
                   <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
                     <p>
                       <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
@@ -146,7 +146,7 @@ export default function ArticlesIndexClient() {
               </h2>
             </div>
 
-            <div className="inline-flex w-full border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-1 lg:w-auto">
+            <div className="inline-flex w-full border border-[rgba(36,68,62,0.08)] p-1 lg:w-auto">
               <button
                 type="button"
                 onClick={() => setViewMode("cards")}
@@ -154,8 +154,8 @@ export default function ArticlesIndexClient() {
                 title="Visualizar em cards"
                 className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors duration-200 ${
                   viewMode === "cards"
-                    ? "bg-[var(--color-trust)] text-white"
-                    : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
+                    ? "text-white"
+                    : "text-[var(--color-trust)]"
                 }`}
               >
                 <LayoutGrid aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
@@ -167,8 +167,8 @@ export default function ArticlesIndexClient() {
                 title="Visualizar em lista"
                 className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors duration-200 ${
                   viewMode === "list"
-                    ? "bg-[var(--color-trust)] text-white"
-                    : "text-[var(--color-trust)] hover:bg-[rgba(36,68,62,0.05)]"
+                    ? "text-white"
+                    : "text-[var(--color-trust)]"
                 }`}
               >
                 <List aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
@@ -181,16 +181,16 @@ export default function ArticlesIndexClient() {
               {Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={`article-skeleton-${index}`}
-                  className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
+                  className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
                 >
-                  <div className="h-4 w-40 animate-pulse bg-[rgba(36,68,62,0.08)]" />
-                  <div className="mt-5 h-24 animate-pulse bg-[rgba(36,68,62,0.08)]" />
-                  <div className="mt-5 flex-1 animate-pulse bg-[rgba(36,68,62,0.06)]" />
+                  <div className="h-4 w-40 animate-pulse" />
+                  <div className="mt-5 h-24 animate-pulse" />
+                  <div className="mt-5 flex-1 animate-pulse" />
                 </div>
               ))}
             </div>
           ) : isEmpty || error ? (
-            <div className="mt-10 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] px-6 py-12 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
+            <div className="mt-10 border border-[rgba(36,68,62,0.08)] px-6 py-12 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
               <p className="font-serif text-[34px] leading-[1.05] text-[var(--color-trust)]">
                 Nenhum artigo encontrado.
               </p>
@@ -205,7 +205,7 @@ export default function ArticlesIndexClient() {
                   {articles.map((article) => (
                     <article
                       key={article.slug}
-                      className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
+                      className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
                     >
                       <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                         <span>{article.publishedAt}</span>
