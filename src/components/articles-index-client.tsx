@@ -81,7 +81,7 @@ export default function ArticlesIndexClient() {
                 <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                   Destaque editorial
                 </p>
-                <h2 className="mt-4 font-serif text-[48px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
+                <h2 className="mt-4 font-serif text-[42px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
                   {featuredArticle.title}
                 </h2>
                 <p className="mt-5 text-[18px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
