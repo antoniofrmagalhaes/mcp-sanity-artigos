@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import localFont from "next/font/local";
 import { Sora } from "next/font/google";
 import { Suspense } from "react";
@@ -9,6 +8,7 @@ import TrackingLoader from "@/components/tracking-loader.client";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import SeoJsonLd from "@/components/seo-json-ld";
+import WhatsAppFloatingButtonLazy from "@/components/whatsapp-floating-button-lazy.client";
 import { siteContent } from "@/content/site-content";
 import {
   buildAttorneySchema,
@@ -20,10 +20,6 @@ import {
   siteUrl,
 } from "@/lib/seo";
 import "./globals.css";
-
-const WhatsAppFloatingButton = dynamic(() => import("@/components/whatsapp-floating-button"), {
-  ssr: false,
-});
 
 const sora = Sora({
   subsets: ["latin"],
@@ -123,7 +119,7 @@ export default function RootLayout({
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
-            <WhatsAppFloatingButton />
+            <WhatsAppFloatingButtonLazy />
             <CookieConsentBanner />
           </div>
         </div>
