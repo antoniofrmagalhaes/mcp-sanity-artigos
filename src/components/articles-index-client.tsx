@@ -114,7 +114,7 @@ export default function ArticlesIndexClient() {
 
                           <Link
                             href={`/artigos/${featuredArticle.slug}`}
-                            className="action-base type-action-label cta-outline-light mt-8"
+                            className="action-base type-action-label cta-solid-dark mt-8"
                           >
                             Ler artigo completo
                           </Link>
