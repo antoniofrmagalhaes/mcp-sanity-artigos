@@ -8,7 +8,7 @@ export const attorneyName = "Nathália de Campos Valadares";
 export const officeCity = "Belo Horizonte";
 export const officeState = "MG";
 export const officeCountry = "BR";
-export const officePhone = "+55 67 99127-8331";
+export const officePhone = "+55 31 9931-8186";
 export const officeEmail = "contato@nathaliavaladares.adv.br";
 export const linkedinUrl =
   "https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/";
@@ -20,11 +20,7 @@ type PageMetadataInput = {
   description: string;
 };
 
-export function buildPageMetadata({
-  path,
-  title,
-  description,
-}: PageMetadataInput): Metadata {
+export function buildPageMetadata({ path, title, description }: PageMetadataInput): Metadata {
   const canonicalUrl = new URL(path, siteUrl).toString();
 
   return {
