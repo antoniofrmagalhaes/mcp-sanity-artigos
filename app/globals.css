@@ -15,6 +15,7 @@
   --color-transparency: #f7f4ef;
 
   --color-background: #f7f1e8;
+  --color-document: #f2f0ed;
   --color-foreground: var(--color-trust);
   --color-surface: #efe6dc;
   --color-surface-strong: var(--color-humanity);
@@ -564,14 +565,21 @@ button {
       90deg,
       rgb(var(--hero-background-fill-rgb, 36 68 62) / 1) 0,
       rgb(var(--hero-background-fill-rgb, 36 68 62) / 1) calc(100% - var(--hero-fill-image-width)),
-      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0.72) calc(100% - var(--hero-fill-image-width) + 8px),
-      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0.26) calc(100% - var(--hero-fill-image-width) + 16px),
-      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0) calc(100% - var(--hero-fill-image-width) + 20px),
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0.72)
+        calc(100% - var(--hero-fill-image-width) + 8px),
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0.26)
+        calc(100% - var(--hero-fill-image-width) + 16px),
+      rgb(var(--hero-background-fill-rgb, 36 68 62) / 0)
+        calc(100% - var(--hero-fill-image-width) + 20px),
       rgb(var(--hero-background-fill-rgb, 36 68 62) / 0) 100%
     );
   background-repeat: no-repeat;
-  background-position: left top, left top;
-  background-size: 100% 100%, 100% 100%;
+  background-position:
+    left top,
+    left top;
+  background-size:
+    100% 100%,
+    100% 100%;
 }
 
 .hero-root[data-hero-style="estilo_1"] {
@@ -638,7 +646,8 @@ button {
   background: linear-gradient(180deg, rgba(247, 241, 232, 0) 0%, rgba(247, 241, 232, 0.92) 100%);
 }
 
-.hero-root[data-hero-style="estilo_2"][data-hero-background-style="foco"] .hero-visual-frame::after {
+.hero-root[data-hero-style="estilo_2"][data-hero-background-style="foco"]
+  .hero-visual-frame::after {
   background: linear-gradient(
     180deg,
     rgb(var(--hero-background-focus-rgb, 247 241 232) / 0) 0%,
@@ -646,7 +655,8 @@ button {
   );
 }
 
-.hero-root[data-hero-style="estilo_2"][data-hero-background-style="fill"] .hero-visual-frame::after {
+.hero-root[data-hero-style="estilo_2"][data-hero-background-style="fill"]
+  .hero-visual-frame::after {
   background: linear-gradient(
     180deg,
     rgb(var(--hero-background-fill-rgb, 36 68 62) / 0) 0%,
