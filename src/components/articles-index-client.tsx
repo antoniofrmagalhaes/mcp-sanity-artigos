@@ -96,7 +96,7 @@ export default function ArticlesIndexClient() {
                       <div className="h-6 w-[96%] animate-pulse bg-[rgba(36,68,62,0.08)]" />
                       <div className="h-6 w-[88%] animate-pulse bg-[rgba(36,68,62,0.08)]" />
                     </div>
-                    <div className="mt-8 h-11 w-56 animate-pulse bg-[rgba(36,68,62,0.8)]" />
+                    <div className="mt-8 hidden h-11 w-56 animate-pulse bg-[rgba(36,68,62,0.8)] lg:block" />
                   </div>
                   <div className="flex items-end justify-start lg:justify-end">
                     <div className="w-full max-w-[360px] border border-[rgba(247,244,239,0.16)] bg-[var(--color-trust)] p-6 shadow-[0_14px_30px_rgba(15,23,42,0.18)]">
@@ -112,6 +112,9 @@ export default function ArticlesIndexClient() {
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div className="flex justify-end lg:hidden">
+                    <div className="h-11 w-56 animate-pulse bg-[rgba(36,68,62,0.8)]" />
                   </div>
                 </article>
               ) : featuredArticles.length > 0 ? (
@@ -138,7 +141,7 @@ export default function ArticlesIndexClient() {
 
                           <Link
                             href={`/artigos/${featuredArticle.slug}`}
-                            className="action-base type-action-label cta-solid-dark mt-8"
+                            className="action-base type-action-label cta-solid-dark mt-8 hidden lg:inline-flex"
                           >
                             Ler artigo completo
                           </Link>
@@ -180,6 +183,14 @@ export default function ArticlesIndexClient() {
                               ) : null}
                             </div>
                           </div>
+                        </div>
+                        <div className="flex justify-end lg:hidden">
+                          <Link
+                            href={`/artigos/${featuredArticle.slug}`}
+                            className="action-base type-action-label cta-solid-dark mt-8"
+                          >
+                            Ler artigo completo
+                          </Link>
                         </div>
                       </article>
                     </SwiperSlide>
