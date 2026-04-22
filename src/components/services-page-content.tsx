@@ -209,61 +209,49 @@ export function ServicesCtaSection({ backgroundStyle = "none" }: ServicesPageSec
 }
 
 export function ServicesStructuredApproachSection({
-  backgroundStyle = "background",
+  backgroundStyle = "none",
 }: ServicesPageSectionProps) {
   const content = siteContent.pages.services.structuredApproach;
 
   return (
     <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 lg:py-20`.trim()}>
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <div className="relative overflow-hidden border border-[rgba(160,128,93,0.18)] bg-[var(--color-background)] px-6 py-8 lg:px-10 lg:py-10">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.08]"
-            style={{
-              backgroundImage: "url('/icon.svg')",
-              backgroundPosition: "center top",
-              backgroundRepeat: "repeat",
-              backgroundSize: "58px auto",
-            }}
-          />
+        <div className="grid gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
+          <article>
+            <div className="section-kicker-inline">
+              <p className="section-kicker-inline-label">{content.eyebrow}</p>
+            </div>
 
-          <div className="relative grid gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
-            <article>
-              <div className="section-kicker-inline">
-                <p className="section-kicker-inline-label">{content.eyebrow}</p>
-              </div>
+            <h2 className="mt-4 max-w-[640px] text-[48px] leading-[0.9] tracking-[-0.05em] text-[var(--color-trust)] lg:text-[64px]">
+              {content.title}
+            </h2>
 
-              <h2 className="mt-4 max-w-[640px] text-[40px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)] lg:text-[56px]">
-                {content.title}
-              </h2>
-
-              <div className="mt-8 space-y-5 text-[16px] leading-[1.48] text-[rgba(36,68,62,0.78)]">
-                {content.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </article>
-
-            <div className="grid gap-4">
-              {content.steps.map((step) => (
-                <article
-                  key={step.eyebrow}
-                  className="card-surface-warm border border-[rgba(160,128,93,0.2)] px-6 py-7 lg:px-7 lg:py-8"
-                >
-                  <p className="text-[12px] font-medium uppercase tracking-[0.26em] text-[var(--color-elegance)]">
-                    {step.eyebrow}
-                  </p>
-
-                  <h3 className="mt-4 text-[42px] leading-[0.92] tracking-[-0.045em] text-[var(--color-trust)] lg:text-[50px]">
-                    {step.title}
-                  </h3>
-
-                  <p className="mt-5 text-[16px] leading-[1.55] text-[rgba(36,68,62,0.78)]">
-                    {step.description}
-                  </p>
-                </article>
+            <div className="mt-8 space-y-5 text-[16px] leading-[1.5] text-[rgba(36,68,62,0.78)] lg:text-[17px]">
+              {content.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+          </article>
+
+          <div className="grid gap-4">
+            {content.steps.map((step) => (
+              <article
+                key={step.eyebrow}
+                className="card-surface-warm border border-[rgba(160,128,93,0.2)] px-6 py-7 lg:px-7 lg:py-8"
+              >
+                <p className="text-[12px] font-medium uppercase tracking-[0.26em] text-[var(--color-elegance)]">
+                  {step.eyebrow}
+                </p>
+
+                <h3 className="mt-4 text-[46px] leading-[0.92] tracking-[-0.045em] text-[var(--color-trust)] lg:text-[52px]">
+                  {step.title}
+                </h3>
+
+                <p className="mt-5 text-[16px] leading-[1.55] text-[rgba(36,68,62,0.78)]">
+                  {step.description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </div>
