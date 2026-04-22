@@ -134,10 +134,6 @@ export function ServicesMainSection({ backgroundStyle = "foco" }: ServicesPageSe
                 {content.detailEyebrow}
               </p>
 
-              <p className="mt-3 text-[13px] uppercase tracking-[0.2em] text-[rgba(247,244,239,0.66)]">
-                {content.detailTitlePrefix}
-              </p>
-
               <h2 className="type-section-title mt-3 max-w-[680px] text-[#f7f4ef]">
                 {selectedService?.title ?? content.detailFallbackLabel}
               </h2>
