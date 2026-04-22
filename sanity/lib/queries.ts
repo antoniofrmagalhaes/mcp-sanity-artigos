@@ -29,8 +29,13 @@ const articleListProjection = groq`
   "excerpt": seo.excerpt,
   "featured": seo.featured,
   "publishedAt": publication.publishedAt,
-  "primaryTopic": taxonomy.primaryTopic,
-  "secondaryTopics": coalesce(taxonomy.secondaryTopics, []),
+  "topics": array::compact(
+    coalesce(
+      taxonomy.topics,
+      [taxonomy.primaryTopic] + coalesce(taxonomy.secondaryTopics, []),
+      []
+    )
+  ),
   "displayMode": hero.displayMode,
   "coverImage": hero.coverImage.asset->url,
   "coverImageAlt": hero.coverImageAlt,
@@ -94,8 +99,7 @@ const articleSearchFilter = `
   ($search == "" ||
     lower(title) match $search ||
     lower(seo.excerpt) match $search ||
-    lower(coalesce(taxonomy.primaryTopic, "")) match $search ||
-    lower(array::join(coalesce(taxonomy.secondaryTopics, []), " ")) match $search ||
+    lower(array::join(coalesce(taxonomy.topics, [taxonomy.primaryTopic] + coalesce(taxonomy.secondaryTopics, []), []), " ")) match $search ||
     lower(array::join(coalesce(authors[].name, []), " ")) match $search ||
     lower(coalesce(publication.journalOrSource, "")) match $search)
 `;
@@ -152,7 +156,7 @@ export const relatedArticlesQuery = groq`
     _type == "article" &&
     slug.current != $slug &&
     (
-      taxonomy.primaryTopic == $primaryTopic ||
+      $primaryTopic in coalesce(taxonomy.topics, [taxonomy.primaryTopic] + coalesce(taxonomy.secondaryTopics, []), []) ||
       $primaryTopic == ""
     )
   ] | order(publication.publishedAt desc, _createdAt desc)[0...3] {

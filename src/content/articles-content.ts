@@ -37,8 +37,7 @@ export type ArticleListItem = {
   excerpt: string;
   publishedAt: string;
   featured: boolean;
-  primaryTopic: string;
-  secondaryTopics: string[];
+  topics: string[];
   primaryAuthor: ArticleAuthor;
   authors: ArticleAuthor[];
   journalOrSource?: string;

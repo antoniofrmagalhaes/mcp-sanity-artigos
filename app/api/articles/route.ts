@@ -21,8 +21,7 @@ type ArticleQueryItem = {
   excerpt?: string;
   publishedAt?: string;
   featured?: boolean;
-  primaryTopic?: string;
-  secondaryTopics?: string[];
+  topics?: string[];
   authors?: ArticleAuthor[];
   journalOrSource?: string;
   displayMode?: ArticleListItem["displayMode"];
@@ -43,13 +42,17 @@ function parsePositiveInteger(value: string | null, fallback: number) {
 function normalizeArticle(
   item: ArticleQueryItem | null | undefined,
 ): ArticleListItem | null {
+  const normalizedTopics = Array.isArray(item?.topics)
+    ? item.topics.filter((topic): topic is string => typeof topic === "string" && topic.trim().length > 0)
+    : [];
+
   if (
     !item?._id ||
     !item.slug ||
     !item.title ||
     !item.excerpt ||
     !item.publishedAt ||
-    !item.primaryTopic ||
+    normalizedTopics.length === 0 ||
     !Array.isArray(item.authors) ||
     item.authors.length === 0
   ) {
@@ -70,8 +73,7 @@ function normalizeArticle(
     excerpt: item.excerpt,
     publishedAt: formatArticleDate(item.publishedAt),
     featured: item.featured ?? false,
-    primaryTopic: item.primaryTopic,
-    secondaryTopics: Array.isArray(item.secondaryTopics) ? item.secondaryTopics : [],
+    topics: normalizedTopics,
     authors: item.authors,
     primaryAuthor,
     journalOrSource: item.journalOrSource,

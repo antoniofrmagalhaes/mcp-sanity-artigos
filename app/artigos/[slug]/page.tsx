@@ -44,8 +44,7 @@ type SanityArticle = {
   excerpt?: string;
   publishedAt?: string;
   featured?: boolean;
-  primaryTopic?: string;
-  secondaryTopics?: string[];
+  topics?: string[];
   authors?: ArticleAuthor[];
   journalOrSource?: string;
   displayMode?: ArticleListItem["displayMode"];
@@ -166,13 +165,17 @@ function flattenSectionBlocks(sections: ArticleSection[]) {
 }
 
 function normalizeArticleListItem(item: SanityArticle | null | undefined): ArticleListItem | null {
+  const normalizedTopics = Array.isArray(item?.topics)
+    ? item.topics.filter((topic): topic is string => typeof topic === "string" && topic.trim().length > 0)
+    : [];
+
   if (
     !item?._id ||
     !item.slug ||
     !item.title ||
     !item.excerpt ||
     !item.publishedAt ||
-    !item.primaryTopic ||
+    normalizedTopics.length === 0 ||
     !Array.isArray(item.authors) ||
     item.authors.length === 0
   ) {
@@ -193,8 +196,7 @@ function normalizeArticleListItem(item: SanityArticle | null | undefined): Artic
     excerpt: item.excerpt,
     publishedAt: formatArticleDate(item.publishedAt),
     featured: item.featured ?? false,
-    primaryTopic: item.primaryTopic,
-    secondaryTopics: Array.isArray(item.secondaryTopics) ? item.secondaryTopics : [],
+    topics: normalizedTopics,
     primaryAuthor,
     authors: item.authors,
     journalOrSource: item.journalOrSource,

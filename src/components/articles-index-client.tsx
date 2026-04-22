@@ -89,7 +89,7 @@ export default function ArticlesIndexClient() {
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-4 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                  <span>{featuredArticle.primaryTopic}</span>
+                  <span>{featuredArticle.topics.join(" • ")}</span>
                   <span>{featuredArticle.publishedAt}</span>
                   <span>{featuredArticle.primaryAuthor.name}</span>
                 </div>
@@ -119,13 +119,13 @@ export default function ArticlesIndexClient() {
                         <span className="mt-1 block">{featuredArticle.journalOrSource}</span>
                       </p>
                     ) : null}
-                    {featuredArticle.secondaryTopics.length > 0 ? (
+                    {featuredArticle.topics.length > 0 ? (
                       <p>
                         <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                          Temas associados
+                          Temas
                         </span>
                         <span className="mt-1 block">
-                          {featuredArticle.secondaryTopics.join(" • ")}
+                          {featuredArticle.topics.join(" • ")}
                         </span>
                       </p>
                     ) : null}
@@ -205,7 +205,7 @@ export default function ArticlesIndexClient() {
                       className="flex min-h-[320px] flex-col border border-[rgba(36,68,62,0.08)] bg-white p-7 shadow-[0_12px_30px_rgba(15,23,42,0.05)]"
                     >
                       <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                        <span>{article.primaryTopic}</span>
+                        <span>{article.topics.join(" • ")}</span>
                         <span>{article.publishedAt}</span>
                       </div>
 
@@ -240,7 +240,7 @@ export default function ArticlesIndexClient() {
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                          <span>{article.primaryTopic}</span>
+                          <span>{article.topics.join(" • ")}</span>
                           <span>{article.publishedAt}</span>
                         </div>
 

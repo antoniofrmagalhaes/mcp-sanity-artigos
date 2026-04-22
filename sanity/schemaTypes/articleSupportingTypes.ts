@@ -119,17 +119,11 @@ export const articleTaxonomyType = defineType({
   type: "object",
   fields: [
     defineField({
-      name: "primaryTopic",
-      title: "Tema principal",
-      type: "string",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "secondaryTopics",
-      title: "Temas secundarios",
+      name: "topics",
+      title: "Temas",
       type: "array",
       of: [defineArrayMember({ type: "string" })],
-      validation: (rule) => rule.max(6),
+      validation: (rule) => rule.required().min(1).max(6),
     }),
   ],
 });
