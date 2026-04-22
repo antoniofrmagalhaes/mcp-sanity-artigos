@@ -1,29 +1,26 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import type {
-  SectionBackgroundStyle,
-  SiteSectionVariant,
-} from './site-style';
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import type { SectionBackgroundStyle, SiteSectionVariant } from "./site-style";
 import { siteContent } from "@/content/site-content";
-import { getSectionBackgroundClassName } from './site-style';
+import { getSectionBackgroundClassName } from "./site-style";
 
-type ProfileIntroVariant = 'default' | 'v1';
+type ProfileIntroVariant = "default" | "v1";
 
 function normalizeProfileIntroVariant(variant: SiteSectionVariant): ProfileIntroVariant {
-  if (variant === 'default' || variant === 'v1') {
+  if (variant === "default" || variant === "v1") {
     return variant;
   }
 
-  return 'default';
+  return "default";
 }
 
 export default function SharedProfileIntroSection({
-  backgroundStyle = 'none',
+  backgroundStyle = "none",
   simplified = false,
-  variant = 'default',
+  variant = "default",
 }: Readonly<{
   backgroundStyle?: SectionBackgroundStyle;
   simplified?: boolean;
@@ -34,28 +31,20 @@ export default function SharedProfileIntroSection({
   const profileIntro = simplified
     ? siteContent.pages.home.profileSplit.intro
     : siteContent.pages.about.intro;
-  const profileImageSrc = simplified ? '/about_pic_1.jpeg' : profile.imageSrc;
+  const profileImageSrc = simplified ? "/about_pic_1.jpeg" : profile.imageSrc;
   const institutionalLinks = simplified
-    ? [
-        { href: '/sobre', label: 'Conhecer trajetória' },
-        { href: '/servicos', label: 'Ver serviços' },
-        { href: '/imprensa', label: 'Ver imprensa' },
-        { href: '/contato', label: 'Falar com o escritório' },
-      ]
+    ? []
     : [
-        { href: '/servicos', label: 'Ver serviços' },
-        { href: '/imprensa', label: 'Aparições na mídia' },
-        { href: '/contato', label: 'Entrar em contato' },
+        { href: "/servicos", label: "Ver serviços" },
+        { href: "/imprensa", label: "Aparições na mídia" },
+        { href: "/contato", label: "Entrar em contato" },
       ];
   const sectionClassName = simplified
     ? `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden bg-[linear-gradient(180deg,rgba(246,240,231,0.82)_0%,rgba(251,248,242,0.68)_95%,rgba(251,248,242,0)_100%)] backdrop-blur-[1px]`
     : `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(160,128,93,0.18)] bg-[linear-gradient(180deg,rgba(246,240,231,0.82)_0%,rgba(251,248,242,0.68)_100%)] backdrop-blur-[1px]`;
 
   return (
-    <section
-      data-layout-variant={safeVariant}
-      className={sectionClassName}
-    >
+    <section data-layout-variant={safeVariant} className={sectionClassName}>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(255,255,255,0.26),rgba(255,255,255,0))]" />
       <div className="pointer-events-none absolute right-[-6rem] top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(203,170,139,0.2),rgba(203,170,139,0))] blur-3xl" />
 
@@ -97,21 +86,23 @@ export default function SharedProfileIntroSection({
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-t border-[rgba(160,128,93,0.18)] pt-6">
-            {institutionalLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="action-base type-action-label action-text-warm group justify-start"
-              >
-                {link.label}
-                <ArrowUpRight
-                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                  strokeWidth={1.8}
-                />
-              </Link>
-            ))}
-          </div>
+          {institutionalLinks.length > 0 ? (
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-t border-[rgba(160,128,93,0.18)] pt-6">
+              {institutionalLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="action-base type-action-label action-text-warm group justify-start"
+                >
+                  {link.label}
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    strokeWidth={1.8}
+                  />
+                </Link>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         <div className="relative z-10 flex justify-center lg:justify-end">
