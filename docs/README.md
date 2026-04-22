@@ -22,6 +22,7 @@ Start here for:
 Recommended entrypoints:
 - [`Style Guideline`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/style-guideline/GUIDELINE.md)
 - [`Style Configuration Guideline`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/style-configuration/GUIDELINE.md)
+- [`Project Standards`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/project-standards/GUIDELINE.md)
 - [`Domain Organization`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/domain-organization/GUIDELINE.md)
 - [`GitHub PR Quality`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/github-pr-quality/GUIDELINE.md)
 - [`GitHub Issue Companion Quality`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/github-issue-companion-quality/GUIDELINE.md)
