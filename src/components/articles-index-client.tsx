@@ -399,7 +399,6 @@ export default function ArticlesIndexClient() {
                           <div className="min-w-0">
                             <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                               <span>{article.topics.join(" • ")}</span>
-                              <span>{article.publishedAt}</span>
                             </div>
 
                             <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
@@ -411,10 +410,15 @@ export default function ArticlesIndexClient() {
                             </p>
                           </div>
 
-                          <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:justify-end">
-                            <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                              {article.author.name}
-                            </span>
+                          <div className="flex w-full items-end justify-between gap-4 lg:h-full lg:w-auto lg:flex-col lg:items-end">
+                            <div className="space-y-3 text-left lg:text-right">
+                              <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                                {article.publishedAt}
+                              </span>
+                              <span className="block text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                                {article.author.name}
+                              </span>
+                            </div>
                             <Link
                               href={`/artigos/${article.slug}`}
                               className="action-base type-action-label action-text-warm"
@@ -462,7 +466,7 @@ export default function ArticlesIndexClient() {
               </div>
 
               {isLoading ? (
-                <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
+                <div className="mt-18 border-t border-[rgba(36,68,62,0.08)]">
                   {Array.from({ length: 4 }).map((_, index) => (
                     <div
                       key={`search-skeleton-${index}`}
@@ -478,7 +482,7 @@ export default function ArticlesIndexClient() {
                   ))}
                 </div>
               ) : isEmpty || error ? (
-                <div className="card-surface-warm mt-10 px-6 pb-12 pt-16 text-center">
+                <div className="card-surface-warm mt-18 px-6 pb-12 pt-16 text-center">
                   <p className="font-serif text-[34px] leading-[1.05] text-[var(--color-trust)]">
                     Nenhum artigo encontrado.
                   </p>
@@ -488,7 +492,7 @@ export default function ArticlesIndexClient() {
                 </div>
               ) : (
                 <>
-                  <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
+                  <div className="mt-18 border-t border-[rgba(36,68,62,0.08)]">
                     {articles.map((article) => (
                       <article
                         key={article.slug}
@@ -497,7 +501,6 @@ export default function ArticlesIndexClient() {
                         <div className="min-w-0">
                           <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                             <span>{article.topics.join(" • ")}</span>
-                            <span>{article.publishedAt}</span>
                           </div>
 
                           <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
@@ -509,10 +512,15 @@ export default function ArticlesIndexClient() {
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:justify-end">
-                          <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                            {article.author.name}
-                          </span>
+                        <div className="flex w-full items-end justify-between gap-4 lg:h-full lg:w-auto lg:flex-col lg:items-end">
+                          <div className="space-y-3 text-left lg:text-right">
+                            <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                              {article.publishedAt}
+                            </span>
+                            <span className="block text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
+                              {article.author.name}
+                            </span>
+                          </div>
                           <Link
                             href={`/artigos/${article.slug}`}
                             className="action-base type-action-label action-text-warm"
