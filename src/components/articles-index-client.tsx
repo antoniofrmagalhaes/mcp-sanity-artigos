@@ -77,7 +77,7 @@ export default function ArticlesIndexClient() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="py-20">
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           {!isSearching ? (
             <div data-view="view-1">
