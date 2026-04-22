@@ -72,7 +72,13 @@ type ArticlePageData = ArticleDetail & {
 
 function getPortableTextPlain(blocks: ArticlePortableTextBlock[]) {
   return blocks
-    .map((block) => block.children?.map((child) => child.text).join("")?.trim() ?? "")
+    .map(
+      (block) =>
+        block.children
+          ?.map((child) => child.text)
+          .join("")
+          ?.trim() ?? "",
+    )
     .filter(Boolean)
     .join("\n\n");
 }
@@ -121,7 +127,10 @@ function flattenSectionBlocks(sections: ArticleSection[]) {
     for (const contentBlock of section.content) {
       if (contentBlock._type === "articleRichTextBlock") {
         for (const richBlock of contentBlock.content) {
-          const text = richBlock.children.map((child) => child.text).join("").trim();
+          const text = richBlock.children
+            .map((child) => child.text)
+            .join("")
+            .trim();
           if (!text) {
             continue;
           }
@@ -169,7 +178,9 @@ function flattenSectionBlocks(sections: ArticleSection[]) {
 
 function normalizeArticleListItem(item: SanityArticle | null | undefined): ArticleListItem | null {
   const normalizedTopics = Array.isArray(item?.topics)
-    ? item.topics.filter((topic): topic is string => typeof topic === "string" && topic.trim().length > 0)
+    ? item.topics.filter(
+        (topic): topic is string => typeof topic === "string" && topic.trim().length > 0,
+      )
     : [];
 
   const normalizedPublicationLink =
@@ -338,7 +349,7 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
           href={href}
           target="_blank"
           rel="noreferrer noopener"
-          className="font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+          className="break-words [overflow-wrap:anywhere] font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
         >
           {matchedText}
         </a>,
@@ -440,7 +451,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
             <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
               <div>
-                <p className="font-serif text-[22px] font-semibold leading-[1.15]">{article.author.name}</p>
+                <p className="font-serif text-[22px] font-semibold leading-[1.15]">
+                  {article.author.name}
+                </p>
                 <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
                   {article.author.description}
                 </p>
@@ -448,7 +461,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
               {article.coAuthors.map((coAuthor) => (
                 <div key={coAuthor.name}>
-                  <p className="font-serif text-[22px] font-semibold leading-[1.15]">{coAuthor.name}</p>
+                  <p className="font-serif text-[22px] font-semibold leading-[1.15]">
+                    {coAuthor.name}
+                  </p>
                   <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
                     {coAuthor.description}
                   </p>
@@ -531,7 +546,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </section>
           ) : null}
 
-          <section id="sec-referencias" className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
+          <section
+            id="sec-referencias"
+            className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8"
+          >
             <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
               {article.sections.length + 1} REFERÊNCIAS
             </h3>
@@ -539,7 +557,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {article.referencesNormalized.map((item) => (
                 <p
                   key={item.text}
-                  className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
+                  className="break-words [overflow-wrap:anywhere] font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
                 >
                   {renderTextWithMatches(item.text, item.matches)}
                 </p>
