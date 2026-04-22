@@ -302,19 +302,18 @@ export default function ArticlesIndexClient() {
                       className="card-surface-warm flex min-h-[320px] flex-col p-7"
                     >
                       <div className="h-4 w-36 animate-pulse bg-[rgba(160,128,93,0.35)]" />
-                      <div className="mt-5 space-y-2">
-                        <div className="h-8 w-full animate-pulse bg-[rgba(36,68,62,0.12)]" />
-                        <div className="h-8 w-[92%] animate-pulse bg-[rgba(36,68,62,0.12)]" />
-                        <div className="h-8 w-[84%] animate-pulse bg-[rgba(36,68,62,0.12)]" />
-                        <div className="h-8 w-[70%] animate-pulse bg-[rgba(36,68,62,0.12)]" />
+                      <div className="mt-5 space-y-1.5">
+                        <div className="h-7 w-full animate-pulse bg-[rgba(36,68,62,0.12)]" />
+                        <div className="h-7 w-[92%] animate-pulse bg-[rgba(36,68,62,0.12)]" />
+                        <div className="h-7 w-[84%] animate-pulse bg-[rgba(36,68,62,0.12)]" />
+                        <div className="h-7 w-[70%] animate-pulse bg-[rgba(36,68,62,0.12)]" />
                       </div>
-                      <div className="mt-5 flex-1 space-y-3">
-                        <div className="h-6 w-[68%] animate-pulse bg-[rgba(36,68,62,0.08)]" />
-                        <div className="h-6 w-[22%] animate-pulse bg-[rgba(160,128,93,0.32)]" />
+                      <div className="mt-5 flex-1">
+                        <div className="h-6 w-[72%] animate-pulse bg-[rgba(36,68,62,0.08)]" />
                       </div>
                       <div className="mt-6 space-y-4">
                         <div className="h-4 w-[88%] animate-pulse bg-[rgba(36,68,62,0.14)]" />
-                        <div className="h-4 w-28 animate-pulse bg-[rgba(160,128,93,0.4)]" />
+                        <div className="h-4 w-24 animate-pulse bg-[rgba(160,128,93,0.4)]" />
                       </div>
                     </div>
                   ))}
