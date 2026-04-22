@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <section className="mx-auto w-full max-w-[1280px] px-6 pb-20 pt-14 sm:px-10 lg:px-16">
-      <p className="section-kicker-inline-label">Erro 404 • Navegação</p>
+      <p className="section-kicker-inline-label">404</p>
       <h1 className="type-section-title mt-5 max-w-[980px] text-[var(--color-trust)]">
         Esta página não foi encontrada.
       </h1>
