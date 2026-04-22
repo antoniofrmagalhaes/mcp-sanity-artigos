@@ -238,24 +238,17 @@ export default function ArticlesIndexClient() {
                   {articles.map((article) => (
                     <article
                       key={article.slug}
-                      className="grid gap-6 border-b border-[rgba(36,68,62,0.08)] py-8 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-end"
+                      className="border-b border-[rgba(36,68,62,0.08)] py-8"
                     >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                          <span>{article.topics.join(" • ")}</span>
-                          <span>{article.publishedAt}</span>
-                        </div>
-
-                        <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
-                          {article.title}
-                        </h3>
-
-                        <p className="mt-4 max-w-[760px] text-[17px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
-                          {article.excerpt}
-                        </p>
+                      <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                        <span>{article.publishedAt}</span>
                       </div>
 
-                      <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:justify-end">
+                      <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+                        {article.title}
+                      </h3>
+
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                         <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
                           {article.primaryAuthor.name}
                         </span>
