@@ -104,10 +104,7 @@ export default function ArticlesIndexClient() {
 
               <div className="flex items-end justify-start lg:justify-end">
                 <div className="w-full max-w-[360px] border border-[rgba(36,68,62,0.08)] bg-white p-6">
-                  <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[var(--color-humanity)]">
-                    Metadados
-                  </p>
-                  <div className="mt-5 space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
+                  <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
                     <p>
                       <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                         Autoria principal
