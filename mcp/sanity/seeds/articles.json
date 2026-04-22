@@ -1561,11 +1561,7 @@
     "title": "PARENTALIDADE DIGITAL E PROTEÇÃO INTEGRAL: EXPOSIÇÃO DE CRIANÇAS, CONSENTIMENTO E RESPONSABILIDADE FAMILIAR",
     "taxonomy": {
       "primaryTopic": "Infância e Juventude",
-      "secondaryTopics": [
-        "Proteção integral",
-        "Direito digital",
-        "Responsabilidade parental"
-      ]
+      "secondaryTopics": ["Proteção integral", "Direito digital", "Responsabilidade parental"]
     },
     "publication": {
       "publishedAt": "2026-04-19T09:00:00.000Z",
@@ -1577,7 +1573,7 @@
     },
     "seo": {
       "excerpt": "Estudo jurídico sobre exposição digital de crianças, limites do consentimento parental e critérios práticos de proteção integral no ambiente de plataformas.",
-      "featured": false
+      "featured": true
     },
     "hero": {
       "displayMode": "editorial-header"
@@ -2118,11 +2114,7 @@
     "title": "PLANEJAMENTO SUCESSÓRIO EM FAMÍLIAS RECOMPOSTAS: EQUIDADE, PREVENÇÃO DE LITÍGIOS E EFETIVIDADE PATRIMONIAL",
     "taxonomy": {
       "primaryTopic": "Planejamento Sucessório",
-      "secondaryTopics": [
-        "Famílias recompostas",
-        "Sucessões",
-        "Prevenção de litígios"
-      ]
+      "secondaryTopics": ["Famílias recompostas", "Sucessões", "Prevenção de litígios"]
     },
     "publication": {
       "publishedAt": "2026-04-18T09:00:00.000Z",
@@ -2134,7 +2126,7 @@
     },
     "seo": {
       "excerpt": "Parâmetros para planejamento sucessório em famílias recompostas, com foco em equilíbrio distributivo, governança patrimonial e redução de contencioso pós-óbito.",
-      "featured": false
+      "featured": true
     },
     "hero": {
       "displayMode": "editorial-header"
@@ -2675,11 +2667,7 @@
     "title": "PROVA DIGITAL EM LITÍGIOS DE FAMÍLIA: CADEIA DE CONFIANÇA, LIMITES DE ADMISSIBILIDADE E EFETIVIDADE PROCESSUAL",
     "taxonomy": {
       "primaryTopic": "Processo Civil de Família",
-      "secondaryTopics": [
-        "Prova digital",
-        "Admissibilidade",
-        "Estratégia processual"
-      ]
+      "secondaryTopics": ["Prova digital", "Admissibilidade", "Estratégia processual"]
     },
     "publication": {
       "publishedAt": "2026-04-17T09:00:00.000Z",
@@ -2691,7 +2679,7 @@
     },
     "seo": {
       "excerpt": "Guia técnico sobre coleta, preservação e uso de prova digital em disputas familiares, com foco em cadeia de confiança, contraditório e proporcionalidade.",
-      "featured": false
+      "featured": true
     },
     "hero": {
       "displayMode": "editorial-header"
