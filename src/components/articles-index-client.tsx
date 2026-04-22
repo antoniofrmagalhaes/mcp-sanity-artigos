@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LayoutGrid, List, Search } from "lucide-react";
+import { ExternalLink, LayoutGrid, List, Search } from "lucide-react";
 import { useDeferredValue, useState } from "react";
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -12,7 +12,6 @@ import "swiper/css/pagination";
 export default function ArticlesIndexClient() {
   const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
-  const [expandedTopicsBySlug, setExpandedTopicsBySlug] = useState<Record<string, boolean>>({});
   const deferredQuery = useDeferredValue(query);
   const normalizedQuery = deferredQuery.trim().toLowerCase();
   const isSearching = query.trim().length > 0;
@@ -27,13 +26,6 @@ export default function ArticlesIndexClient() {
     hasMore,
     loadMore,
   } = useArticles(normalizedQuery);
-
-  function toggleCardTopics(slug: string) {
-    setExpandedTopicsBySlug((current) => ({
-      ...current,
-      [slug]: !current[slug],
-    }));
-  }
 
   return (
     <div className="pb-24">
@@ -332,8 +324,11 @@ export default function ArticlesIndexClient() {
                   {viewMode === "cards" ? (
                     <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                       {articles.map((article) => (
-                        <article
+                        <Link
                           key={article.slug}
+                          href={`/artigos/${article.slug}`}
+                          target="_blank"
+                          rel="noreferrer noopener"
                           className="card-surface-warm flex min-h-[320px] flex-col p-7"
                         >
                           <div className="flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
@@ -353,25 +348,12 @@ export default function ArticlesIndexClient() {
                                 {article.topics[0] ?? ""}
                               </p>
                             ) : (
-                              <div>
-                                <button
-                                  type="button"
-                                  onClick={() => toggleCardTopics(article.slug)}
-                                  aria-expanded={Boolean(expandedTopicsBySlug[article.slug])}
-                                  className="type-card-body cursor-pointer text-left text-[rgba(36,68,62,0.72)] transition-opacity duration-200 hover:opacity-80"
-                                >
-                                  {expandedTopicsBySlug[article.slug] ? (
-                                    <span>{article.topics.join(" • ")}</span>
-                                  ) : (
-                                    <span>
-                                      {article.topics[0]}{" "}
-                                      <span className="font-medium text-[var(--color-humanity)]">
-                                        +{article.topics.length - 1}
-                                      </span>
-                                    </span>
-                                  )}
-                                </button>
-                              </div>
+                              <p className="type-card-body text-[rgba(36,68,62,0.72)]">
+                                {article.topics[0]}{" "}
+                                <span className="font-medium text-[var(--color-humanity)]">
+                                  +{article.topics.length - 1}
+                                </span>
+                              </p>
                             )}
                           </div>
 
@@ -379,14 +361,16 @@ export default function ArticlesIndexClient() {
                             <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
                               {article.author.name}
                             </p>
-                            <Link
-                              href={`/artigos/${article.slug}`}
-                              className="action-base type-action-label action-text-warm"
-                            >
+                            <p className="action-base type-action-label action-text-warm inline-flex items-center gap-2">
                               Ler artigo
-                            </Link>
+                              <ExternalLink
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5"
+                                strokeWidth={1.8}
+                              />
+                            </p>
                           </div>
-                        </article>
+                        </Link>
                       ))}
                     </div>
                   ) : (
