@@ -20,18 +20,14 @@ function normalizeProfileIntroVariant(variant: SiteSectionVariant): ProfileIntro
 
 function ProfileExternalLinkIcon({ href, label }: Readonly<{ href: string; label: string }>) {
   if (href.includes("linkedin.com")) {
-    return <IoLogoLinkedin aria-hidden="true" className="h-4 w-4 shrink-0" />;
+    return <IoLogoLinkedin aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />;
   }
 
   if (href.includes("lattes.cnpq.br") || label.toLowerCase().includes("lattes")) {
     return (
-      <Image
-        src="/lattes.svg"
-        alt=""
+      <span
         aria-hidden="true"
-        width={14}
-        height={14}
-        className="h-[14px] w-[14px] shrink-0"
+        className="h-[18px] w-[18px] shrink-0 bg-current [mask-image:url('/lattes.svg')] [mask-repeat:no-repeat] [mask-position:center] [mask-size:contain] [-webkit-mask-image:url('/lattes.svg')] [-webkit-mask-repeat:no-repeat] [-webkit-mask-position:center] [-webkit-mask-size:contain]"
       />
     );
   }
