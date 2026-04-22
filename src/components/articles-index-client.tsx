@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { LayoutGrid, List, Search } from "lucide-react";
 import { useDeferredValue, useState } from "react";
+import { Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { useArticles } from "@/hooks/use-articles";
+import "swiper/css";
+import "swiper/css/pagination";
 
 export default function ArticlesIndexClient() {
   const [query, setQuery] = useState("");
@@ -13,7 +17,7 @@ export default function ArticlesIndexClient() {
   const normalizedQuery = deferredQuery.trim().toLowerCase();
   const isSearching = query.trim().length > 0;
   const {
-    featuredArticle,
+    featuredArticles,
     articles,
     total,
     isLoading,
@@ -46,7 +50,7 @@ export default function ArticlesIndexClient() {
             </p>
           </div>
 
-          <div className="border border-white/10 bg-[rgba(247,244,239,0.06)] p-6 backdrop-blur-sm">
+          <div className="border border-white/10 p-6 backdrop-blur-sm">
             <label className="block">
               <span className="text-[12px] font-medium uppercase tracking-[0.22em] text-[#d8b68a]">
                 Buscar artigo
@@ -86,63 +90,75 @@ export default function ArticlesIndexClient() {
                   </div>
                   <div className="h-56 animate-pulse" />
                 </article>
-              ) : featuredArticle ? (
-                <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
-                  <div className="max-w-[720px]">
-                    <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                      Artigo em destaque
-                    </p>
-                    <h2 className="mt-4 font-serif text-[42px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
-                      {featuredArticle.title}
-                    </h2>
-                    <p className="mt-5 text-[18px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
-                      {featuredArticle.excerpt}
-                    </p>
-
-                    <Link
-                      href={`/artigos/${featuredArticle.slug}`}
-                      className="action-base type-action-label cta-outline-light mt-8"
-                    >
-                      Ler artigo completo
-                    </Link>
-                  </div>
-
-                  <div className="flex items-end justify-start lg:justify-end">
-                    <div className="w-full max-w-[360px] border border-[rgba(36,68,62,0.08)] bg-white p-6">
-                      <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
-                        <p>
-                          <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                            Autoria principal
-                          </span>
-                          <span className="mt-1 block">{featuredArticle.primaryAuthor.name}</span>
-                        </p>
-                        {featuredArticle.publicationLink ? (
-                          <p>
-                            <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                              Publicacao
-                            </span>
-                            <a
-                              href={featuredArticle.publicationLink.href}
-                              target="_blank"
-                              rel="noreferrer noopener"
-                              className="mt-1 block transition-opacity duration-200 hover:opacity-80"
-                            >
-                              {featuredArticle.publicationLink.title}
-                            </a>
+              ) : featuredArticles.length > 0 ? (
+                <Swiper
+                  modules={[Pagination]}
+                  slidesPerView={1}
+                  spaceBetween={16}
+                  pagination={{ clickable: true }}
+                  className="article-swiper !pb-12"
+                >
+                  {featuredArticles.map((featuredArticle) => (
+                    <SwiperSlide key={featuredArticle.id}>
+                      <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                        <div className="max-w-[720px]">
+                          <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                            Artigo em destaque
                           </p>
-                        ) : null}
-                        {featuredArticle.topics.length > 0 ? (
-                          <p>
-                            <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                              Temas
-                            </span>
-                            <span className="mt-1 block">{featuredArticle.topics.join(" • ")}</span>
+                          <h2 className="mt-4 font-serif text-[42px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
+                            {featuredArticle.title}
+                          </h2>
+                          <p className="mt-5 text-[18px] leading-[1.7] text-[rgba(36,68,62,0.72)]">
+                            {featuredArticle.excerpt}
                           </p>
-                        ) : null}
-                      </div>
-                    </div>
-                  </div>
-                </article>
+
+                          <Link
+                            href={`/artigos/${featuredArticle.slug}`}
+                            className="action-base type-action-label cta-outline-light mt-8"
+                          >
+                            Ler artigo completo
+                          </Link>
+                        </div>
+
+                        <div className="flex items-end justify-start lg:justify-end">
+                          <div className="w-full max-w-[360px] border border-[rgba(36,68,62,0.08)] bg-white p-6">
+                            <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
+                              <p>
+                                <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                                  Autoria principal
+                                </span>
+                                <span className="mt-1 block">{featuredArticle.primaryAuthor.name}</span>
+                              </p>
+                              {featuredArticle.publicationLink ? (
+                                <p>
+                                  <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                                    Publicacao
+                                  </span>
+                                  <a
+                                    href={featuredArticle.publicationLink.href}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    className="mt-1 block transition-opacity duration-200 hover:opacity-80"
+                                  >
+                                    {featuredArticle.publicationLink.title}
+                                  </a>
+                                </p>
+                              ) : null}
+                              {featuredArticle.topics.length > 0 ? (
+                                <p>
+                                  <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                                    Temas
+                                  </span>
+                                  <span className="mt-1 block">{featuredArticle.topics.join(" • ")}</span>
+                                </p>
+                              ) : null}
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
               ) : null}
 
               <div className="mt-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
