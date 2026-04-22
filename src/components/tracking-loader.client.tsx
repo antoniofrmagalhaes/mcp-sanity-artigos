@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 declare global {
   interface Window {
@@ -19,6 +19,7 @@ const sanitizeEnv = (value: string | undefined): string | null => {
 export default function TrackingLoader() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const [shouldLoadTracking, setShouldLoadTracking] = useState(false);
 
   const gtmId = sanitizeEnv(process.env.NEXT_PUBLIC_GTM_ID);
   const metaPixelId = sanitizeEnv(process.env.NEXT_PUBLIC_META_PIXEL_ID);
@@ -34,11 +35,64 @@ export default function TrackingLoader() {
   );
 
   useEffect(() => {
-    if (!hasMetaPixel || !window.fbq) return;
-    window.fbq("track", "PageView");
-  }, [hasMetaPixel, pathname, searchParams]);
+    if (!hasTrackingEnabled) {
+      return;
+    }
 
-  if (!hasTrackingEnabled) return null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+    let idleId: number | null = null;
+    let isActivated = false;
+
+    const activateTracking = () => {
+      if (isActivated) {
+        return;
+      }
+
+      isActivated = true;
+      setShouldLoadTracking(true);
+      window.removeEventListener("pointerdown", activateTracking);
+      window.removeEventListener("keydown", activateTracking);
+      window.removeEventListener("scroll", activateTracking);
+      window.removeEventListener("touchstart", activateTracking);
+    };
+
+    const hasIdleCallbackApi =
+      typeof window.requestIdleCallback === "function" &&
+      typeof window.cancelIdleCallback === "function";
+
+    window.addEventListener("pointerdown", activateTracking, { passive: true });
+    window.addEventListener("keydown", activateTracking);
+    window.addEventListener("scroll", activateTracking, { passive: true });
+    window.addEventListener("touchstart", activateTracking, { passive: true });
+
+    if (hasIdleCallbackApi) {
+      idleId = window.requestIdleCallback(activateTracking, { timeout: 4000 });
+    } else {
+      timeoutId = setTimeout(activateTracking, 2500);
+    }
+
+    return () => {
+      if (idleId !== null) {
+        window.cancelIdleCallback(idleId);
+      }
+
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+      }
+
+      window.removeEventListener("pointerdown", activateTracking);
+      window.removeEventListener("keydown", activateTracking);
+      window.removeEventListener("scroll", activateTracking);
+      window.removeEventListener("touchstart", activateTracking);
+    };
+  }, [hasTrackingEnabled]);
+
+  useEffect(() => {
+    if (!hasMetaPixel || !shouldLoadTracking || !window.fbq) return;
+    window.fbq("track", "PageView");
+  }, [hasMetaPixel, pathname, searchParams, shouldLoadTracking]);
+
+  if (!hasTrackingEnabled || !shouldLoadTracking) return null;
 
   return (
     <>
