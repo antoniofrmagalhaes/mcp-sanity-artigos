@@ -79,7 +79,7 @@ export default function ArticlesIndexClient() {
             <article className="grid gap-8 border border-[rgba(36,68,62,0.08)] bg-[#fbfaf7] p-8 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
               <div className="max-w-[720px]">
                 <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
-                  Destaque editorial
+                  Artigo em destaque
                 </p>
                 <h2 className="mt-4 font-serif text-[42px] leading-[0.94] tracking-[-0.05em] text-[var(--color-trust)]">
                   {featuredArticle.title}
