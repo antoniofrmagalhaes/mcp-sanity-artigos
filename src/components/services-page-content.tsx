@@ -19,7 +19,7 @@ type ServicesPageSectionProps = Readonly<{
   backgroundStyle?: SectionBackgroundStyle;
 }>;
 
-export function ServicesMainSection({ backgroundStyle = "foco" }: ServicesPageSectionProps) {
+export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSectionProps) {
   const content = siteContent.pages.home.services;
   const services = siteContent.pages.home.asymmetricServiceGrid.bottomCards;
   const defaultService = services[0];
