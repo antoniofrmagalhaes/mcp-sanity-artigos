@@ -121,8 +121,8 @@ export default function ArticlesIndexClient() {
                         </div>
 
                         <div className="flex items-end justify-start lg:justify-end">
-                          <div className="card-surface-warm w-full max-w-[360px] p-6">
-                            <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-trust)]">
+                          <div className="w-full max-w-[360px] border border-[rgba(247,244,239,0.16)] bg-[var(--color-trust)] p-6 shadow-[0_14px_30px_rgba(15,23,42,0.18)]">
+                            <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-transparency)]">
                               <p>
                                 <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                                   Autoria principal
