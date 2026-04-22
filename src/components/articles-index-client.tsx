@@ -71,7 +71,7 @@ export default function ArticlesIndexClient() {
               </div>
             </label>
             <p className="mt-4 text-[13px] leading-[1.6] text-[rgba(247,244,239,0.72)]">
-              {total} artigo{total === 1 ? "" : "s"} encontrado{total === 1 ? "" : "s"}.
+              {total} artigo{total === 1 ? "" : "s"} publicado{total === 1 ? "" : "s"}.
             </p>
           </div>
         </div>
