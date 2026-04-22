@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Sora } from "next/font/google";
+import { Suspense } from "react";
 // import AnnouncementBar from "@/components/announcement-bar";
 import TrackingLoader from "@/components/tracking-loader.client";
 import SiteFooter from "@/components/site-footer";
@@ -108,7 +109,9 @@ export default function RootLayout({
       className={`${sora.variable} ${arponaSans.variable}`}
     >
       <body className="min-h-screen overflow-x-hidden">
-        <TrackingLoader />
+        <Suspense fallback={null}>
+          <TrackingLoader />
+        </Suspense>
         <SeoJsonLd data={structuredData} />
         <div className="site-shell pattern-main flex min-h-screen flex-col">
           <div className="site-shell-content flex min-h-screen flex-col">
