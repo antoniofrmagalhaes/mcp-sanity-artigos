@@ -139,17 +139,56 @@ export default function ArticlesIndexClient() {
                             {featuredArticle.excerpt}
                           </p>
 
-                          <Link
-                            href={`/artigos/${featuredArticle.slug}`}
-                            className="action-base type-action-label cta-solid-dark mt-8 hidden lg:inline-flex"
-                          >
-                            Ler artigo completo
-                          </Link>
+                          <div className="mt-8 hidden lg:block">
+                            <Link
+                              href={`/artigos/${featuredArticle.slug}`}
+                              className="action-base type-action-label cta-solid-dark"
+                            >
+                              Ler artigo completo
+                            </Link>
+                          </div>
                         </div>
 
                         <div className="flex items-end justify-start lg:justify-end">
-                          <div className="w-full max-w-[360px] border border-[rgba(247,244,239,0.16)] bg-[var(--color-trust)] p-6 shadow-[0_14px_30px_rgba(15,23,42,0.18)]">
-                            <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-transparency)]">
+                          <div className="w-full max-w-none border border-[rgba(247,244,239,0.16)] bg-[var(--color-trust)] p-6 shadow-[0_14px_30px_rgba(15,23,42,0.18)] lg:max-w-[360px]">
+                            <div className="space-y-4 text-[16px] leading-[1.5] text-[var(--color-transparency)] lg:hidden">
+                              <div className="flex items-start justify-between gap-6">
+                                {featuredArticle.topics.length > 0 ? (
+                                  <p className="max-w-[70%]">
+                                    <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                                      Temas
+                                    </span>
+                                    <span className="mt-1 block">
+                                      {featuredArticle.topics.join(" • ")}
+                                    </span>
+                                  </p>
+                                ) : (
+                                  <span />
+                                )}
+                                <p className="text-right">
+                                  <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                                    Autoria principal
+                                  </span>
+                                  <span className="mt-1 block">{featuredArticle.author.name}</span>
+                                </p>
+                              </div>
+                              {featuredArticle.publicationLink ? (
+                                <p>
+                                  <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                                    Publicacao
+                                  </span>
+                                  <a
+                                    href={featuredArticle.publicationLink.href}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    className="mt-1 block transition-opacity duration-200 hover:opacity-80"
+                                  >
+                                    {featuredArticle.publicationLink.title}
+                                  </a>
+                                </p>
+                              ) : null}
+                            </div>
+                            <div className="hidden space-y-4 text-[16px] leading-[1.5] text-[var(--color-transparency)] lg:block">
                               <p>
                                 <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                                   Autoria principal
