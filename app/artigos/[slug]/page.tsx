@@ -445,10 +445,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <h1 className="mx-auto max-w-[650px] pt-24 text-center font-sans text-[22px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)] lg:pt-28">
               {article.title}
             </h1>
-            <p className="mx-auto mt-5 max-w-[650px] text-center font-mono text-[12px] uppercase tracking-[0.08em] text-[rgba(36,68,62,0.6)]">
-              CID {article.cid ?? "sem-cid"}
-            </p>
-
             <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
               <div>
                 <p className="font-serif text-[22px] font-semibold leading-[1.15]">
