@@ -26,24 +26,6 @@
     "hero": {
       "displayMode": "editorial-header"
     },
-    "authors": [
-      {
-        "name": "Isadora de Oliveira Costa e Silva",
-        "role": "Autora",
-        "credentials": "Mestranda em Direito pelo Programa de Pós-Graduação da Pontifícia Universidade Católica de Minas Gerais na linha Teorias do Direito e da Justiça. Advogada",
-        "bio": "Mestranda em Direito pelo Programa de Pós-Graduação da Pontifícia Universidade Católica de Minas Gerais na linha Teorias do Direito e da Justiça. Advogada.",
-        "description": "Mestranda em Direito pelo Programa de Pós-Graduação da Pontifícia Universidade Católica de Minas Gerais na linha Teorias do Direito e da Justiça. Advogada.",
-        "isPrimary": true
-      },
-      {
-        "name": "Nathália de Campos Valadares",
-        "role": "Autora",
-        "credentials": "Mestra cum laude em Direito Privado. Pós-Graduada em Direito Civil",
-        "bio": "Mestra cum laude em Direito Privado. Pós-Graduada em Direito Civil. Autora do livro Famílias Coparentais. Professora. Advogada Especialista em Direito de Família, Sucessões e Infância e Juventude.",
-        "description": "Mestra cum laude em Direito Privado. Pós-Graduada em Direito Civil. Autora do livro Famílias Coparentais. Professora. Advogada Especialista em Direito de Família, Sucessões e Infância e Juventude.",
-        "isPrimary": false
-      }
-    ],
     "frontMatter": {
       "kicker": "Editorial acadêmico",
       "subtitle": "Colonialidade do ser e o direito ao nome na sociedade brasileira em uma leitura jurídico-social.",
@@ -1561,7 +1543,17 @@
         ]
       }
     ],
-    "cid": "cidv1-a72785f60e12500e8bdd8d2a2f5538d031f9d577"
+    "cid": "cidv1-a72785f60e12500e8bdd8d2a2f5538d031f9d577",
+    "author": {
+      "name": "Nathália de Campos Valadares",
+      "description": "Mestra cum laude em Direito Privado. Pós-Graduada em Direito Civil. Autora do livro Famílias Coparentais. Professora. Advogada Especialista em Direito de Família, Sucessões e Infância e Juventude."
+    },
+    "coAuthors": [
+      {
+        "name": "Isadora de Oliveira Costa e Silva",
+        "description": "Mestranda em Direito pelo Programa de Pós-Graduação da Pontifícia Universidade Católica de Minas Gerais na linha Teorias do Direito e da Justiça. Advogada."
+      }
+    ]
   },
   {
     "id": "article-parentalidade-digital-e-protecao-integral",
@@ -1590,24 +1582,6 @@
     "hero": {
       "displayMode": "editorial-header"
     },
-    "authors": [
-      {
-        "name": "Isadora de Oliveira Costa e Silva",
-        "role": "Autora",
-        "credentials": "Mestranda em Direito. Advogada.",
-        "bio": "Pesquisa a interseção entre direitos da personalidade, proteção integral e novas tecnologias, com foco em infância, família e responsabilidade civil no ambiente digital.",
-        "description": "Pesquisa a interseção entre direitos da personalidade, proteção integral e novas tecnologias, com foco em infância, família e responsabilidade civil no ambiente digital.",
-        "isPrimary": true
-      },
-      {
-        "name": "Nathália de Campos Valadares",
-        "role": "Coautora",
-        "credentials": "Mestra em Direito Privado. Professora. Advogada.",
-        "bio": "Atua em demandas de família e infância com ênfase em prevenção de danos e governança de risco em conflitos parentais contemporâneos.",
-        "description": "Atua em demandas de família e infância com ênfase em prevenção de danos e governança de risco em conflitos parentais contemporâneos.",
-        "isPrimary": false
-      }
-    ],
     "frontMatter": {
       "kicker": "Editorial acadêmico",
       "subtitle": "Uma leitura sobre o dever de cuidado parental diante da circulação permanente de imagens e dados de crianças.",
@@ -2126,7 +2100,17 @@
         ]
       }
     ],
-    "cid": "cidv1-9a32f7513516f7cd0bc466fe672e326b50ee264c"
+    "cid": "cidv1-9a32f7513516f7cd0bc466fe672e326b50ee264c",
+    "author": {
+      "name": "Nathália de Campos Valadares",
+      "description": "Atua em demandas de família e infância com ênfase em prevenção de danos e governança de risco em conflitos parentais contemporâneos."
+    },
+    "coAuthors": [
+      {
+        "name": "Isadora de Oliveira Costa e Silva",
+        "description": "Pesquisa a interseção entre direitos da personalidade, proteção integral e novas tecnologias, com foco em infância, família e responsabilidade civil no ambiente digital."
+      }
+    ]
   },
   {
     "id": "article-planejamento-sucessorio-familias-recompostas",
@@ -2155,24 +2139,6 @@
     "hero": {
       "displayMode": "editorial-header"
     },
-    "authors": [
-      {
-        "name": "Nathália de Campos Valadares",
-        "role": "Autora",
-        "credentials": "Mestra em Direito Privado. Advogada.",
-        "bio": "Atua em planejamento sucessório, inventários e estruturação patrimonial preventiva, com experiência em conflitos de famílias recompostas e empresas familiares.",
-        "description": "Atua em planejamento sucessório, inventários e estruturação patrimonial preventiva, com experiência em conflitos de famílias recompostas e empresas familiares.",
-        "isPrimary": true
-      },
-      {
-        "name": "Isadora de Oliveira Costa e Silva",
-        "role": "Coautora",
-        "credentials": "Mestranda em Direito. Advogada.",
-        "bio": "Pesquisa modelos de governança familiar e desenho de instrumentos negociais para preservação de vínculos e sustentabilidade patrimonial.",
-        "description": "Pesquisa modelos de governança familiar e desenho de instrumentos negociais para preservação de vínculos e sustentabilidade patrimonial.",
-        "isPrimary": false
-      }
-    ],
     "frontMatter": {
       "kicker": "Editorial acadêmico",
       "subtitle": "Critérios para estruturar sucessão em arranjos familiares complexos sem sacrificar segurança jurídica e coesão relacional.",
@@ -2691,7 +2657,17 @@
         ]
       }
     ],
-    "cid": "cidv1-cfc3688136708ce2688a37b8c5c73d1b3784af5b"
+    "cid": "cidv1-cfc3688136708ce2688a37b8c5c73d1b3784af5b",
+    "author": {
+      "name": "Nathália de Campos Valadares",
+      "description": "Atua em planejamento sucessório, inventários e estruturação patrimonial preventiva, com experiência em conflitos de famílias recompostas e empresas familiares."
+    },
+    "coAuthors": [
+      {
+        "name": "Isadora de Oliveira Costa e Silva",
+        "description": "Pesquisa modelos de governança familiar e desenho de instrumentos negociais para preservação de vínculos e sustentabilidade patrimonial."
+      }
+    ]
   },
   {
     "id": "article-prova-digital-litigios-familia",
@@ -2720,24 +2696,6 @@
     "hero": {
       "displayMode": "editorial-header"
     },
-    "authors": [
-      {
-        "name": "Isadora de Oliveira Costa e Silva",
-        "role": "Autora",
-        "credentials": "Mestranda em Direito. Advogada.",
-        "bio": "Dedica-se à teoria da prova e ao impacto de tecnologias de comunicação em disputas familiares, com atuação em planejamento probatório preventivo.",
-        "description": "Dedica-se à teoria da prova e ao impacto de tecnologias de comunicação em disputas familiares, com atuação em planejamento probatório preventivo.",
-        "isPrimary": true
-      },
-      {
-        "name": "Nathália de Campos Valadares",
-        "role": "Coautora",
-        "credentials": "Mestra em Direito Privado. Advogada.",
-        "bio": "Atua em contencioso estratégico de família e sucessões, com experiência em tutela de urgência, prova eletrônica e resolução de conflito multiparte.",
-        "description": "Atua em contencioso estratégico de família e sucessões, com experiência em tutela de urgência, prova eletrônica e resolução de conflito multiparte.",
-        "isPrimary": false
-      }
-    ],
     "frontMatter": {
       "kicker": "Editorial acadêmico",
       "subtitle": "Parâmetros para transformar vestígios digitais em prova útil, confiável e processualmente sustentável.",
@@ -3256,6 +3214,16 @@
         ]
       }
     ],
-    "cid": "cidv1-b9cf22fd23f448d58ecec2b23b509412bfddbc17"
+    "cid": "cidv1-b9cf22fd23f448d58ecec2b23b509412bfddbc17",
+    "author": {
+      "name": "Nathália de Campos Valadares",
+      "description": "Atua em contencioso estratégico de família e sucessões, com experiência em tutela de urgência, prova eletrônica e resolução de conflito multiparte."
+    },
+    "coAuthors": [
+      {
+        "name": "Isadora de Oliveira Costa e Silva",
+        "description": "Dedica-se à teoria da prova e ao impacto de tecnologias de comunicação em disputas familiares, com atuação em planejamento probatório preventivo."
+      }
+    ]
   }
 ]

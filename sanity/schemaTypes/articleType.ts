@@ -53,11 +53,17 @@ export const articleType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "authors",
-      title: "Autoria",
+      name: "author",
+      title: "Autor",
+      type: "articleAuthor",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "coAuthors",
+      title: "Coautores",
       type: "array",
       of: [defineArrayMember({ type: "articleAuthor" })],
-      validation: (rule) => rule.required().min(1).max(5),
+      validation: (rule) => rule.max(4),
     }),
     defineField({
       name: "frontMatter",
@@ -90,7 +96,7 @@ export const articleType = defineType({
   preview: {
     select: {
       title: "title",
-      primaryAuthor: "authors.0.name",
+      primaryAuthor: "author.name",
       displayMode: "hero.displayMode",
       media: "hero.coverImage",
     },

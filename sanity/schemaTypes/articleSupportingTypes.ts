@@ -46,41 +46,11 @@ export const articleAuthorType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "role",
-      title: "Funcao",
-      type: "string",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "credentials",
-      title: "Credenciais",
-      type: "string",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "bio",
-      title: "Mini bio",
-      type: "text",
-      rows: 3,
-      validation: (rule) => rule.required().min(40).max(1200),
-    }),
-    defineField({
       name: "description",
       title: "Descricao editorial",
       type: "text",
       rows: 3,
-      validation: (rule) => rule.max(1200),
-    }),
-    defineField({
-      name: "location",
-      title: "Localizacao",
-      type: "string",
-    }),
-    defineField({
-      name: "isPrimary",
-      title: "Autoria principal",
-      type: "boolean",
-      initialValue: false,
+      validation: (rule) => rule.required().min(40).max(1200),
     }),
   ],
 });

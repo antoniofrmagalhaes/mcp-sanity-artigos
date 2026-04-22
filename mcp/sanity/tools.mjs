@@ -293,13 +293,15 @@ function countWordsInArticleSeed(item) {
   total += countWords(item?.frontMatter?.lead)
   total += countWords(item?.frontMatter?.titleNote)
 
-  if (Array.isArray(item?.authors)) {
-    for (const author of item.authors) {
-      total += countWords(author?.name)
-      total += countWords(author?.role)
-      total += countWords(author?.credentials)
-      total += countWords(author?.bio)
-      total += countWords(author?.description)
+  if (item?.author && typeof item.author === 'object') {
+    total += countWords(item.author?.name)
+    total += countWords(item.author?.description)
+  }
+
+  if (Array.isArray(item?.coAuthors)) {
+    for (const coAuthor of item.coAuthors) {
+      total += countWords(coAuthor?.name)
+      total += countWords(coAuthor?.description)
     }
   }
 
@@ -408,30 +410,28 @@ function normalizeSeedItem(raw, index) {
 
 function normalizeArticleSeedItem(raw, index) {
   const slug = requireString(raw?.slug, `items[${index}].slug`)
-  if (!Array.isArray(raw?.authors) || raw.authors.length === 0) {
-    throw new Error(`items[${index}].authors must be a non-empty array`)
+  if (!raw?.author || typeof raw.author !== 'object') {
+    throw new Error(`items[${index}].author must be an object`)
   }
 
   if (!Array.isArray(raw?.sections) || raw.sections.length === 0) {
     throw new Error(`items[${index}].sections must be a non-empty array`)
   }
 
-  const authors = raw.authors.map((author, authorIndex) => ({
-    name: requireString(author?.name, `items[${index}].authors[${authorIndex}].name`),
-    role: requireString(author?.role, `items[${index}].authors[${authorIndex}].role`),
-    credentials: requireString(
-      author?.credentials,
-      `items[${index}].authors[${authorIndex}].credentials`,
-    ),
-    bio: requireString(author?.bio, `items[${index}].authors[${authorIndex}].bio`),
-    ...(typeof author?.description === 'string' && author.description.trim()
-      ? {description: author.description.trim()}
-      : {}),
-    ...(typeof author?.location === 'string' && author.location.trim()
-      ? {location: author.location.trim()}
-      : {}),
-    isPrimary: author?.isPrimary === true,
-  }))
+  const author = {
+    name: requireString(raw.author?.name, `items[${index}].author.name`),
+    description: requireString(raw.author?.description, `items[${index}].author.description`),
+  }
+
+  const coAuthors = Array.isArray(raw?.coAuthors)
+    ? raw.coAuthors.map((coAuthor, coAuthorIndex) => ({
+        name: requireString(coAuthor?.name, `items[${index}].coAuthors[${coAuthorIndex}].name`),
+        description: requireString(
+          coAuthor?.description,
+          `items[${index}].coAuthors[${coAuthorIndex}].description`,
+        ),
+      }))
+    : []
 
   const references = Array.isArray(raw?.references)
     ? raw.references.map((reference, referenceIndex) => {
@@ -547,7 +547,8 @@ function normalizeArticleSeedItem(raw, index) {
           ? raw.hero.displayMode
           : 'editorial-header',
     },
-    authors,
+    author,
+    coAuthors,
     frontMatter: {
       ...(typeof raw?.frontMatter?.kicker === 'string' && raw.frontMatter.kicker.trim()
         ? {kicker: raw.frontMatter.kicker.trim()}
@@ -757,7 +758,8 @@ async function seedArticles(args) {
         ...(item.hero.coverImageAlt ? {coverImageAlt: item.hero.coverImageAlt} : {}),
         ...(coverImage ? {coverImage} : {}),
       },
-      authors: item.authors,
+      author: item.author,
+      coAuthors: item.coAuthors,
       frontMatter: item.frontMatter,
       sections: item.sections,
       footnotes: item.footnotes,

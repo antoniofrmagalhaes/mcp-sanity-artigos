@@ -2,12 +2,7 @@ import { groq } from "next-sanity";
 
 const articleAuthorProjection = groq`
   name,
-  role,
-  credentials,
-  bio,
-  description,
-  location,
-  isPrimary
+  description
 `;
 
 const portableTextProjection = groq`
@@ -40,7 +35,10 @@ const articleListProjection = groq`
   "coverImage": hero.coverImage.asset->url,
   "coverImageAlt": hero.coverImageAlt,
   "publicationLink": publication.publicationLink,
-  "authors": authors[]{
+  "author": author{
+    ${articleAuthorProjection}
+  },
+  "coAuthors": coAuthors[]{
     ${articleAuthorProjection}
   }
 `;
@@ -102,7 +100,8 @@ const articleSearchFilter = `
     lower(array::join(coalesce(taxonomy.topics, [taxonomy.primaryTopic] + coalesce(taxonomy.secondaryTopics, []), []), " ")) match $search ||
     lower(string(coalesce(sections, []))) match $search ||
     lower(string(coalesce(footnotes, []))) match $search ||
-    lower(array::join(coalesce(authors[].name, []), " ")) match $search ||
+    lower(coalesce(author.name, "")) match $search ||
+    lower(array::join(coalesce(coAuthors[].name, []), " ")) match $search ||
     lower(coalesce(publication.publicationLink.title, publication.journalOrSource, "")) match $search)
 `;
 

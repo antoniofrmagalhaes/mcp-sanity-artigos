@@ -21,12 +21,7 @@ export type ArticlePortableTextBlock = {
 
 export type ArticleAuthor = {
   name: string;
-  role: string;
-  credentials: string;
-  bio: string;
-  description?: string;
-  location?: string;
-  isPrimary?: boolean;
+  description: string;
 };
 
 export type ArticlePublicationLink = {
@@ -43,8 +38,8 @@ export type ArticleListItem = {
   publishedAt: string;
   featured: boolean;
   topics: string[];
-  primaryAuthor: ArticleAuthor;
-  authors: ArticleAuthor[];
+  author: ArticleAuthor;
+  coAuthors: ArticleAuthor[];
   publicationLink?: ArticlePublicationLink;
   displayMode: "cover" | "editorial-header" | "minimal";
   coverImage?: string;
@@ -145,8 +140,4 @@ export function formatArticleDate(value: string) {
   });
 
   return formatter.format(new Date(value)).replace(".", "").toLowerCase();
-}
-
-export function getPrimaryAuthor(authors: ArticleAuthor[]) {
-  return authors.find((author) => author.isPrimary) ?? authors[0];
 }

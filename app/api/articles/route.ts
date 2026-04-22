@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { ArticleAuthor, ArticleListItem } from "@/content/articles-content";
-import { formatArticleDate, getPrimaryAuthor } from "@/content/articles-content";
+import { formatArticleDate } from "@/content/articles-content";
 import { sanityClient } from "@/sanity/lib/client";
 import {
   articlesCountQuery,
@@ -22,7 +22,8 @@ type ArticleQueryItem = {
   publishedAt?: string;
   featured?: boolean;
   topics?: string[];
-  authors?: ArticleAuthor[];
+  author?: ArticleAuthor;
+  coAuthors?: ArticleAuthor[];
   publicationLink?: {
     title?: string;
     href?: string;
@@ -66,15 +67,9 @@ function normalizeArticle(
     !item.excerpt ||
     !item.publishedAt ||
     normalizedTopics.length === 0 ||
-    !Array.isArray(item.authors) ||
-    item.authors.length === 0
+    !item.author?.name ||
+    !item.author?.description
   ) {
-    return null;
-  }
-
-  const primaryAuthor = getPrimaryAuthor(item.authors);
-
-  if (!primaryAuthor) {
     return null;
   }
 
@@ -87,8 +82,8 @@ function normalizeArticle(
     publishedAt: formatArticleDate(item.publishedAt),
     featured: item.featured ?? false,
     topics: normalizedTopics,
-    authors: item.authors,
-    primaryAuthor,
+    author: item.author,
+    coAuthors: Array.isArray(item.coAuthors) ? item.coAuthors : [],
     publicationLink: normalizedPublicationLink,
     displayMode: item.displayMode ?? "editorial-header",
     coverImage: item.coverImage,

@@ -127,7 +127,7 @@ export default function ArticlesIndexClient() {
                                 <span className="block text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
                                   Autoria principal
                                 </span>
-                                <span className="mt-1 block">{featuredArticle.primaryAuthor.name}</span>
+                                <span className="mt-1 block">{featuredArticle.author.name}</span>
                               </p>
                               {featuredArticle.publicationLink ? (
                                 <p>
@@ -165,7 +165,7 @@ export default function ArticlesIndexClient() {
                 <div>
                   <p className="type-kicker-centered text-[var(--color-humanity)]">Todos os artigos</p>
                   <h2 className="mt-3 font-serif text-[52px] leading-[0.96] tracking-[-0.04em] text-[var(--color-trust)]">
-                    Listagem completa
+                    Artigos publicados
                   </h2>
                 </div>
 
@@ -268,7 +268,7 @@ export default function ArticlesIndexClient() {
 
                           <div className="mt-6 space-y-4">
                             <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                              {article.primaryAuthor.name}
+                              {article.author.name}
                             </p>
                             <Link
                               href={`/artigos/${article.slug}`}
@@ -304,7 +304,7 @@ export default function ArticlesIndexClient() {
 
                           <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:justify-end">
                             <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                              {article.primaryAuthor.name}
+                              {article.author.name}
                             </span>
                             <Link
                               href={`/artigos/${article.slug}`}
@@ -402,7 +402,7 @@ export default function ArticlesIndexClient() {
 
                         <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:justify-end">
                           <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                            {article.primaryAuthor.name}
+                            {article.author.name}
                           </span>
                           <Link
                             href={`/artigos/${article.slug}`}
