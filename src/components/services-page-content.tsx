@@ -222,7 +222,7 @@ export function ServicesStructuredApproachSection({
               <p className="section-kicker-inline-label">{content.eyebrow}</p>
             </div>
 
-            <h2 className="mt-4 max-w-[640px] text-[48px] leading-[0.9] tracking-[-0.05em] text-[var(--color-trust)] lg:text-[64px]">
+            <h2 className="mt-4 max-w-[640px] text-[44px] leading-[0.92] tracking-[-0.05em] text-[var(--color-trust)] lg:text-[58px]">
               {content.title}
             </h2>
 
@@ -243,7 +243,7 @@ export function ServicesStructuredApproachSection({
                   {step.eyebrow}
                 </p>
 
-                <h3 className="mt-4 text-[30px] leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)] lg:text-[32px]">
+                <h3 className="mt-4 text-[28px] leading-[1.03] tracking-[-0.03em] text-[var(--color-trust)] lg:text-[30px]">
                   {step.title}
                 </h3>
 
