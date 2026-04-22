@@ -122,11 +122,11 @@ export const mediaAppearancesPageQuery = groq`
   }
 `;
 
-export const featuredArticleQuery = groq`
+export const featuredArticlesQuery = groq`
   *[
     ${articleSearchFilter} &&
     seo.featured == true
-  ] | order(publication.publishedAt desc, _createdAt desc)[0] {
+  ] | order(publication.publishedAt desc, _createdAt desc)[0...7] {
     ${articleListProjection}
   }
 `;
@@ -134,7 +134,7 @@ export const featuredArticleQuery = groq`
 export const articlesListQuery = groq`
   *[
     ${articleSearchFilter} &&
-    (!defined($featuredArticleId) || _id != $featuredArticleId)
+    (!defined($featuredArticleIds) || !(_id in $featuredArticleIds))
   ] | order(publication.publishedAt desc, _createdAt desc)[$start...$end] {
     ${articleListProjection}
   }
@@ -143,7 +143,7 @@ export const articlesListQuery = groq`
 export const articlesCountQuery = groq`
   count(*[
     ${articleSearchFilter} &&
-    (!defined($featuredArticleId) || _id != $featuredArticleId)
+    (!defined($featuredArticleIds) || !(_id in $featuredArticleIds))
   ])
 `;
 

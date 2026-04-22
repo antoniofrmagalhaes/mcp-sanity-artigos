@@ -5,7 +5,7 @@ import { sanityClient } from "@/sanity/lib/client";
 import {
   articlesCountQuery,
   articlesListQuery,
-  featuredArticleQuery,
+  featuredArticlesQuery,
 } from "@/sanity/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +31,8 @@ type ArticleQueryItem = {
   coverImage?: string;
   coverImageAlt?: string;
 };
+
+const FEATURED_ARTICLES_LIMIT = 7;
 
 function parsePositiveInteger(value: string | null, fallback: number) {
   const parsed = Number.parseInt(value ?? "", 10);
@@ -108,7 +110,7 @@ export async function GET(request: NextRequest) {
   if (!sanityClient) {
     return NextResponse.json(
       {
-        featuredArticle: null,
+        featuredArticles: [],
         items: [],
         source: "sanity",
         configured: false,
@@ -133,34 +135,37 @@ export async function GET(request: NextRequest) {
   const end = start + pageSize;
 
   try {
-    const featuredResult = await sanityClient.fetch<ArticleQueryItem | null>(
-      featuredArticleQuery,
+    const featuredResult = await sanityClient.fetch<ArticleQueryItem[]>(
+      featuredArticlesQuery,
       { search },
     );
-    const featuredArticle = normalizeArticle(featuredResult);
-    const featuredArticleId = featuredArticle?.id;
+    const featuredArticles = (Array.isArray(featuredResult) ? featuredResult : [])
+      .map((item) => normalizeArticle(item))
+      .filter((item): item is ArticleListItem => item !== null)
+      .slice(0, FEATURED_ARTICLES_LIMIT);
+    const featuredArticleIds = featuredArticles.map((item) => item.id);
 
     const [listResult, listTotal] = await Promise.all([
       sanityClient.fetch<ArticleQueryItem[]>(articlesListQuery, {
         search,
         start,
         end,
-        featuredArticleId,
+        featuredArticleIds,
       }),
       sanityClient.fetch<number>(articlesCountQuery, {
         search,
-        featuredArticleId,
+        featuredArticleIds,
       }),
     ]);
 
     const items = (Array.isArray(listResult) ? listResult : [])
       .map((item) => normalizeArticle(item))
       .filter((item): item is ArticleListItem => item !== null);
-    const total = listTotal + (featuredArticle ? 1 : 0);
+    const total = listTotal + featuredArticles.length;
     const loadedCount = start + items.length;
 
     return NextResponse.json({
-      featuredArticle,
+      featuredArticles,
       items,
       source: "sanity",
       configured: true,
@@ -173,7 +178,7 @@ export async function GET(request: NextRequest) {
   } catch {
     return NextResponse.json(
       {
-        featuredArticle: null,
+        featuredArticles: [],
         items: [],
         source: "sanity",
         configured: true,

@@ -6,7 +6,7 @@ import type { ArticleListItem } from "@/content/articles-content";
 const DEFAULT_PAGE_SIZE = 6;
 
 type ArticlesResponse = {
-  featuredArticle: ArticleListItem | null;
+  featuredArticles: ArticleListItem[];
   items: ArticleListItem[];
   source: "sanity";
   configured: boolean;
@@ -19,7 +19,7 @@ type ArticlesResponse = {
 };
 
 type UseArticlesResult = {
-  featuredArticle: ArticleListItem | null;
+  featuredArticles: ArticleListItem[];
   articles: ArticleListItem[];
   total: number;
   isLoading: boolean;
@@ -31,7 +31,7 @@ type UseArticlesResult = {
 };
 
 export function useArticles(query: string): UseArticlesResult {
-  const [featuredArticle, setFeaturedArticle] = useState<ArticleListItem | null>(null);
+  const [featuredArticles, setFeaturedArticles] = useState<ArticleListItem[]>([]);
   const [articles, setArticles] = useState<ArticleListItem[]>([]);
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
@@ -76,7 +76,7 @@ export function useArticles(query: string): UseArticlesResult {
           return;
         }
 
-        setFeaturedArticle(data.featuredArticle);
+        setFeaturedArticles(data.featuredArticles ?? []);
         setArticles(data.items);
         setTotal(data.total);
         setHasMore(data.hasMore);
@@ -88,7 +88,7 @@ export function useArticles(query: string): UseArticlesResult {
           return;
         }
 
-        setFeaturedArticle(null);
+        setFeaturedArticles([]);
         setArticles([]);
         setTotal(0);
         setHasMore(false);
@@ -135,7 +135,7 @@ export function useArticles(query: string): UseArticlesResult {
   }
 
   return {
-    featuredArticle,
+    featuredArticles,
     articles,
     total,
     isLoading,
