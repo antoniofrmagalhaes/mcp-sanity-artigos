@@ -1,20 +1,16 @@
-import type { ReactNode } from "react";
+import { cache, type ReactNode } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import SeoJsonLd from "@/components/seo-json-ld";
 import TestArticleNavSlider from "@/components/test-article-nav-slider";
 import type {
-  ArticleAuthor,
   ArticleDetail,
-  ArticleFootnote,
-  ArticleListItem,
   ArticlePortableTextBlock,
   ArticleReference,
   ArticleSection,
 } from "@/content/articles-content";
-import { formatArticleDate } from "@/content/articles-content";
-import { sanityClient } from "@/sanity/lib/client";
-import { articleBySlugQuery } from "@/sanity/lib/queries";
-
-export const dynamic = "force-dynamic";
+import { getArticleBySlugFromSanity, normalizeArticleDetail } from "@/lib/articles-server";
+import { defaultOgImage, siteName, siteUrl } from "@/lib/seo";
 
 type ArticlePageProps = Readonly<{
   params: Promise<{ slug: string }>;
@@ -36,32 +32,10 @@ type SummaryItem = {
   href: string;
 };
 
-type SanityArticle = {
-  _id?: string;
-  cid?: string;
-  slug?: string;
-  title?: string;
-  excerpt?: string;
-  publishedAt?: string;
-  featured?: boolean;
-  topics?: string[];
-  author?: ArticleAuthor;
-  coAuthors?: ArticleAuthor[];
-  publicationLink?: {
-    title?: string;
-    href?: string;
-  };
-  displayMode?: ArticleListItem["displayMode"];
-  coverImage?: string;
-  coverImageAlt?: string;
-  frontMatter?: ArticleDetail["frontMatter"];
-  publication?: ArticleDetail["publication"];
-  sections?: ArticleSection[];
-  footnotes?: ArticleFootnote[];
-  references?: ArticleReference[];
-};
+type SanityArticle = Awaited<ReturnType<typeof getArticleBySlugFromSanity>>;
 
 type ArticlePageData = ArticleDetail & {
+  publishedAtRaw?: string;
   blocks: ArticleBlock[];
   legends: string[];
   referencesNormalized: Array<{
@@ -176,62 +150,10 @@ function flattenSectionBlocks(sections: ArticleSection[]) {
   return blocks;
 }
 
-function normalizeArticleListItem(item: SanityArticle | null | undefined): ArticleListItem | null {
-  const normalizedTopics = Array.isArray(item?.topics)
-    ? item.topics.filter(
-        (topic): topic is string => typeof topic === "string" && topic.trim().length > 0,
-      )
-    : [];
-
-  const normalizedPublicationLink =
-    item?.publicationLink?.title && item.publicationLink.href
-      ? {
-          title: item.publicationLink.title,
-          href: item.publicationLink.href,
-        }
-      : undefined;
-
-  if (
-    !item?._id ||
-    !item.slug ||
-    !item.title ||
-    !item.excerpt ||
-    !item.publishedAt ||
-    normalizedTopics.length === 0 ||
-    !item.author?.name ||
-    !item.author?.description
-  ) {
-    return null;
-  }
-
-  return {
-    id: item._id,
-    cid: item.cid,
-    slug: item.slug,
-    title: item.title,
-    excerpt: item.excerpt,
-    publishedAt: formatArticleDate(item.publishedAt),
-    featured: item.featured ?? false,
-    topics: normalizedTopics,
-    author: item.author,
-    coAuthors: Array.isArray(item.coAuthors) ? item.coAuthors : [],
-    publicationLink: normalizedPublicationLink,
-    displayMode: item.displayMode ?? "editorial-header",
-    coverImage: item.coverImage,
-    coverImageAlt: item.coverImageAlt,
-  };
-}
-
 function normalizeArticle(item: SanityArticle | null | undefined): ArticlePageData | null {
-  const listItem = normalizeArticleListItem(item);
+  const detail = normalizeArticleDetail(item ?? null);
 
-  if (
-    !listItem ||
-    !item?.frontMatter ||
-    !Array.isArray(item.sections) ||
-    !Array.isArray(item.footnotes) ||
-    !Array.isArray(item.references)
-  ) {
+  if (!detail || !item || !Array.isArray(item.footnotes) || !Array.isArray(item.references)) {
     return null;
   }
 
@@ -247,15 +169,62 @@ function normalizeArticle(item: SanityArticle | null | undefined): ArticlePageDa
     .filter(Boolean);
 
   return {
-    ...listItem,
-    frontMatter: item.frontMatter,
-    publication: item.publication ?? {},
-    sections: item.sections,
-    footnotes: item.footnotes,
-    references: item.references,
-    blocks: flattenSectionBlocks(item.sections),
+    ...detail,
+    publishedAtRaw: item.publishedAt,
+    blocks: flattenSectionBlocks(detail.sections),
     legends,
-    referencesNormalized: normalizeReferenceMatches(item.references),
+    referencesNormalized: normalizeReferenceMatches(detail.references),
+  };
+}
+
+const getArticlePageData = cache(async (slug: string) => {
+  const articleResult = await getArticleBySlugFromSanity(slug);
+  return normalizeArticle(articleResult);
+});
+
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await getArticlePageData(slug);
+
+  if (!article) {
+    return {
+      title: "Artigo não encontrado",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const articleUrl = `${siteUrl}/artigos/${article.slug}`;
+  const imageUrl = article.coverImage ?? defaultOgImage;
+
+  return {
+    title: article.title,
+    description: article.excerpt,
+    alternates: {
+      canonical: articleUrl,
+    },
+    openGraph: {
+      type: "article",
+      locale: "pt_BR",
+      url: articleUrl,
+      siteName,
+      title: article.title,
+      description: article.excerpt,
+      images: [
+        {
+          url: imageUrl,
+          alt: article.coverImageAlt ?? article.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      images: [imageUrl],
+    },
   };
 }
 
@@ -286,7 +255,7 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
           href={matchedText}
           target="_blank"
           rel="noreferrer noopener"
-          className="break-all font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+          className="break-all font-bold text-[var(--color-elegance)] underline-offset-4 transition-colors duration-200 hover:underline"
         >
           {matchedText}
         </a>,
@@ -349,7 +318,7 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
           href={href}
           target="_blank"
           rel="noreferrer noopener"
-          className="break-words [overflow-wrap:anywhere] font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+          className="break-words [overflow-wrap:anywhere] font-bold text-[var(--color-elegance)] underline-offset-4 transition-colors duration-200 hover:underline"
         >
           {matchedText}
         </a>,
@@ -408,15 +377,8 @@ function renderTextWithFootnoteIndices(text: string) {
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
-  if (!sanityClient) {
-    notFound();
-  }
-
   const { slug } = await params;
-  const articleResult = await sanityClient.fetch<SanityArticle | null>(articleBySlugQuery, {
-    slug,
-  });
-  const article = normalizeArticle(articleResult);
+  const article = await getArticlePageData(slug);
 
   if (!article) {
     notFound();
@@ -433,16 +395,44 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     });
 
   const sideNavItems = summaryItems.map((item) => ({ href: item.href, label: item.label }));
+  const articleUrl = `${siteUrl}/artigos/${article.slug}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${articleUrl}#article`,
+    mainEntityOfPage: articleUrl,
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.publishedAtRaw,
+    author: [article.author, ...article.coAuthors].map((person) => ({
+      "@type": "Person",
+      name: person.name,
+      description: person.description,
+    })),
+    publisher: {
+      "@type": "Organization",
+      name: siteName,
+      url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: defaultOgImage,
+      },
+    },
+    image: article.coverImage ? [article.coverImage] : [defaultOgImage],
+    articleSection: article.topics,
+    inLanguage: "pt-BR",
+  };
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] py-12 lg:py-16">
+      <SeoJsonLd data={articleJsonLd} />
       <TestArticleNavSlider items={sideNavItems} />
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
         <article className="mx-auto w-full max-w-[860px] border border-[rgba(36,68,62,0.12)] bg-[#f2f0ed] px-8 py-12 shadow-[0_14px_30px_rgba(15,23,42,0.08)] lg:px-14 lg:py-16">
           <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
 
           <header className="flex min-h-[72vh] flex-col justify-between pt-12 text-right lg:min-h-[78vh] lg:pt-14">
-            <h1 className="mx-auto max-w-[650px] pt-24 text-center font-sans text-[22px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)] lg:pt-28">
+            <h1 className="mx-auto max-w-[650px] py-24 text-center font-sans text-[22px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)] lg:pt-28">
               {article.title}
             </h1>
             <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">

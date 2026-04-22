@@ -5,11 +5,15 @@ import { ExternalLink, LayoutGrid, List, Search } from "lucide-react";
 import { useDeferredValue, useState } from "react";
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useArticles } from "@/hooks/use-articles";
+import { type ArticlesResponse, useArticles } from "@/hooks/use-articles";
 import "swiper/css";
 import "swiper/css/pagination";
 
-export default function ArticlesIndexClient() {
+type ArticlesIndexClientProps = {
+  initialData?: ArticlesResponse;
+};
+
+export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIndexClientProps>) {
   const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
   const deferredQuery = useDeferredValue(query);
@@ -25,7 +29,7 @@ export default function ArticlesIndexClient() {
     error,
     hasMore,
     loadMore,
-  } = useArticles(normalizedQuery);
+  } = useArticles(normalizedQuery, initialData);
 
   return (
     <div className="pb-24">
@@ -287,7 +291,7 @@ export default function ArticlesIndexClient() {
               </div>
 
               {isLoading ? (
-                <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                <div className="18 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                   {Array.from({ length: 3 }).map((_, index) => (
                     <div
                       key={`article-skeleton-${index}`}
@@ -311,7 +315,7 @@ export default function ArticlesIndexClient() {
                   ))}
                 </div>
               ) : isEmpty || error ? (
-                <div className="card-surface-warm mt-10 px-6 pb-12 pt-16 text-center">
+                <div className="card-surface-warm 18 px-6 pb-12 pt-16 text-center">
                   <p className="font-serif text-[34px] leading-[1.05] text-[var(--color-trust)]">
                     Nenhum artigo encontrado.
                   </p>
@@ -322,7 +326,7 @@ export default function ArticlesIndexClient() {
               ) : (
                 <>
                   {viewMode === "cards" ? (
-                    <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                    <div className="mt-18 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                       {articles.map((article) => (
                         <Link
                           key={article.slug}
@@ -374,7 +378,7 @@ export default function ArticlesIndexClient() {
                       ))}
                     </div>
                   ) : (
-                    <div className="mt-10 border-t border-[rgba(36,68,62,0.08)]">
+                    <div className="mt-18 border-t border-[rgba(36,68,62,0.08)]">
                       {articles.map((article) => (
                         <Link
                           key={article.slug}
@@ -427,7 +431,7 @@ export default function ArticlesIndexClient() {
                       </button>
                     </div>
                   ) : (
-                    <div className="flex justify-center pt-8">
+                    <div className="flex justify-center pt-16">
                       <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[rgba(36,68,62,0.48)]">
                         Fim dos artigos
                       </p>
@@ -526,7 +530,7 @@ export default function ArticlesIndexClient() {
                       </button>
                     </div>
                   ) : (
-                    <div className="flex justify-center pt-8">
+                    <div className="flex justify-center pt-16">
                       <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[rgba(36,68,62,0.48)]">
                         Fim dos resultados
                       </p>

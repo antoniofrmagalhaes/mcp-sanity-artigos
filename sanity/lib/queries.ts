@@ -152,6 +152,13 @@ export const articleBySlugQuery = groq`
   }
 `;
 
+export const articleSlugsQuery = groq`
+  *[_type == "article" && defined(slug.current)] | order(publication.publishedAt desc, _createdAt desc) {
+    "slug": slug.current,
+    "publishedAt": publication.publishedAt
+  }
+`;
+
 export const relatedArticlesQuery = groq`
   *[
     _type == "article" &&

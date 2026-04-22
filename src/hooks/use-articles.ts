@@ -1,11 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ArticleListItem } from "@/content/articles-content";
+import { DEFAULT_ARTICLES_PAGE_SIZE } from "@/lib/articles-server";
 
-const DEFAULT_PAGE_SIZE = 6;
-
-type ArticlesResponse = {
+export type ArticlesResponse = {
   featuredArticles: ArticleListItem[];
   items: ArticleListItem[];
   source: "sanity";
@@ -30,41 +29,61 @@ type UseArticlesResult = {
   loadMore: () => Promise<void>;
 };
 
-export function useArticles(query: string): UseArticlesResult {
-  const [featuredArticles, setFeaturedArticles] = useState<ArticleListItem[]>([]);
-  const [articles, setArticles] = useState<ArticleListItem[]>([]);
-  const [total, setTotal] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+export function useArticles(query: string, initialData?: ArticlesResponse): UseArticlesResult {
+  const [featuredArticles, setFeaturedArticles] = useState<ArticleListItem[]>(
+    initialData?.featuredArticles ?? [],
+  );
+  const [articles, setArticles] = useState<ArticleListItem[]>(initialData?.items ?? []);
+  const [total, setTotal] = useState(initialData?.total ?? 0);
+  const [isLoading, setIsLoading] = useState(!initialData);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [isEmpty, setIsEmpty] = useState(false);
-  const [hasMore, setHasMore] = useState(false);
-  const [currentPage, setCurrentPage] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  const [isEmpty, setIsEmpty] = useState(Boolean(initialData?.empty));
+  const [hasMore, setHasMore] = useState(Boolean(initialData?.hasMore));
+  const [currentPage, setCurrentPage] = useState(initialData?.page ?? 0);
+  const [error, setError] = useState<string | null>(initialData?.error ?? null);
 
-  async function fetchArticles(page: number) {
-    const params = new URLSearchParams({
-      page: String(page),
-      pageSize: String(DEFAULT_PAGE_SIZE),
-    });
+  const fetchArticles = useCallback(
+    async (page: number) => {
+      const params = new URLSearchParams({
+        page: String(page),
+        pageSize: String(DEFAULT_ARTICLES_PAGE_SIZE),
+      });
 
-    if (query.trim()) {
-      params.set("query", query.trim());
-    }
+      if (query.trim()) {
+        params.set("query", query.trim());
+      }
 
-    const response = await fetch(`/api/articles?${params.toString()}`, {
-      cache: "no-store",
-    });
-    const data = (await response.json()) as ArticlesResponse;
+      const response = await fetch(`/api/articles?${params.toString()}`, {
+        cache: "no-store",
+      });
+      const data = (await response.json()) as ArticlesResponse;
 
-    if (!response.ok) {
-      throw new Error(data.error || "Failed to fetch articles");
-    }
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to fetch articles");
+      }
 
-    return data;
-  }
+      return data;
+    },
+    [query],
+  );
 
   useEffect(() => {
     let isActive = true;
+    const isBlankQuery = query.trim().length === 0;
+
+    if (isBlankQuery && initialData) {
+      setFeaturedArticles(initialData.featuredArticles ?? []);
+      setArticles(initialData.items ?? []);
+      setTotal(initialData.total ?? 0);
+      setHasMore(Boolean(initialData.hasMore));
+      setCurrentPage(initialData.page ?? 1);
+      setIsEmpty(Boolean(initialData.empty));
+      setError(initialData.error ?? null);
+      setIsLoading(false);
+      return () => {
+        isActive = false;
+      };
+    }
 
     async function loadInitialPage() {
       setIsLoading(true);
@@ -111,7 +130,7 @@ export function useArticles(query: string): UseArticlesResult {
     return () => {
       isActive = false;
     };
-  }, [query]);
+  }, [fetchArticles, initialData, query]);
 
   async function loadMore() {
     if (isLoading || isLoadingMore || !hasMore) {
