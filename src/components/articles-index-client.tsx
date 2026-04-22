@@ -88,15 +88,9 @@ export default function ArticlesIndexClient() {
                   {featuredArticle.excerpt}
                 </p>
 
-                <div className="mt-8 flex flex-wrap gap-4 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
-                  <span>{featuredArticle.topics.join(" • ")}</span>
-                  <span>{featuredArticle.publishedAt}</span>
-                  <span>{featuredArticle.primaryAuthor.name}</span>
-                </div>
-
                 <Link
                   href={`/artigos/${featuredArticle.slug}`}
-                  className="action-base type-action-label cta-outline-light mt-10"
+                  className="action-base type-action-label cta-outline-light mt-8"
                 >
                   Ler artigo completo
                 </Link>
