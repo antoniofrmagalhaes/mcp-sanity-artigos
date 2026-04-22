@@ -319,7 +319,7 @@ export default function ArticlesIndexClient() {
                   ))}
                 </div>
               ) : isEmpty || error ? (
-                <div className="mt-10 border border-[rgba(36,68,62,0.08)] px-6 py-12 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
+                <div className="card-surface-warm mt-10 px-6 py-12 text-center">
                   <p className="font-serif text-[34px] leading-[1.05] text-[var(--color-trust)]">
                     Nenhum artigo encontrado.
                   </p>
@@ -478,7 +478,7 @@ export default function ArticlesIndexClient() {
                   ))}
                 </div>
               ) : isEmpty || error ? (
-                <div className="mt-10 border border-[rgba(36,68,62,0.08)] px-6 py-12 text-center shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
+                <div className="card-surface-warm mt-10 px-6 py-12 text-center">
                   <p className="font-serif text-[34px] leading-[1.05] text-[var(--color-trust)]">
                     Nenhum artigo encontrado.
                   </p>
