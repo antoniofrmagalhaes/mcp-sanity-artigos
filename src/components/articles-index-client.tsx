@@ -244,11 +244,11 @@ export default function ArticlesIndexClient() {
                         <span>{article.publishedAt}</span>
                       </div>
 
-                      <h3 className="mt-4 font-serif text-[38px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+                      <h3 className="mt-7 max-w-[920px] font-serif text-[22px] leading-[1.15] tracking-[-0.02em] text-[var(--color-trust)]">
                         {article.title}
                       </h3>
 
-                      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                      <div className="mt-9 flex flex-wrap items-center justify-between gap-4">
                         <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-lightness)]">
                           {article.primaryAuthor.name}
                         </span>
