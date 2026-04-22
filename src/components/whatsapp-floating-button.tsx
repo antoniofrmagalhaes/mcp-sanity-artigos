@@ -13,11 +13,13 @@ export default function WhatsAppFloatingButton() {
   const [badgeCount, setBadgeCount] = useState(0);
   const [showBubble, setShowBubble] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [isWidgetReady, setIsWidgetReady] = useState(false);
 
   const phone = siteContent.layout.announcementBar.phone;
 
   const showTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrollRafRef = useRef<number | null>(null);
 
   const clearTimers = () => {
     if (showTimeoutRef.current) {
@@ -32,43 +34,74 @@ export default function WhatsAppFloatingButton() {
   };
 
   const dismissBubble = () => {
-    console.log("[WA] dismissBubble");
     setShowBubble(false);
     clearTimers();
   };
 
   useEffect(() => {
-    console.log("[WA] mounted");
+    const setupWidget = () => {
+      setIsWidgetReady(true);
 
-    showTimeoutRef.current = setTimeout(() => {
-      console.log("[WA] show bubble + badge 1");
-      setBadgeCount(1);
-      setShowBubble(true);
-    }, 5000);
+      showTimeoutRef.current = setTimeout(() => {
+        setBadgeCount(1);
+        setShowBubble(true);
+      }, 5000);
 
-    hideTimeoutRef.current = setTimeout(() => {
-      console.log("[WA] hide bubble");
-      setShowBubble(false);
-    }, 25000);
+      hideTimeoutRef.current = setTimeout(() => {
+        setShowBubble(false);
+      }, 25000);
+    };
+
+    const hasIdleCallbackApi =
+      typeof window.requestIdleCallback === "function" &&
+      typeof window.cancelIdleCallback === "function";
+
+    if (hasIdleCallbackApi) {
+      const idleId = window.requestIdleCallback(() => {
+        setupWidget();
+      });
+
+      return () => {
+        window.cancelIdleCallback(idleId);
+        clearTimers();
+      };
+    }
+
+    const fallbackId = setTimeout(setupWidget, 1200);
 
     return () => {
-      console.log("[WA] cleanup");
+      clearTimeout(fallbackId);
       clearTimers();
     };
   }, []);
 
   useEffect(() => {
+    if (!isWidgetReady) {
+      return;
+    }
+
     const onScroll = () => {
-      setShowBackToTop(window.scrollY > 280);
+      if (scrollRafRef.current !== null) {
+        return;
+      }
+
+      scrollRafRef.current = window.requestAnimationFrame(() => {
+        setShowBackToTop(window.scrollY > 280);
+        scrollRafRef.current = null;
+      });
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+        scrollRafRef.current = null;
+      }
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [isWidgetReady]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -81,9 +114,7 @@ export default function WhatsAppFloatingButton() {
           "relative transition-all duration-300",
           "w-[min(220px,calc(100vw-92px))] sm:w-[220px]",
           "max-[380px]:hidden",
-          showBubble
-            ? "translate-x-0 opacity-100"
-            : "pointer-events-none translate-x-2 opacity-0",
+          showBubble ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-2 opacity-0",
         ].join(" ")}
       >
         <div className="relative rounded-[8px] border border-[#f1f1f1] bg-white px-3 py-2.5 pr-9 text-left text-[13px] leading-[1.4] text-[#222] shadow-[0_8px_24px_rgba(0,0,0,0.08)] sm:px-4 sm:py-3 sm:pr-10 sm:text-[14px]">
@@ -95,7 +126,6 @@ export default function WhatsAppFloatingButton() {
           >
             <IoClose className="h-3.5 w-3.5" />
           </button>
-
           Oi, como podemos te ajudar?
         </div>
 

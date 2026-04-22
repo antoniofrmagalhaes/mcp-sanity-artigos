@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import localFont from "next/font/local";
 import { Sora } from "next/font/google";
 import { Suspense } from "react";
@@ -6,7 +7,6 @@ import { Suspense } from "react";
 import TrackingLoader from "@/components/tracking-loader.client";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
-import WhatsAppFloatingButton from "@/components/whatsapp-floating-button";
 import SeoJsonLd from "@/components/seo-json-ld";
 import { siteContent } from "@/content/site-content";
 import {
@@ -19,6 +19,10 @@ import {
   siteUrl,
 } from "@/lib/seo";
 import "./globals.css";
+
+const WhatsAppFloatingButton = dynamic(() => import("@/components/whatsapp-floating-button"), {
+  ssr: false,
+});
 
 const sora = Sora({
   subsets: ["latin"],
