@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Clock3, Globe2, Mail, MapPin, Phone } from "lucide-react";
 import { IoLogoLinkedin, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
 import { siteContent } from "@/content/site-content";
@@ -10,9 +11,11 @@ export default function SiteFooter() {
     <footer className="site-bottom-root bg-[var(--color-trust)] text-[#f2ebe2]">
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_200px_180px_291px] lg:px-10">
         <div className="max-w-[450px] md:col-span-2 lg:order-1 lg:col-span-3 xl:order-none xl:col-span-1 lg:max-w-[550px]">
-          <img
+          <Image
             src={footerLogoSrc}
             alt={content.logoAlt}
+            width={401}
+            height={105}
             className="mb-6 h-24 w-auto"
           />
 
@@ -27,7 +30,9 @@ export default function SiteFooter() {
             />
             <SocialIconLink
               ariaLabel="WhatsApp"
-              href={toWhatsAppHref(content.contactItems.find((item) => item.label === "Telefone")?.value)}
+              href={toWhatsAppHref(
+                content.contactItems.find((item) => item.label === "Telefone")?.value,
+              )}
               icon={<IoLogoWhatsapp className="h-4 w-4" />}
               newTab
             />
@@ -138,9 +143,7 @@ function FooterColumn({
 }>) {
   return (
     <div>
-      <h2 className="mb-3 font-serif text-[32px] leading-none text-[#f7f1e8]">
-        {title}
-      </h2>
+      <h2 className="mb-3 font-serif text-[32px] leading-none text-[#f7f1e8]">{title}</h2>
       <div className="mb-6 h-[3px] w-8 bg-[var(--color-elegance)]" />
       <div className="space-y-3">{children}</div>
     </div>
@@ -184,12 +187,8 @@ function ContactItem({
     <div className="flex items-start gap-3">
       <div className="mt-0.5 text-[var(--color-elegance)]">{icon}</div>
       <div>
-        <p className="text-[19px] font-semibold leading-none text-[#f6ede3]">
-          {label}
-        </p>
-        <p className="mt-2 text-[15px] leading-[1.55] text-[#efe3d3]">
-          {value}
-        </p>
+        <p className="text-[19px] font-semibold leading-none text-[#f6ede3]">{label}</p>
+        <p className="mt-2 text-[15px] leading-[1.55] text-[#efe3d3]">{value}</p>
       </div>
     </div>
   );
