@@ -243,7 +243,7 @@ export function ServicesStructuredApproachSection({
                   {step.eyebrow}
                 </p>
 
-                <h3 className="mt-4 text-[46px] leading-[0.92] tracking-[-0.045em] text-[var(--color-trust)] lg:text-[52px]">
+                <h3 className="mt-4 text-[30px] leading-[1.02] tracking-[-0.03em] text-[var(--color-trust)] lg:text-[32px]">
                   {step.title}
                 </h3>
 
