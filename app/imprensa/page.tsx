@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { siteContent } from "@/content/site-content";
 import MediaAppearancesList from "@/components/media-appearances-list";
 import SeoJsonLd from "@/components/seo-json-ld";
@@ -26,7 +25,7 @@ export default function MediaAppearancesPage() {
       <section className="relative overflow-hidden bg-[var(--color-trust)]">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_top_left,rgba(247,244,239,0.08),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
         <div className="mx-auto w-full max-w-[1280px] px-6 py-20 lg:px-10 lg:py-24">
-          <div className="relative grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(280px,0.6fr)] lg:items-end">
+          <div className="relative max-w-[820px]">
             <div className="max-w-[820px]">
               <p className="text-[14px] font-medium uppercase tracking-[0.32em] text-[#d8b68a]">
                 {content.eyebrow}
@@ -38,30 +37,6 @@ export default function MediaAppearancesPage() {
                 {content.description}
               </p>
             </div>
-
-            <aside className="border border-[rgba(216,182,138,0.26)] bg-[rgba(247,244,239,0.06)] p-6 backdrop-blur-[2px]">
-              <p className="text-[12px] font-medium uppercase tracking-[0.28em] text-[#d8b68a]">
-                Autoridade institucional
-              </p>
-              <div className="mt-5 grid gap-4 text-[15px] leading-[1.7] text-[rgba(247,244,239,0.82)]">
-                <p>Base em Belo Horizonte/MG, com atendimento online e nacional.</p>
-                <p>
-                  Participações em mídia, docência e atuação acadêmica reforçam contexto e
-                  autoridade.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-4">
-                <Link
-                  href="/sobre"
-                  className="action-base type-action-label cta-outline-dark-surface"
-                >
-                  Conhecer trajetória
-                </Link>
-                <Link href="/contato" className="action-base type-action-label action-text-warm">
-                  Entrar em contato
-                </Link>
-              </div>
-            </aside>
           </div>
           <div className="mt-16 h-px w-full bg-[linear-gradient(90deg,rgba(216,182,138,0.95),rgba(216,182,138,0))]" />
         </div>
