@@ -64,12 +64,12 @@ export default function SiteHeader() {
           aria-label="Fechar menu"
           onClick={() => setIsDrawerOpen(false)}
           tabIndex={isDrawerOpen ? 0 : -1}
-          className={`fixed inset-0 z-40 bg-[rgba(15,29,26,0.52)] transition-opacity duration-200 ${isDrawerOpen ? "opacity-100" : "opacity-0"}`}
+          className={`fixed inset-0 z-[70] bg-black/62 backdrop-blur-[1px] transition-opacity duration-200 ${isDrawerOpen ? "opacity-100" : "opacity-0"}`}
         />
 
         <div
           id="mobile-navigation-drawer"
-          className={`fixed top-0 right-0 z-50 flex h-dvh w-[min(88vw,360px)] flex-col border-l border-white/10 bg-[var(--color-trust)] px-6 py-6 shadow-[-18px_0_40px_rgba(0,0,0,0.22)] transition-all duration-300 ${isDrawerOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
+          className={`fixed top-0 right-0 z-[80] flex h-dvh w-screen flex-col bg-[var(--color-trust)] px-6 py-6 shadow-[-18px_0_40px_rgba(0,0,0,0.22)] transition-all duration-300 ${isDrawerOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
         >
           <div className="mb-8 flex items-center justify-between">
             <Image
