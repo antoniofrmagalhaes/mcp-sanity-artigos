@@ -1219,14 +1219,13 @@ export const siteContent = {
       listTitle: "Publicações e participações",
       items: [
         {
-          category: "news",
-          title: "Como organizar decisões patrimoniais antes de um inventário",
-          description:
-            "Comentário sobre os cuidados prévios que ajudam a reduzir conflitos familiares e dar mais previsibilidade à condução sucessória.",
-          source: "Jornal Online Exemplo",
+          category: "video",
+          title: "Mutirão de orientações para mulheres na Defensoria Pública de MG",
+          description: "Defensoria Pública de Minas realiza hoje ação a partir das 9 horas.",
+          source: "Bom Dia Minas · Globoplay",
           thumbnail: "/imp1.png",
-          href: "https://g1.com.br",
-          ctaLabel: "Acessar publicação",
+          href: "https://globoplay.globo.com/v/14422533/",
+          ctaLabel: "Assistir",
         },
         {
           category: "video",
