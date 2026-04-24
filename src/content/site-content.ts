@@ -1215,7 +1215,7 @@ export const siteContent = {
       eyebrow: "Imprensa",
       title: "Presença na mídia como referência em temas jurídicos",
       description:
-        "Entrevistas, reportagens e conteúdos em vídeo que reforçam a atuação institucional de Nathália Valadares em Belo Horizonte/MG, com análises qualificadas sobre Direito de Família, Sucessório e Patrimonial.",
+        "Entrevistas, reportagens e conteúdos em vídeo com análises qualificadas sobre questões relevantes do Direito de Família, Sucessório e Patrimonial.",
       listTitle: "Publicações e participações",
       items: [
         {
