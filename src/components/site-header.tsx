@@ -69,7 +69,7 @@ export default function SiteHeader() {
 
         <div
           id="mobile-navigation-drawer"
-          className={`fixed top-0 right-0 z-[80] flex h-dvh w-screen flex-col bg-[var(--color-trust)] px-6 py-6 shadow-[-18px_0_40px_rgba(0,0,0,0.22)] transition-all duration-300 ${isDrawerOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
+          className={`fixed top-0 right-0 z-[80] flex h-dvh w-[min(88vw,360px)] flex-col border-l border-white/10 bg-[var(--color-trust)] px-6 py-6 shadow-[-18px_0_40px_rgba(0,0,0,0.22)] transition-all duration-300 ${isDrawerOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
         >
           <div className="mb-8 flex items-center justify-between">
             <Image
@@ -174,7 +174,7 @@ function MobileNavLink({
         href={href}
         onClick={onClick}
         tabIndex={isDrawerOpen ? 0 : -1}
-        className="action-base type-action-label cta-outline-dark-surface mt-3 px-5 py-4 text-center"
+        className="action-base type-action-label cta-outline-dark-surface w-full px-5 py-4 text-center"
       >
         {label}
       </Link>
