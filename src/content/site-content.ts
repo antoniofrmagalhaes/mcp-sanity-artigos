@@ -1219,13 +1219,13 @@ export const siteContent = {
       listTitle: "Publicações e participações",
       items: [
         {
-          category: "video",
+          category: "news",
           title: "Mutirão de orientações para mulheres na Defensoria Pública de MG",
           description: "Defensoria Pública de Minas realiza hoje ação a partir das 9 horas.",
           source: "Bom Dia Minas · Globoplay",
           thumbnail: "/imp1.png",
           href: "https://globoplay.globo.com/v/14422533/",
-          ctaLabel: "Assistir",
+          ctaLabel: "Acessar publicação",
         },
       ],
     },
