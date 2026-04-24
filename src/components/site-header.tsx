@@ -12,6 +12,8 @@ export default function SiteHeader() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const pathname = usePathname();
   const headerLogoSrc = "/logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg";
+  const mobilePrimaryNavItems = content.navItems.filter((item) => item.label !== "Contato");
+  const mobileContactNavItem = content.navItems.find((item) => item.label === "Contato");
 
   return (
     <header className="site-header-root sticky top-0 z-40 border-b border-white/5 bg-[var(--color-trust)]/95 shadow-[0_10px_24px_rgba(15,29,26,0.08)] backdrop-blur-sm">
@@ -90,7 +92,7 @@ export default function SiteHeader() {
           </div>
 
           <nav className="flex flex-col gap-3 text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--color-transparency)]">
-            {content.navItems.map((item) => (
+            {mobilePrimaryNavItems.map((item) => (
               <MobileNavLink
                 key={item.label}
                 href={item.href}
@@ -101,6 +103,18 @@ export default function SiteHeader() {
               />
             ))}
           </nav>
+
+          {mobileContactNavItem ? (
+            <div className="mt-auto pt-8">
+              <MobileNavLink
+                href={mobileContactNavItem.href}
+                label={mobileContactNavItem.label}
+                isActive={pathname === mobileContactNavItem.href}
+                isDrawerOpen={isDrawerOpen}
+                onClick={() => setIsDrawerOpen(false)}
+              />
+            </div>
+          ) : null}
         </div>
       </div>
     </header>
