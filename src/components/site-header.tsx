@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import { siteContent } from "@/content/site-content";
@@ -16,6 +16,11 @@ export default function SiteHeader() {
   const mobilePrimaryNavItems = content.navItems.filter((item) => item.label !== "Contato");
   const mobileContactNavItem = content.navItems.find((item) => item.label === "Contato");
   const portalTarget = typeof document === "undefined" ? null : document.body;
+  const isMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     if (!isDrawerOpen) {
@@ -78,7 +83,7 @@ export default function SiteHeader() {
         </button>
       </div>
 
-      {portalTarget
+      {isMounted && portalTarget
         ? createPortal(
             <div
               className={`lg:hidden ${isDrawerOpen ? "pointer-events-auto" : "pointer-events-none"}`}
