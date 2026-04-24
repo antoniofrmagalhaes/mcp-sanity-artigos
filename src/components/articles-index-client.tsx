@@ -36,13 +36,13 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
       <section className="bg-[var(--color-trust)]">
         <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:px-10">
           <div className="max-w-[760px]">
-            <p className="type-kicker-centered text-[#d8b68a]">Acervo editorial</p>
+            <p className="type-kicker-centered text-[#d8b68a]">Conteúdo editorial</p>
             <h1 className="mt-4 font-serif text-[48px] leading-[0.92] tracking-[-0.05em] text-[#f7f4ef]">
-              Artigos jurídicos em formato editorial-acadêmico
+              Artigos jurídicos para informar e aprofundar com clareza
             </h1>
             <p className="mt-6 max-w-[640px] text-[18px] leading-[1.7] text-[rgba(247,244,239,0.78)]">
-              Textos autorais estruturados para leitura pública, consulta inicial e aprofundamento
-              em família, sucessões e organização patrimonial.
+              Conteúdos para tirar dúvidas do dia a dia, reunidos a publicações técnicas e
+              científicas que aprofundam temas de família e sucessões de quem entende do assunto.
             </p>
           </div>
 
