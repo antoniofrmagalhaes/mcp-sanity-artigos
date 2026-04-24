@@ -13,6 +13,11 @@ type ActiveVideoOverlay = {
   originalHref: string;
 };
 
+type ActiveNewsOverlay = {
+  title: string;
+  imageSrc: string;
+};
+
 type MediaAppearancesListProps = {
   items: MediaAppearanceItem[];
 };
@@ -96,6 +101,7 @@ function getYoutubeVideoId(url: string) {
 export default function MediaAppearancesList({ items }: MediaAppearancesListProps) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeVideo, setActiveVideo] = useState<ActiveVideoOverlay | null>(null);
+  const [activeNews, setActiveNews] = useState<ActiveNewsOverlay | null>(null);
   const isEmpty = items.length === 0;
   const visibleItems = items.slice(0, visibleCount);
   const hasMore = visibleCount < items.length;
@@ -110,6 +116,13 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
       title: item.title,
       embedUrl,
       originalHref: normalizeExternalHref(item.href),
+    });
+  };
+
+  const openNewsOverlay = (item: MediaAppearanceItem) => {
+    setActiveNews({
+      title: item.title,
+      imageSrc: item.thumbnail,
     });
   };
 
@@ -170,7 +183,12 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                       />
                     </button>
                   ) : (
-                    <>
+                    <button
+                      type="button"
+                      onClick={() => openNewsOverlay(item)}
+                      className="group relative block w-full cursor-pointer text-left"
+                      aria-label={`Ampliar imagem da publicação: ${item.title}`}
+                    >
                       <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(36,68,62,0.02),rgba(36,68,62,0.12))]" />
                       <Image
                         src={item.thumbnail}
@@ -178,9 +196,9 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                         width={920}
                         height={640}
                         sizes="(max-width: 1024px) 100vw, 380px"
-                        className="h-[240px] w-full object-cover sm:h-[300px] lg:h-[320px]"
+                        className="h-[240px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] sm:h-[300px] lg:h-[320px]"
                       />
-                    </>
+                    </button>
                   )}
                 </div>
 
@@ -278,6 +296,26 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
               ) : null}
             </div>
           )
+        ) : null}
+      </SharedOverlay>
+
+      <SharedOverlay
+        isOpen={Boolean(activeNews)}
+        onClose={() => setActiveNews(null)}
+        ariaLabel={activeNews?.title ?? "Imagem ampliada"}
+        closeButtonLabel="Fechar imagem ampliada"
+        containerClassName="max-w-[1200px]"
+      >
+        {activeNews ? (
+          <Image
+            src={activeNews.imageSrc}
+            alt={activeNews.title}
+            width={1600}
+            height={1200}
+            sizes="92vw"
+            className="max-h-[82vh] w-auto max-w-[92vw] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.34)]"
+            priority
+          />
         ) : null}
       </SharedOverlay>
     </>
