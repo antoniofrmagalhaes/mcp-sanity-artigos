@@ -150,16 +150,6 @@ export default function HomeHero() {
 
       <div className="absolute inset-0 z-[1] bg-[linear-gradient(100deg,rgba(12,10,8,0.9)_0%,rgba(12,10,8,0.52)_44%,rgba(12,10,8,0.55)_100%)]" />
       <div className="absolute bottom-0 left-0 right-0 z-[1] h-[240px] bg-[linear-gradient(to_top,rgba(12,10,8,0.95),transparent)]" />
-      <div
-        className={[
-          "absolute left-[calc(var(--hero-left-gutter)-1px)] top-[80px] z-10 h-[calc(100vh-190px)] w-[0.5px]",
-          "bg-[linear-gradient(to_bottom,transparent,rgba(201,169,110,0.22)_18%,rgba(201,169,110,0.14)_82%,transparent)]",
-          "transition-opacity duration-[2000ms] delay-[600ms]",
-          mounted ? "opacity-100" : "opacity-0",
-          "max-[760px]:hidden",
-        ].join(" ")}
-      />
-
       <nav
         className={[
           "absolute left-1/2 top-[58px] z-20 flex -translate-x-1/2 gap-[38px]",
