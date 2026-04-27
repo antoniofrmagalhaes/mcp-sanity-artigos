@@ -150,7 +150,7 @@ export default function HomeHeroV3() {
 
       <nav
         className={[
-          "absolute left-1/2 top-[38px] z-20 flex -translate-x-1/2 gap-[38px]",
+          "absolute left-1/2 top-[58px] z-20 flex -translate-x-1/2 gap-[38px]",
           "transition-opacity duration-1000 delay-[300ms]",
           mounted ? "opacity-100" : "opacity-0",
           "max-[1024px]:hidden",
@@ -160,7 +160,7 @@ export default function HomeHeroV3() {
           <a
             key={item}
             href="#"
-            className="text-[10px] font-normal uppercase tracking-[0.2em] !text-white transition-colors duration-200 hover:text-[#f7f4ef]"
+            className="text-[12px] font-normal uppercase tracking-[0.2em] !text-white/70 transition-colors duration-200 hover:!text-white"
           >
             {item}
           </a>
