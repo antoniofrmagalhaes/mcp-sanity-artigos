@@ -516,12 +516,12 @@ export default function HomeHeroV2() {
 
         .cred {
           position: relative;
-          padding-right: 34px;
-          margin-right: 18px;
+          padding-right: 46px;
+          margin-right: 22px;
         }
 
         .cred + .cred {
-          padding-left: 18px;
+          padding-left: 24px;
         }
 
         .cred::after {
@@ -529,7 +529,7 @@ export default function HomeHeroV2() {
           position: absolute;
           top: 2px;
           bottom: 2px;
-          right: 0;
+          right: 8px;
           width: 0.5px;
           background: rgba(201, 169, 110, 0.25);
         }
