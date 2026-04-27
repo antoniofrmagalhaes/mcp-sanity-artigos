@@ -241,6 +241,8 @@ export default function HomeHeroV2() {
           --gold-light: #e8d4a8;
           --dark: #0c0a08;
           --cream: #f5f0e8;
+          --hero-left-gutter: clamp(24px, 7vw, 132px);
+          --hero-right-gutter: clamp(24px, 5.5vw, 108px);
           --transition: 1.4s cubic-bezier(0.77, 0, 0.18, 1);
           position: relative;
           width: 100vw;
@@ -306,7 +308,7 @@ export default function HomeHeroV2() {
 
         .gold-rule {
           position: absolute;
-          left: calc(7vw - 1px);
+          left: calc(var(--hero-left-gutter) - 1px);
           top: 80px;
           width: 0.5px;
           height: calc(100vh - 190px);
@@ -351,7 +353,7 @@ export default function HomeHeroV2() {
         .logo {
           position: absolute;
           top: 34px;
-          left: 7vw;
+          left: var(--hero-left-gutter);
           z-index: 20;
           opacity: 0;
           animation: fadeUp 0.8s 0.1s forwards;
@@ -376,7 +378,7 @@ export default function HomeHeroV2() {
         .counter {
           position: absolute;
           top: 38px;
-          right: 5.5vw;
+          right: var(--hero-right-gutter);
           z-index: 20;
           font-size: 13px;
           font-weight: 300;
@@ -389,8 +391,8 @@ export default function HomeHeroV2() {
         .content {
           position: relative;
           z-index: 10;
-          padding: 0 7vw;
-          max-width: 660px;
+          margin-left: var(--hero-left-gutter);
+          width: min(660px, calc(100vw - (var(--hero-left-gutter) * 2)));
         }
 
         .eyebrow {
@@ -498,22 +500,28 @@ export default function HomeHeroV2() {
         .credentials {
           position: absolute;
           bottom: 42px;
-          left: 7vw;
+          left: var(--hero-left-gutter);
           z-index: 10;
           display: flex;
-          gap: 0;
+          align-items: flex-start;
+          gap: 30px;
           opacity: 0;
           animation: fadeUp 0.9s 1.3s forwards;
         }
 
         .cred {
-          padding-right: 22px;
-          margin-right: 22px;
-          border-right: 0.5px solid rgba(201, 169, 110, 0.25);
+          position: relative;
+          padding-right: 30px;
         }
 
-        .cred:last-child {
-          border-right: none;
+        .cred:not(:last-child)::after {
+          content: "";
+          position: absolute;
+          top: 2px;
+          bottom: 2px;
+          right: 0;
+          width: 0.5px;
+          background: rgba(201, 169, 110, 0.25);
         }
 
         .cred-label {
@@ -527,13 +535,15 @@ export default function HomeHeroV2() {
         .cred-value {
           font-size: 15px;
           font-weight: 400;
+          letter-spacing: 0.01em;
+          white-space: nowrap;
           color: rgba(245, 240, 232, 0.7);
         }
 
         .slide-caption {
           position: absolute;
           bottom: 46px;
-          right: 5.5vw;
+          right: var(--hero-right-gutter);
           z-index: 10;
           text-align: right;
           opacity: 0;
@@ -561,7 +571,7 @@ export default function HomeHeroV2() {
 
         .progress-rail {
           position: absolute;
-          right: 5.5vw;
+          right: var(--hero-right-gutter);
           top: 50%;
           transform: translateY(-50%);
           z-index: 10;
@@ -624,10 +634,10 @@ export default function HomeHeroV2() {
           }
 
           .credentials {
-            right: 7vw;
-            left: 7vw;
+            right: var(--hero-right-gutter);
+            left: var(--hero-left-gutter);
             flex-wrap: wrap;
-            row-gap: 10px;
+            gap: 14px 28px;
           }
 
           .progress-rail {
@@ -660,6 +670,8 @@ export default function HomeHeroV2() {
 
           .content {
             max-width: none;
+            width: auto;
+            margin-left: 0;
             padding: 0 24px 48px;
           }
 
