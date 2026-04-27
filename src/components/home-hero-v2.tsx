@@ -174,8 +174,8 @@ export default function HomeHeroV2() {
         </p>
 
         <div className="cta-row">
-          <CtaButton className="shadow-[0_18px_36px_rgba(223,172,102,0.18)]">
-            Agendar consulta
+          <CtaButton withIcon={false} className="shadow-[0_18px_36px_rgba(223,172,102,0.18)]">
+            conversar sobre meu caso
           </CtaButton>
           <span className="cta-ghost">Ver serviços</span>
         </div>
