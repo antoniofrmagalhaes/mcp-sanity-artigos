@@ -160,7 +160,7 @@ export default function HomeHeroV3() {
           <a
             key={item}
             href="#"
-            className="text-[10px] font-normal uppercase tracking-[0.2em] text-[#f7f4ef] transition-colors duration-200 hover:text-white"
+            className="text-[10px] font-normal uppercase tracking-[0.2em] !text-white transition-colors duration-200 hover:text-[#f7f4ef]"
           >
             {item}
           </a>
