@@ -446,7 +446,7 @@ export default function HomeHeroV2() {
           font-weight: 300;
           color: rgba(245, 240, 232, 0.55);
           line-height: 1.75;
-          margin-bottom: 46px;
+          margin-bottom: 34px;
           max-width: 400px;
           opacity: 0;
           transform: translateY(16px);
@@ -457,29 +457,33 @@ export default function HomeHeroV2() {
           display: flex;
           align-items: center;
           gap: 30px;
+          padding-top: 8px;
           opacity: 0;
           transform: translateY(14px);
           animation: fadeUp 0.9s 1s forwards;
         }
 
         .cta-primary {
-          background: var(--gold);
-          color: var(--dark);
+          background: linear-gradient(180deg, #f0c688 0%, #dfac66 100%);
+          color: #24443e;
           font-size: 11px;
-          font-weight: 500;
+          font-weight: 600;
           letter-spacing: 0.12em;
           text-transform: uppercase;
           padding: 14px 30px;
           border-radius: 2px;
           border: none;
           cursor: pointer;
+          box-shadow: 0 4px 10px rgba(223, 172, 102, 0.22);
           transition:
             background 0.2s,
+            box-shadow 0.2s,
             transform 0.15s;
         }
 
         .cta-primary:hover {
-          background: var(--gold-light);
+          background: linear-gradient(180deg, #f4cf95 0%, #e3b26f 100%);
+          box-shadow: 0 7px 14px rgba(223, 172, 102, 0.3);
           transform: translateY(-1px);
         }
 
@@ -690,7 +694,7 @@ export default function HomeHeroV2() {
             max-width: none;
             font-size: 14px;
             line-height: 1.65;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
           }
 
           .cta-row {
