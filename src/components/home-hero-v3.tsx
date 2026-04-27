@@ -65,15 +65,15 @@ export default function HomeHeroV3() {
       }
 
       fill.style.transition = "none";
-      fill.style.height = index === current ? "0%" : "0%";
+      fill.style.transform = index === current ? "scaleY(0)" : "scaleY(0)";
     });
 
     const activeFill = fillsRef.current[current];
     if (activeFill) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          activeFill.style.transition = `height ${DURATION}ms linear`;
-          activeFill.style.height = "100%";
+          activeFill.style.transition = `transform ${DURATION}ms linear`;
+          activeFill.style.transform = "scaleY(1)";
         });
       });
     }
@@ -316,7 +316,7 @@ export default function HomeHeroV3() {
             type="button"
             key={`dot-${index}`}
             className={[
-              "w-[2px] overflow-hidden rounded-[2px] border-0 p-0 transition-[height,background-color] duration-200",
+              "relative w-[2px] overflow-hidden rounded-[2px] border-0 p-0 transition-[height,background-color] duration-200",
               index === current
                 ? "h-[34px] bg-[rgba(201,169,110,0.32)]"
                 : "h-[22px] cursor-pointer bg-[rgba(201,169,110,0.18)] hover:h-[30px]",
@@ -325,7 +325,7 @@ export default function HomeHeroV3() {
             aria-label={`Ir para o slide ${index + 1}`}
           >
             <div
-              className="h-0 w-full rounded-[2px] bg-[#c9a96e]"
+              className="absolute inset-x-0 top-0 h-full origin-top scale-y-0 rounded-[2px] bg-[#c9a96e]"
               ref={(element) => {
                 fillsRef.current[index] = element;
               }}
