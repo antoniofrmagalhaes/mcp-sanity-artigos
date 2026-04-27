@@ -173,7 +173,10 @@ export default function HomeHeroV2() {
         </p>
 
         <div className="cta-row">
-          <button type="button" className="cta-primary">
+          <button
+            type="button"
+            className="cta-primary action-base type-action-label cta-primary-gold"
+          >
             Conversar sobre o meu caso
           </button>
           <span className="cta-ghost">Ver serviços</span>
@@ -464,27 +467,8 @@ export default function HomeHeroV2() {
         }
 
         .cta-primary {
-          background: linear-gradient(180deg, #f0c688 0%, #dfac66 100%);
-          color: #24443e;
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          padding: 14px 30px;
-          border-radius: 2px;
-          border: none;
+          border-radius: 0;
           cursor: pointer;
-          box-shadow: 0 4px 10px rgba(223, 172, 102, 0.22);
-          transition:
-            background 0.2s,
-            box-shadow 0.2s,
-            transform 0.15s;
-        }
-
-        .cta-primary:hover {
-          background: linear-gradient(180deg, #f4cf95 0%, #e3b26f 100%);
-          box-shadow: 0 7px 14px rgba(223, 172, 102, 0.3);
-          transform: translateY(-1px);
         }
 
         .cta-ghost {
