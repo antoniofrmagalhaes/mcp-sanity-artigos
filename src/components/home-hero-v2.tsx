@@ -649,8 +649,8 @@ export default function HomeHeroV2() {
 
         @media (max-width: 760px) {
           .hero-v2 {
-            align-items: flex-end;
-            padding: 92px 0 24px;
+            align-items: flex-start;
+            padding-top: 106px;
           }
 
           .gold-rule,
@@ -661,24 +661,13 @@ export default function HomeHeroV2() {
           }
 
           .logo {
-            top: 18px;
-            left: 16px;
-          }
-
-          .logo-name {
-            font-size: 13px;
-            letter-spacing: 0.13em;
-          }
-
-          .logo-sub {
-            font-size: 8px;
-            letter-spacing: 0.2em;
+            top: 24px;
+            left: 24px;
           }
 
           .counter {
-            top: 22px;
-            right: 16px;
-            font-size: 11px;
+            top: 28px;
+            right: 24px;
           }
 
           .content {
@@ -687,60 +676,31 @@ export default function HomeHeroV2() {
             top: auto;
             transform: none;
             max-width: none;
-            width: calc(100% - 24px);
-            margin: 0 12px;
-            padding: 18px 14px 14px;
-            border: 1px solid rgba(201, 169, 110, 0.2);
-            background: linear-gradient(
-              180deg,
-              rgba(12, 10, 8, 0.58) 0%,
-              rgba(12, 10, 8, 0.44) 100%
-            );
-            backdrop-filter: blur(2px);
+            width: auto;
+            padding: 0 24px 48px;
           }
 
           .eyebrow {
-            gap: 10px;
-            margin-bottom: 12px;
-          }
-
-          .eyebrow-line {
-            width: 24px;
-          }
-
-          .eyebrow-text {
-            font-size: 9px;
-            letter-spacing: 0.16em;
+            margin-bottom: 20px;
           }
 
           .headline {
-            font-size: clamp(28px, 13vw, 45px);
-            line-height: 1.02;
-            margin-bottom: 10px;
+            font-size: clamp(34px, 11vw, 52px);
+            line-height: 1.05;
+            margin-bottom: 18px;
           }
 
           .subhead {
             max-width: none;
-            font-size: 13px;
-            line-height: 1.48;
-            margin-bottom: 16px;
+            font-size: 14px;
+            line-height: 1.65;
+            margin-bottom: 24px;
           }
 
           .cta-row {
-            flex-direction: row;
-            align-items: center;
-            gap: 14px;
-            padding-top: 0;
-          }
-
-          .cta-primary {
-            font-size: 10px;
-            padding: 11px 14px;
-          }
-
-          .cta-ghost {
-            font-size: 10px;
-            letter-spacing: 0.12em;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
           }
         }
       `}</style>
