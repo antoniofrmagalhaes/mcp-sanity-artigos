@@ -20,13 +20,15 @@ const outfit = Outfit({
 
 const DURATION = 5500;
 
-function pad(n: number) {
-  return n < 10 ? `0${n}` : `${n}`;
-}
-
 export default function HomeHero() {
   const content = siteContent.pages.home.hero;
   const navigationItems = siteContent.layout.header.navItems;
+  const contactNavigationItem = navigationItems.find(
+    (item) => item.href === "/contato" || item.label.toLowerCase() === "contato",
+  ) ?? { href: "/contato", label: "Contato" };
+  const centeredNavigationItems = navigationItems.filter(
+    (item) => item.href !== contactNavigationItem.href,
+  );
   const slides = HOME_HERO_V2_SLIDES.map((slide, index) => ({
     ...slide,
     context: content.slideTexts[index]?.context ?? slide.context,
@@ -166,7 +168,7 @@ export default function HomeHero() {
           "max-[1024px]:hidden",
         ].join(" ")}
       >
-        {navigationItems.map((item) => (
+        {centeredNavigationItems.map((item) => (
           <Link
             key={item.label}
             href={item.href}
@@ -197,13 +199,18 @@ export default function HomeHero() {
 
       <div
         className={[
-          `absolute right-[var(--hero-right-gutter)] top-[38px] z-20 text-[13px] font-light tracking-[0.1em] text-[rgba(201,169,110,0.45)] ${cormorantGaramond.className}`,
+          "absolute right-[var(--hero-right-gutter)] top-[46px] z-20",
           "transition-opacity duration-1000 delay-[300ms]",
           mounted ? "opacity-100" : "opacity-0",
-          "max-[760px]:top-7",
+          "max-[1024px]:hidden",
         ].join(" ")}
       >
-        {pad(current + 1)} / {pad(slides.length)}
+        <Link
+          href={contactNavigationItem.href}
+          className="inline-flex items-center justify-center border border-white/75 px-5 py-[8px] text-[11px] font-normal uppercase tracking-[0.16em] text-white/88 transition-colors duration-200 hover:bg-white hover:text-[#0c0a08]"
+        >
+          {contactNavigationItem.label}
+        </Link>
       </div>
 
       <div
