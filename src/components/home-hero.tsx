@@ -266,7 +266,7 @@ export default function HomeHero() {
           </CtaButton>
           <Link
             href={content.secondaryCta.href}
-            className="border-b border-[rgba(245,240,232,0.25)] pb-[2px] text-[11px] font-normal uppercase tracking-[0.14em] !text-white transition-colors duration-200 hover:border-[rgba(245,240,232,0.7)] hover:!text-[#f5f0e8] max-[760px]:hidden"
+            className="border-b border-[rgba(245,240,232,0.25)] pb-[2px] text-[11px] font-normal uppercase tracking-[0.14em] !text-white opacity-70 transition-[opacity,color,border-color] duration-200 hover:border-[rgba(245,240,232,0.7)] hover:!text-[#f5f0e8] hover:opacity-100 max-[760px]:hidden"
           >
             {content.secondaryCta.label}
           </Link>
