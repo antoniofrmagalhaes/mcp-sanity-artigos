@@ -65,15 +65,15 @@ export default function HomeHeroV3() {
       }
 
       fill.style.transition = "none";
-      fill.style.transform = index === current ? "scaleY(0)" : "scaleY(0)";
+      fill.style.clipPath = "inset(0 0 100% 0)";
     });
 
     const activeFill = fillsRef.current[current];
     if (activeFill) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          activeFill.style.transition = `transform ${DURATION}ms linear`;
-          activeFill.style.transform = "scaleY(1)";
+          activeFill.style.transition = `clip-path ${DURATION}ms linear`;
+          activeFill.style.clipPath = "inset(0 0 0 0)";
         });
       });
     }
@@ -325,7 +325,7 @@ export default function HomeHeroV3() {
             aria-label={`Ir para o slide ${index + 1}`}
           >
             <div
-              className="absolute inset-x-0 top-0 h-full origin-top scale-y-0 rounded-[2px] bg-[#c9a96e]"
+              className="absolute inset-x-0 top-0 h-full rounded-[2px] bg-[#c9a96e] [clip-path:inset(0_0_100%_0)]"
               ref={(element) => {
                 fillsRef.current[index] = element;
               }}
