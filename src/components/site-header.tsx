@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
@@ -187,10 +187,6 @@ function DesktopNavLink({
       className={`group inline-flex items-center gap-2 transition-colors duration-200 hover:text-[var(--color-humanity)] ${isActive ? "text-[var(--color-humanity)]" : ""}`}
     >
       <span>{label}</span>
-      <ArrowRight
-        className={`h-3.5 w-3.5 transition-all duration-200 ${isActive ? "translate-x-1 opacity-100" : "opacity-0 group-hover:translate-x-1 group-hover:opacity-100"}`}
-        aria-hidden="true"
-      />
     </Link>
   );
 }
@@ -229,10 +225,6 @@ function MobileNavLink({
       className={`group flex items-center justify-between border-b border-white/10 py-3 transition-colors duration-200 hover:text-[var(--color-humanity)] ${isActive ? "text-[var(--color-humanity)]" : ""}`}
     >
       <span>{label}</span>
-      <ArrowRight
-        className={`h-4 w-4 transition-transform duration-200 ${isActive ? "translate-x-1" : "group-hover:translate-x-1"}`}
-        aria-hidden="true"
-      />
     </Link>
   );
 }
