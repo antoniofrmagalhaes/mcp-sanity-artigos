@@ -509,29 +509,22 @@ export default function HomeHeroV2() {
           z-index: 10;
           display: flex;
           align-items: flex-start;
-          gap: 30px;
+          gap: 0;
           opacity: 0;
           animation: fadeUp 0.9s 1.3s forwards;
         }
 
         .cred {
-          position: relative;
-          padding-right: 46px;
-          margin-right: 22px;
+          padding: 0 24px 0 0;
         }
 
         .cred + .cred {
           padding-left: 24px;
+          border-left: 0.5px solid rgba(201, 169, 110, 0.25);
         }
 
-        .cred::after {
-          content: "";
-          position: absolute;
-          top: 2px;
-          bottom: 2px;
-          right: 8px;
-          width: 0.5px;
-          background: rgba(201, 169, 110, 0.25);
+        .cred:last-child {
+          border-right: 0.5px solid rgba(201, 169, 110, 0.25);
         }
 
         .cred-label {
