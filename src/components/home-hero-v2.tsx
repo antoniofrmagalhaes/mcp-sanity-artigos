@@ -389,10 +389,15 @@ export default function HomeHeroV2() {
         }
 
         .content {
-          position: relative;
+          position: absolute;
           z-index: 10;
-          margin-left: var(--hero-left-gutter);
-          width: min(660px, calc(100vw - (var(--hero-left-gutter) * 2)));
+          left: var(--hero-left-gutter);
+          top: 50%;
+          transform: translateY(-50%);
+          width: min(
+            660px,
+            calc(100vw - var(--hero-left-gutter) - var(--hero-right-gutter) - 80px)
+          );
         }
 
         .eyebrow {
@@ -669,9 +674,12 @@ export default function HomeHeroV2() {
           }
 
           .content {
+            position: relative;
+            left: auto;
+            top: auto;
+            transform: none;
             max-width: none;
             width: auto;
-            margin-left: 0;
             padding: 0 24px 48px;
           }
 
