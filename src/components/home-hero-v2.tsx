@@ -516,10 +516,10 @@ export default function HomeHeroV2() {
 
         .cred {
           position: relative;
-          padding-right: 30px;
+          padding-right: 38px;
         }
 
-        .cred:not(:last-child)::after {
+        .cred::after {
           content: "";
           position: absolute;
           top: 2px;
