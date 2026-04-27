@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
+import CtaButton from "./cta-button";
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -173,12 +174,9 @@ export default function HomeHeroV2() {
         </p>
 
         <div className="cta-row">
-          <button
-            type="button"
-            className="cta-primary action-base type-action-label cta-primary-gold"
-          >
-            Conversar sobre o meu caso
-          </button>
+          <CtaButton className="shadow-[0_18px_36px_rgba(223,172,102,0.18)]">
+            Agendar consulta
+          </CtaButton>
           <span className="cta-ghost">Ver serviços</span>
         </div>
       </div>
@@ -464,11 +462,6 @@ export default function HomeHeroV2() {
           opacity: 0;
           transform: translateY(14px);
           animation: fadeUp 0.9s 1s forwards;
-        }
-
-        .cta-primary {
-          border-radius: 0;
-          cursor: pointer;
         }
 
         .cta-ghost {
