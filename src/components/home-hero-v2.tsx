@@ -676,7 +676,7 @@ export default function HomeHeroV2() {
             top: auto;
             transform: none;
             max-width: none;
-            width: auto;
+            width: 100%;
             padding: 0 24px;
           }
 
