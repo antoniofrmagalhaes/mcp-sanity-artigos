@@ -207,7 +207,7 @@ export default function HomeHero() {
       >
         <Link
           href={contactNavigationItem.href}
-          className="inline-flex items-center justify-center border border-white/75 px-5 py-[8px] text-[11px] font-normal uppercase tracking-[0.16em] text-white transition-colors duration-200 hover:bg-white hover:text-[#24443e]"
+          className="inline-flex items-center justify-center border border-white/75 px-5 py-[8px] text-[11px] font-normal uppercase tracking-[0.16em] !text-white transition-colors duration-200 hover:bg-white hover:!text-[#24443e]"
         >
           {contactNavigationItem.label}
         </Link>
