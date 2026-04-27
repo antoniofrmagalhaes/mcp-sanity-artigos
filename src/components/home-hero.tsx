@@ -1,290 +1,346 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
 import CtaButton from "./cta-button";
-import HomeHeroBackgroundMedia from "./home-hero-background-media";
-import { siteContent } from "@/content/site-content";
-import {
-  DEFAULT_SITE_PALETTE,
-  type HeroDividerStyle,
-} from "./site-style";
+import { HOME_HERO_V2_SLIDES } from "./home-hero-slides";
 
-const HOME_HERO_BACKGROUND_STYLE = "fill";
-const HOME_HERO_BACKGROUND_HEX = DEFAULT_SITE_PALETTE.background;
-const HOME_HERO_DIVIDER_STYLE: HeroDividerStyle = "editorial-triptych";
-const HOME_HERO_VARIANT = "v5";
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
+});
 
-function getHeroDividerClasses(
-  dividerStyle: HeroDividerStyle,
-  isEditorialVariant: boolean,
-) {
-  const baseFloatingWrapper = isEditorialVariant
-    ? "absolute bottom-0 left-1/2 z-20 w-[calc(100%-32px)] max-w-[1180px] -translate-x-1/2 translate-y-1/2 sm:w-[min(100%-48px,1180px)]"
-    : "absolute bottom-0 left-1/2 w-[calc(100%-32px)] max-w-[920px] -translate-x-1/2 translate-y-1/2 sm:w-[min(100%-48px,920px)]";
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
 
-  switch (dividerStyle) {
-    case "highlight-cards-split":
-      return {
-        wrapper: `${baseFloatingWrapper} z-20 grid gap-px overflow-hidden border border-[rgba(160,128,93,0.24)] bg-[rgba(160,128,93,0.16)] md:grid-cols-3`,
-        item: "flex min-h-[108px] items-center justify-center bg-[#efe4d5] px-7 py-6 text-center",
-        text: "type-hero-highlight text-[var(--color-trust)]",
-      };
-    case "highlight-cards-outline":
-      return {
-        wrapper: `${baseFloatingWrapper} z-20 grid gap-4 md:grid-cols-3`,
-        item: "flex min-h-[108px] items-center justify-center border border-[rgba(160,128,93,0.36)] bg-[rgba(247,241,232,0.72)] px-7 py-6 text-center backdrop-blur-[2px]",
-        text: "type-hero-highlight text-[var(--color-trust)]",
-      };
-    case "highlight-band-dark":
-      return {
-        wrapper: `${baseFloatingWrapper} z-20 grid overflow-hidden border border-[rgba(247,244,239,0.12)] bg-[var(--color-trust)] shadow-[0_18px_40px_rgba(36,68,62,0.18)] md:grid-cols-3`,
-        item: "flex min-h-[108px] items-center justify-center border-b border-[rgba(247,244,239,0.12)] px-7 py-6 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0",
-        text: "type-hero-highlight text-[var(--color-transparency)]",
-      };
-    case "highlight-list-minimal":
-      return {
-        wrapper: `${baseFloatingWrapper} z-20 grid border-y border-[rgba(160,128,93,0.32)] bg-[rgba(247,241,232,0.84)] md:grid-cols-3`,
-        item: "flex min-h-[84px] items-center justify-center px-6 py-5 text-center border-b border-[rgba(160,128,93,0.22)] last:border-b-0 md:min-h-[92px] md:border-b-0 md:border-r md:last:border-r-0",
-        text: "type-action-label text-[var(--color-trust)]",
-      };
-    case "editorial-triptych":
-      return {
-        wrapper:
-          "absolute bottom-0 left-0 z-20 grid w-full translate-y-1/2 overflow-hidden border-y border-[rgba(160,128,93,0.28)] bg-[var(--card-bg-warm)] md:grid-cols-3",
-        item: "flex min-h-[108px] items-center justify-center border-b border-[rgba(160,128,93,0.18)] px-8 py-7 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0",
-        text: "type-hero-highlight text-[var(--color-trust)]",
-      };
-    case "highlight-cards":
-    default:
-      return {
-        wrapper: `card-surface-warm ${baseFloatingWrapper} z-20 grid overflow-hidden md:grid-cols-3`,
-        item: "relative flex min-h-[108px] flex-col justify-center border-b border-[rgba(36,68,62,0.08)] px-7 py-6 text-center last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0",
-        text: "type-hero-highlight text-[var(--color-trust)]",
-      };
-  }
-}
+const DURATION = 5500;
 
-function isFloatingHeroDivider(dividerStyle: HeroDividerStyle) {
-  return (
-    dividerStyle === "highlight-cards" ||
-    dividerStyle === "highlight-cards-split" ||
-    dividerStyle === "highlight-cards-outline" ||
-    dividerStyle === "highlight-band-dark" ||
-    dividerStyle === "highlight-list-minimal" ||
-    dividerStyle === "editorial-triptych"
-  );
-}
-
-function renderNonFloatingHeroDivider(
-  dividerStyle: HeroDividerStyle,
-  highlights: string[],
-) {
-  if (dividerStyle === "authority-rule") {
-    return (
-      <div className="relative z-20 mt-4 px-6 sm:px-8 lg:px-10" aria-hidden="true">
-        <div className="mx-auto w-full max-w-[1280px] border-b border-[var(--color-trust)]" />
-      </div>
-    );
-  }
-
-  if (dividerStyle === "icon-repeat-band") {
-    return (
-      <div
-        className="hero-icon-repeat-band relative z-20 mt-2 border-y border-[rgba(36,68,62,0.18)] bg-[rgba(247,241,232,0.72)]"
-        aria-hidden="true"
-      >
-        <div
-          className="h-[84px] w-full bg-repeat-x bg-center opacity-70 sm:h-[96px]"
-          style={{
-            backgroundImage: "url('/icon.svg')",
-            backgroundSize: "auto 54px",
-          }}
-        />
-      </div>
-    );
-  }
-
-  if (dividerStyle === "icon-repeat-band-dark") {
-    return (
-      <div
-        className="relative z-20 mt-2 border-y border-[rgba(247,244,239,0.2)] bg-[var(--color-trust)]"
-        aria-hidden="true"
-      >
-        <div
-          className="h-[86px] w-full bg-repeat-x bg-center opacity-35 sm:h-[98px]"
-          style={{
-            backgroundImage: "url('/icon.svg')",
-            backgroundSize: "auto 56px",
-          }}
-        />
-      </div>
-    );
-  }
-
-  if (dividerStyle === "icon-repeat-strip-thin") {
-    return (
-      <div
-        className="relative z-20 mt-3 border-y border-[rgba(160,128,93,0.34)] bg-[rgba(232,220,203,0.56)]"
-        aria-hidden="true"
-      >
-        <div
-          className="h-[52px] w-full bg-repeat-x bg-center opacity-45"
-          style={{
-            backgroundImage: "url('/icon.svg')",
-            backgroundSize: "auto 26px",
-          }}
-        />
-      </div>
-    );
-  }
-
-  if (dividerStyle === "asymmetric-highlight-panel") {
-    const [firstHighlight, secondHighlight, thirdHighlight] = highlights;
-
-    return (
-      <div className="relative z-20 mt-6 px-6 sm:px-8 lg:px-10">
-        <div className="mx-auto grid w-full max-w-[1280px] overflow-hidden border border-[rgba(160,128,93,0.26)] bg-[rgba(247,241,232,0.74)] md:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)]">
-          <div className="flex min-h-[168px] items-center border-b border-[rgba(160,128,93,0.18)] px-8 py-8 md:min-h-[196px] md:border-b-0 md:border-r">
-            <p className="font-serif text-[28px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] sm:text-[34px]">
-              {firstHighlight}
-            </p>
-          </div>
-
-          <div className="grid">
-            <div className="flex min-h-[84px] items-center border-b border-[rgba(160,128,93,0.18)] px-8 py-6">
-              <p className="type-hero-highlight text-[var(--color-trust)]">{secondHighlight}</p>
-            </div>
-            <div className="flex min-h-[84px] items-center px-8 py-6">
-              <p className="type-hero-highlight text-[var(--color-trust)]">{thirdHighlight}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return null;
-}
-
-function hexToRgbTriplet(value: string) {
-  const normalizedValue = value.replace("#", "");
-  const isShortHex = normalizedValue.length === 3;
-  const safeValue = isShortHex
-    ? normalizedValue
-        .split("")
-        .map((character) => `${character}${character}`)
-        .join("")
-    : normalizedValue;
-
-  const red = Number.parseInt(safeValue.slice(0, 2), 16);
-  const green = Number.parseInt(safeValue.slice(2, 4), 16);
-  const blue = Number.parseInt(safeValue.slice(4, 6), 16);
-
-  if ([red, green, blue].some((channel) => Number.isNaN(channel))) {
-    return "36 68 62";
-  }
-
-  return `${red} ${green} ${blue}`;
+function pad(n: number) {
+  return n < 10 ? `0${n}` : `${n}`;
 }
 
 export default function HomeHero() {
-  const content = siteContent.pages.home.hero;
-  const isEditorialVariant = false;
-  const isVideoBackgroundVariant = true;
-  const videoOverlayClassName = "bg-[rgba(247,244,239,0.72)]";
-  const usesEditorialLayout = isEditorialVariant || isVideoBackgroundVariant;
-  const heroDividerClasses = getHeroDividerClasses(HOME_HERO_DIVIDER_STYLE, usesEditorialLayout);
-  const usesFloatingDivider = isFloatingHeroDivider(HOME_HERO_DIVIDER_STYLE);
-  const backgroundRgb = hexToRgbTriplet(HOME_HERO_BACKGROUND_HEX);
+  const [current, setCurrent] = useState(0);
+  const [mounted, setMounted] = useState(false);
+  const [captionVisible, setCaptionVisible] = useState(false);
+  const fillsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const captionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setMounted(true);
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    const showCurrentSlide = () => {
+      setCurrent((previous) => (previous + 1) % HOME_HERO_V2_SLIDES.length);
+    };
+
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+    }
+
+    timerRef.current = setInterval(showCurrentSlide, DURATION);
+
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+      }
+    };
+  }, [current]);
+
+  useEffect(() => {
+    fillsRef.current.forEach((fill, index) => {
+      if (!fill) {
+        return;
+      }
+
+      fill.style.transition = "none";
+      fill.style.clipPath = "inset(0 0 100% 0)";
+    });
+
+    const activeFill = fillsRef.current[current];
+    if (activeFill) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          activeFill.style.transition = `clip-path ${DURATION}ms linear`;
+          activeFill.style.clipPath = "inset(0 0 0 0)";
+        });
+      });
+    }
+
+    const resetFrame = requestAnimationFrame(() => {
+      setCaptionVisible(false);
+    });
+
+    if (captionTimerRef.current) {
+      clearTimeout(captionTimerRef.current);
+    }
+
+    captionTimerRef.current = setTimeout(() => {
+      setCaptionVisible(true);
+    }, 500);
+
+    return () => {
+      cancelAnimationFrame(resetFrame);
+
+      if (captionTimerRef.current) {
+        clearTimeout(captionTimerRef.current);
+      }
+    };
+  }, [current]);
 
   return (
     <section
-      data-hero-style={isVideoBackgroundVariant ? "estilo_3" : "padrao"}
-      data-hero-background-style={HOME_HERO_BACKGROUND_STYLE}
-      data-layout-variant={HOME_HERO_VARIANT}
+      className={[
+        "relative flex h-screen min-h-screen w-screen items-center overflow-hidden bg-[#0c0a08]",
+        "max-[760px]:[--hero-left-gutter:32px] max-[760px]:[--hero-right-gutter:32px]",
+        outfit.className,
+      ].join(" ")}
       style={
         {
-          "--hero-background-fill": HOME_HERO_BACKGROUND_HEX,
-          "--hero-background-fill-rgb": backgroundRgb,
-          "--hero-background-focus": HOME_HERO_BACKGROUND_HEX,
-          "--hero-background-focus-rgb": backgroundRgb,
-          "--hero-background-none": HOME_HERO_BACKGROUND_HEX,
-        } as React.CSSProperties
+          "--hero-left-gutter": "clamp(24px,7vw,132px)",
+          "--hero-right-gutter": "clamp(24px,5.5vw,108px)",
+        } as CSSProperties
       }
-      className="hero-root relative"
     >
-      <div className="hero-stage relative overflow-hidden">
-        {isVideoBackgroundVariant ? (
-          <>
-            <HomeHeroBackgroundMedia
-              videoSrc={content.media.videoSrc}
-            />
-            <div className={`hero-video-overlay absolute inset-0 ${videoOverlayClassName}`} />
-          </>
-        ) : null}
-
-        <div
-          className={`hero-content-shell mx-auto grid min-h-[680px] w-full max-w-[1280px] items-center gap-10 px-6 pb-24 pt-18 lg:px-10 lg:pt-24 ${
-            usesEditorialLayout
-              ? usesFloatingDivider
-                ? "lg:pb-32"
-                : "lg:pb-20"
-              : usesFloatingDivider
-                ? "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-32"
-                : "lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.68fr)] lg:pb-18"
-          }`}
-        >
+      <div className="absolute inset-0">
+        {HOME_HERO_V2_SLIDES.map((slide, index) => (
           <div
-            className={`hero-content relative z-10 ${
-              usesEditorialLayout ? "max-w-[720px]" : "max-w-[840px]"
-            }`}
+            key={`slide-${index}`}
+            className={[
+              "absolute inset-0 transition-opacity duration-[1400ms] [transition-timing-function:cubic-bezier(0.77,0,0.18,1)]",
+              index === current ? "opacity-100" : "opacity-0",
+            ].join(" ")}
           >
-            <div className="hero-kicker section-kicker-inline">
-              <p className="section-kicker-inline-label">{content.eyebrow}</p>
-            </div>
-
-            <h1
-              className="hero-title type-section-title mt-5 max-w-[880px] text-[var(--color-trust)]"
-              style={
-                usesEditorialLayout
-                  ? ({
-                      fontFamily: "var(--font-family-sans)",
-                      fontWeight: "500",
-                    } as React.CSSProperties)
-                  : undefined
-              }
-            >
-              {content.title}
-            </h1>
-
-            <p className="hero-description type-section-body mt-6 max-w-[580px] text-[rgba(36,68,62,0.74)]">
-              {content.description}
-            </p>
-
-            <div className="mt-10 flex gap-4">
-              <CtaButton
-                href={content.cta.href}
-                className="shadow-[0_18px_36px_rgba(223,172,102,0.18)]"
-              >
-                {content.cta.label}
-              </CtaButton>
-            </div>
-
-            <div className="mt-10 h-px w-28 bg-[linear-gradient(90deg,var(--color-humanity),rgba(203,170,139,0))]" />
+            <img
+              src={slide.src}
+              alt={slide.caption}
+              className={[
+                "h-full w-full object-cover object-top",
+                "[filter:brightness(0.36)_saturate(0.55)]",
+                "transition-transform duration-[9000ms] [transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)]",
+                index === current ? "scale-100" : "scale-[1.07]",
+              ].join(" ")}
+            />
           </div>
+        ))}
+      </div>
+
+      <div className="absolute inset-0 z-[1] bg-[linear-gradient(100deg,rgba(12,10,8,0.9)_0%,rgba(12,10,8,0.52)_44%,rgba(12,10,8,0.55)_100%)]" />
+      <div className="absolute bottom-0 left-0 right-0 z-[1] h-[240px] bg-[linear-gradient(to_top,rgba(12,10,8,0.95),transparent)]" />
+      <div
+        className={[
+          "absolute left-[calc(var(--hero-left-gutter)-1px)] top-[80px] z-10 h-[calc(100vh-190px)] w-[0.5px]",
+          "bg-[linear-gradient(to_bottom,transparent,rgba(201,169,110,0.22)_18%,rgba(201,169,110,0.14)_82%,transparent)]",
+          "transition-opacity duration-[2000ms] delay-[600ms]",
+          mounted ? "opacity-100" : "opacity-0",
+          "max-[760px]:hidden",
+        ].join(" ")}
+      />
+
+      <nav
+        className={[
+          "absolute left-1/2 top-[58px] z-20 flex -translate-x-1/2 gap-[38px]",
+          "transition-opacity duration-1000 delay-[300ms]",
+          mounted ? "opacity-100" : "opacity-0",
+          "max-[1024px]:hidden",
+        ].join(" ")}
+      >
+        {[
+          { label: "Início", href: "/" },
+          { label: "Sobre", href: "/sobre" },
+          { label: "Serviços", href: "/servicos" },
+          { label: "Imprensa", href: "/imprensa" },
+          { label: "Artigos", href: "/artigos" },
+          { label: "Contato", href: "/contato" },
+        ].map((item) => (
+          <Link
+            key={item.label}
+            href={item.href}
+            className="text-[12px] font-normal uppercase tracking-[0.2em] !text-white/70 transition-colors duration-200 hover:!text-white"
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+
+      <div
+        className={[
+          "absolute left-[var(--hero-left-gutter)] top-[34px] z-20",
+          "translate-y-4 transition-all duration-[800ms] delay-[100ms]",
+          mounted ? "translate-y-0 opacity-100" : "opacity-0",
+          "max-[760px]:top-6",
+        ].join(" ")}
+      >
+        <div
+          className={`text-[15px] font-normal uppercase tracking-[0.14em] text-[#f5f0e8] ${cormorantGaramond.className}`}
+        >
+          Nathália Valadares
+        </div>
+        <div className="mt-[3px] text-[9px] uppercase tracking-[0.22em] text-[#c9a96e]">
+          Advocacia · Família &amp; Sucessões
         </div>
       </div>
 
-      {usesFloatingDivider ? (
-        <div className={heroDividerClasses.wrapper}>
-          {content.highlights.map((highlight) => (
-            <div key={highlight} className={heroDividerClasses.item}>
-              <p className={heroDividerClasses.text}>{highlight}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
+      <div
+        className={[
+          `absolute right-[var(--hero-right-gutter)] top-[38px] z-20 text-[13px] font-light tracking-[0.1em] text-[rgba(201,169,110,0.45)] ${cormorantGaramond.className}`,
+          "transition-opacity duration-1000 delay-[300ms]",
+          mounted ? "opacity-100" : "opacity-0",
+          "max-[760px]:top-7",
+        ].join(" ")}
+      >
+        {pad(current + 1)} / {pad(HOME_HERO_V2_SLIDES.length)}
+      </div>
 
-      {!usesFloatingDivider
-        ? renderNonFloatingHeroDivider(HOME_HERO_DIVIDER_STYLE, content.highlights)
-        : null}
+      <div
+        className={[
+          "absolute left-[var(--hero-left-gutter)] top-1/2 z-10 w-[min(660px,calc(100vw-var(--hero-left-gutter)-var(--hero-right-gutter)-80px))] -translate-y-1/2",
+          "max-[760px]:right-[var(--hero-right-gutter)] max-[760px]:w-auto",
+        ].join(" ")}
+      >
+        <div
+          className={[
+            "mb-[26px] flex translate-y-4 items-center gap-[14px] transition-all duration-[900ms] delay-[350ms]",
+            mounted ? "translate-y-0 opacity-100" : "opacity-0",
+            "max-[760px]:mb-5",
+          ].join(" ")}
+        >
+          <div className="h-px w-8 shrink-0 bg-[#c9a96e]" />
+          <span className="text-[10px] font-normal uppercase tracking-[0.2em] text-[#c9a96e]">
+            Direito de Família e Sucessões · Belo Horizonte
+          </span>
+        </div>
+
+        <h1
+          className={[
+            `mb-[22px] text-[clamp(44px,5.8vw,78px)] font-light leading-[1.07] text-[#f5f0e8] ${cormorantGaramond.className}`,
+            "translate-y-[22px] transition-all duration-1000 delay-[550ms]",
+            mounted ? "translate-y-0 opacity-100" : "opacity-0",
+            "max-[1024px]:text-[clamp(36px,9vw,68px)]",
+            "max-[760px]:mb-[18px] max-[760px]:text-[clamp(34px,11vw,52px)] max-[760px]:leading-[1.05]",
+          ].join(" ")}
+        >
+          Firmeza.
+          <br />
+          Cuidado.
+          <br />
+          <em className="italic text-[#e8d4a8]">Clareza jurídica.</em>
+        </h1>
+
+        <p
+          className={[
+            "mb-[34px] max-w-[400px] translate-y-4 text-[clamp(13px,1.3vw,15px)] font-light leading-[1.75] text-[rgba(245,240,232,0.55)] transition-all duration-[900ms] delay-[800ms]",
+            mounted ? "translate-y-0 opacity-100" : "opacity-0",
+            "max-[760px]:mb-6 max-[760px]:max-w-none max-[760px]:text-[14px] max-[760px]:leading-[1.65]",
+          ].join(" ")}
+        >
+          Advocacia especializada em família, inventário e planejamento sucessório.
+          <br />
+          Atendimento presencial em BH e online em todo o Brasil.
+        </p>
+
+        <div
+          className={[
+            "flex translate-y-[14px] items-center gap-[30px] pt-7 transition-all duration-[900ms] delay-1000",
+            mounted ? "translate-y-0 opacity-100" : "opacity-0",
+            "max-[760px]:flex-col max-[760px]:items-start max-[760px]:gap-4",
+          ].join(" ")}
+        >
+          <CtaButton withIcon={false} className="shadow-[0_18px_36px_rgba(223,172,102,0.18)]">
+            conversar sobre meu caso
+          </CtaButton>
+          <span className="cursor-pointer border-b border-[rgba(245,240,232,0.25)] pb-[2px] text-[11px] font-normal uppercase tracking-[0.14em] text-[rgba(245,240,232,0.45)] transition-colors duration-200 hover:border-[rgba(245,240,232,0.7)] hover:text-[#f5f0e8]">
+            Ver serviços
+          </span>
+        </div>
+      </div>
+
+      <div
+        className={[
+          "absolute bottom-[42px] left-[var(--hero-left-gutter)] right-[var(--hero-right-gutter)] z-10 flex flex-wrap items-start gap-y-[14px] gap-x-7",
+          "translate-y-4 transition-all duration-[900ms] delay-[1300ms]",
+          mounted ? "translate-y-0 opacity-100" : "opacity-0",
+          "max-[760px]:hidden",
+        ].join(" ")}
+      >
+        {[
+          { label: "Formação", value: "Mestra em Direito" },
+          { label: "Associação", value: "IBDFAM" },
+          { label: "Publicação", value: "Autora · Docente" },
+          { label: "Atendimento", value: "Nacional" },
+        ].map((credential, index, array) => (
+          <div
+            key={credential.label}
+            className={[
+              "pr-6",
+              index > 0 ? "border-l border-[rgba(201,169,110,0.25)] pl-6" : "",
+              index === array.length - 1 ? "border-r border-[rgba(201,169,110,0.25)]" : "",
+            ].join(" ")}
+          >
+            <div className="mb-1 text-[9px] uppercase tracking-[0.18em] text-[#c9a96e]">
+              {credential.label}
+            </div>
+            <div
+              className={`whitespace-nowrap text-[15px] font-normal tracking-[0.01em] text-[rgba(245,240,232,0.7)] ${cormorantGaramond.className}`}
+            >
+              {credential.value}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div
+        className={[
+          "absolute bottom-[46px] right-[var(--hero-right-gutter)] z-10 text-right transition-opacity duration-700",
+          captionVisible ? "opacity-100" : "opacity-0",
+          "max-[760px]:hidden",
+        ].join(" ")}
+      >
+        <div className="mb-1 text-[9px] uppercase tracking-[0.18em] text-[#c9a96e]">
+          {HOME_HERO_V2_SLIDES[current]?.context}
+        </div>
+        <div
+          className={`text-[13px] font-light italic text-[rgba(245,240,232,0.45)] ${cormorantGaramond.className}`}
+        >
+          {HOME_HERO_V2_SLIDES[current]?.caption}
+        </div>
+      </div>
+
+      <div className="absolute right-[var(--hero-right-gutter)] top-1/2 z-10 flex -translate-y-1/2 flex-col items-center gap-[10px] max-[1024px]:right-[3vw] max-[760px]:hidden">
+        {HOME_HERO_V2_SLIDES.map((_, index) => (
+          <button
+            type="button"
+            key={`dot-${index}`}
+            className={[
+              "relative w-[2px] overflow-hidden rounded-[2px] border-0 p-0 transition-[height,background-color] duration-200",
+              index === current
+                ? "h-[34px] bg-[rgba(201,169,110,0.32)]"
+                : "h-[22px] cursor-pointer bg-[rgba(201,169,110,0.18)] hover:h-[30px]",
+            ].join(" ")}
+            onClick={() => setCurrent(index)}
+            aria-label={`Ir para o slide ${index + 1}`}
+          >
+            <div
+              className="absolute inset-x-0 top-0 h-full rounded-[2px] bg-[#c9a96e] [clip-path:inset(0_0_100%_0)]"
+              ref={(element) => {
+                fillsRef.current[index] = element;
+              }}
+            />
+          </button>
+        ))}
+      </div>
     </section>
   );
 }
