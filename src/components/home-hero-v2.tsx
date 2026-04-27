@@ -506,10 +506,12 @@ export default function HomeHeroV2() {
           position: absolute;
           bottom: 42px;
           left: var(--hero-left-gutter);
+          right: var(--hero-right-gutter);
           z-index: 10;
           display: flex;
           align-items: flex-start;
-          gap: 0;
+          flex-wrap: wrap;
+          gap: 14px 28px;
           opacity: 0;
           animation: fadeUp 0.9s 1.3s forwards;
         }
@@ -634,13 +636,6 @@ export default function HomeHeroV2() {
 
           .headline {
             font-size: clamp(36px, 9vw, 68px);
-          }
-
-          .credentials {
-            right: var(--hero-right-gutter);
-            left: var(--hero-left-gutter);
-            flex-wrap: wrap;
-            gap: 14px 28px;
           }
 
           .progress-rail {
