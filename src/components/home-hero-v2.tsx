@@ -243,8 +243,9 @@ export default function HomeHeroV2() {
           --cream: #f5f0e8;
           --transition: 1.4s cubic-bezier(0.77, 0, 0.18, 1);
           position: relative;
-          width: 100%;
-          min-height: 100svh;
+          width: 100vw;
+          height: 100vh;
+          min-height: 100vh;
           overflow: hidden;
           display: flex;
           align-items: center;
@@ -637,7 +638,6 @@ export default function HomeHeroV2() {
         @media (max-width: 760px) {
           .hero-v2 {
             align-items: flex-start;
-            min-height: 100dvh;
             padding-top: 106px;
           }
 
