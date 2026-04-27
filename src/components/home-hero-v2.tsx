@@ -649,8 +649,8 @@ export default function HomeHeroV2() {
 
         @media (max-width: 760px) {
           .hero-v2 {
-            align-items: flex-start;
-            padding-top: 106px;
+            align-items: center;
+            padding-top: 0;
           }
 
           .gold-rule,
@@ -677,7 +677,7 @@ export default function HomeHeroV2() {
             transform: none;
             max-width: none;
             width: auto;
-            padding: 0 24px 48px;
+            padding: 0 24px;
           }
 
           .eyebrow {
