@@ -458,7 +458,7 @@ export default function HomeHeroV2() {
           display: flex;
           align-items: center;
           gap: 30px;
-          padding-top: 8px;
+          padding-top: 18px;
           opacity: 0;
           transform: translateY(14px);
           animation: fadeUp 0.9s 1s forwards;
