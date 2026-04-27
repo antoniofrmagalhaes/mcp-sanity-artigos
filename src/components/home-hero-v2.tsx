@@ -662,12 +662,12 @@ export default function HomeHeroV2() {
 
           .logo {
             top: 24px;
-            left: 24px;
+            left: 32px;
           }
 
           .counter {
             top: 28px;
-            right: 24px;
+            right: 32px;
           }
 
           .content {
@@ -677,7 +677,7 @@ export default function HomeHeroV2() {
             transform: none;
             max-width: none;
             width: 100%;
-            padding: 0 24px;
+            padding: 0 32px;
           }
 
           .eyebrow {
