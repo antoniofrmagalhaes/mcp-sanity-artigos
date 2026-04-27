@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import CtaButton from "./cta-button";
 import { HOME_HERO_V2_SLIDES } from "./home-hero-slides";
+import { siteContent } from "@/content/site-content";
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -24,6 +25,14 @@ function pad(n: number) {
 }
 
 export default function HomeHero() {
+  const content = siteContent.pages.home.hero;
+  const navigationItems = siteContent.layout.header.navItems;
+  const slides = HOME_HERO_V2_SLIDES.map((slide, index) => ({
+    ...slide,
+    context: content.slideTexts[index]?.context ?? slide.context,
+    caption: content.slideTexts[index]?.caption ?? slide.caption,
+  }));
+  const slideCount = slides.length;
   const [current, setCurrent] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [captionVisible, setCaptionVisible] = useState(false);
@@ -43,7 +52,7 @@ export default function HomeHero() {
 
   useEffect(() => {
     const showCurrentSlide = () => {
-      setCurrent((previous) => (previous + 1) % HOME_HERO_V2_SLIDES.length);
+      setCurrent((previous) => (previous + 1) % slideCount);
     };
 
     if (timerRef.current) {
@@ -57,10 +66,10 @@ export default function HomeHero() {
         clearInterval(timerRef.current);
       }
     };
-  }, [current]);
+  }, [current, slideCount]);
 
   useEffect(() => {
-    fillsRef.current.forEach((fill, index) => {
+    fillsRef.current.forEach((fill) => {
       if (!fill) {
         return;
       }
@@ -115,7 +124,7 @@ export default function HomeHero() {
       }
     >
       <div className="absolute inset-0">
-        {HOME_HERO_V2_SLIDES.map((slide, index) => (
+        {slides.map((slide, index) => (
           <div
             key={`slide-${index}`}
             className={[
@@ -157,14 +166,7 @@ export default function HomeHero() {
           "max-[1024px]:hidden",
         ].join(" ")}
       >
-        {[
-          { label: "Início", href: "/" },
-          { label: "Sobre", href: "/sobre" },
-          { label: "Serviços", href: "/servicos" },
-          { label: "Imprensa", href: "/imprensa" },
-          { label: "Artigos", href: "/artigos" },
-          { label: "Contato", href: "/contato" },
-        ].map((item) => (
+        {navigationItems.map((item) => (
           <Link
             key={item.label}
             href={item.href}
@@ -186,10 +188,10 @@ export default function HomeHero() {
         <div
           className={`text-[15px] font-normal uppercase tracking-[0.14em] text-[#f5f0e8] ${cormorantGaramond.className}`}
         >
-          Nathália Valadares
+          {content.brandName}
         </div>
         <div className="mt-[3px] text-[9px] uppercase tracking-[0.22em] text-[#c9a96e]">
-          Advocacia · Família &amp; Sucessões
+          {content.brandSubtitle}
         </div>
       </div>
 
@@ -201,7 +203,7 @@ export default function HomeHero() {
           "max-[760px]:top-7",
         ].join(" ")}
       >
-        {pad(current + 1)} / {pad(HOME_HERO_V2_SLIDES.length)}
+        {pad(current + 1)} / {pad(slides.length)}
       </div>
 
       <div
@@ -219,7 +221,7 @@ export default function HomeHero() {
         >
           <div className="h-px w-8 shrink-0 bg-[#c9a96e]" />
           <span className="text-[10px] font-normal uppercase tracking-[0.2em] text-[#c9a96e]">
-            Direito de Família e Sucessões · Belo Horizonte
+            {content.kicker}
           </span>
         </div>
 
@@ -232,11 +234,11 @@ export default function HomeHero() {
             "max-[760px]:mb-[18px] max-[760px]:text-[clamp(34px,11vw,52px)] max-[760px]:leading-[1.05]",
           ].join(" ")}
         >
-          Firmeza.
+          {content.titleLines[0]}
           <br />
-          Cuidado.
+          {content.titleLines[1]}
           <br />
-          <em className="italic text-[#e8d4a8]">Clareza jurídica.</em>
+          <em className="italic text-[#e8d4a8]">{content.emphasizedTitle}</em>
         </h1>
 
         <p
@@ -246,9 +248,9 @@ export default function HomeHero() {
             "max-[760px]:mb-6 max-[760px]:max-w-none max-[760px]:text-[14px] max-[760px]:leading-[1.65]",
           ].join(" ")}
         >
-          Advocacia especializada em família, inventário e planejamento sucessório.
+          {content.descriptionLines[0]}
           <br />
-          Atendimento presencial em BH e online em todo o Brasil.
+          {content.descriptionLines[1]}
         </p>
 
         <div
@@ -258,12 +260,19 @@ export default function HomeHero() {
             "max-[760px]:flex-col max-[760px]:items-start max-[760px]:gap-4",
           ].join(" ")}
         >
-          <CtaButton withIcon={false} className="shadow-[0_18px_36px_rgba(223,172,102,0.18)]">
-            conversar sobre meu caso
+          <CtaButton
+            withIcon={false}
+            href={content.primaryCta.href}
+            className="shadow-[0_18px_36px_rgba(223,172,102,0.18)]"
+          >
+            {content.primaryCta.label}
           </CtaButton>
-          <span className="cursor-pointer border-b border-[rgba(245,240,232,0.25)] pb-[2px] text-[11px] font-normal uppercase tracking-[0.14em] text-[rgba(245,240,232,0.45)] transition-colors duration-200 hover:border-[rgba(245,240,232,0.7)] hover:text-[#f5f0e8]">
-            Ver serviços
-          </span>
+          <Link
+            href={content.secondaryCta.href}
+            className="border-b border-[rgba(245,240,232,0.25)] pb-[2px] text-[11px] font-normal uppercase tracking-[0.14em] text-[rgba(245,240,232,0.45)] transition-colors duration-200 hover:border-[rgba(245,240,232,0.7)] hover:text-[#f5f0e8]"
+          >
+            {content.secondaryCta.label}
+          </Link>
         </div>
       </div>
 
@@ -275,12 +284,7 @@ export default function HomeHero() {
           "max-[760px]:hidden",
         ].join(" ")}
       >
-        {[
-          { label: "Formação", value: "Mestra em Direito" },
-          { label: "Associação", value: "IBDFAM" },
-          { label: "Publicação", value: "Autora · Docente" },
-          { label: "Atendimento", value: "Nacional" },
-        ].map((credential, index, array) => (
+        {content.credentials.map((credential, index, array) => (
           <div
             key={credential.label}
             className={[
@@ -309,17 +313,17 @@ export default function HomeHero() {
         ].join(" ")}
       >
         <div className="mb-1 text-[9px] uppercase tracking-[0.18em] text-[#c9a96e]">
-          {HOME_HERO_V2_SLIDES[current]?.context}
+          {slides[current]?.context}
         </div>
         <div
           className={`text-[13px] font-light italic text-[rgba(245,240,232,0.45)] ${cormorantGaramond.className}`}
         >
-          {HOME_HERO_V2_SLIDES[current]?.caption}
+          {slides[current]?.caption}
         </div>
       </div>
 
       <div className="absolute right-[var(--hero-right-gutter)] top-1/2 z-10 flex -translate-y-1/2 flex-col items-center gap-[10px] max-[1024px]:right-[3vw] max-[760px]:hidden">
-        {HOME_HERO_V2_SLIDES.map((_, index) => (
+        {slides.map((_, index) => (
           <button
             type="button"
             key={`dot-${index}`}

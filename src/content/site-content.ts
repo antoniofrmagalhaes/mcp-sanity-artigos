@@ -617,6 +617,41 @@ export const siteContent = {
         title: "Família e sucessões tratadas com firmeza, cuidado e clareza.",
         description:
           "Atuação em Belo Horizonte/MG, com atendimento online e nacional para decisões estratégicas em Direito de Família, inventário, partilha e planejamento sucessório.",
+        brandName: "Nathália Valadares",
+        brandSubtitle: "Advocacia · Família & Sucessões",
+        kicker: "Direito de Família e Sucessões · Belo Horizonte",
+        titleLines: ["Firmeza.", "Cuidado."],
+        emphasizedTitle: "Clareza jurídica.",
+        descriptionLines: [
+          "Advocacia especializada em família, inventário e planejamento sucessório.",
+          "Atendimento presencial em BH e online em todo o Brasil.",
+        ],
+        primaryCta: {
+          label: "conversar sobre meu caso",
+          message: "Olá, gostaria de conversar sobre meu caso em Direito de Família e Sucessões.",
+          href: buildWhatsAppHref(
+            officePhone,
+            "Olá, gostaria de conversar sobre meu caso em Direito de Família e Sucessões.",
+          ),
+        },
+        secondaryCta: {
+          label: "Ver serviços",
+          href: "/servicos",
+        },
+        credentials: [
+          { label: "Formação", value: "Mestra em Direito" },
+          { label: "Associação", value: "IBDFAM" },
+          { label: "Publicação", value: "Autora · Docente" },
+          { label: "Atendimento", value: "Nacional" },
+        ],
+        slideTexts: [
+          { context: "Mídia", caption: "TV Globo — Bom Dia Minas" },
+          { context: "Mídia", caption: "Canal Via Justiça — AMAGIS" },
+          { context: "Mídia", caption: "Rádio América FM 107.1" },
+          { context: "Televisão", caption: "Programa Ei Gente! — TV" },
+          { context: "Palestras", caption: "Palestra — Pompéu é Agro" },
+          { context: "Docência", caption: "CEDIN — Pós em Direito de Família" },
+        ],
         cta: {
           label: "Agendar Consulta",
           href: "/agendar-consulta",
