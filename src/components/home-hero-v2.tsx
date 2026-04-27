@@ -649,6 +649,7 @@ export default function HomeHeroV2() {
 
         @media (max-width: 760px) {
           .hero-v2 {
+            --hero-mobile-gutter: 32px;
             align-items: center;
             padding-top: 0;
           }
@@ -662,12 +663,12 @@ export default function HomeHeroV2() {
 
           .logo {
             top: 24px;
-            left: 32px;
+            left: var(--hero-mobile-gutter);
           }
 
           .counter {
             top: 28px;
-            right: 32px;
+            right: var(--hero-mobile-gutter);
           }
 
           .content {
@@ -676,8 +677,9 @@ export default function HomeHeroV2() {
             top: auto;
             transform: none;
             max-width: none;
-            width: 100%;
-            padding: 0 32px;
+            width: calc(100% - (var(--hero-mobile-gutter) * 2));
+            margin-left: var(--hero-mobile-gutter);
+            padding: 0;
           }
 
           .eyebrow {
