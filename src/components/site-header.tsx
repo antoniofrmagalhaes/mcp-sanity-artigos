@@ -43,6 +43,10 @@ export default function SiteHeader() {
     };
   }, [isDrawerOpen]);
 
+  if (pathname === "/") {
+    return null;
+  }
+
   return (
     <header className="site-header-root sticky top-0 z-[90] border-b border-white/5 bg-[var(--color-trust)]/95 shadow-[0_10px_24px_rgba(15,29,26,0.08)] backdrop-blur-sm">
       <div className="mx-auto flex h-[82px] w-full max-w-[1280px] items-center justify-between gap-8 px-6 lg:px-10">
