@@ -142,6 +142,29 @@ export type SiteContent = {
         eyebrow: string;
         title: string;
         description: string;
+        brandName: string;
+        brandSubtitle: string;
+        kicker: string;
+        titleLines: [string, string];
+        emphasizedTitle: string;
+        descriptionLines: [string, string];
+        primaryCta: {
+          label: string;
+          message: string;
+          href: string;
+        };
+        secondaryCta: {
+          label: string;
+          href: string;
+        };
+        credentials: {
+          label: string;
+          value: string;
+        }[];
+        slideTexts: {
+          context: string;
+          caption: string;
+        }[];
         cta: {
           label: string;
           href: string;
