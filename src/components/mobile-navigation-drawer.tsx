@@ -144,7 +144,7 @@ function MobileNavLink({
         href={href}
         onClick={onClick}
         tabIndex={isDrawerOpen ? 0 : -1}
-        className="action-base type-action-label cta-outline-dark-surface w-full px-5 py-4 text-center"
+        className="action-base type-action-label cta-outline-dark-surface cta-no-lift w-full px-5 py-4 text-center"
       >
         {label}
       </Link>

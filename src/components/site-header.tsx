@@ -73,7 +73,7 @@ function DesktopNavLink({
     return (
       <Link
         href={href}
-        className={`action-base type-action-label cta-outline-dark-surface ${isActive ? "opacity-100" : ""}`}
+        className={`action-base type-action-label cta-outline-dark-surface cta-no-lift ${isActive ? "opacity-100" : ""}`}
       >
         {label}
       </Link>

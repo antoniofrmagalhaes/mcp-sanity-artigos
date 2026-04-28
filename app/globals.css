@@ -302,6 +302,10 @@ button {
   opacity: 0.8;
 }
 
+.cta-no-lift:hover {
+  transform: none;
+}
+
 .action-text-warm {
   color: var(--color-elegance);
   transition: opacity 200ms ease;
