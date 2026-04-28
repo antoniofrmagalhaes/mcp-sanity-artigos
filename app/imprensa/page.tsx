@@ -27,13 +27,11 @@ export default function MediaAppearancesPage() {
         <div className="mx-auto w-full max-w-[1280px] px-6 py-20 lg:px-10 lg:py-24">
           <div className="relative max-w-[820px]">
             <div className="max-w-[820px]">
-              <p className="text-[14px] font-medium uppercase tracking-[0.32em] text-[#d8b68a]">
-                {content.eyebrow}
-              </p>
-              <h1 className="mt-4 font-serif text-[46px] leading-[0.94] tracking-[-0.05em] text-[#f7f4ef] sm:text-[58px] lg:text-[48px]">
+              <p className="type-kicker-centered text-[#d8b68a]">{content.eyebrow}</p>
+              <h1 className="type-section-title mt-4 text-[#f7f4ef] [--type-section-title-line-height:0.94] [--type-section-title-size:clamp(2.125rem,7vw,3.625rem)]">
                 {content.title}
               </h1>
-              <p className="mt-6 text-[18px] leading-[1.75] text-[rgba(247,244,239,0.78)]">
+              <p className="type-section-body mt-6 text-[rgba(247,244,239,0.78)] [--type-section-body-line-height:1.75]">
                 {content.description}
               </p>
             </div>
@@ -45,13 +43,11 @@ export default function MediaAppearancesPage() {
       <section className="py-20">
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           <div className="max-w-[760px]">
-            <p className="text-[12px] font-medium uppercase tracking-[0.26em] text-[var(--color-humanity)]">
-              Prova institucional
-            </p>
-            <h2 className="mt-4 font-serif text-[40px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)]">
+            <p className="type-kicker-centered text-[var(--color-humanity)]">Prova institucional</p>
+            <h2 className="type-section-title mt-4 text-[var(--color-trust)] [--type-section-title-line-height:0.98] [--type-section-title-size:clamp(1.75rem,5.6vw,2.5rem)] [--type-section-title-tracking:-0.04em]">
               Aparições editoriais que ampliam a relevância da atuação
             </h2>
-            <p className="mt-5 text-[17px] leading-[1.8] text-[rgba(36,68,62,0.74)]">
+            <p className="type-section-body mt-5 text-[rgba(36,68,62,0.74)] [--type-section-body-line-height:1.8]">
               Esta página reúne entrevistas, reportagens e vídeos usados como sinais públicos de
               autoridade, recorrência temática e presença institucional.
             </p>

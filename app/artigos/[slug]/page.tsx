@@ -432,25 +432,25 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
 
           <header className="flex min-h-[72vh] flex-col justify-between pt-12 text-right lg:min-h-[78vh] lg:pt-14">
-            <h1 className="mx-auto max-w-[650px] py-24 text-center font-sans text-[22px] font-medium uppercase leading-[1.35] tracking-[0.01em] text-[var(--color-trust)] lg:pt-28">
+            <h1 className="type-card-title mx-auto max-w-[650px] break-words py-24 text-center uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.35] [--type-card-title-size:clamp(1.125rem,3.2vw,1.375rem)] [--type-card-title-tracking:0.01em] lg:pt-28 [overflow-wrap:anywhere]">
               {article.title}
             </h1>
             <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
               <div>
-                <p className="font-serif text-[22px] font-semibold leading-[1.15]">
+                <p className="type-card-title [--type-card-title-line-height:1.15] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)]">
                   {article.author.name}
                 </p>
-                <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
+                <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45]">
                   {article.author.description}
                 </p>
               </div>
 
               {article.coAuthors.map((coAuthor) => (
                 <div key={coAuthor.name}>
-                  <p className="font-serif text-[22px] font-semibold leading-[1.15]">
+                  <p className="type-card-title [--type-card-title-line-height:1.15] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)]">
                     {coAuthor.name}
                   </p>
-                  <p className="ml-auto mt-4 max-w-[680px] font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.92)]">
+                  <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45]">
                     {coAuthor.description}
                   </p>
                 </div>
@@ -458,11 +458,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </div>
 
             <section className="mx-auto mt-14 w-full max-w-[720px] text-center">
-              <h2 className="font-serif text-[22px] uppercase leading-[1.1] tracking-[0.03em] text-[var(--color-trust)]">
+              <h2 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.1] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.03em]">
                 Sumário
               </h2>
               <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-              <p className="mx-auto mt-5 max-w-[690px] text-left font-serif text-[16px] leading-[1.35] text-[rgba(36,68,62,0.95)]">
+              <p className="type-paragraph-body mx-auto mt-5 max-w-[690px] text-left text-[rgba(36,68,62,0.95)] [--type-paragraph-body-line-height:1.35]">
                 {summaryItems.map((item) => (
                   <a
                     key={item.label}
@@ -484,7 +484,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <h2
                     key={`${block.id}-${block.number}-${block.title}`}
                     id={block.id}
-                    className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.01em] text-[var(--color-trust)]"
+                    className="type-card-title break-words uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.01em] [overflow-wrap:anywhere]"
                   >
                     <span className="mr-3">{block.number}</span>
                     {block.title}
@@ -496,7 +496,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 return (
                   <blockquote
                     key={`citation-${index}`}
-                    className="ml-[30%] border-l border-[rgba(36,68,62,0.38)] pl-4 font-serif text-[0.875rem] leading-[1.45] text-[rgba(36,68,62,0.92)] sm:ml-[30%] lg:ml-[250px]"
+                    className="type-paragraph-body ml-[22%] border-l border-[rgba(36,68,62,0.38)] pl-4 text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45] [--type-paragraph-body-size:clamp(0.8125rem,1.4vw,0.875rem)] sm:ml-[26%] lg:ml-[250px]"
                   >
                     {renderTextWithFootnoteIndices(block.text)}
                   </blockquote>
@@ -506,7 +506,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               return (
                 <p
                   key={`paragraph-${index}`}
-                  className="font-serif text-[16px] leading-[1.45] text-[rgba(36,68,62,0.95)]"
+                  className="type-paragraph-body text-[rgba(36,68,62,0.95)] [--type-paragraph-body-line-height:1.45]"
                 >
                   {renderTextWithFootnoteIndices(block.text)}
                 </p>
@@ -516,14 +516,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
           {article.legends.length > 0 ? (
             <section className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
-              <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
+              <h3 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
                 Legendas e Menções Consolidadas
               </h3>
               <div className="mt-5 space-y-4">
                 {article.legends.map((item) => (
                   <p
                     key={item}
-                    className="font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
+                    className="type-paragraph-body text-[rgba(36,68,62,0.88)] [--type-paragraph-body-line-height:1.4]"
                   >
                     {item}
                   </p>
@@ -536,14 +536,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             id="sec-referencias"
             className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8"
           >
-            <h3 className="font-serif text-[22px] uppercase leading-[1.2] tracking-[0.02em] text-[var(--color-trust)]">
+            <h3 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
               {article.sections.length + 1} REFERÊNCIAS
             </h3>
             <div className="mt-5 space-y-5">
               {article.referencesNormalized.map((item) => (
                 <p
                   key={item.text}
-                  className="break-words [overflow-wrap:anywhere] font-serif text-[16px] leading-[1.4] text-[rgba(36,68,62,0.88)]"
+                  className="type-paragraph-body break-words text-[rgba(36,68,62,0.88)] [--type-paragraph-body-line-height:1.4] [overflow-wrap:anywhere]"
                 >
                   {renderTextWithMatches(item.text, item.matches)}
                 </p>
