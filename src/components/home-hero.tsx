@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import CtaButton from "./cta-button";
 import { HOME_HERO_V2_SLIDES } from "./home-hero-slides";
+import MobileMenuToggleButton from "./mobile-menu-toggle-button";
+import MobileNavigationDrawer from "./mobile-navigation-drawer";
 import { siteContent } from "@/content/site-content";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -22,6 +25,7 @@ const DURATION = 5500;
 
 export default function HomeHero() {
   const content = siteContent.pages.home.hero;
+  const pathname = usePathname();
   const navigationItems = siteContent.layout.header.navItems;
   const contactNavigationItem = navigationItems.find(
     (item) => item.href === "/contato" || item.label.toLowerCase() === "contato",
@@ -38,9 +42,11 @@ export default function HomeHero() {
   const [current, setCurrent] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [captionVisible, setCaptionVisible] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const fillsRef = useRef<(HTMLDivElement | null)[]>([]);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const captionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const drawerId = "mobile-navigation-drawer-home-hero";
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -202,6 +208,20 @@ export default function HomeHero() {
           {contactNavigationItem.label}
         </Link>
       </div>
+      <div
+        className={[
+          "absolute right-[var(--hero-right-gutter)] top-6 z-20 hidden",
+          "transition-opacity duration-700 delay-[250ms]",
+          mounted ? "opacity-100" : "opacity-0",
+          "max-[1024px]:flex",
+        ].join(" ")}
+      >
+        <MobileMenuToggleButton
+          open={isDrawerOpen}
+          controls={drawerId}
+          onClick={() => setIsDrawerOpen((currentValue) => !currentValue)}
+        />
+      </div>
 
       <div
         className={[
@@ -342,6 +362,12 @@ export default function HomeHero() {
           </button>
         ))}
       </div>
+      <MobileNavigationDrawer
+        isOpen={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        pathname={pathname}
+        drawerId={drawerId}
+      />
     </section>
   );
 }
