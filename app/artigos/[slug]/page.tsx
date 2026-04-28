@@ -496,7 +496,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 return (
                   <blockquote
                     key={`citation-${index}`}
-                    className="ml-0 border-l border-[rgba(36,68,62,0.38)] pl-4 font-serif text-[0.875rem] leading-[1.45] text-[rgba(36,68,62,0.92)] sm:ml-[8%] lg:ml-[250px]"
+                    className="ml-[30%] border-l border-[rgba(36,68,62,0.38)] pl-4 font-serif text-[0.875rem] leading-[1.45] text-[rgba(36,68,62,0.92)] sm:ml-[30%] lg:ml-[250px]"
                   >
                     {renderTextWithFootnoteIndices(block.text)}
                   </blockquote>
