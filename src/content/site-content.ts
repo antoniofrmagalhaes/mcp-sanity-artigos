@@ -639,15 +639,15 @@ export const siteContent = {
         eyebrow: "Advocacia em família e sucessões",
         title: "Família e sucessões tratadas com firmeza, cuidado e clareza.",
         description:
-          "Atuação em Belo Horizonte/MG, com atendimento online e nacional para decisões estratégicas em Direito de Família, inventário, partilha e planejamento sucessório.",
+          "Atuação em Belo Horizonte/MG, com atuação online e nacional para decisões estratégicas em Direito de Família, inventário, partilha e planejamento sucessório.",
         brandName: "Nathália Valadares",
         brandSubtitle: "Advocacia · Família & Sucessões",
         kicker: "Direito de Família e Sucessões · Belo Horizonte",
         titleLines: ["Firmeza.", "Cuidado."],
         emphasizedTitle: "Clareza jurídica.",
         descriptionLines: [
-          "Advocacia especializada em família, inventário e planejamento sucessório.",
-          "Atendimento presencial em BH e online em todo o Brasil.",
+          "Advocacia especializada em Direito de Família, Sucessões e Planejamento Patrimonial.",
+          "Atuação presencial em Belo Horizonte e online em todo o país.",
         ],
         primaryCta: {
           label: "conversar sobre meu caso",
@@ -665,7 +665,7 @@ export const siteContent = {
           { label: "Formação", value: "Mestra em Direito" },
           { label: "Associação", value: "IBDFAM" },
           { label: "Publicação", value: "Autora · Docente" },
-          { label: "Atendimento", value: "Nacional" },
+          { label: "Atuação", value: "Nacional" },
         ],
         slideTexts: [
           { context: "Mídia", caption: "TV Globo — Bom Dia Minas" },
@@ -679,7 +679,7 @@ export const siteContent = {
           label: "Agendar Consulta",
           href: "/agendar-consulta",
         },
-        highlights: ["Belo Horizonte/MG", "Atendimento nacional", "Estratégia patrimonial"],
+        highlights: ["Belo Horizonte/MG", "Atuação nacional", "Estratégia patrimonial"],
         media: {
           videoSrc: "/C0113_compressed.mp4",
         },
