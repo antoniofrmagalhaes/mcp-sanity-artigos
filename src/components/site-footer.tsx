@@ -5,7 +5,7 @@ import { siteContent } from "@/content/site-content";
 
 export default function SiteFooter() {
   const content = siteContent.layout.footer;
-  const footerLogoSrc = "/logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg";
+  const footerLogoSrc = "/images/brand/logo-letras-bege-dourado-fosco-coruja.svg";
 
   return (
     <footer className="site-bottom-root bg-[var(--color-trust)] text-[#f2ebe2]">

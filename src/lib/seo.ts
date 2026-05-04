@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const siteUrl = "https://nathaliavaladares.adv.br";
 export const siteName = "Nathália Valadares Advocacia";
 export const defaultLocale = "pt_BR";
-export const defaultOgImage = `${siteUrl}/logo.png`;
+export const defaultOgImage = `${siteUrl}/images/brand/og-logo.png`;
 export const attorneyName = "Nathália de Campos Valadares";
 export const officeCity = "Belo Horizonte";
 export const officeState = "MG";

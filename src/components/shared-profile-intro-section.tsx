@@ -26,7 +26,7 @@ function ProfileExternalLinkIcon({ href, label }: Readonly<{ href: string; label
     return (
       <span
         aria-hidden="true"
-        className="h-[18px] w-[18px] shrink-0 bg-current [mask-image:url('/lattes.svg')] [mask-repeat:no-repeat] [mask-position:center] [mask-size:contain] [-webkit-mask-image:url('/lattes.svg')] [-webkit-mask-repeat:no-repeat] [-webkit-mask-position:center] [-webkit-mask-size:contain]"
+        className="h-[18px] w-[18px] shrink-0 bg-current [mask-image:url('/images/icons/lattes.svg')] [mask-repeat:no-repeat] [mask-position:center] [mask-size:contain] [-webkit-mask-image:url('/images/icons/lattes.svg')] [-webkit-mask-repeat:no-repeat] [-webkit-mask-position:center] [-webkit-mask-size:contain]"
       />
     );
   }
@@ -48,7 +48,7 @@ export default function SharedProfileIntroSection({
   const profileIntro = simplified
     ? siteContent.pages.home.profileSplit.intro
     : siteContent.pages.about.intro;
-  const profileImageSrc = simplified ? "/about_pic_1.jpeg" : profile.imageSrc;
+  const profileImageSrc = simplified ? "/images/sobre/retrato-introducao.jpeg" : profile.imageSrc;
   const sectionClassName = simplified
     ? `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden bg-[linear-gradient(180deg,rgba(246,240,231,0.82)_0%,rgba(251,248,242,0.68)_95%,rgba(251,248,242,0)_100%)] backdrop-blur-[1px]`
     : `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(160,128,93,0.18)] bg-[linear-gradient(180deg,rgba(246,240,231,0.82)_0%,rgba(251,248,242,0.68)_100%)] backdrop-blur-[1px]`;

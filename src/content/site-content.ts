@@ -503,63 +503,63 @@ const serviceItems: ServiceItem[] = [
 
 const aboutPresenceItems: AboutPresenceItem[] = [
   {
-    src: "/atua1.png",
+    src: "/images/sobre/presenca/institucional.png",
     alt: "Participação em conteúdo institucional",
     label: "Institucional",
     width: 1080,
     height: 1920,
   },
   {
-    src: "/atua2.jpeg",
+    src: "/images/sobre/presenca/academico.jpeg",
     alt: "Atuação em contexto acadêmico",
     label: "Acadêmico",
     width: 1080,
     height: 1920,
   },
   {
-    src: "/atua3.jpeg",
+    src: "/images/sobre/presenca/midia.jpeg",
     alt: "Participação em mídia jurídica",
     label: "Mídia",
     width: 1080,
     height: 1920,
   },
   {
-    src: "/atua4.jpeg",
+    src: "/images/sobre/presenca/eventos.jpeg",
     alt: "Contribuição em evento da área jurídica",
     label: "Eventos",
     width: 736,
     height: 1280,
   },
   {
-    src: "/atua5.jpeg",
+    src: "/images/sobre/presenca/presenca-publica.jpeg",
     alt: "Presença em atividade profissional pública",
     label: "Presença pública",
     width: 1200,
     height: 1600,
   },
   {
-    src: "/atua6.jpeg",
+    src: "/images/sobre/presenca/docencia.jpeg",
     alt: "Registro de atuação docente",
     label: "Docência",
     width: 810,
     height: 1080,
   },
   {
-    src: "/atua7.jpeg",
+    src: "/images/sobre/presenca/ibdfam.jpeg",
     alt: "Participação institucional em direito de família",
     label: "IBDFAM",
     width: 960,
     height: 1280,
   },
   {
-    src: "/atua8.jpeg",
+    src: "/images/sobre/presenca/debate-juridico.jpeg",
     alt: "Contribuição em produção e debate jurídico",
     label: "Debate jurídico",
     width: 894,
     height: 1114,
   },
   {
-    src: "/atua9.png",
+    src: "/images/sobre/presenca/atuacao-institucional.png",
     alt: "Participação em atividade institucional e acadêmica",
     label: "Atuação institucional",
     width: 892,
@@ -681,7 +681,7 @@ export const siteContent = {
         },
         highlights: ["Belo Horizonte/MG", "Atuação nacional", "Estratégia patrimonial"],
         media: {
-          videoSrc: "/C0113_compressed.mp4",
+          videoSrc: "/media/home/hero-background.mp4",
         },
       },
       featureCards: {
@@ -726,7 +726,7 @@ export const siteContent = {
           "A condução do caso ocorre com acompanhamento próximo ao longo de todas as etapas, garantindo clareza nas decisões, previsibilidade nos próximos passos e proteção dos interesses envolvidos, seja em demandas como divórcio, guarda, pensão alimentícia, inventário, partilha de bens ou planejamento sucessório.",
           "A atuação também se estende ao planejamento patrimonial, com estruturação de soluções jurídicas voltadas à organização (como holdings), proteção e continuidade do patrimônio, especialmente em contextos que exigem definição estratégica e segurança jurídica.",
         ],
-        imageSrc: "/about_pic_2.jpg",
+        imageSrc: "/images/sobre/retrato-profissional.jpg",
         imageAlt: "Retrato profissional de Nathália Valadares",
         intro: {
           eyebrow: "Sobre a advogada",
@@ -965,7 +965,7 @@ export const siteContent = {
         title: "Uma decisão bem conduzida começa com orientação jurídica precisa",
         description:
           "Casos que envolvem família, patrimônio e sucessão exigem análise cuidadosa e definição estratégica desde o início.",
-        backgroundImageSrc: "/image_3.png",
+        backgroundImageSrc: "/images/home/cta-background.png",
         cta: {
           label: "Agendar Consulta",
           href: "/agendar-consulta",
@@ -1040,7 +1040,7 @@ export const siteContent = {
           href: "https://www.jurua.com.br/shop_item.asp?id=29706&srsltid=AfmBOoqXHpfHVGwnZ75tilfWklttcLUOk6SJBeVSMLan5RFN1jCPGIYa",
         },
         image: {
-          src: "/book2.png",
+          src: "/images/sobre/livro-familias-coparentais.png",
           alt: "Retrato de Nathália Valadares para seção sobre o livro Famílias Coparentais",
           badgeLabel: "Famílias Coparentais",
           supportingLabel: "Prefácio de Rodrigo da Cunha Pereira",

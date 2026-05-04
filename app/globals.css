@@ -136,7 +136,7 @@ html[data-pattern-parallax="true"] .pattern-main::before,
 html[data-pattern-preview="identidade-visual"] .pattern-main::before,
 .pattern-surface[data-pattern-preview="identidade-visual"]::before {
   opacity: 0.09;
-  background-image: url("/icon.svg");
+  background-image: url("/images/brand/site-mark.svg");
   background-repeat: repeat;
   background-size: 54px auto;
   background-position: center top;

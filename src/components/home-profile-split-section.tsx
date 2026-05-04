@@ -23,9 +23,7 @@ export default function HomeProfileSplitSection() {
       >
         <div className="relative max-w-[720px]">
           <div className="section-kicker-inline mb-8">
-            <p className="section-kicker-inline-label">
-              Sobre
-            </p>
+            <p className="section-kicker-inline-label">Sobre</p>
           </div>
 
           <h2 className="type-section-title max-w-[680px] text-[var(--color-trust)]">
@@ -50,10 +48,7 @@ export default function HomeProfileSplitSection() {
             ))}
           </div>
 
-          <Link
-            href="/sobre"
-            className="action-base type-action-label action-text-warm group mt-8"
-          >
+          <Link href="/sobre" className="action-base type-action-label action-text-warm group mt-8">
             Conhecer mais sobre a atuação
             <ArrowRight
               className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
@@ -82,7 +77,7 @@ export default function HomeProfileSplitSection() {
                 <div className="absolute bottom-0 left-1/2 z-10 h-24 w-3/4 -translate-x-1/2 bg-[radial-gradient(circle,rgba(36,68,62,0.14),rgba(36,68,62,0))]" />
 
                 <Image
-                  src="/profile_image.jpeg"
+                  src="/images/home/retrato-perfil.jpeg"
                   alt={content.imageAlt}
                   width={1042}
                   height={1600}

@@ -13,7 +13,7 @@ export default function SiteHeader() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const pathname = usePathname();
   const drawerId = "mobile-navigation-drawer-site-header";
-  const headerLogoSrc = "/logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg";
+  const headerLogoSrc = "/images/brand/logo-letras-bege-dourado-fosco-coruja.svg";
 
   if (pathname === "/") {
     return null;

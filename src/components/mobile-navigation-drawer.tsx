@@ -14,7 +14,7 @@ type MobileNavigationDrawerProps = {
   drawerId: string;
 };
 
-const headerLogoSrc = "/logo_letras_bege_dourado_fosco_coruja_dourado_fosco.svg";
+const headerLogoSrc = "/images/brand/logo-letras-bege-dourado-fosco-coruja.svg";
 
 export default function MobileNavigationDrawer({
   isOpen,
