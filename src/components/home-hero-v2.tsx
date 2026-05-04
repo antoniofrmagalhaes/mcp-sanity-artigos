@@ -102,7 +102,7 @@ export default function HomeHeroV2() {
                 alt={slide.caption}
                 className={[
                   "h-full w-full object-cover object-top",
-                  "[filter:brightness(0.74)_saturate(0.58)_contrast(0.9)]",
+                  "[filter:brightness(0.88)_saturate(0.78)_contrast(0.96)]",
                   "transition-transform duration-[9000ms]",
                   "[transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)]",
                   index === current ? "scale-100" : "scale-[1.06]",
@@ -113,7 +113,7 @@ export default function HomeHeroV2() {
         </div>
 
         <div className="absolute inset-0 z-[1] bg-[rgba(247,241,232,0.60)] backdrop-blur-[1px]" />
-        <div className="absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(247,241,232,0.90)_0%,rgba(247,241,232,0.70)_48%,rgba(36,68,62,0.12)_100%)]" />
+        <div className="absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(247,241,232,0.82)_0%,rgba(247,241,232,0.52)_48%,rgba(36,68,62,0.12)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 z-[1] h-[220px] bg-[linear-gradient(180deg,rgba(247,241,232,0)_0%,rgba(247,241,232,0.92)_100%)]" />
 
         <div className="hero-content-shell relative z-10 flex min-h-[700px] w-full items-center px-6 pb-44 pt-18 lg:min-h-[860px] lg:px-[5vw] lg:pb-48 lg:pt-24">
