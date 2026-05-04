@@ -692,7 +692,7 @@ button {
 
 .hero-root[data-layout-variant="v2-triptych-image-rotator"] .hero-stage,
 .hero-root[data-layout-variant="v2-triptych-image-rotator"] .hero-content-shell {
-  min-height: 960px;
+  min-height: 860px;
 }
 
 .hero-root[data-hero-style="estilo_3"] .hero-video-background {
