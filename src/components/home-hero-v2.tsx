@@ -141,7 +141,7 @@ export default function HomeHeroV2() {
               </CtaButton>
               <Link
                 href={content.secondaryCta.href}
-                className="action-base type-action-label action-text-warm self-start border-b border-[rgba(160,128,93,0.32)] pb-1 text-[var(--color-elegance)] hover:opacity-80"
+                className="action-base type-action-label action-text-warm self-start border-b border-[rgba(160,128,93,0.32)] pb-1 text-[var(--color-elegance)] hover:opacity-80 sm:self-center"
               >
                 {content.secondaryCta.label}
               </Link>
