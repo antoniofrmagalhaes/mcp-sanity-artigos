@@ -1282,7 +1282,7 @@ export const siteContent = {
           description:
             "Entrevista concedida à Rede Globo sobre violência patrimonial nas relações familiares.",
           source: "Globoplay",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://globoplay.globo.com/v/14422533/",
           ctaLabel: "Acessar publicação",
         },
@@ -1292,7 +1292,7 @@ export const siteContent = {
           description:
             "Entrevista na TV Assembleia sobre o ECA Digital, ao lado de Desembargadora do Tribunal de Justiça de Minas Gerais, abordando os desafios contemporâneos da proteção infantojuvenil no ambiente digital.",
           source: "TV Assembleia",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://www.youtube.com/watch?si=syi4nclYx-jNuMnz&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnI7MzPFZT8SNF9OJ8H1Y22wbevgq5Tq4EdmZ8Fce46M9BYqOMaG3gduWm1jM_aem_WmKeV6l5CZX50AN4iKSpAA&v=JBURXhzUzdo&feature=youtu.be",
           ctaLabel: "Assistir entrevista",
         },
@@ -1302,7 +1302,7 @@ export const siteContent = {
           description:
             "Participação em reportagem da TV TJMG sobre abandono afetivo, com análise das implicações jurídicas decorrentes da violação dos deveres parentais.",
           source: "TV TJMG",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://www.youtube.com/watch?v=jBkNNcx6PCM",
           ctaLabel: "Assistir reportagem",
         },
@@ -1311,7 +1311,7 @@ export const siteContent = {
           title: "Negativa judicial no registro de nome",
           description: "Entrevista para a Rede Globo sobre negativa judicial no registro de nome.",
           source: "G1",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://g1.globo.com/mg/minas-gerais/noticia/2025/09/30/tumi-mboup-justica-nega-parte-de-nome-africano-escolhido-por-pais-para-registro-de-filha.ghtml",
           ctaLabel: "Acessar publicação",
         },
@@ -1321,7 +1321,7 @@ export const siteContent = {
           description:
             "Participação no programa Tribuna Livre sobre inventário, testamento e herança.",
           source: "Tribuna Livre",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://www.youtube.com/watch?v=v35N622SZVg",
           ctaLabel: "Assistir participação",
         },
@@ -1331,7 +1331,7 @@ export const siteContent = {
           description:
             "Participação em podcast do SINDIPOL, abordando o Direito de Família sob uma perspectiva prática.",
           source: "SINDIPOL",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://www.youtube.com/watch?v=JmIa0fZ9OoA",
           ctaLabel: "Assistir podcast",
         },
@@ -1341,7 +1341,7 @@ export const siteContent = {
           description:
             "Participação no programa Tribuna Livre sobre inventário, testamento e herança.",
           source: "Tribuna Livre",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://www.youtube.com/watch?v=v35N622SZVg",
           ctaLabel: "Assistir participação",
         },
@@ -1351,7 +1351,7 @@ export const siteContent = {
           description:
             "Entrevista concedida ao Estado de Minas sobre ghosting e estelionato emocional nas relações afetivas.",
           source: "Estado de Minas",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://www.em.com.br/saude/2025/10/7277995-ghosting-e-violencia-saiba-como-a-justica-brasileira-lida-com-o-tema.html?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnghXSiTDNLj8TsZFb2tJ2m4f7bXbf1qWQKREYj_V7ctEVdE5Zob1njA8I9Vw_aem_OsErfk6UWVpvf8nYyHXUyg",
           ctaLabel: "Acessar publicação",
         },
@@ -1361,7 +1361,7 @@ export const siteContent = {
           description:
             "Participação em podcast do SINDIPOL, abordando o Direito de Família sob uma perspectiva prática.",
           source: "SINDIPOL",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://www.youtube.com/watch?v=JmIa0fZ9OoA",
           ctaLabel: "Assistir podcast",
         },
@@ -1371,7 +1371,7 @@ export const siteContent = {
           description:
             "Entrevista abordando o reajuste da pensão alimentícia diante da alteração do salário mínimo e seus reflexos nas obrigações alimentares.",
           source: "Hoje em Dia",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://www.hojeemdia.com.br/economiaefinancas/e-imediato-pens-o-alimenticia-vinculada-a-salario-minimo-tem-que-ser-paga-com-novo-valor-em-janeiro-1.1098585?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnKyzmnBkayy3e8k3AtyMCi_SI4CKHhIctD1IRMIdKAFitfE2shg3OxjLkylo_aem_WQFJBiXD7ltx1oLhwOja7g",
           ctaLabel: "Acessar publicação",
         },
@@ -1381,7 +1381,7 @@ export const siteContent = {
           description:
             "Entrevista ao Estado de Minas, no Dia Mundial de Conscientização sobre o Autismo, a respeito do abandono afetivo de crianças e adolescentes.",
           source: "Estado de Minas",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://www.em.com.br/gerais/2026/04/7389246-os-desafios-de-quem-vive-para-cuidar.html",
           ctaLabel: "Acessar publicação",
         },
@@ -1390,7 +1390,7 @@ export const siteContent = {
           title: "Guarda compartilhada nas decisões judiciais",
           description: "Entrevista para o jornal Edição do Brasil sobre guarda compartilhada.",
           source: "Edição do Brasil",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://edicaodobrasil.com.br/guarda-compartilhada-se-torna-maioria-nas-decisoes-judiciais/",
           ctaLabel: "Acessar publicação",
         },
@@ -1399,7 +1399,7 @@ export const siteContent = {
           title: "Mutirão de orientações para mulheres na Defensoria Pública de MG",
           description: "Defensoria Pública de Minas realiza hoje ação a partir das 9 horas.",
           source: "Globoplay",
-          thumbnail: "/imp1.png",
+          thumbnail: "/images/imprensa/placeholder-imprensa.png",
           href: "https://globoplay.globo.com/v/14422533/",
           ctaLabel: "Acessar publicação",
         },
