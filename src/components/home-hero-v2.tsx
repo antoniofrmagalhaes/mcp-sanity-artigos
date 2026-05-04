@@ -7,6 +7,14 @@ import { HOME_HERO_V2_SLIDES } from "./home-hero-slides";
 import { siteContent } from "@/content/site-content";
 
 const DURATION = 5500;
+const SLIDE_OBJECT_POSITIONS = [
+  "center center",
+  "center center",
+  "center center",
+  "center center",
+  "center center",
+  "center center",
+];
 
 export default function HomeHeroV2() {
   const content = siteContent.pages.home.hero;
@@ -100,8 +108,9 @@ export default function HomeHeroV2() {
               <img
                 src={slide.src}
                 alt={slide.caption}
+                style={{ objectPosition: SLIDE_OBJECT_POSITIONS[index] ?? "center center" }}
                 className={[
-                  "h-full w-full object-cover object-top",
+                  "h-full w-full object-cover",
                   "[filter:brightness(0.88)_saturate(0.78)_contrast(0.96)]",
                   "transition-transform duration-[9000ms]",
                   "[transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)]",
