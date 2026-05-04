@@ -116,7 +116,7 @@ export default function HomeHeroV2() {
         <div className="absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(247,241,232,0.96)_0%,rgba(247,241,232,0.82)_48%,rgba(36,68,62,0.16)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 z-[1] h-[220px] bg-[linear-gradient(180deg,rgba(247,241,232,0)_0%,rgba(247,241,232,0.92)_100%)]" />
 
-        <div className="hero-content-shell relative z-10 flex min-h-[700px] w-full items-center px-6 pb-44 pt-18 lg:min-h-[860px] lg:px-[55px] lg:pb-48 lg:pt-24">
+        <div className="hero-content-shell relative z-10 flex min-h-[700px] w-full items-center px-6 pb-44 pt-18 lg:min-h-[860px] lg:px-[3vw] lg:pb-48 lg:pt-24">
           <div className="hero-content max-w-[720px]">
             <div className="hero-kicker section-kicker-inline">
               <p className="section-kicker-inline-label">{content.kicker}</p>
@@ -149,7 +149,7 @@ export default function HomeHeroV2() {
           </div>
         </div>
 
-        <div className="absolute right-6 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-[10px] lg:right-[55px] max-[760px]:hidden">
+        <div className="absolute right-6 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-[10px] lg:right-[3vw] max-[760px]:hidden">
           {slides.map((_, index) => (
             <button
               type="button"
@@ -175,7 +175,7 @@ export default function HomeHeroV2() {
 
         <div
           className={[
-            "absolute bottom-36 right-6 z-20 text-right transition-opacity duration-700 lg:right-[55px]",
+            "absolute bottom-36 right-6 z-20 text-right transition-opacity duration-700 lg:right-[3vw]",
             captionVisible ? "opacity-100" : "opacity-0",
             "max-[760px]:hidden",
           ].join(" ")}
