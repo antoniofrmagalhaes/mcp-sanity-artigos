@@ -157,14 +157,14 @@ export default function HomeHeroV2() {
               className={[
                 "relative w-[2px] overflow-hidden rounded-[2px] border-0 p-0 transition-[height,background-color] duration-200",
                 index === current
-                  ? "h-[34px] bg-[rgba(160,128,93,0.32)]"
-                  : "h-[22px] cursor-pointer bg-[rgba(160,128,93,0.18)] hover:h-[30px]",
+                  ? "h-[34px] bg-[rgba(36,68,62,0.28)]"
+                  : "h-[22px] cursor-pointer bg-[rgba(36,68,62,0.14)] hover:h-[30px]",
               ].join(" ")}
               onClick={() => setCurrent(index)}
               aria-label={`Ir para o slide ${index + 1}`}
             >
               <div
-                className="absolute inset-x-0 top-0 h-full rounded-[2px] bg-[var(--color-elegance)] [clip-path:inset(0_0_100%_0)]"
+                className="absolute inset-x-0 top-0 h-full rounded-[2px] bg-[var(--color-trust)] [clip-path:inset(0_0_100%_0)]"
                 ref={(element) => {
                   fillsRef.current[index] = element;
                 }}
