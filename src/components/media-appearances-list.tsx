@@ -145,12 +145,12 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
     <>
       <div className="mt-10">
         <div className="border-t border-[rgba(36,68,62,0.08)]">
-          {visibleItems.map((item) => {
+          {visibleItems.map((item, index) => {
             const isVideo = item.category === "video";
 
             return (
               <article
-                key={`${item.category}-${item.href}`}
+                key={`${item.category}-${item.href}-${index}`}
                 className="grid gap-8 border-b border-[rgba(36,68,62,0.08)] py-10 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-center lg:gap-10"
               >
                 <div className="relative overflow-hidden bg-[var(--color-surface)]">
