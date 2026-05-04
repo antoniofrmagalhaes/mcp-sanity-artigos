@@ -44,7 +44,7 @@ export default function HomeHeroV2() {
         clearInterval(timerRef.current);
       }
     };
-  }, [slideCount]);
+  }, [current, slideCount]);
 
   useEffect(() => {
     fillsRef.current.forEach((fill) => {
