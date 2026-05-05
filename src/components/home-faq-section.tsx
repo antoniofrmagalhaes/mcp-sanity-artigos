@@ -641,7 +641,7 @@ function SegmentedLightAnimatedFaq() {
               item={item}
               summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 group-open:static md:px-8"
               summaryOverlay={
-                <div className="group-open:hidden">
+                <div className="absolute inset-0 group-open:hidden">
                   <AnimatedFaqBorder />
                 </div>
               }
