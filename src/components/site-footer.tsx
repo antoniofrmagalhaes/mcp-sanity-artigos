@@ -9,7 +9,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="site-bottom-root border-t border-[#c9a96e]/18 bg-[#0c0a08] text-[#f5f0e8]">
-      <div className="mx-auto grid w-full max-w-[1600px] gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_200px_180px_291px] lg:px-10">
+      <div className="mx-auto grid w-full max-w-[1336px] gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_200px_180px_291px] lg:px-10">
         <div className="max-w-[450px] md:col-span-2 lg:order-1 lg:col-span-3 xl:order-none xl:col-span-1 lg:max-w-[550px]">
           <Image
             src={footerLogoSrc}
@@ -101,7 +101,7 @@ export default function SiteFooter() {
       </div>
 
       <div className="border-t border-[#c9a96e]/16 bg-black/10">
-        <div className="mx-auto w-full max-w-[1600px] px-6 py-5 lg:px-10">
+        <div className="mx-auto w-full max-w-[1336px] px-6 py-5 lg:px-10">
           <p className="text-left text-[13px] leading-relaxed text-[#f5f0e8]/52">
             © 2026 Nathália de Campos Valadares — Todos os direitos reservados
           </p>
