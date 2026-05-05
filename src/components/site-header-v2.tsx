@@ -56,7 +56,7 @@ export default function SiteHeaderV2() {
         outfit.className,
       ].join(" ")}
     >
-      <div className="mx-auto grid h-full w-full max-w-[1600px] grid-cols-[minmax(180px,1fr)_auto_minmax(180px,1fr)] items-center gap-8 px-[var(--hero-left-gutter,clamp(24px,7vw,132px))] max-[1024px]:flex max-[1024px]:justify-between max-[760px]:px-8">
+      <div className="mx-auto grid h-full w-full max-w-[1336px] grid-cols-[minmax(180px,1fr)_auto_minmax(180px,1fr)] items-center gap-8 px-6 lg:px-10 max-[1024px]:flex max-[1024px]:justify-between">
         <Link href="/" className="w-fit text-left">
           <div
             className={`text-[15px] font-normal uppercase tracking-[0.14em] text-[#f5f0e8] ${cormorantGaramond.className}`}

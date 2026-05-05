@@ -139,7 +139,8 @@ Use this family for:
 ## 4. Layout and Composition
 
 - Use wide centered containers with generous side padding.
-- Default site shell max width is `1336px`, matching the usable content width inside `SiteHeaderV2` (`1600px - 132px - 132px`).
+- Default site shell max width is `1336px`.
+- Default section padding is `px-6 lg:px-10` unless a component has a specific visual reason to diverge.
 - Use narrower containers only when the section intentionally needs a more editorial reading measure or a constrained tool surface.
 - Favor spacious vertical rhythm over dense stacking.
 - Common section patterns:
