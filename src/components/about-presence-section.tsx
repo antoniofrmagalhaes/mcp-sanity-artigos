@@ -27,7 +27,9 @@ function SectionIntro({
   return (
     <div className={centered ? "mx-auto max-w-[760px] text-center" : "max-w-[540px]"}>
       {centered ? (
-        <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
+        <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
+          {content.eyebrow}
+        </p>
       ) : (
         <div className="section-kicker-inline">
           <p className="section-kicker-inline-label">{content.eyebrow}</p>

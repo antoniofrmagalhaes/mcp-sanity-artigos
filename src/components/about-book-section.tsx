@@ -215,7 +215,7 @@ export default function AboutBookSection({
                 />
               </article>
               <article>
-                <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
+                <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
                   {content.eyebrow}
                 </p>
                 <h2 className="type-section-title mt-5 text-[var(--color-trust)]">
