@@ -212,9 +212,7 @@ function PremiumGridFaq() {
                     : "border-[rgba(160,128,93,0.24)] bg-[rgba(247,241,232,0.48)] text-[var(--color-elegance)]"
                 }
                 answerWrapperClassName={`mt-6 border-t pt-5 ${
-                  isFeatured
-                    ? "border-[rgba(247,244,239,0.14)]"
-                    : "border-[rgba(36,68,62,0.08)]"
+                  isFeatured ? "border-[rgba(247,244,239,0.14)]" : "border-[rgba(36,68,62,0.08)]"
                 }`}
                 answerClassName={`type-card-body max-w-[760px] ${
                   isFeatured ? "text-[rgba(247,244,239,0.74)]" : "text-[rgba(36,68,62,0.72)]"
@@ -297,7 +295,9 @@ function DarkGridFaq() {
     <div className="overflow-hidden bg-[var(--color-trust)] px-6 py-8 text-[var(--color-transparency)] shadow-[0_28px_60px_rgba(25,42,38,0.16)] md:px-8 lg:px-12 lg:py-12">
       <div className="mx-auto max-w-[820px] text-center">
         <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
-        <h2 className="type-section-title mt-4 text-[var(--color-transparency)]">{content.title}</h2>
+        <h2 className="type-section-title mt-4 text-[var(--color-transparency)]">
+          {content.title}
+        </h2>
         <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(247,244,239,0.74)]">
           {content.description}
         </p>
@@ -440,9 +440,7 @@ function FeatureFirstFaq() {
                     : "border-[rgba(160,128,93,0.24)] text-[var(--color-elegance)]"
                 }
                 answerWrapperClassName={`mt-5 border-t pt-5 ${
-                  isFeatured
-                    ? "border-[rgba(247,244,239,0.14)]"
-                    : "border-[rgba(36,68,62,0.08)]"
+                  isFeatured ? "border-[rgba(247,244,239,0.14)]" : "border-[rgba(36,68,62,0.08)]"
                 }`}
                 answerClassName={`type-card-body ${
                   isFeatured ? "text-[rgba(247,244,239,0.74)]" : "text-[rgba(36,68,62,0.72)]"
@@ -498,7 +496,9 @@ function SidebarCardsFaq() {
         <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
           {content.eyebrow}
         </p>
-        <h2 className="type-section-title mt-4 text-[var(--color-transparency)]">{content.title}</h2>
+        <h2 className="type-section-title mt-4 text-[var(--color-transparency)]">
+          {content.title}
+        </h2>
         <p className="type-section-body mt-5 text-[rgba(247,244,239,0.74)]">
           {content.description}
         </p>
@@ -506,7 +506,10 @@ function SidebarCardsFaq() {
 
       <div className="faq-list grid gap-4 md:grid-cols-2">
         {content.items.map((item) => (
-          <details key={item.question} className="group border border-[rgba(36,68,62,0.08)] bg-white/44 px-6 py-6">
+          <details
+            key={item.question}
+            className="group border border-[rgba(36,68,62,0.08)] bg-white/44 px-6 py-6"
+          >
             <FaqItem
               item={item}
               summaryClassName="flex cursor-pointer list-none items-start justify-between gap-4"
@@ -562,11 +565,11 @@ function SegmentedLightFaq() {
   const content = siteContent.pages.home.faq;
 
   return (
-    <div className="bg-[rgba(247,241,232,0.72)] px-5 py-14 text-[var(--color-trust)] md:px-8 lg:px-2 lg:py-6">
+    <div className="bg-[rgba(245,240,232,0.72)] px-5 py-14 text-[var(--color-noir)] md:px-8 lg:px-2 lg:py-6">
       <div className="mx-auto max-w-[860px] text-center">
-        <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
-        <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{content.title}</h2>
-        <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(36,68,62,0.72)]">
+        <p className="type-kicker-centered text-[var(--color-muted-gold)]">{content.eyebrow}</p>
+        <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h2>
+        <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(12,10,8,0.7)]">
           {content.description}
         </p>
       </div>
@@ -596,11 +599,11 @@ function SegmentedLightAnimatedFaq() {
   const content = siteContent.pages.home.faq;
 
   return (
-    <div className="bg-[rgba(247,241,232,0.72)] px-5 py-14 text-[var(--color-trust)] md:px-8 lg:px-2 lg:py-6">
+    <div className="bg-[rgba(245,240,232,0.72)] px-5 py-14 text-[var(--color-noir)] md:px-8 lg:px-2 lg:py-6">
       <div className="mx-auto max-w-[860px] text-center">
-        <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
-        <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{content.title}</h2>
-        <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(36,68,62,0.72)]">
+        <p className="type-kicker-centered text-[var(--color-muted-gold)]">{content.eyebrow}</p>
+        <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h2>
+        <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(12,10,8,0.7)]">
           {content.description}
         </p>
       </div>
@@ -609,21 +612,21 @@ function SegmentedLightAnimatedFaq() {
         {content.items.map((item) => (
           <details
             key={item.question}
-            className="group relative isolate overflow-hidden border border-[rgba(36,68,62,0.12)] bg-[var(--color-surface)]"
+            className="group relative isolate overflow-hidden border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)]"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
-              <span className="absolute left-0 top-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full" />
-              <span className="absolute right-0 top-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full" />
-              <span className="absolute bottom-0 right-0 h-px w-0 bg-[rgba(160,128,93,0.6)] transition-[width] duration-300 ease-out group-hover:w-full" />
-              <span className="absolute bottom-0 left-0 h-0 w-px bg-[rgba(160,128,93,0.6)] transition-[height] duration-300 ease-out group-hover:h-full" />
+              <span className="absolute left-0 top-0 h-px w-0 bg-[rgba(201,169,110,0.65)] transition-[width] duration-300 ease-out group-hover:w-full" />
+              <span className="absolute right-0 top-0 h-0 w-px bg-[rgba(201,169,110,0.65)] transition-[height] duration-300 ease-out group-hover:h-full" />
+              <span className="absolute bottom-0 right-0 h-px w-0 bg-[rgba(201,169,110,0.65)] transition-[width] duration-300 ease-out group-hover:w-full" />
+              <span className="absolute bottom-0 left-0 h-0 w-px bg-[rgba(201,169,110,0.65)] transition-[height] duration-300 ease-out group-hover:h-full" />
             </div>
             <FaqItem
               item={item}
               summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 md:px-8"
-              questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-trust)] transition-colors duration-200 group-hover:text-[var(--color-lightness)]"
-              iconClassName="h-8 w-8 border-transparent text-[var(--color-elegance)] transition-colors duration-200 group-hover:text-[var(--color-trust)]"
-              answerWrapperClassName="relative z-10 border-t border-[rgba(36,68,62,0.08)] px-5 py-6 md:px-8"
-              answerClassName="text-[16px] leading-[1.9] text-[rgba(36,68,62,0.74)]"
+              questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-noir)] transition-colors duration-200 group-hover:text-[#8f744b]"
+              iconClassName="h-8 w-8 border-transparent text-[var(--color-muted-gold)] transition-colors duration-200 group-hover:text-[var(--color-noir)]"
+              answerWrapperClassName="relative z-10 border-t border-[rgba(12,10,8,0.08)] px-5 py-6 md:px-8"
+              answerClassName="text-[16px] leading-[1.9] text-[rgba(12,10,8,0.7)]"
             />
           </details>
         ))}
@@ -638,11 +641,8 @@ export default function HomeFaqSection() {
   const variant = HOME_FAQ_VARIANT;
 
   return (
-    <section
-      data-layout-variant={variant}
-      className="faq-root py-24"
-    >
-      <div className="faq-shell mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+    <section data-layout-variant={variant} className="faq-root py-24">
+      <div className="faq-shell mx-auto w-full max-w-[1336px] px-6 lg:px-10">
         {variant === "v1" ? <WarmCardFaq /> : null}
         {variant === "v2" ? <DarkPanelFaq /> : null}
         {variant === "v3" ? <EditorialNumberedFaq /> : null}

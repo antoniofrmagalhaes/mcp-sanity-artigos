@@ -1,51 +1,51 @@
-'use client';
+"use client";
 
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from "react";
 import { siteContent } from "@/content/site-content";
-import { Autoplay, Pagination } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/css';
-import 'swiper/css/pagination';
-import type { HomeSectionVariant } from './site-style';
+import { Autoplay, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/pagination";
+import type { HomeSectionVariant } from "./site-style";
 
 type TestimonialItem = (typeof siteContent.pages.home.testimonials.items)[number];
 const MIN_CHARACTERS_FOR_TRUNCATION_TOGGLE = 170;
 
 type WarmTestimonialLayout =
-  | 'classic'
-  | 'editorial-badge'
-  | 'accent-column'
-  | 'quote-panel'
-  | 'statement-band'
-  | 'signature-footer'
-  | 'eyebrow-chip'
-  | 'side-kicker'
-  | 'framed-quote'
-  | 'ornamental-rule'
-  | 'meta-card'
-  | 'corner-emphasis'
-  | 'floating-seal'
-  | 'service-ribbon'
-  | 'minimal-archive'
-  | 'divider-stack';
+  | "classic"
+  | "editorial-badge"
+  | "accent-column"
+  | "quote-panel"
+  | "statement-band"
+  | "signature-footer"
+  | "eyebrow-chip"
+  | "side-kicker"
+  | "framed-quote"
+  | "ornamental-rule"
+  | "meta-card"
+  | "corner-emphasis"
+  | "floating-seal"
+  | "service-ribbon"
+  | "minimal-archive"
+  | "divider-stack";
 
 const warmLayoutByVariant: Record<HomeSectionVariant, WarmTestimonialLayout> = {
-  default: 'classic',
-  v1: 'editorial-badge',
-  v2: 'accent-column',
-  v3: 'quote-panel',
-  v4: 'statement-band',
-  v5: 'signature-footer',
-  v6: 'eyebrow-chip',
-  v7: 'side-kicker',
-  v8: 'framed-quote',
-  v9: 'ornamental-rule',
-  v10: 'meta-card',
-  v11: 'corner-emphasis',
-  v12: 'floating-seal',
-  v13: 'service-ribbon',
-  v14: 'minimal-archive',
-  v15: 'divider-stack',
+  default: "classic",
+  v1: "editorial-badge",
+  v2: "accent-column",
+  v3: "quote-panel",
+  v4: "statement-band",
+  v5: "signature-footer",
+  v6: "eyebrow-chip",
+  v7: "side-kicker",
+  v8: "framed-quote",
+  v9: "ornamental-rule",
+  v10: "meta-card",
+  v11: "corner-emphasis",
+  v12: "floating-seal",
+  v13: "service-ribbon",
+  v14: "minimal-archive",
+  v15: "divider-stack",
 };
 
 function renderWarmTestimonialCard(
@@ -60,12 +60,10 @@ function renderWarmTestimonialCard(
 ) {
   const hasName = Boolean(testimonial.name?.trim());
   const hasRole = Boolean(testimonial.role?.trim());
-  const quoteClassName =
-    'text-[18px] leading-[1.85] text-[rgba(36,68,62,0.84)]';
-  const nameClassName =
-    'text-[15px] font-semibold leading-none text-[var(--color-trust)]';
-  const roleClassName = `mt-2 text-[12px] uppercase tracking-[0.18em] text-[rgba(36,68,62,0.48)]${
-    quoteConfig.isTruncationEnabled ? ' h-[36px] overflow-hidden' : ''
+  const quoteClassName = "text-[18px] leading-[1.85] text-[rgba(12,10,8,0.78)]";
+  const nameClassName = "text-[15px] font-semibold leading-none text-[var(--color-noir)]";
+  const roleClassName = `mt-2 text-[12px] uppercase tracking-[0.18em] text-[rgba(12,10,8,0.48)]${
+    quoteConfig.isTruncationEnabled ? " h-[36px] overflow-hidden" : ""
   }`;
   const canToggleQuote =
     quoteConfig.isTruncationEnabled &&
@@ -73,10 +71,10 @@ function renderWarmTestimonialCard(
   const shouldTruncateQuote = canToggleQuote && !quoteConfig.isExpanded;
   const truncatedQuoteStyle: CSSProperties | undefined = shouldTruncateQuote
     ? {
-        display: '-webkit-box',
+        display: "-webkit-box",
         WebkitLineClamp: 4,
-        WebkitBoxOrient: 'vertical',
-        overflow: 'hidden',
+        WebkitBoxOrient: "vertical",
+        overflow: "hidden",
       }
     : undefined;
 
@@ -84,12 +82,12 @@ function renderWarmTestimonialCard(
     <div
       className={
         quoteConfig.isTruncationEnabled
-          ? 'flex min-h-[165.43px] flex-col justify-between'
+          ? "flex min-h-[165.43px] flex-col justify-between"
           : undefined
       }
     >
       <p
-        className={`${quoteClassName}${extraClassName ? ` ${extraClassName}` : ''}`}
+        className={`${quoteClassName}${extraClassName ? ` ${extraClassName}` : ""}`}
         style={truncatedQuoteStyle}
       >
         “{testimonial.content}”
@@ -100,8 +98,8 @@ function renderWarmTestimonialCard(
           type="button"
           aria-expanded={quoteConfig.isExpanded}
           onClick={quoteConfig.onToggle}
-          className={`testimonial-no-swipe type-action-label w-fit cursor-pointer self-end text-right text-[10px] leading-none text-[var(--color-elegance)] transition-opacity hover:opacity-80 ${
-            quoteConfig.isExpanded ? 'mt-5 pt-1' : 'mt-3'
+          className={`testimonial-no-swipe type-action-label w-fit cursor-pointer self-end text-right text-[10px] leading-none text-[var(--color-muted-gold)] transition-opacity hover:opacity-80 ${
+            quoteConfig.isExpanded ? "mt-5 pt-1" : "mt-3"
           }`}
         >
           {quoteConfig.isExpanded ? ui.collapseLabel : ui.expandLabel}
@@ -113,7 +111,7 @@ function renderWarmTestimonialCard(
   const footer = (extraClassName?: string) =>
     (hasName || hasRole) && (
       <div
-        className={`relative z-[1] mt-8 border-t border-[rgba(36,68,62,0.10)] pt-5 ${extraClassName ?? ''}`}
+        className={`relative z-[1] mt-8 border-t border-[rgba(12,10,8,0.10)] pt-5 ${extraClassName ?? ""}`}
       >
         {hasName && <p className={nameClassName}>{testimonial.name}</p>}
         {hasRole && <p className={roleClassName}>{testimonial.role}</p>}
@@ -121,18 +119,16 @@ function renderWarmTestimonialCard(
     );
 
   switch (layout) {
-    case 'classic':
+    case "classic":
       return (
         <>
-          <div className="relative z-[1] flex-1">
-            {renderQuote()}
-          </div>
+          <div className="relative z-[1] flex-1">{renderQuote()}</div>
 
           {footer()}
         </>
       );
 
-    case 'editorial-badge':
+    case "editorial-badge":
       return (
         <>
           <div className="relative z-[1] flex items-start justify-between gap-5">
@@ -145,15 +141,13 @@ function renderWarmTestimonialCard(
             </div>
           </div>
 
-          <div className="relative z-[1] mt-6 flex-1">
-            {renderQuote()}
-          </div>
+          <div className="relative z-[1] mt-6 flex-1">{renderQuote()}</div>
 
           {footer()}
         </>
       );
 
-    case 'accent-column':
+    case "accent-column":
       return (
         <div className="relative z-[1] grid h-full grid-cols-[56px_minmax(0,1fr)] gap-5">
           <div className="flex flex-col justify-between py-1">
@@ -171,7 +165,7 @@ function renderWarmTestimonialCard(
         </div>
       );
 
-    case 'quote-panel':
+    case "quote-panel":
       return (
         <>
           <div className="relative z-[1] flex-1 rounded-[22px] border border-[rgba(160,128,93,0.22)] bg-[rgba(247,244,239,0.38)] px-5 py-5">
@@ -179,14 +173,14 @@ function renderWarmTestimonialCard(
               {ui.quotePanelLabel}
             </span>
 
-            {renderQuote('mt-4')}
+            {renderQuote("mt-4")}
           </div>
 
-          {footer('mt-5')}
+          {footer("mt-5")}
         </>
       );
 
-    case 'statement-band':
+    case "statement-band":
       return (
         <>
           <div className="relative z-[1] flex items-center gap-3">
@@ -197,20 +191,16 @@ function renderWarmTestimonialCard(
             <div className="h-px flex-1 bg-[rgba(160,128,93,0.34)]" />
           </div>
 
-          <div className="relative z-[1] mt-6 flex-1">
-            {renderQuote()}
-          </div>
+          <div className="relative z-[1] mt-6 flex-1">{renderQuote()}</div>
 
           {footer()}
         </>
       );
 
-    case 'signature-footer':
+    case "signature-footer":
       return (
         <>
-          <div className="relative z-[1] flex-1">
-            {renderQuote()}
-          </div>
+          <div className="relative z-[1] flex-1">{renderQuote()}</div>
 
           {(hasName || hasRole) && (
             <div className="relative z-[1] mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-[rgba(36,68,62,0.10)] pt-5">
@@ -227,7 +217,7 @@ function renderWarmTestimonialCard(
         </>
       );
 
-    case 'eyebrow-chip':
+    case "eyebrow-chip":
       return (
         <>
           <div className="relative z-[1] flex items-center justify-between gap-4">
@@ -238,15 +228,13 @@ function renderWarmTestimonialCard(
             <div className="h-px w-16 bg-[rgba(160,128,93,0.28)]" />
           </div>
 
-          <div className="relative z-[1] mt-6 flex-1">
-            {renderQuote()}
-          </div>
+          <div className="relative z-[1] mt-6 flex-1">{renderQuote()}</div>
 
           {footer()}
         </>
       );
 
-    case 'side-kicker':
+    case "side-kicker":
       return (
         <div className="relative z-[1] grid h-full grid-cols-[minmax(0,1fr)_92px] gap-5">
           <div className="flex min-h-0 flex-col justify-between">
@@ -264,7 +252,7 @@ function renderWarmTestimonialCard(
         </div>
       );
 
-    case 'framed-quote':
+    case "framed-quote":
       return (
         <>
           <div className="relative z-[1] flex-1 border border-[rgba(160,128,93,0.2)] px-6 py-6">
@@ -278,11 +266,11 @@ function renderWarmTestimonialCard(
             {renderQuote()}
           </div>
 
-          {footer('mt-5')}
+          {footer("mt-5")}
         </>
       );
 
-    case 'ornamental-rule':
+    case "ornamental-rule":
       return (
         <>
           <div className="relative z-[1] mb-6 flex items-center gap-4">
@@ -293,15 +281,13 @@ function renderWarmTestimonialCard(
             <div className="h-px flex-1 bg-[rgba(160,128,93,0.34)]" />
           </div>
 
-          <div className="relative z-[1] flex-1">
-            {renderQuote()}
-          </div>
+          <div className="relative z-[1] flex-1">{renderQuote()}</div>
 
           {footer()}
         </>
       );
 
-    case 'meta-card':
+    case "meta-card":
       return (
         <>
           <div className="relative z-[1] mb-6 grid grid-cols-[minmax(0,1fr)_120px] gap-4 rounded-[18px] border border-[rgba(160,128,93,0.18)] bg-[rgba(247,244,239,0.28)] px-4 py-4">
@@ -318,21 +304,17 @@ function renderWarmTestimonialCard(
               <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--color-elegance)]">
                 {ui.metaCardLabel}
               </p>
-              <p className="mt-3 text-[28px] leading-none text-[var(--color-humanity)]">
-                01
-              </p>
+              <p className="mt-3 text-[28px] leading-none text-[var(--color-humanity)]">01</p>
             </div>
           </div>
 
-          <div className="relative z-[1] flex-1">
-            {renderQuote()}
-          </div>
+          <div className="relative z-[1] flex-1">{renderQuote()}</div>
 
           {footer()}
         </>
       );
 
-    case 'corner-emphasis':
+    case "corner-emphasis":
       return (
         <>
           <div className="relative z-[1] flex-1 border-t border-[rgba(160,128,93,0.22)] pt-6">
@@ -350,7 +332,7 @@ function renderWarmTestimonialCard(
         </>
       );
 
-    case 'floating-seal':
+    case "floating-seal":
       return (
         <>
           <div className="relative z-[1] flex-1 pt-5">
@@ -358,14 +340,14 @@ function renderWarmTestimonialCard(
               {ui.floatingSealLabel}
             </div>
 
-            {renderQuote('pr-[4.5rem]')}
+            {renderQuote("pr-[4.5rem]")}
           </div>
 
           {footer()}
         </>
       );
 
-    case 'service-ribbon':
+    case "service-ribbon":
       return (
         <>
           <div className="relative z-[1] mb-6 inline-flex items-center gap-3 border-b border-[rgba(160,128,93,0.22)] pb-3 pr-8">
@@ -377,15 +359,13 @@ function renderWarmTestimonialCard(
             </span>
           </div>
 
-          <div className="relative z-[1] flex-1">
-            {renderQuote()}
-          </div>
+          <div className="relative z-[1] flex-1">{renderQuote()}</div>
 
           {footer()}
         </>
       );
 
-    case 'minimal-archive':
+    case "minimal-archive":
       return (
         <>
           <div className="relative z-[1] mb-6 flex items-end justify-between gap-4 border-b border-[rgba(160,128,93,0.2)] pb-4">
@@ -403,15 +383,13 @@ function renderWarmTestimonialCard(
             </p>
           </div>
 
-          <div className="relative z-[1] flex-1">
-            {renderQuote()}
-          </div>
+          <div className="relative z-[1] flex-1">{renderQuote()}</div>
 
           {footer()}
         </>
       );
 
-    case 'divider-stack':
+    case "divider-stack":
       return (
         <>
           <div className="relative z-[1] mb-6 space-y-2">
@@ -420,9 +398,7 @@ function renderWarmTestimonialCard(
             <div className="h-px w-[56%] bg-[rgba(160,128,93,0.38)]" />
           </div>
 
-          <div className="relative z-[1] flex-1">
-            {renderQuote()}
-          </div>
+          <div className="relative z-[1] flex-1">{renderQuote()}</div>
 
           {footer()}
         </>
@@ -430,34 +406,25 @@ function renderWarmTestimonialCard(
   }
 }
 
-const HOME_TESTIMONIAL_VARIANT: HomeSectionVariant = 'v15';
+const HOME_TESTIMONIAL_VARIANT: HomeSectionVariant = "v15";
 const HOME_ENABLE_FIXED_HEIGHT_TRUNCATION = true;
 
 export default function HomeTestimonialCarouselSection() {
   const content = siteContent.pages.home.testimonials;
   const testimonialUi = content.ui;
-  const selectedWarmLayout = warmLayoutByVariant[HOME_TESTIMONIAL_VARIANT] ?? 'classic';
-  const [expandedTestimonials, setExpandedTestimonials] = useState<
-    Record<number, boolean>
-  >({});
+  const selectedWarmLayout = warmLayoutByVariant[HOME_TESTIMONIAL_VARIANT] ?? "classic";
+  const [expandedTestimonials, setExpandedTestimonials] = useState<Record<number, boolean>>({});
 
   return (
-    <section
-      data-layout-variant={HOME_TESTIMONIAL_VARIANT}
-      className="py-24"
-    >
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+    <section data-layout-variant={HOME_TESTIMONIAL_VARIANT} className="py-24">
+      <div className="mx-auto w-full max-w-[1336px] px-6 lg:px-10">
         <div className="mx-auto max-w-[760px] text-center">
           <div>
-            <p className="type-kicker-centered text-[var(--color-humanity)]">
-              {content.eyebrow}
-            </p>
+            <p className="type-kicker-centered text-[var(--color-muted-gold)]">{content.eyebrow}</p>
 
-            <h2 className="type-section-title mt-4 text-[var(--color-trust)]">
-              {content.title}
-            </h2>
+            <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h2>
 
-            <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(36,68,62,0.72)]">
+            <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(12,10,8,0.7)]">
               {content.description}
             </p>
           </div>
@@ -489,9 +456,9 @@ export default function HomeTestimonialCarouselSection() {
             className="testimonial-swiper !pb-14"
           >
             {content.items.map((testimonial, index) => (
-              <SwiperSlide key={`${testimonial.name ?? 'testimonial'}-${index}`}>
+              <SwiperSlide key={`${testimonial.name ?? "testimonial"}-${index}`}>
                 <article className="relative h-full pt-2 pr-2 pb-8">
-                  <div className="card-surface-warm relative flex min-h-[280px] h-full flex-col justify-between rounded-[28px] px-7 py-6 text-[var(--color-trust)]">
+                  <div className="card-surface-warm relative flex h-full min-h-[280px] flex-col justify-between px-7 py-6 text-[var(--color-noir)]">
                     <span
                       aria-hidden="true"
                       className="absolute -bottom-[13px] right-8 h-7 w-7 rotate-45 rounded-[8px] border border-[var(--card-border-soft)] bg-[var(--card-bg-warm)]"
@@ -503,20 +470,15 @@ export default function HomeTestimonialCarouselSection() {
                     />
 
                     <div className="relative z-[1] flex h-full flex-1 flex-col">
-                      {renderWarmTestimonialCard(
-                        testimonial,
-                        selectedWarmLayout,
-                        testimonialUi,
-                        {
-                          isTruncationEnabled: HOME_ENABLE_FIXED_HEIGHT_TRUNCATION,
-                          isExpanded: Boolean(expandedTestimonials[index]),
-                          onToggle: () =>
-                            setExpandedTestimonials((currentState) => ({
-                              ...currentState,
-                              [index]: !currentState[index],
-                            })),
-                        },
-                      )}
+                      {renderWarmTestimonialCard(testimonial, selectedWarmLayout, testimonialUi, {
+                        isTruncationEnabled: HOME_ENABLE_FIXED_HEIGHT_TRUNCATION,
+                        isExpanded: Boolean(expandedTestimonials[index]),
+                        onToggle: () =>
+                          setExpandedTestimonials((currentState) => ({
+                            ...currentState,
+                            [index]: !currentState[index],
+                          })),
+                      })}
                     </div>
                   </div>
                 </article>

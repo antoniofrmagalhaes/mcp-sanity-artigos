@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -13,16 +13,14 @@ export default function HomeArticlePreviewCarouselSection() {
 
   return (
     <section className="py-24">
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-[1336px] px-6 lg:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[760px]">
             <div className="section-kicker-inline">
               <p className="section-kicker-inline-label">{content.eyebrow}</p>
             </div>
-            <h2 className="type-section-title mt-4 text-[var(--color-trust)]">
-              {content.title}
-            </h2>
-            <p className="type-section-body mt-5 max-w-[640px] text-[rgba(36,68,62,0.72)]">
+            <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h2>
+            <p className="type-section-body mt-5 max-w-[640px] text-[rgba(12,10,8,0.7)]">
               {content.description}
             </p>
           </div>
@@ -56,15 +54,15 @@ export default function HomeArticlePreviewCarouselSection() {
                   className="card-surface-warm-interactive group flex h-full min-h-[368px] flex-col p-7"
                 >
                   <div className="flex flex-1 flex-col">
-                    <p className="type-action-label text-[var(--color-elegance)]">
+                    <p className="type-action-label text-[var(--color-muted-gold)]">
                       {article.category}
                     </p>
 
-                    <h3 className="type-card-title mt-4 text-[var(--color-trust)]">
+                    <h3 className="type-card-title mt-4 text-[var(--color-noir)]">
                       {article.title}
                     </h3>
 
-                    <p className="type-card-body mt-5 flex-1 text-[rgba(36,68,62,0.72)]">
+                    <p className="type-card-body mt-5 flex-1 text-[rgba(12,10,8,0.68)]">
                       {article.excerpt}
                     </p>
 

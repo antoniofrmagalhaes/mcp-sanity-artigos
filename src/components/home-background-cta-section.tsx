@@ -6,10 +6,7 @@ export default function HomeBackgroundCtaSection() {
   const isCardVariant = false;
 
   return (
-    <section
-      data-layout-variant="home-default"
-      className="relative overflow-hidden"
-    >
+    <section data-layout-variant="home-default" className="relative overflow-hidden">
       <div
         className="relative min-h-[440px] bg-cover bg-center bg-no-repeat"
         style={{
@@ -17,28 +14,26 @@ export default function HomeBackgroundCtaSection() {
           backgroundPosition: "center 80%",
         }}
       >
-        <div className="absolute inset-0 bg-[rgba(14,52,58,0.78)]" />
+        <div className="absolute inset-0 bg-[rgba(12,10,8,0.78)]" />
 
         <div
-          className={`relative mx-auto flex min-h-[440px] w-full max-w-[1280px] items-center px-6 py-12 lg:px-10 ${
+          className={`relative mx-auto flex min-h-[440px] w-full max-w-[1336px] items-center px-6 py-12 lg:px-10 ${
             isCardVariant ? "justify-start text-left" : "justify-center text-center"
           }`}
         >
           <div
             className={`${
               isCardVariant
-                ? "max-w-[520px] border border-[rgba(247,244,239,0.14)] bg-[rgba(14,52,58,0.52)] p-8 backdrop-blur-[2px] sm:p-10"
+                ? "max-w-[520px] border border-[rgba(245,240,232,0.14)] bg-[rgba(12,10,8,0.52)] p-8 backdrop-blur-[2px] sm:p-10"
                 : "max-w-[860px]"
             }`}
           >
-            <h2 className="type-section-title text-[#f7f4ef] [text-shadow:0_2px_12px_rgba(0,0,0,0.18)]">
+            <h2 className="type-section-title text-[var(--color-parchment)] [text-shadow:0_2px_12px_rgba(0,0,0,0.18)]">
               {content.title}
             </h2>
 
             <div className={`mt-10 flex ${isCardVariant ? "justify-start" : "justify-center"}`}>
-              <CtaButton href={content.cta.href}>
-                {content.cta.label}
-              </CtaButton>
+              <CtaButton href={content.cta.href}>{content.cta.label}</CtaButton>
             </div>
           </div>
         </div>
