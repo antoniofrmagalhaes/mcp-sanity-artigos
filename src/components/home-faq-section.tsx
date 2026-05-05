@@ -20,23 +20,23 @@ type AnimatedFaqBorderProps = Readonly<{
 }>;
 
 function AnimatedFaqBorder({ trigger = "hover" }: AnimatedFaqBorderProps) {
-  const widthTriggerClassName = trigger === "open" ? "group-open:w-full" : "group-hover:w-full";
-  const heightTriggerClassName = trigger === "open" ? "group-open:h-full" : "group-hover:h-full";
+  if (trigger === "open") {
+    return (
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
+        <span className="absolute left-0 top-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out group-open:w-full" />
+        <span className="absolute right-0 top-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out group-open:h-full" />
+        <span className="absolute bottom-0 right-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out group-open:w-full" />
+        <span className="absolute bottom-0 left-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out group-open:h-full" />
+      </div>
+    );
+  }
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
-      <span
-        className={`absolute left-0 top-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out ${widthTriggerClassName}`}
-      />
-      <span
-        className={`absolute right-0 top-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out ${heightTriggerClassName}`}
-      />
-      <span
-        className={`absolute bottom-0 right-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out ${widthTriggerClassName}`}
-      />
-      <span
-        className={`absolute bottom-0 left-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out ${heightTriggerClassName}`}
-      />
+      <span className="absolute left-0 top-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out group-hover:w-full" />
+      <span className="absolute right-0 top-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out group-hover:h-full" />
+      <span className="absolute bottom-0 right-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out group-hover:w-full" />
+      <span className="absolute bottom-0 left-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out group-hover:h-full" />
     </div>
   );
 }
