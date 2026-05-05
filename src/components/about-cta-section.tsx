@@ -1,5 +1,9 @@
+import Image from "next/image";
+import Link from "next/link";
 import CtaButton from "./cta-button";
 import { siteContent } from "@/content/site-content";
+
+const ABOUT_CTA_IMAGE_SRC = "/images/sobre/cta-balanca-direito.png";
 
 export default function AboutCtaSection() {
   const cta = siteContent.pages.about.cta;
@@ -7,29 +11,43 @@ export default function AboutCtaSection() {
   return (
     <section className="py-16 sm:py-18 md:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
-        <div className="card-surface-warm px-6 py-8 text-center lg:px-10 lg:py-10">
-          <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">{cta.eyebrow}</p>
-          <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{cta.title}</h2>
-          <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(36,68,62,0.74)]">
-            {cta.description}
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <CtaButton
-              href={cta.primaryCta.href}
-              variant="primary-gold"
-              withIcon={false}
-              className="px-6"
-            >
-              {cta.primaryCta.label}
-            </CtaButton>
-            <CtaButton
-              href={cta.secondaryCta.href}
-              variant="solid-dark"
-              withIcon={false}
-              className="px-6"
-            >
-              {cta.secondaryCta.label}
-            </CtaButton>
+        <div className="relative min-h-[420px] overflow-hidden bg-[var(--color-dark-brown)]">
+          <Image
+            src={ABOUT_CTA_IMAGE_SRC}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 1336px"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,10,8,0.9)_0%,rgba(12,10,8,0.76)_42%,rgba(12,10,8,0.34)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,10,8,0.12)_0%,rgba(12,10,8,0.46)_100%)]" />
+
+          <div className="relative flex min-h-[420px] items-center px-6 py-10 lg:px-10 lg:py-12">
+            <div className="max-w-[720px]">
+              <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
+                {cta.eyebrow}
+              </p>
+              <h2 className="type-section-title mt-4 text-[var(--color-parchment)]">{cta.title}</h2>
+              <p className="type-section-body mt-5 max-w-[680px] text-[rgba(245,240,232,0.78)]">
+                {cta.description}
+              </p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <CtaButton
+                  href={cta.primaryCta.href}
+                  variant="primary-gold"
+                  withIcon={false}
+                  className="px-6"
+                >
+                  {cta.primaryCta.label}
+                </CtaButton>
+                <Link
+                  href={cta.secondaryCta.href}
+                  className="action-base type-action-label cta-outline-dark-surface px-6"
+                >
+                  {cta.secondaryCta.label}
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </div>
