@@ -36,9 +36,9 @@ function SectionIntro({
         </div>
       )}
 
-      <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{content.title}</h2>
+      <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h2>
 
-      <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(36,68,62,0.74)]">
+      <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(12,10,8,0.72)]">
         {content.description}
       </p>
     </div>
