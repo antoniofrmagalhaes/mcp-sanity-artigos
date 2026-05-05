@@ -169,6 +169,47 @@ Use this family for:
 - Keep one dominant focal point per section.
 - Use asymmetry selectively, not as the default rule.
 
+### 4.1 Shell and Section Widths
+
+- Use `mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10` as the default site shell.
+- Use the default shell for page-level sections before introducing a local width exception.
+- Use local max-width constraints inside the shell for text measure, intro blocks, forms, and focused panels.
+- Full-bleed sections should keep the background full width and place content inside the default shell unless the composition has a deliberate edge-to-edge treatment.
+- Avoid defining alternate page shells unless the design system is intentionally updated.
+
+### 4.2 Internal Spacing Rhythm
+
+- Eyebrow to title: `mt-4`.
+- Title to supporting copy: `mt-5`.
+- Section intro to grid, carousel, list, or framed content: `mt-12 md:mt-14`.
+- Card title to card body: `mt-3` for compact cards and `mt-4` for roomier cards.
+- Content group to CTA: `mt-8 lg:mt-10`.
+- Avoid one-off vertical gaps when one of these rhythms fits the hierarchy.
+
+### 4.3 Grid and Split Gaps
+
+- Dense repeated grids: `gap-3`.
+- Standard repeated grids: `gap-5 md:gap-6`.
+- Split layouts: `gap-10 lg:gap-14`.
+- Wide editorial splits or form/content pairs may use `lg:gap-16` when the section needs stronger separation.
+- Carousel slide spacing should stay close to standard grid spacing: `spaceBetween` around `20` on base and `24` from tablet upward.
+
+### 4.4 Full-Bleed Sections
+
+- Full-bleed bands may use their own vertical rhythm when the background, image, or height is the primary composition.
+- Hero sections and background-image CTAs do not need to follow the default section `py` scale.
+- Content inside full-bleed sections should still use the default horizontal shell unless there is a deliberate edge-to-edge design reason.
+- Dark full-bleed bands should preserve noir surfaces, parchment text, and restrained gold accents.
+
+### 4.5 Text Measure Defaults
+
+- Centered intro block: `max-w-[760px]`.
+- Centered supporting copy: `max-w-[680px]`.
+- Narrow editorial content: `max-w-[860px]`.
+- Split-layout title block: `max-w-[760px]`.
+- Split-layout body copy: `max-w-[620px]`.
+- Focused CTA copy may use `max-w-[860px]` when the text is the section's main visual weight.
+
 ## 5. Surface System
 
 ### 5.1 Standard Warm Card Family
@@ -200,6 +241,24 @@ Rules:
 - Do not repeat custom border/shadow recipes inline when these utilities already fit.
 - Internal layout may vary. Outer surface should stay consistent.
 - Inputs inside forms do not need to inherit card styling. The panel container does.
+
+### 5.1.1 Card Sizing and Padding
+
+- Compact card padding: `px-5 py-6`.
+- Standard card padding: `p-7`.
+- Editorial panel padding: `px-6 py-8 lg:px-10 lg:py-10`.
+- Large form or feature panel padding: `px-6 py-8 lg:px-10 lg:py-12`.
+- Feature and service cards should generally keep `min-h-[250px]`.
+- Article preview cards should generally keep `min-h-[368px]`.
+- Testimonial cards should preserve a stable minimum height within the active carousel layout.
+- Do not let hover states, badges, labels, or variable copy resize the outer card frame.
+
+### 5.1.2 Border Defaults
+
+- Light card borders should use `var(--card-border-soft)` or `rgba(12, 10, 8, 0.1)`.
+- Warm accent borders should usually stay in the `rgba(160, 128, 93, 0.18)` to `rgba(160, 128, 93, 0.24)` range.
+- Dark surface borders should usually stay in the `rgba(245, 240, 232, 0.14)` to `rgba(245, 240, 232, 0.22)` range.
+- Use borders for hierarchy and separation before adding stronger shadows or new surface colors.
 
 ### 5.2 Dark Emphasis Panels
 
@@ -304,6 +363,9 @@ Usage: Use for section-closing navigation or quieter directional actions
 - Motion should be low-intensity and service-oriented.
 - Prefer opacity, subtle translation, icon drift, or small shadow changes.
 - Avoid expressive animation, glassmorphism, or attention-seeking motion systems.
+- Interactive cards should use `.card-surface-warm-interactive` when they belong to the standard warm card family.
+- Card hover should adjust opacity, soft shadow, or subtle translation, not introduce a new structural color.
+- Do not use scale as the default hover treatment for buttons, cards, or panels.
 
 ### 8.1 Default CTA Hover
 
