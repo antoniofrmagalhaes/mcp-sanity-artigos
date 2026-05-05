@@ -139,6 +139,8 @@ Use this family for:
 ## 4. Layout and Composition
 
 - Use wide centered containers with generous side padding.
+- Default site shell max width is `1600px`, matching `SiteHeaderV2`.
+- Use narrower containers only when the section intentionally needs a more editorial reading measure or a constrained tool surface.
 - Favor spacious vertical rhythm over dense stacking.
 - Common section patterns:
   - centered editorial intro followed by cards, carousel, or CTA
