@@ -150,13 +150,13 @@ html[data-pattern-preview="identidade-visual"] .pattern-main::before,
 .pattern-surface-dark {
   min-height: 200vh;
   background:
-    radial-gradient(circle at 50% 0%, rgba(201, 169, 110, 0.08) 0, rgba(201, 169, 110, 0) 34rem),
-    linear-gradient(180deg, #120e0b 0%, #17110d 45%, #0c0a08 100%);
+    linear-gradient(180deg, rgba(12, 10, 8, 0.96) 0%, rgba(18, 14, 11, 0.98) 42%, #0c0a08 100%),
+    var(--color-noir);
 }
 
 .pattern-surface-dark::before {
-  opacity: 0.12 !important;
-  filter: invert(88%) sepia(24%) saturate(548%) hue-rotate(353deg) brightness(101%) contrast(88%);
+  opacity: 0.18 !important;
+  filter: invert(92%) sepia(18%) saturate(421%) hue-rotate(358deg) brightness(104%) contrast(92%);
 }
 
 @media (prefers-reduced-motion: reduce) {
