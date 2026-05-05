@@ -54,7 +54,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
               <div className="mt-3 flex items-center gap-3 border border-white/12 bg-white px-4 py-4">
                 <Search
                   aria-hidden="true"
-                  className="h-4.5 w-4.5 shrink-0 text-[var(--color-humanity)]"
+                  className="h-4.5 w-4.5 shrink-0 text-[var(--color-kicker-contrast)]"
                   strokeWidth={1.8}
                 />
                 <input
@@ -142,7 +142,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                     <SwiperSlide key={featuredArticle.id}>
                       <article className="card-surface-warm grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
                         <div className="max-w-[720px]">
-                          <p className="type-action-label text-[var(--color-humanity)] [--type-action-label-tracking:0.18em]">
+                          <p className="type-action-label text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.18em]">
                             Artigo em destaque
                           </p>
                           <h2 className="type-section-title mt-4 text-[var(--color-trust)] [--type-section-title-line-height:0.94] [--type-section-title-size:clamp(1.75rem,5.8vw,2.625rem)]">
@@ -252,7 +252,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
 
               <div className="mt-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                  <p className="type-kicker-centered text-[var(--color-humanity)]">
+                  <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
                     Todos os artigos
                   </p>
                   <h2 className="type-section-title mt-3 text-[var(--color-trust)] [--type-section-title-line-height:0.96] [--type-section-title-size:clamp(1.875rem,6vw,3.25rem)] [--type-section-title-tracking:-0.04em]">
@@ -335,7 +335,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                           rel="noreferrer noopener"
                           className="card-surface-warm flex min-h-[320px] flex-col p-7"
                         >
-                          <div className="type-action-label flex flex-wrap gap-3 text-[var(--color-humanity)] [--type-action-label-tracking:0.18em]">
+                          <div className="type-action-label flex flex-wrap gap-3 text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.18em]">
                             <span>{article.publishedAt}</span>
                           </div>
 
@@ -354,7 +354,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                             ) : (
                               <p className="type-card-body text-[rgba(36,68,62,0.72)]">
                                 {article.topics[0]}{" "}
-                                <span className="font-medium text-[var(--color-humanity)]">
+                                <span className="font-medium text-[var(--color-kicker-contrast)]">
                                   +{article.topics.length - 1}
                                 </span>
                               </p>
@@ -386,7 +386,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                           className="group block border-b border-[rgba(36,68,62,0.08)] py-8 opacity-[0.9] transition-all duration-200 hover:opacity-100"
                         >
                           <div className="min-w-0">
-                            <div className="type-action-label flex flex-wrap gap-3 text-[var(--color-humanity)] [--type-action-label-tracking:0.18em]">
+                            <div className="type-action-label flex flex-wrap gap-3 text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.18em]">
                               <span>{article.topics.join(" • ")}</span>
                             </div>
 
@@ -403,7 +403,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                                 <span className="type-action-label block text-[var(--color-lightness)] [--type-action-label-tracking:0.14em]">
                                   {article.author.name}
                                 </span>
-                                <span className="type-action-label block text-[var(--color-humanity)] [--type-action-label-tracking:0.18em]">
+                                <span className="type-action-label block text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.18em]">
                                   {article.publishedAt}
                                 </span>
                               </div>
@@ -443,7 +443,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
           ) : (
             <div data-view="view-2">
               <div>
-                <p className="type-kicker-centered text-[var(--color-humanity)]">
+                <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
                   Resultado da busca
                 </p>
                 <h2 className="type-section-title mt-3 text-[var(--color-trust)] [--type-section-title-line-height:0.96] [--type-section-title-size:clamp(1.875rem,6vw,3.25rem)] [--type-section-title-tracking:-0.04em]">
@@ -486,7 +486,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                         className="group block border-b border-[rgba(36,68,62,0.08)] py-8 opacity-[0.9] transition-all duration-200 hover:opacity-100"
                       >
                         <div className="min-w-0">
-                          <div className="type-action-label flex flex-wrap gap-3 text-[var(--color-humanity)] [--type-action-label-tracking:0.18em]">
+                          <div className="type-action-label flex flex-wrap gap-3 text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.18em]">
                             <span>{article.topics.join(" • ")}</span>
                           </div>
 
@@ -503,7 +503,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                               <span className="type-action-label block text-[var(--color-lightness)] [--type-action-label-tracking:0.14em]">
                                 {article.author.name}
                               </span>
-                              <span className="type-action-label block text-[var(--color-humanity)] [--type-action-label-tracking:0.18em]">
+                              <span className="type-action-label block text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.18em]">
                                 {article.publishedAt}
                               </span>
                             </div>

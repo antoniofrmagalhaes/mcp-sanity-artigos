@@ -203,7 +203,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                 </div>
 
                 <div className="max-w-[720px]">
-                  <div className="flex flex-wrap items-center gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+                  <div className="flex flex-wrap items-center gap-3 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-kicker-contrast)]">
                     <span>{item.source}</span>
                   </div>
 

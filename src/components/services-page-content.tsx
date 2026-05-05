@@ -90,7 +90,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                     <div>
                       <p
                         className={`text-[12px] font-medium uppercase tracking-[0.24em] ${
-                          isActive ? "text-[#d6b287]" : "text-[var(--color-elegance)]"
+                          isActive ? "text-[#d6b287]" : "text-[var(--color-kicker-contrast)]"
                         }`}
                       >
                         {String(index + 1).padStart(2, "0")}
@@ -113,7 +113,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                       className={`mt-1 h-5 w-5 shrink-0 transition-transform duration-200 ${
                         isActive
                           ? "translate-x-1 text-[#d6b287]"
-                          : "text-[var(--color-elegance)] group-hover:translate-x-1"
+                          : "text-[var(--color-kicker-contrast)] group-hover:translate-x-1"
                       }`}
                       strokeWidth={1.8}
                     />
@@ -184,7 +184,7 @@ export function ServicesCtaSection({ backgroundStyle = "none" }: ServicesPageSec
     <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 lg:py-20`.trim()}>
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <div className="max-w-[700px]">
-          <p className="text-[13px] font-medium uppercase tracking-[0.26em] text-[var(--color-humanity)]">
+          <p className="text-[13px] font-medium uppercase tracking-[0.26em] text-[var(--color-kicker-contrast)]">
             {pageContent.cta.eyebrow}
           </p>
 
@@ -235,7 +235,7 @@ export function ServicesStructuredApproachSection({
                 key={step.eyebrow}
                 className="card-surface-warm border border-[rgba(160,128,93,0.2)] px-6 py-7 lg:px-7 lg:py-8"
               >
-                <p className="text-[12px] font-medium uppercase tracking-[0.26em] text-[var(--color-elegance)]">
+                <p className="text-[12px] font-medium uppercase tracking-[0.26em] text-[var(--color-kicker-contrast)]">
                   {step.eyebrow}
                 </p>
 

@@ -43,7 +43,9 @@ export default function MediaAppearancesPage() {
       <section className="py-20">
         <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           <div className="max-w-[760px]">
-            <p className="type-kicker-centered text-[var(--color-humanity)]">Prova institucional</p>
+            <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
+              Prova institucional
+            </p>
             <h2 className="type-section-title mt-4 text-[var(--color-trust)] [--type-section-title-line-height:0.98] [--type-section-title-size:clamp(1.75rem,5.6vw,2.5rem)] [--type-section-title-tracking:-0.04em]">
               Aparições editoriais que ampliam a relevância da atuação
             </h2>
