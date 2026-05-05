@@ -8,7 +8,7 @@ export default function SiteFooter() {
   const footerLogoSrc = "/images/brand/logo-letras-bege-dourado-fosco-coruja.svg";
 
   return (
-    <footer className="site-bottom-root bg-[var(--color-trust)] text-[#f2ebe2]">
+    <footer className="site-bottom-root border-t border-[#c9a96e]/18 bg-[#0c0a08] text-[#f5f0e8]">
       <div className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_200px_180px_291px] lg:px-10">
         <div className="max-w-[450px] md:col-span-2 lg:order-1 lg:col-span-3 xl:order-none xl:col-span-1 lg:max-w-[550px]">
           <Image
@@ -19,7 +19,7 @@ export default function SiteFooter() {
             className="mb-6 h-24 w-auto"
           />
 
-          <p className="mb-6 text-[15px] leading-[1.75] text-[#efe3d3]">{content.description}</p>
+          <p className="mb-6 text-[15px] leading-[1.75] text-[#f5f0e8]/68">{content.description}</p>
 
           <div className="flex items-center gap-3">
             <SocialIconLink
@@ -50,7 +50,7 @@ export default function SiteFooter() {
               <a
                 key={item}
                 href="/servicos"
-                className="block text-[15px] text-[#f1e7db] transition-opacity duration-200 hover:opacity-80"
+                className="block text-[15px] text-[#f5f0e8]/72 transition-colors duration-200 hover:text-[#e8d4a8]"
               >
                 {item}
               </a>
@@ -64,7 +64,7 @@ export default function SiteFooter() {
               <a
                 key={item}
                 href={toExploreHref(item)}
-                className="block text-[15px] text-[#f1e7db] transition-opacity duration-200 hover:opacity-80"
+                className="block text-[15px] text-[#f5f0e8]/72 transition-colors duration-200 hover:text-[#e8d4a8]"
               >
                 {item}
               </a>
@@ -100,9 +100,9 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-[#c9a96e]/16 bg-black/10">
         <div className="mx-auto w-full max-w-[1280px] px-6 py-5 lg:px-10">
-          <p className="text-left text-[13px] leading-relaxed text-[#d7c7b4]">
+          <p className="text-left text-[13px] leading-relaxed text-[#f5f0e8]/52">
             © 2026 Nathália de Campos Valadares — Todos os direitos reservados
           </p>
         </div>
@@ -143,8 +143,8 @@ function FooterColumn({
 }>) {
   return (
     <div>
-      <h2 className="mb-3 font-serif text-[32px] leading-none text-[#f7f1e8]">{title}</h2>
-      <div className="mb-6 h-[3px] w-8 bg-[var(--color-elegance)]" />
+      <h2 className="mb-3 font-serif text-[32px] leading-none text-[#f5f0e8]">{title}</h2>
+      <div className="mb-6 h-[3px] w-8 bg-[#c9a96e]" />
       <div className="space-y-3">{children}</div>
     </div>
   );
@@ -167,7 +167,7 @@ function SocialIconLink({
       aria-label={ariaLabel}
       target={newTab ? "_blank" : undefined}
       rel={newTab ? "noreferrer" : undefined}
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-elegance)] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+      className="flex h-8 w-8 items-center justify-center border border-[#c9a96e]/70 text-[#c9a96e] transition-colors duration-200 hover:border-[#e8d4a8] hover:text-[#e8d4a8]"
     >
       {icon}
     </a>
@@ -185,10 +185,10 @@ function ContactItem({
 }>) {
   return (
     <div className="flex items-start gap-3">
-      <div className="mt-0.5 text-[var(--color-elegance)]">{icon}</div>
+      <div className="mt-0.5 text-[#c9a96e]">{icon}</div>
       <div>
-        <p className="text-[19px] font-semibold leading-none text-[#f6ede3]">{label}</p>
-        <p className="mt-2 text-[15px] leading-[1.55] text-[#efe3d3]">{value}</p>
+        <p className="text-[19px] font-semibold leading-none text-[#f5f0e8]">{label}</p>
+        <p className="mt-2 text-[15px] leading-[1.55] text-[#f5f0e8]/68">{value}</p>
       </div>
     </div>
   );
