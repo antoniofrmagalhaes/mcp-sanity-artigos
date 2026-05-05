@@ -19,6 +19,8 @@ const outfit = Outfit({
   weight: ["300", "400", "500"],
 });
 
+const transparentHeaderRoutes = ["/"];
+
 export default function SiteHeaderV2() {
   const heroContent = siteContent.pages.home.hero;
   const navigationItems = siteContent.layout.header.navItems;
@@ -32,6 +34,8 @@ export default function SiteHeaderV2() {
   const centeredNavigationItems = navigationItems.filter(
     (item) => item.href !== contactNavigationItem.href,
   );
+  const canUseTransparentHeader = transparentHeaderRoutes.includes(pathname);
+  const isTransparentHeader = canUseTransparentHeader && !isScrolled;
 
   useEffect(() => {
     const updateScrolledState = () => {
@@ -50,9 +54,9 @@ export default function SiteHeaderV2() {
     <header
       className={[
         "sticky top-0 z-[90] -mb-[84px] h-[84px] w-full transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300",
-        isScrolled
-          ? "border-b border-white/10 bg-[#0c0a08]/72 shadow-[0_18px_42px_rgba(0,0,0,0.18)] backdrop-blur-md"
-          : "border-b border-transparent bg-transparent shadow-none backdrop-blur-0",
+        isTransparentHeader
+          ? "border-b border-transparent bg-transparent shadow-none backdrop-blur-0"
+          : "border-b border-white/10 bg-[#0c0a08]/72 shadow-[0_18px_42px_rgba(0,0,0,0.18)] backdrop-blur-md",
         outfit.className,
       ].join(" ")}
     >
