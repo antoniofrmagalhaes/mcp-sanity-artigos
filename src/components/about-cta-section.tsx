@@ -11,7 +11,7 @@ export default function AboutCtaSection() {
   return (
     <section className="py-16 sm:py-18 md:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
-        <div className="relative min-h-[420px] overflow-hidden bg-[var(--color-dark-brown)]">
+        <div className="relative min-h-[420px] overflow-hidden bg-[var(--color-dark-brown)] shadow-[0_10px_24px_rgba(12,10,8,0.24),0_2px_6px_rgba(12,10,8,0.16)]">
           <Image
             src={ABOUT_CTA_IMAGE_SRC}
             alt=""
