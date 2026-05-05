@@ -72,7 +72,7 @@ export default function AboutBookSection({
                 <h2 className="type-section-title mt-4 max-w-[760px] text-[var(--color-parchment)]">
                   {content.title}
                 </h2>
-                <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(245,240,232,0.86)]">
+                <div className="type-section-body mt-8 space-y-5 text-[rgba(245,240,232,0.86)]">
                   {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -117,7 +117,7 @@ export default function AboutBookSection({
                 <h2 className="mt-4 text-[42px] leading-[0.92] tracking-[-0.045em] text-[var(--color-parchment)] lg:text-[48px]">
                   {content.title}
                 </h2>
-                <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(245,240,232,0.86)]">
+                <div className="type-section-body mt-8 space-y-5 text-[rgba(245,240,232,0.86)]">
                   {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -146,7 +146,7 @@ export default function AboutBookSection({
                 <h2 className="type-section-title mt-6 text-[var(--color-parchment)]">
                   {content.title}
                 </h2>
-                <div className="mt-8 space-y-5 border-l border-[rgba(245,240,232,0.2)] pl-6 text-[16px] leading-[1.82] text-[rgba(245,240,232,0.86)]">
+                <div className="type-section-body mt-8 space-y-5 border-l border-[rgba(245,240,232,0.2)] pl-6 text-[rgba(245,240,232,0.86)]">
                   {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -166,7 +166,7 @@ export default function AboutBookSection({
                   <h2 className="type-section-title mt-5 text-[var(--color-parchment)]">
                     {content.title}
                   </h2>
-                  <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(245,240,232,0.86)]">
+                  <div className="type-section-body mt-8 space-y-5 text-[rgba(245,240,232,0.86)]">
                     {content.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
@@ -221,7 +221,7 @@ export default function AboutBookSection({
                 <h2 className="type-section-title mt-5 text-[var(--color-trust)]">
                   {content.title}
                 </h2>
-                <div className="mt-8 space-y-5 text-[16px] leading-[1.82] text-[rgba(36,68,62,0.76)]">
+                <div className="type-section-body mt-8 space-y-5 text-[rgba(36,68,62,0.76)]">
                   {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
