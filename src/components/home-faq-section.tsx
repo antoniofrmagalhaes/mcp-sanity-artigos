@@ -15,13 +15,28 @@ type FaqItemProps = Readonly<{
 const FAQ_ICON_BASE_CLASSNAME =
   "flex h-10 w-10 flex-shrink-0 items-center justify-center border transition-transform duration-200 group-open:rotate-180";
 
-function AnimatedFaqBorder() {
+type AnimatedFaqBorderProps = Readonly<{
+  trigger?: "hover" | "open";
+}>;
+
+function AnimatedFaqBorder({ trigger = "hover" }: AnimatedFaqBorderProps) {
+  const widthTriggerClassName = trigger === "open" ? "group-open:w-full" : "group-hover:w-full";
+  const heightTriggerClassName = trigger === "open" ? "group-open:h-full" : "group-hover:h-full";
+
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
-      <span className="absolute left-0 top-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out group-hover:w-full" />
-      <span className="absolute right-0 top-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out group-hover:h-full" />
-      <span className="absolute bottom-0 right-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out group-hover:w-full" />
-      <span className="absolute bottom-0 left-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out group-hover:h-full" />
+      <span
+        className={`absolute left-0 top-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out ${widthTriggerClassName}`}
+      />
+      <span
+        className={`absolute right-0 top-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out ${heightTriggerClassName}`}
+      />
+      <span
+        className={`absolute bottom-0 right-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out ${widthTriggerClassName}`}
+      />
+      <span
+        className={`absolute bottom-0 left-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out ${heightTriggerClassName}`}
+      />
     </div>
   );
 }
@@ -81,17 +96,15 @@ export default function HomeFaqSection() {
                   className="card-shadow-md group relative isolate overflow-hidden border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)]"
                 >
                   <div className={isLastItem ? "block" : "hidden group-open:block"}>
-                    <AnimatedFaqBorder />
+                    <AnimatedFaqBorder trigger={isLastItem ? "open" : "hover"} />
                   </div>
                   <FaqItem
                     item={item}
                     summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 group-open:static md:px-8"
                     summaryOverlay={
-                      isLastItem ? undefined : (
-                        <div className="absolute inset-0 group-open:hidden">
-                          <AnimatedFaqBorder />
-                        </div>
-                      )
+                      <div className="absolute inset-0 group-open:hidden">
+                        <AnimatedFaqBorder />
+                      </div>
                     }
                     questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-noir)] transition-colors duration-200 group-hover:text-[var(--color-kicker-contrast)]"
                     iconClassName="h-8 w-8 border-transparent text-[var(--color-kicker-contrast)] transition-colors duration-200 group-hover:text-[var(--color-noir)]"
