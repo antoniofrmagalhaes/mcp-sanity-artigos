@@ -111,7 +111,7 @@ export default function AboutBookSection({
               </div>
 
               <div className="px-1 lg:px-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-muted-gold)]">
+                <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
                   {content.eyebrow}
                 </p>
                 <h2 className="mt-4 text-[42px] leading-[0.92] tracking-[-0.045em] text-[var(--color-parchment)] lg:text-[48px]">
@@ -140,7 +140,7 @@ export default function AboutBookSection({
                 />
               </article>
               <article className="border border-[rgba(245,240,232,0.22)] px-7 py-8 lg:px-9 lg:py-9">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-muted-gold)]">
+                <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
                   {content.eyebrow}
                 </p>
                 <h2 className="type-section-title mt-6 text-[var(--color-parchment)]">

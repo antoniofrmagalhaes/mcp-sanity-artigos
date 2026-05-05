@@ -45,13 +45,13 @@ Do not introduce bright or saturated brand colors.
 
 ## Kickers
 
-| Family             | Structure                   | Color                     | Use                               |
-| ------------------ | --------------------------- | ------------------------- | --------------------------------- |
-| Hero               | 32px line + uppercase label | `--color-muted-gold`      | Dark hero surfaces                |
-| Inline section     | 32px line + uppercase label | `--color-kicker-contrast` | Left-aligned light-surface intros |
-| Centered editorial | Uppercase label, no line    | muted gold or warm accent | Centered section headers          |
+| Family           | Structure                   | Color                     | Use                            |
+| ---------------- | --------------------------- | ------------------------- | ------------------------------ |
+| Hero             | 32px line + uppercase label | `--color-muted-gold`      | Dark hero surfaces             |
+| Standard section | Uppercase label, no line    | `--color-kicker-contrast` | Light-surface section intros   |
+| Dark surface     | Uppercase label, no line    | `--color-muted-gold`      | Dark editorial panels and CTAs |
 
-Inline utilities: `.section-kicker-inline`, `.section-kicker-inline-label`.
+Use `.type-kicker-centered` for standard section kickers, including left-aligned section intros with `text-left`. Reserve inline line-based kickers for legacy or intentionally exceptional compositions.
 
 ## Layout
 

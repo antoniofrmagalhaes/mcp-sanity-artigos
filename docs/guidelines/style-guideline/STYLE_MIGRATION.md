@@ -8,59 +8,59 @@ This file records implementation status only. Default style values belong in [`G
 
 ## Snapshot
 
-| Metric                     | Status                                                                       |
-| -------------------------- | ---------------------------------------------------------------------------- |
-| Last updated               | 2026-05-05                                                                   |
-| Standardized visual areas  | Home; About; header and footer                                               |
-| App visual-area coverage   | 3 of 12 mapped areas                                                         |
-| App visual-area percentage | 25%                                                                          |
-| Home component coverage    | 8 of 8 mapped active home components                                         |
-| Home component percentage  | 100%                                                                         |
-| About component coverage   | 4 of 4 mapped active about components                                        |
-| About component percentage | 100%                                                                         |
-| Main standardized rule     | Default shell, section spacing, palette tokens, and editorial dark CTAs      |
-| Main remaining work        | Services, contact, booking, policy/editorial pages, and legacy home variants |
+| Metric                     | Status                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------ |
+| Last updated               | 2026-05-05                                                                                       |
+| Standardized visual areas  | Home; About; header and footer                                                                   |
+| App visual-area coverage   | 3 of 12 mapped areas                                                                             |
+| App visual-area percentage | 25%                                                                                              |
+| Home component coverage    | 8 of 8 mapped active home components                                                             |
+| Home component percentage  | 100%                                                                                             |
+| About component coverage   | 4 of 4 mapped active about components                                                            |
+| About component percentage | 100%                                                                                             |
+| Main standardized rule     | Default shell, section spacing, palette tokens, unified section kickers, and editorial dark CTAs |
+| Main remaining work        | Services, contact, booking, policy/editorial pages, and legacy home variants                     |
 
 These percentages are manual migration snapshots, not automated code coverage metrics. App visual-area coverage counts product areas. Home component coverage counts active home components that own shell or section-level spacing.
 
 ## Adoption By Area
 
-| Area                        | Status       | Coverage | Notes                                                                                        |
-| --------------------------- | ------------ | -------: | -------------------------------------------------------------------------------------------- |
-| Home                        | Standardized |     100% | Active home sections use the default shell and section spacing rules where applicable.       |
-| About                       | Standardized |     100% | About sections use default shell/rhythm, shared text colors, dark book panel, and image CTA. |
-| Services                    | Pending      |       0% | Uses older `max-w-[1280px]`, horizontal padding, and section spacing patterns.               |
-| Contact                     | Pending      |       0% | Uses older shell and form-section spacing.                                                   |
-| Booking                     | Pending      |       0% | Uses older shell and split-layout spacing.                                                   |
-| Articles index              | Pending      |       0% | Uses older shell and list/grid spacing.                                                      |
-| Article detail              | Pending      |       0% | Uses editorial page constraints that need a separate review before migration.                |
-| Press                       | Pending      |       0% | Uses older shell and section spacing.                                                        |
-| Privacy and cookies         | Pending      |       0% | Uses older shell and policy-page spacing.                                                    |
-| Header and footer           | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.                    |
-| Not found and utility pages | Pending      |       0% | Should be migrated after primary user-facing pages.                                          |
-| Legacy or inactive variants | Pending      |       0% | Includes inactive home variants and experimental pages.                                      |
+| Area                        | Status       | Coverage | Notes                                                                                                         |
+| --------------------------- | ------------ | -------: | ------------------------------------------------------------------------------------------------------------- |
+| Home                        | Standardized |     100% | Active home sections use default shell/rhythm and unified section kicker style where applicable.              |
+| About                       | Standardized |     100% | About sections use default shell/rhythm, unified kickers, shared text colors, dark book panel, and image CTA. |
+| Services                    | Pending      |       0% | Uses older `max-w-[1280px]`, horizontal padding, and section spacing patterns.                                |
+| Contact                     | Pending      |       0% | Uses older shell and form-section spacing.                                                                    |
+| Booking                     | Pending      |       0% | Uses older shell and split-layout spacing.                                                                    |
+| Articles index              | Pending      |       0% | Uses older shell and list/grid spacing.                                                                       |
+| Article detail              | Pending      |       0% | Uses editorial page constraints that need a separate review before migration.                                 |
+| Press                       | Pending      |       0% | Uses older shell and section spacing.                                                                         |
+| Privacy and cookies         | Pending      |       0% | Uses older shell and policy-page spacing.                                                                     |
+| Header and footer           | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.                                     |
+| Not found and utility pages | Pending      |       0% | Should be migrated after primary user-facing pages.                                                           |
+| Legacy or inactive variants | Pending      |       0% | Includes inactive home variants and experimental pages.                                                       |
 
 ## Standardized Home Components
 
-| Component                           | Shell                                 | Vertical Spacing            | Status |
-| ----------------------------------- | ------------------------------------- | --------------------------- | ------ |
-| `SharedProfileIntroSection` on home | Default shell                         | Default section rhythm      | Done   |
-| `HomeFeatureCardsSection`           | Default shell                         | Default section rhythm      | Done   |
-| `HomeBackgroundCtaSection`          | Default shell inside full-bleed image | Composition-specific height | Done   |
-| `HomeTestimonialCarouselSection`    | Default shell                         | Default section rhythm      | Done   |
-| `HomeArticlePreviewCarouselSection` | Default shell                         | Default section rhythm      | Done   |
-| `HomeTexturedMessageBand`           | Default content padding               | Full-bleed band rhythm      | Done   |
-| `HomeFaqSection`                    | Default shell                         | Default section rhythm      | Done   |
-| `HomeSectionDivider`                | Default shell                         | Divider-specific rhythm     | Done   |
+| Component                           | Shell                                 | Vertical Spacing                  | Status |
+| ----------------------------------- | ------------------------------------- | --------------------------------- | ------ |
+| `SharedProfileIntroSection` on home | Default shell                         | Default rhythm and unified kicker | Done   |
+| `HomeFeatureCardsSection`           | Default shell                         | Default section rhythm            | Done   |
+| `HomeBackgroundCtaSection`          | Default shell inside full-bleed image | Composition-specific height       | Done   |
+| `HomeTestimonialCarouselSection`    | Default shell                         | Default section rhythm            | Done   |
+| `HomeArticlePreviewCarouselSection` | Default shell                         | Default rhythm and unified kicker | Done   |
+| `HomeTexturedMessageBand`           | Default content padding               | Full-bleed band rhythm            | Done   |
+| `HomeFaqSection`                    | Default shell                         | Default section rhythm            | Done   |
+| `HomeSectionDivider`                | Default shell                         | Divider-specific rhythm           | Done   |
 
 ## Standardized About Components
 
-| Component                   | Shell/Surface                         | Visual Standardization                                  | Status |
-| --------------------------- | ------------------------------------- | ------------------------------------------------------- | ------ |
-| `SharedProfileIntroSection` | Default shell                         | First-section noir text and standard section body color | Done   |
-| `AboutBookSection`          | Default shell on dark brown surface   | Parchment body text, muted-gold kicker, dark borders    | Done   |
-| `AboutPresenceSection`      | Default shell                         | Intro text aligned to first-section noir/body colors    | Done   |
-| `AboutCtaSection`           | Default shell with full-image CTA box | Dark overlay, parchment text, muted-gold kicker, CTAs   | Done   |
+| Component                   | Shell/Surface                         | Visual Standardization                                        | Status |
+| --------------------------- | ------------------------------------- | ------------------------------------------------------------- | ------ |
+| `SharedProfileIntroSection` | Default shell                         | First-section noir text, body color, and unified kicker       | Done   |
+| `AboutBookSection`          | Default shell on dark brown surface   | Parchment body text, muted-gold unified kicker, dark borders  | Done   |
+| `AboutPresenceSection`      | Default shell                         | Intro text and kicker aligned to first-section system         | Done   |
+| `AboutCtaSection`           | Default shell with full-image CTA box | Dark overlay, parchment text, muted-gold unified kicker, CTAs | Done   |
 
 ## Pending Visual Areas
 

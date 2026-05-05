@@ -31,9 +31,9 @@ function SectionIntro({
           {content.eyebrow}
         </p>
       ) : (
-        <div className="section-kicker-inline">
-          <p className="section-kicker-inline-label">{content.eyebrow}</p>
-        </div>
+        <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
+          {content.eyebrow}
+        </p>
       )}
 
       <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h2>

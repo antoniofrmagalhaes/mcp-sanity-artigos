@@ -60,9 +60,9 @@ export default function SharedProfileIntroSection({
     <section data-layout-variant={safeVariant} className={sectionClassName}>
       <div className={shellClassName}>
         <div className="relative z-10 max-w-[720px]">
-          <div className="section-kicker-inline">
-            <p className="section-kicker-inline-label">{profileIntro.eyebrow}</p>
-          </div>
+          <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
+            {profileIntro.eyebrow}
+          </p>
 
           <h1 className="type-section-title mt-4 max-w-[760px] text-[var(--color-noir)]">
             {profileIntro.title}
