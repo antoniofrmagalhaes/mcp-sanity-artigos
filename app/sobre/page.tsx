@@ -28,9 +28,7 @@ export default function AboutPage() {
       <SharedProfileIntroSection />
       <AboutBookSection />
       <AboutPresenceSection />
-      <div className="-mt-px bg-[linear-gradient(180deg,rgba(247,241,232,0.72)_0%,var(--color-background)_100%)] py-8">
-        <HomeSectionDivider />
-      </div>
+      <HomeSectionDivider />
       <AboutCtaSection />
     </div>
   );

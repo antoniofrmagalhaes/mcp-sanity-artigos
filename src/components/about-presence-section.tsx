@@ -266,7 +266,7 @@ export default function AboutPresenceSection({
     <>
       <section
         data-layout-variant={safeVariant}
-        className={`${getSectionBackgroundClassName(backgroundStyle)} border-t border-[rgba(160,128,93,0.16)] bg-[rgba(247,241,232,0.72)] py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
+        className={`${getSectionBackgroundClassName(backgroundStyle)} border-t border-[rgba(160,128,93,0.16)] bg-[linear-gradient(180deg,rgba(247,241,232,0.72)_0%,rgba(247,241,232,0.72)_88%,rgba(247,241,232,0)_100%)] py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
       >
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
           {safeVariant === "default" && (
