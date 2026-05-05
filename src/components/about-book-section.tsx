@@ -64,7 +64,7 @@ export default function AboutBookSection({
       >
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
           {safeVariant === "default" ? (
-            <div className="grid gap-10 border border-[rgba(245,240,232,0.2)] px-6 py-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.52fr)] lg:gap-14 lg:px-10 lg:py-10">
+            <div className="grid gap-10 border border-[rgba(245,240,232,0.2)] px-6 py-8 shadow-[0_10px_24px_rgba(0,0,0,0.28),0_2px_6px_rgba(0,0,0,0.18)] lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.52fr)] lg:gap-14 lg:px-10 lg:py-10">
               <div>
                 <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
                   {content.eyebrow}
