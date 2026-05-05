@@ -80,7 +80,7 @@ export default function AboutBookSection({
                 <BookPurchaseLink />
               </div>
 
-              <div className="relative overflow-hidden border border-[rgba(245,240,232,0.24)] bg-[rgba(245,240,232,0.05)] p-3">
+              <div className="relative overflow-hidden border border-[rgba(245,240,232,0.24)] bg-[rgba(245,240,232,0.05)] p-3 shadow-[0_4px_6px_rgba(0,0,0,0.3),0_1px_3px_rgba(0,0,0,0.24)]">
                 <Image
                   src={content.image.src}
                   alt={content.image.alt}
