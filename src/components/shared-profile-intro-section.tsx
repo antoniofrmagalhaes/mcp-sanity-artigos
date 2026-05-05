@@ -54,7 +54,7 @@ export default function SharedProfileIntroSection({
     : `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(201,169,110,0.18)]`;
   const shellClassName = simplified
     ? "mx-auto grid w-full max-w-[1336px] items-center gap-10 px-4 py-16 sm:px-5 sm:py-18 md:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:gap-14 lg:px-10 lg:py-24"
-    : "mx-auto grid w-full max-w-[1336px] items-center gap-10 px-4 pb-12 pt-20 sm:px-5 sm:pb-14 sm:pt-24 md:px-6 md:pb-16 md:pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:gap-14 lg:px-10 lg:pb-16 lg:pt-32";
+    : "mx-auto grid w-full max-w-[1336px] items-center gap-10 px-4 pb-10 pt-20 sm:px-5 sm:pb-12 sm:pt-24 md:px-6 md:pb-14 md:pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:gap-14 lg:px-10 lg:pb-12 lg:pt-32";
 
   return (
     <section data-layout-variant={safeVariant} className={sectionClassName}>
