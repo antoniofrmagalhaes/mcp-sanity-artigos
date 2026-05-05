@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import CookieConsentBanner from "@/components/cookie-consent-banner";
 import TrackingLoader from "@/components/tracking-loader.client";
 import SiteFooter from "@/components/site-footer";
-import SiteHeader from "@/components/site-header";
+import SiteHeaderV2 from "@/components/site-header-v2";
 import SeoJsonLd from "@/components/seo-json-ld";
 import WhatsAppFloatingButtonLazy from "@/components/whatsapp-floating-button-lazy.client";
 import { siteContent } from "@/content/site-content";
@@ -116,7 +116,7 @@ export default function RootLayout({
         <SeoJsonLd data={structuredData} />
         <div className="site-shell pattern-main flex min-h-screen flex-col">
           <div className="site-shell-content flex min-h-screen flex-col">
-            <SiteHeader />
+            <SiteHeaderV2 />
             <main className="flex-1">{children}</main>
             <SiteFooter />
             <WhatsAppFloatingButtonLazy />

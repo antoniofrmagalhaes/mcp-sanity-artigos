@@ -2,12 +2,9 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import CtaButton from "./cta-button";
 import { HOME_HERO_V2_SLIDES } from "./home-hero-slides";
-import MobileMenuToggleButton from "./mobile-menu-toggle-button";
-import MobileNavigationDrawer from "./mobile-navigation-drawer";
 import { siteContent } from "@/content/site-content";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -25,14 +22,6 @@ const DURATION = 5500;
 
 export default function HomeHero() {
   const content = siteContent.pages.home.hero;
-  const pathname = usePathname();
-  const navigationItems = siteContent.layout.header.navItems;
-  const contactNavigationItem = navigationItems.find(
-    (item) => item.href === "/contato" || item.label.toLowerCase() === "contato",
-  ) ?? { href: "/contato", label: "Contato" };
-  const centeredNavigationItems = navigationItems.filter(
-    (item) => item.href !== contactNavigationItem.href,
-  );
   const slides = HOME_HERO_V2_SLIDES.map((slide, index) => ({
     ...slide,
     context: content.slideTexts[index]?.context ?? slide.context,
@@ -42,11 +31,9 @@ export default function HomeHero() {
   const [current, setCurrent] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [captionVisible, setCaptionVisible] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const fillsRef = useRef<(HTMLDivElement | null)[]>([]);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const captionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const drawerId = "mobile-navigation-drawer-home-hero";
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -156,72 +143,6 @@ export default function HomeHero() {
 
       <div className="absolute inset-0 z-[1] bg-[linear-gradient(100deg,rgba(12,10,8,0.9)_0%,rgba(12,10,8,0.52)_44%,rgba(12,10,8,0.55)_100%)]" />
       <div className="absolute bottom-0 left-0 right-0 z-[1] h-[240px] bg-[linear-gradient(to_top,rgba(12,10,8,0.95),transparent)]" />
-      <nav
-        className={[
-          "absolute left-1/2 top-[58px] z-20 flex -translate-x-1/2 gap-[38px]",
-          "transition-opacity duration-1000 delay-[300ms]",
-          mounted ? "opacity-100" : "opacity-0",
-          "max-[1024px]:hidden",
-        ].join(" ")}
-      >
-        {centeredNavigationItems.map((item) => (
-          <Link
-            key={item.label}
-            href={item.href}
-            className="text-[12px] font-normal uppercase tracking-[0.2em] !text-white/70 transition-colors duration-200 hover:!text-white"
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-
-      <div
-        className={[
-          "absolute left-[var(--hero-left-gutter)] top-[34px] z-20",
-          "translate-y-4 transition-all duration-[800ms] delay-[100ms]",
-          mounted ? "translate-y-0 opacity-100" : "opacity-0",
-          "max-[760px]:top-6",
-        ].join(" ")}
-      >
-        <div
-          className={`text-[15px] font-normal uppercase tracking-[0.14em] text-[#f5f0e8] ${cormorantGaramond.className}`}
-        >
-          {content.brandName}
-        </div>
-        <div className="mt-[3px] text-[9px] uppercase tracking-[0.22em] text-[#c9a96e]">
-          {content.brandSubtitle}
-        </div>
-      </div>
-
-      <div
-        className={[
-          "absolute right-[var(--hero-right-gutter)] top-[46px] z-20",
-          "transition-opacity duration-1000 delay-[300ms]",
-          mounted ? "opacity-100" : "opacity-0",
-          "max-[1024px]:hidden",
-        ].join(" ")}
-      >
-        <Link
-          href={contactNavigationItem.href}
-          className="inline-flex items-center justify-center border border-white/75 px-5 py-[8px] text-[11px] font-normal uppercase tracking-[0.16em] !text-white transition-colors duration-200 hover:bg-white hover:!text-[#24443e]"
-        >
-          {contactNavigationItem.label}
-        </Link>
-      </div>
-      <div
-        className={[
-          "absolute right-[var(--hero-right-gutter)] top-6 z-20 hidden",
-          "transition-opacity duration-700 delay-[250ms]",
-          mounted ? "opacity-100" : "opacity-0",
-          "max-[1024px]:flex",
-        ].join(" ")}
-      >
-        <MobileMenuToggleButton
-          open={isDrawerOpen}
-          controls={drawerId}
-          onClick={() => setIsDrawerOpen((currentValue) => !currentValue)}
-        />
-      </div>
 
       <div
         className={[
@@ -362,12 +283,6 @@ export default function HomeHero() {
           </button>
         ))}
       </div>
-      <MobileNavigationDrawer
-        isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
-        pathname={pathname}
-        drawerId={drawerId}
-      />
     </section>
   );
 }
