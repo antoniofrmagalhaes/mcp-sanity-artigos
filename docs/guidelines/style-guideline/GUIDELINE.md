@@ -99,12 +99,14 @@ Use `.type-kicker-centered` for standard section kickers, including left-aligned
 | Large panel padding             | `px-6 py-8 lg:px-10 lg:py-12`    |
 | Feature/service card min height | `min-h-[250px]`                  |
 | Article preview card min height | `min-h-[368px]`                  |
+| Medium card shadow              | `var(--card-shadow-md)`          |
 
 Card tokens:
 
 - `--card-bg-warm: #dac7ab`
 - `--card-border-soft: rgba(12, 10, 8, 0.1)`
 - `--card-shadow-soft: 0 10px 28px rgba(12, 10, 8, 0.08)`
+- `--card-shadow-md: 0 10px 24px rgba(12, 10, 8, 0.18), 0 2px 6px rgba(12, 10, 8, 0.12)`
 - `--card-hover-opacity: 0.95`
 
 Border defaults:
