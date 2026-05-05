@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import type { ReactNode } from "react";
 import { siteContent } from "@/content/site-content";
 
 type FaqItemProps = Readonly<{
@@ -8,6 +9,7 @@ type FaqItemProps = Readonly<{
   item: (typeof siteContent.pages.home.faq.items)[number];
   questionClassName: string;
   summaryClassName: string;
+  summaryOverlay?: ReactNode;
 }>;
 
 const FAQ_ICON_BASE_CLASSNAME =
@@ -31,10 +33,13 @@ function FaqItem({
   iconClassName,
   questionClassName,
   summaryClassName,
+  summaryOverlay,
 }: FaqItemProps) {
   return (
     <>
       <summary className={summaryClassName}>
+        {summaryOverlay}
+
         <h3 className={questionClassName}>{item.question}</h3>
 
         <span className={`${FAQ_ICON_BASE_CLASSNAME} ${iconClassName}`}>
@@ -67,22 +72,35 @@ export default function HomeFaqSection() {
           </div>
 
           <div className="mx-auto mt-12 grid max-w-[980px] gap-5">
-            {content.items.map((item) => (
-              <details
-                key={item.question}
-                className="card-shadow-md group relative isolate overflow-hidden border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)]"
-              >
-                <AnimatedFaqBorder />
-                <FaqItem
-                  item={item}
-                  summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 md:px-8"
-                  questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-noir)] transition-colors duration-200 group-hover:text-[var(--color-kicker-contrast)]"
-                  iconClassName="h-8 w-8 border-transparent text-[var(--color-kicker-contrast)] transition-colors duration-200 group-hover:text-[var(--color-noir)]"
-                  answerWrapperClassName="relative z-10 border-t border-[rgba(12,10,8,0.08)] px-5 py-6 md:px-8"
-                  answerClassName="text-[16px] leading-[1.9] text-[rgba(12,10,8,0.7)]"
-                />
-              </details>
-            ))}
+            {content.items.map((item, index) => {
+              const isLastItem = index === content.items.length - 1;
+
+              return (
+                <details
+                  key={item.question}
+                  className="card-shadow-md group relative isolate overflow-hidden border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)]"
+                >
+                  <div className={isLastItem ? "block" : "hidden group-open:block"}>
+                    <AnimatedFaqBorder />
+                  </div>
+                  <FaqItem
+                    item={item}
+                    summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 group-open:static md:px-8"
+                    summaryOverlay={
+                      isLastItem ? undefined : (
+                        <div className="absolute inset-0 group-open:hidden">
+                          <AnimatedFaqBorder />
+                        </div>
+                      )
+                    }
+                    questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-noir)] transition-colors duration-200 group-hover:text-[var(--color-kicker-contrast)]"
+                    iconClassName="h-8 w-8 border-transparent text-[var(--color-kicker-contrast)] transition-colors duration-200 group-hover:text-[var(--color-noir)]"
+                    answerWrapperClassName="relative z-10 border-t border-[rgba(12,10,8,0.08)] px-5 py-6 md:px-8"
+                    answerClassName="text-[16px] leading-[1.9] text-[rgba(12,10,8,0.7)]"
+                  />
+                </details>
+              );
+            })}
           </div>
         </div>
       </div>
