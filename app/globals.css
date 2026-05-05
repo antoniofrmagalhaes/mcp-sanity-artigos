@@ -316,13 +316,15 @@ button {
   background: transparent;
   color: var(--color-parchment);
   transition:
-    transform 200ms ease,
-    opacity 200ms ease;
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
 }
 
 .cta-outline-dark-surface:hover {
-  transform: translateY(-1px);
-  opacity: 0.8;
+  border-color: var(--color-parchment);
+  background: var(--color-parchment);
+  color: var(--color-trust);
 }
 
 .cta-no-lift:hover {

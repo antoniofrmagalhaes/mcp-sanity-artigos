@@ -122,18 +122,20 @@ Cards stay square by default. Separation comes from spacing, border, contrast, a
 | Primary gold CTA         | Gold gradient, dark text, soft gold shadow      | Primary conversion                  |
 | Solid dark CTA           | Noir background, parchment text                 | Submit and confirm actions          |
 | Light outline CTA        | Transparent, muted gold border/text             | Secondary actions on light surfaces |
-| Dark-surface outline CTA | Transparent, light border/text                  | Secondary actions on dark surfaces  |
+| Dark-surface outline CTA | Transparent, parchment border/text              | Secondary actions on dark surfaces  |
 | Warm text action         | No border/background, gold text, arrow          | Cards and light editorial contexts  |
 | Dark text action         | No border/background, noir or green text, arrow | Quieter directional actions         |
 
 - Keep one primary action per section when possible.
 - Avoid competing CTA treatments inside the same block.
+- Dark-surface outline CTA hover fills with `--color-parchment`, changes text to `--color-trust`, keeps the border parchment, and does not translate vertically. Use this as the default outline behavior for dark image CTAs and header-style contact actions.
 
 ## Interaction
 
 - Motion is low-intensity: opacity, `translateY(-1px)`, icon drift, or soft shadow changes.
 - Default timing: `200ms ease`.
 - Arrow hover: `group-hover:translate-x-1` with `transition-transform duration-200`.
+- Outline CTA hover changes background, border, and text color only; avoid `translateY` on outline CTAs.
 - Do not use scale as the default hover treatment.
 - Card hover adjusts opacity, soft shadow, or subtle translation; do not introduce structural colors.
 

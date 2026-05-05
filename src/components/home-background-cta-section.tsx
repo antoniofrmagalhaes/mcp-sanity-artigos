@@ -1,4 +1,4 @@
-import CtaButton from "./cta-button";
+import Link from "next/link";
 import { siteContent } from "@/content/site-content";
 
 export default function HomeBackgroundCtaSection() {
@@ -33,7 +33,12 @@ export default function HomeBackgroundCtaSection() {
             </h2>
 
             <div className={`mt-10 flex ${isCardVariant ? "justify-start" : "justify-center"}`}>
-              <CtaButton href={content.cta.href}>{content.cta.label}</CtaButton>
+              <Link
+                href={content.cta.href}
+                className="action-base type-action-label cta-outline-dark-surface px-6"
+              >
+                {content.cta.label}
+              </Link>
             </div>
           </div>
         </div>
