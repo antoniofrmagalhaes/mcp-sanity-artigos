@@ -1,24 +1,22 @@
 import Link from "next/link";
 import { siteContent } from "@/content/site-content";
 
+const BACKGROUND_IMAGE_SRC = "/images/home/textured-message-background.png";
+
 export default function HomeTexturedMessageBand() {
   const content = siteContent.pages.home.texturedMessageBand;
 
   return (
     <section className="relative overflow-hidden bg-[rgba(12,10,8,0.92)] py-22 backdrop-blur-[1px]">
-      <div className="absolute inset-0 opacity-35">
-        <div
-          className="h-full w-full"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
-            backgroundPosition: "0 0, 18px 18px",
-            backgroundSize: "36px 36px",
-          }}
-        />
-      </div>
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url('${BACKGROUND_IMAGE_SRC}')`,
+        }}
+      />
 
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,10,8,0.28)_0%,rgba(12,10,8,0.16)_100%)]" />
+      <div className="absolute inset-0 bg-[rgba(12,10,8,0.72)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,10,8,0.38)_0%,rgba(12,10,8,0.2)_100%)]" />
 
       <div className="relative mx-auto w-full max-w-[860px] px-4 text-center sm:px-5 md:px-6 lg:px-10">
         <p className="type-kicker-centered text-[var(--color-muted-gold)]">{content.eyebrow}</p>
