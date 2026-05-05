@@ -26,22 +26,16 @@ export default function Home() {
     <>
       <SeoJsonLd data={faqSchema} />
       <HomeHero />
-      <div
-        className="pattern-surface pattern-surface-dark"
-        data-pattern-preview="identidade-visual"
-        data-pattern-parallax="true"
-      >
-        {/* <HomeHeroV2 /> */}
-        <SharedProfileIntroSection simplified />
-        <HomeSectionDivider />
-        <HomeFeatureCardsSection />
-        <HomeBackgroundCtaSection />
-        <HomeTestimonialCarouselSection />
-        <HomeSectionDivider />
-        <HomeArticlePreviewCarouselSection />
-        <HomeTexturedMessageBand />
-        <HomeFaqSection />
-      </div>
+      {/* <HomeHeroV2 /> */}
+      <SharedProfileIntroSection simplified />
+      <HomeSectionDivider />
+      <HomeFeatureCardsSection />
+      <HomeBackgroundCtaSection />
+      <HomeTestimonialCarouselSection />
+      <HomeSectionDivider />
+      <HomeArticlePreviewCarouselSection />
+      <HomeTexturedMessageBand />
+      <HomeFaqSection />
     </>
   );
 }
