@@ -147,6 +147,18 @@ html[data-pattern-preview="identidade-visual"] .pattern-main::before,
   background-position: center top;
 }
 
+.pattern-surface-dark {
+  min-height: 200vh;
+  background:
+    linear-gradient(180deg, rgba(12, 10, 8, 0.96) 0%, rgba(18, 14, 11, 0.98) 42%, #0c0a08 100%),
+    var(--color-noir);
+}
+
+.pattern-surface-dark::before {
+  opacity: 0.18 !important;
+  filter: invert(92%) sepia(18%) saturate(421%) hue-rotate(358deg) brightness(104%) contrast(92%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-pattern-parallax="true"] .pattern-main::before,
   .pattern-surface[data-pattern-parallax="true"]::before {
