@@ -22,7 +22,7 @@ export default function AboutPage() {
   ]);
 
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden pt-[84px]">
       <SeoJsonLd data={breadcrumbSchema} />
       <SharedProfileIntroSection />
       <AboutBookSection />
