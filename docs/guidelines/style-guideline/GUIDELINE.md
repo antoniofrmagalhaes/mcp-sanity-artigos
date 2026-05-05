@@ -141,6 +141,8 @@ Use this family for:
 - Use wide centered containers with generous side padding.
 - Default site shell max width is `1336px`.
 - Default section padding is `px-6 lg:px-10` unless a component has a specific visual reason to diverge.
+- Default content shell class is `mx-auto w-full max-w-[1336px] px-6 lg:px-10`.
+- Use this shell for header, footer, section wrappers, and repeated page-level content areas before considering local width exceptions.
 - Use narrower containers only when the section intentionally needs a more editorial reading measure or a constrained tool surface.
 - Favor spacious vertical rhythm over dense stacking.
 - Common section patterns:
