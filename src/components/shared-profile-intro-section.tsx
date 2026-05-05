@@ -50,13 +50,11 @@ export default function SharedProfileIntroSection({
     : siteContent.pages.about.intro;
   const profileImageSrc = simplified ? "/images/sobre/retrato-introducao.jpeg" : profile.imageSrc;
   const sectionClassName = simplified
-    ? `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden bg-[linear-gradient(180deg,rgba(245,240,232,0.92)_0%,rgba(237,226,210,0.62)_95%,rgba(245,240,232,0)_100%)] backdrop-blur-[1px]`
-    : `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(201,169,110,0.18)] bg-[linear-gradient(180deg,rgba(245,240,232,0.92)_0%,rgba(237,226,210,0.66)_100%)] backdrop-blur-[1px]`;
+    ? `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden`
+    : `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(201,169,110,0.18)]`;
 
   return (
     <section data-layout-variant={safeVariant} className={sectionClassName}>
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(255,255,255,0.22),rgba(255,255,255,0))]" />
-
       <div className="mx-auto grid w-full max-w-[1336px] items-center gap-14 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:px-10 lg:py-28">
         <div className="relative z-10 max-w-[720px]">
           <div className="section-kicker-inline">
@@ -84,7 +82,7 @@ export default function SharedProfileIntroSection({
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="action-base type-action-label action-text-warm group justify-start"
+                className="action-base type-action-label profile-external-link group justify-start"
               >
                 <span className="inline-flex items-center gap-2">
                   <ProfileExternalLinkIcon href={link.href} label={link.label} />

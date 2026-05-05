@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Cormorant_Garamond } from "next/font/google";
 import CtaButton from "./cta-button";
 import { HOME_HERO_V2_SLIDES } from "./home-hero-slides";
 import { siteContent } from "@/content/site-content";
@@ -11,11 +11,6 @@ const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
   style: ["normal", "italic"],
-});
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
 });
 
 const DURATION = 5500;
@@ -109,7 +104,6 @@ export default function HomeHero() {
       className={[
         "relative flex h-screen min-h-screen w-screen items-center overflow-hidden bg-[#0c0a08]",
         "max-[760px]:[--hero-left-gutter:32px] max-[760px]:[--hero-right-gutter:32px]",
-        outfit.className,
       ].join(" ")}
       style={
         {

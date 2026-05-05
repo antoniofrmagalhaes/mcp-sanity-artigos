@@ -50,7 +50,7 @@ Notes:
 | `card-title`     | `23px` to `35px` | `0.95` to `1.05` | `-0.03em` to `-0.04em` | usually sans | Functional and informational card titles              |
 | `card-body`      | `14px` to `16px` | `1.28` to `1.7`  | neutral                | sans         | Card descriptions and supporting text                 |
 | `action-label`   | `13px` to `15px` | `1.4` to `1.65`  | `0.08em` to `0.16em`   | sans         | Buttons, read-more links, support labels              |
-| `kicker`         | `12px` to `14px` | default          | `0.28em` to `0.34em`   | sans         | Eyebrows, metadata, and section kickers               |
+| `kicker`         | `10px`           | default          | `0.2em`                | `Outfit`     | Eyebrows, metadata, and inline section kickers        |
 
 Notes:
 
@@ -111,9 +111,13 @@ Avoid ambiguous names such as:
 
 - Use for left-aligned section intros.
 - Structure: horizontal line plus uppercase label.
+- Match the current hero kicker as the site default.
+- Font: `Outfit`.
+- Weight: `400`.
 - Color: `var(--color-muted-gold)`.
-- Size: `12px`.
-- Tracking: `0.32em`.
+- Size: `10px`.
+- Tracking: `0.2em`.
+- Leading line: `32px` wide, `1px` high, solid `var(--color-muted-gold)`.
 - Base utilities: `.section-kicker-inline` and `.section-kicker-inline-label`.
 
 Use this family for:

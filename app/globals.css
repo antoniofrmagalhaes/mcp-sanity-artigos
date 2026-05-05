@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --font-family-sans: var(--font-sora), Helvetica, Arial, var(--font-arpona-sans), sans-serif;
+  --font-family-sans: var(--font-outfit), Helvetica, Arial, var(--font-arpona-sans), sans-serif;
   --font-family-serif: var(--font-family-sans);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -67,9 +67,9 @@
   --type-hero-highlight-tracking: -0.02em;
 
   --type-kicker-inline-family: var(--font-family-sans);
-  --type-kicker-inline-weight: var(--font-weight-medium);
-  --type-kicker-inline-size: clamp(0.6875rem, 0.6vw, 0.75rem);
-  --type-kicker-inline-tracking: 0.32em;
+  --type-kicker-inline-weight: var(--font-weight-regular);
+  --type-kicker-inline-size: 0.625rem;
+  --type-kicker-inline-tracking: 0.2em;
 
   --type-kicker-centered-family: var(--font-family-sans);
   --type-kicker-centered-weight: var(--font-weight-medium);
@@ -318,6 +318,18 @@ button {
 
 .action-text-warm:hover {
   opacity: 0.8;
+}
+
+.profile-external-link {
+  color: #6f512f;
+  transition:
+    color 200ms ease,
+    opacity 200ms ease;
+}
+
+.profile-external-link:hover {
+  color: var(--color-noir);
+  opacity: 0.86;
 }
 
 .action-text-dark {
@@ -719,20 +731,20 @@ button {
 .section-kicker-inline {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.875rem;
 }
 
 .section-kicker-inline::before {
   content: "";
   display: block;
   flex-shrink: 0;
-  height: 2px;
-  width: 3.5rem;
-  background: linear-gradient(90deg, var(--color-elegance), rgba(160, 128, 93, 0));
+  height: 1px;
+  width: 2rem;
+  background: var(--color-muted-gold);
 }
 
 .section-kicker-inline-label {
-  color: var(--color-elegance);
+  color: var(--color-muted-gold);
   font-family: var(--type-kicker-inline-family);
   font-size: var(--type-kicker-inline-size);
   font-weight: var(--type-kicker-inline-weight);
