@@ -108,11 +108,22 @@ Avoid ambiguous names such as:
 
 ## 3.1 Kicker Families
 
+### Hero Kicker
+
+- Use only on dark hero surfaces.
+- Structure: horizontal line plus uppercase label.
+- Font: `Outfit`.
+- Weight: `400`.
+- Color: `var(--color-muted-gold)`.
+- Size: `10px`.
+- Tracking: `0.2em`.
+- Leading line: `32px` wide, `1px` high, solid `var(--color-muted-gold)`.
+- Keep this variant lighter than section kickers so it stays warm on noir imagery.
+
 ### Inline Section Kicker
 
-- Use for left-aligned section intros.
+- Use for left-aligned section intros on light parchment surfaces.
 - Structure: horizontal line plus uppercase label.
-- Match the current hero kicker as the site default.
 - Font: `Outfit`.
 - Weight: `400`.
 - Color: `var(--color-kicker-contrast)`.
@@ -123,7 +134,6 @@ Avoid ambiguous names such as:
 
 Use this family for:
 
-- hero
 - about / profile split
 - contact
 - article preview intro
