@@ -104,7 +104,7 @@ export default function SharedProfileIntroSection({
           <div className="relative w-full max-w-[420px]">
             <div className="absolute -left-6 top-10 hidden h-[72%] w-px bg-[linear-gradient(180deg,rgba(201,169,110,0),rgba(201,169,110,0.5),rgba(201,169,110,0))] lg:block" />
 
-            <div className="relative overflow-hidden border border-[rgba(12,10,8,0.1)] bg-[linear-gradient(180deg,rgba(237,226,210,0.92)_0%,rgba(245,240,232,0.82)_100%)] p-5 shadow-[0_10px_24px_rgba(12,10,8,0.18),0_2px_6px_rgba(12,10,8,0.12)] backdrop-blur-[2px]">
+            <div className="card-shadow-md relative overflow-hidden border border-[rgba(12,10,8,0.1)] bg-[linear-gradient(180deg,rgba(237,226,210,0.92)_0%,rgba(245,240,232,0.82)_100%)] p-5 backdrop-blur-[2px]">
               <div className="absolute inset-x-12 top-0 h-28 bg-[radial-gradient(circle,rgba(255,255,255,0.52),rgba(255,255,255,0))] blur-2xl" />
 
               <div className="relative overflow-hidden bg-[#d7dde1]">

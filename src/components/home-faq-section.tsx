@@ -75,7 +75,7 @@ export default function HomeFaqSection() {
             {content.items.map((item) => (
               <details
                 key={item.question}
-                className="group relative isolate overflow-hidden border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)]"
+                className="card-shadow-md group relative isolate overflow-hidden border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)]"
               >
                 <div className="hidden group-open:block">
                   <AnimatedFaqBorder />

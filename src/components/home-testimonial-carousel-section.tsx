@@ -463,7 +463,7 @@ export default function HomeTestimonialCarouselSection() {
             {content.items.map((testimonial, index) => (
               <SwiperSlide key={`${testimonial.name ?? "testimonial"}-${index}`}>
                 <article className="relative h-full pt-2 pr-2 pb-8">
-                  <div className="card-surface-warm relative flex h-full min-h-[280px] flex-col justify-between px-7 py-6 text-[var(--color-noir)]">
+                  <div className="card-surface-warm card-shadow-md relative flex h-full min-h-[280px] flex-col justify-between px-7 py-6 text-[var(--color-noir)]">
                     <span
                       aria-hidden="true"
                       className="absolute -bottom-[13px] right-8 h-7 w-7 rotate-45 rounded-[8px] border border-[var(--card-border-soft)] bg-[var(--card-bg-warm)]"
