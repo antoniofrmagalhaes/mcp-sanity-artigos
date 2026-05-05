@@ -33,6 +33,8 @@ Notes:
 
 - Serif is the default for major headings, featured titles, and editorial emphasis.
 - Sans-serif is the default for body text, metadata, labels, navigation, forms, and utility content.
+- Canonical serif family: `Cormorant Garamond`.
+- Canonical sans-serif family: `Outfit`.
 - Major sections usually follow: eyebrow, headline, supporting copy.
 - Headings should carry most of the visual weight. Supporting text should stay quieter.
 - Section titles usually use serif.
