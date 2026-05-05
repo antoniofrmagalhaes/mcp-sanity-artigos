@@ -1,30 +1,25 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
-import type {
-  SectionBackgroundStyle,
-  SiteSectionVariant,
-} from './site-style';
-import { siteContent } from '@/content/site-content';
-import { getSectionBackgroundClassName } from './site-style';
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import type { SectionBackgroundStyle, SiteSectionVariant } from "./site-style";
+import { siteContent } from "@/content/site-content";
+import { getSectionBackgroundClassName } from "./site-style";
 
-type AboutBookVariant = 'default' | 'v1' | 'v2' | 'v3' | 'v9';
+type AboutBookVariant = "default" | "v1" | "v2" | "v3" | "v9";
 
-function normalizeAboutBookVariant(
-  variant: SiteSectionVariant,
-): AboutBookVariant {
+function normalizeAboutBookVariant(variant: SiteSectionVariant): AboutBookVariant {
   if (
-    variant === 'default' ||
-    variant === 'v1' ||
-    variant === 'v2' ||
-    variant === 'v3' ||
-    variant === 'v9'
+    variant === "default" ||
+    variant === "v1" ||
+    variant === "v2" ||
+    variant === "v3" ||
+    variant === "v9"
   ) {
     return variant;
   }
 
-  return 'default';
+  return "default";
 }
 
 function BookPurchaseLink() {
@@ -47,8 +42,8 @@ function BookPurchaseLink() {
 }
 
 export default function AboutBookSection({
-  backgroundStyle = 'none',
-  variant = 'default',
+  backgroundStyle = "none",
+  variant = "default",
 }: Readonly<{
   backgroundStyle?: SectionBackgroundStyle;
   variant?: SiteSectionVariant;
@@ -56,25 +51,25 @@ export default function AboutBookSection({
   const safeVariant = normalizeAboutBookVariant(variant);
   const content = siteContent.pages.about.book;
   const isAuthorityBanner =
-    safeVariant === 'default' ||
-    safeVariant === 'v1' ||
-    safeVariant === 'v2' ||
-    safeVariant === 'v3';
+    safeVariant === "default" ||
+    safeVariant === "v1" ||
+    safeVariant === "v2" ||
+    safeVariant === "v3";
 
   if (isAuthorityBanner) {
     return (
       <section
         data-layout-variant={safeVariant}
-        className={`${getSectionBackgroundClassName(backgroundStyle)} bg-[var(--color-trust)] py-18 text-[var(--color-transparency)] lg:py-24`.trim()}
+        className={`${getSectionBackgroundClassName(backgroundStyle)} bg-[var(--color-trust)] py-16 text-[var(--color-transparency)] sm:py-18 md:py-20 lg:py-24`.trim()}
       >
-        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-          {safeVariant === 'default' ? (
-            <div className="grid gap-8 border border-[rgba(247,244,239,0.2)] px-7 py-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.52fr)] lg:px-10 lg:py-10">
+        <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
+          {safeVariant === "default" ? (
+            <div className="grid gap-10 border border-[rgba(247,244,239,0.2)] px-6 py-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.52fr)] lg:gap-14 lg:px-10 lg:py-10">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-humanity)]">
+                <p className="type-kicker-centered text-left text-[var(--color-humanity)]">
                   {content.eyebrow}
                 </p>
-                <h2 className="type-section-title mt-5 max-w-[760px] text-[var(--color-transparency)]">
+                <h2 className="type-section-title mt-4 max-w-[760px] text-[var(--color-transparency)]">
                   {content.title}
                 </h2>
                 <div className="type-paragraph-body mt-8 space-y-5 text-[rgba(247,244,239,0.82)]">
@@ -101,7 +96,7 @@ export default function AboutBookSection({
             </div>
           ) : null}
 
-          {safeVariant === 'v1' ? (
+          {safeVariant === "v1" ? (
             <div className="grid gap-6 border-y border-[rgba(247,244,239,0.24)] py-8 lg:grid-cols-[minmax(280px,0.52fr)_minmax(0,0.95fr)] lg:py-10">
               <div className="relative overflow-hidden border border-[rgba(247,244,239,0.24)]">
                 <Image
@@ -132,7 +127,7 @@ export default function AboutBookSection({
             </div>
           ) : null}
 
-          {safeVariant === 'v2' ? (
+          {safeVariant === "v2" ? (
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <article className="relative overflow-hidden border border-[rgba(247,244,239,0.22)] bg-[rgba(247,244,239,0.04)] p-3">
                 <Image
@@ -161,7 +156,7 @@ export default function AboutBookSection({
             </div>
           ) : null}
 
-          {safeVariant === 'v3' ? (
+          {safeVariant === "v3" ? (
             <div className="relative overflow-hidden border border-[rgba(247,244,239,0.22)]">
               <div className="grid lg:grid-cols-[minmax(0,0.95fr)_minmax(320px,0.5fr)]">
                 <div className="px-7 py-8 lg:px-10 lg:py-10">
@@ -202,10 +197,10 @@ export default function AboutBookSection({
   return (
     <section
       data-layout-variant={safeVariant}
-      className={`${getSectionBackgroundClassName(backgroundStyle)} py-18 lg:py-24`.trim()}
+      className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
     >
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        {safeVariant === 'v9' ? (
+      <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
+        {safeVariant === "v9" ? (
           <div className="border border-[rgba(36,68,62,0.1)] bg-[#f9f4ec]">
             <div className="h-2 w-full bg-[var(--color-trust)]" />
             <div className="grid gap-6 px-7 py-8 lg:grid-cols-[minmax(280px,0.42fr)_minmax(0,1fr)] lg:px-10 lg:py-10">

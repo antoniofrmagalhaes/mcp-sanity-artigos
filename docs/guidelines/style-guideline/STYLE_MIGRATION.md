@@ -8,16 +8,16 @@ This file records implementation status only. Default style values belong in [`G
 
 ## Snapshot
 
-| Metric                     | Status                                                           |
-| -------------------------- | ---------------------------------------------------------------- |
-| Last updated               | 2026-05-05                                                       |
-| Standardized visual areas  | Home; header and footer                                          |
-| App visual-area coverage   | 2 of 12 mapped areas                                             |
-| App visual-area percentage | 17%                                                              |
-| Home component coverage    | 8 of 8 mapped active home components                             |
-| Home component percentage  | 100%                                                             |
-| Main standardized rule     | Default shell and section spacing                                |
-| Main remaining work        | Internal pages, policy/editorial pages, and legacy home variants |
+| Metric                     | Status                                                                       |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| Last updated               | 2026-05-05                                                                   |
+| Standardized visual areas  | Home; About; header and footer                                               |
+| App visual-area coverage   | 3 of 12 mapped areas                                                         |
+| App visual-area percentage | 25%                                                                          |
+| Home component coverage    | 8 of 8 mapped active home components                                         |
+| Home component percentage  | 100%                                                                         |
+| Main standardized rule     | Default shell and section spacing                                            |
+| Main remaining work        | Services, contact, booking, policy/editorial pages, and legacy home variants |
 
 These percentages are manual migration snapshots, not automated code coverage metrics. App visual-area coverage counts product areas. Home component coverage counts active home components that own shell or section-level spacing.
 
@@ -26,7 +26,7 @@ These percentages are manual migration snapshots, not automated code coverage me
 | Area                        | Status       | Coverage | Notes                                                                                  |
 | --------------------------- | ------------ | -------: | -------------------------------------------------------------------------------------- |
 | Home                        | Standardized |     100% | Active home sections use the default shell and section spacing rules where applicable. |
-| About                       | Pending      |       0% | Uses older shell widths and vertical scales in about-specific sections.                |
+| About                       | Standardized |     100% | About-specific sections use the default shell and section rhythm.                      |
 | Services                    | Pending      |       0% | Uses older `max-w-[1280px]`, horizontal padding, and section spacing patterns.         |
 | Contact                     | Pending      |       0% | Uses older shell and form-section spacing.                                             |
 | Booking                     | Pending      |       0% | Uses older shell and split-layout spacing.                                             |
@@ -55,13 +55,12 @@ These percentages are manual migration snapshots, not automated code coverage me
 
 | Priority | Area                       | Migration Target                              | Why It Matters                                                                |
 | -------: | -------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------- |
-|        1 | About page                 | Default shell and section rhythm              | It is a core institutional page with multiple legacy section patterns.        |
-|        2 | Services page              | Default shell, card spacing, split gaps       | It carries the main service hierarchy and conversion path.                    |
-|        3 | Contact and booking        | Default shell, form panel spacing, split gaps | Forms need consistent alignment and comfortable reading rhythm.               |
-|        4 | Articles index             | Default shell, list/card spacing              | Content discovery should align with the editorial system.                     |
-|        5 | Article detail             | Editorial shell review                        | Article pages need a deliberate reading measure before blanket migration.     |
-|        6 | Policy pages               | Default shell and policy content rhythm       | Lower priority, but they should not preserve arbitrary legacy widths forever. |
-|        7 | Utility and inactive pages | Case-by-case cleanup                          | Includes not-found, test, studio, and inactive home variants.                 |
+|        1 | Services page              | Default shell, card spacing, split gaps       | It carries the main service hierarchy and conversion path.                    |
+|        2 | Contact and booking        | Default shell, form panel spacing, split gaps | Forms need consistent alignment and comfortable reading rhythm.               |
+|        3 | Articles index             | Default shell, list/card spacing              | Content discovery should align with the editorial system.                     |
+|        4 | Article detail             | Editorial shell review                        | Article pages need a deliberate reading measure before blanket migration.     |
+|        5 | Policy pages               | Default shell and policy content rhythm       | Lower priority, but they should not preserve arbitrary legacy widths forever. |
+|        6 | Utility and inactive pages | Case-by-case cleanup                          | Includes not-found, test, studio, and inactive home variants.                 |
 
 ## Migration Checklist
 

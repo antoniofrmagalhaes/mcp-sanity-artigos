@@ -1,20 +1,15 @@
-'use client';
+"use client";
 
 import { useState } from "react";
 import Image from "next/image";
 import { siteContent, type AboutPresenceItem } from "@/content/site-content";
-import type {
-  SectionBackgroundStyle,
-  SiteSectionVariant,
-} from "./site-style";
+import type { SectionBackgroundStyle, SiteSectionVariant } from "./site-style";
 import SharedOverlay from "./shared-overlay";
 import { getSectionBackgroundClassName } from "./site-style";
 
 type AboutPresenceVariant = "default" | "v3" | "v5";
 
-function normalizeAboutPresenceVariant(
-  variant: SiteSectionVariant,
-): AboutPresenceVariant {
+function normalizeAboutPresenceVariant(variant: SiteSectionVariant): AboutPresenceVariant {
   if (variant === "v3" || variant === "v5") {
     return variant;
   }
@@ -30,7 +25,7 @@ function SectionIntro({
   content: typeof siteContent.pages.about.presence;
 }>) {
   return (
-    <div className={centered ? "mx-auto max-w-[820px] text-center" : "max-w-[540px]"}>
+    <div className={centered ? "mx-auto max-w-[760px] text-center" : "max-w-[540px]"}>
       {centered ? (
         <p className="type-kicker-centered text-[var(--color-humanity)]">{content.eyebrow}</p>
       ) : (
@@ -39,9 +34,9 @@ function SectionIntro({
         </div>
       )}
 
-      <h2 className="type-section-title mt-5 text-[var(--color-trust)]">{content.title}</h2>
+      <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{content.title}</h2>
 
-      <p className="type-section-body mt-6 text-[rgba(36,68,62,0.74)]">
+      <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(36,68,62,0.74)]">
         {content.description}
       </p>
     </div>
@@ -81,7 +76,7 @@ function PresenceImageCard({
           width={item.width}
           height={item.height}
           sizes={sizes}
-          className={`block h-auto w-full transition-transform duration-300 group-hover:scale-[1.02] ${imageClassName}`.trim()}
+          className={`block h-auto w-full transition-opacity duration-200 group-hover:opacity-[0.95] ${imageClassName}`.trim()}
         />
       </div>
 
@@ -167,7 +162,7 @@ function V3SplitVerticalGallery({
   const repeatedRightColumnItems = [...rightColumnItems, ...rightColumnItems];
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.92fr)] lg:items-center">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.92fr)] lg:items-center lg:gap-14">
       <SectionIntro centered={false} content={content} />
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -269,9 +264,9 @@ export default function AboutPresenceSection({
     <>
       <section
         data-layout-variant={safeVariant}
-        className={`${getSectionBackgroundClassName(backgroundStyle)} border-y border-[rgba(160,128,93,0.16)] bg-[rgba(247,241,232,0.72)] py-18 lg:py-24`.trim()}
+        className={`${getSectionBackgroundClassName(backgroundStyle)} border-y border-[rgba(160,128,93,0.16)] bg-[rgba(247,241,232,0.72)] py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
       >
-        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+        <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
           {safeVariant === "default" && (
             <V2DualParallaxGallery onOpen={setActiveItem} content={content} />
           )}

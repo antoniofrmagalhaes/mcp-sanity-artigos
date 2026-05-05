@@ -53,8 +53,8 @@ export default function SharedProfileIntroSection({
     ? `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden`
     : `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(201,169,110,0.18)]`;
   const shellClassName = simplified
-    ? "mx-auto grid w-full max-w-[1336px] items-center gap-14 px-4 py-16 sm:px-5 sm:py-18 md:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:px-10 lg:py-24"
-    : "mx-auto grid w-full max-w-[1336px] items-center gap-14 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:px-10 lg:py-28";
+    ? "mx-auto grid w-full max-w-[1336px] items-center gap-10 px-4 py-16 sm:px-5 sm:py-18 md:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:gap-14 lg:px-10 lg:py-24"
+    : "mx-auto grid w-full max-w-[1336px] items-center gap-10 px-4 py-16 sm:px-5 sm:py-18 md:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:gap-14 lg:px-10 lg:py-24";
 
   return (
     <section data-layout-variant={safeVariant} className={sectionClassName}>
@@ -64,11 +64,11 @@ export default function SharedProfileIntroSection({
             <p className="section-kicker-inline-label">{profileIntro.eyebrow}</p>
           </div>
 
-          <h1 className="type-section-title mt-6 max-w-[760px] text-[var(--color-noir)]">
+          <h1 className="type-section-title mt-4 max-w-[760px] text-[var(--color-noir)]">
             {profileIntro.title}
           </h1>
 
-          <p className="type-section-body mt-6 max-w-[620px] text-[rgba(12,10,8,0.72)]">
+          <p className="type-section-body mt-5 max-w-[620px] text-[rgba(12,10,8,0.72)]">
             {profileIntro.summary}
           </p>
 
