@@ -270,7 +270,7 @@ export default function AboutPresenceSection({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(247,241,232,0.72)_0%,rgba(247,241,232,0.72)_88%,rgba(247,241,232,0)_100%)]"
+          className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(247,241,232,0.72)_0%,rgba(247,241,232,0.72)_95%,rgba(247,241,232,0)_100%)]"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
