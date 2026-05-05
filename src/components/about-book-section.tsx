@@ -60,7 +60,7 @@ export default function AboutBookSection({
     return (
       <section
         data-layout-variant={safeVariant}
-        className={`${getSectionBackgroundClassName(backgroundStyle)} bg-[var(--color-kicker-contrast)] py-16 text-[var(--color-parchment)] sm:py-18 md:py-20 lg:py-24`.trim()}
+        className={`${getSectionBackgroundClassName(backgroundStyle)} bg-[var(--color-dark-brown)] py-16 text-[var(--color-parchment)] sm:py-18 md:py-20 lg:py-24`.trim()}
       >
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
           {safeVariant === "default" ? (

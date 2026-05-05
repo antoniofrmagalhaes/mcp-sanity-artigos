@@ -11,18 +11,19 @@ Lean source of truth for visual defaults. Migration status lives in [`STYLE_MIGR
 
 ## Palette
 
-| Role            | Token                     | Value          | Use                                              |
-| --------------- | ------------------------- | -------------- | ------------------------------------------------ |
-| Noir            | `--color-noir`            | `#0c0a08`      | Hero, overlays, footer, dark panels              |
-| Noir overlay    | `--color-noir-overlay`    | `rgb(12 10 8)` | Alpha overlays, `0.52` to `0.95`                 |
-| Parchment       | `--color-parchment`       | `#f5f0e8`      | Text on dark surfaces                            |
-| Muted gold      | `--color-muted-gold`      | `#c9a96e`      | Kicker lines, metadata, dividers, icons          |
-| Gold highlight  | `--color-gold-highlight`  | `#e8d4a8`      | Hero emphasis and selected accents               |
-| Kicker contrast | `--color-kicker-contrast` | `#6f512f`      | Light-surface kickers, dividers, secondary links |
-| Trust green     | `--color-trust`           | `#24443e`      | Secondary authority and form submit states       |
-| Background      | `--color-background`      | `#f5f0e8`      | Main light page background                       |
-| Document        | `--color-document`        | `#ede2d2`      | Article/editorial light panels                   |
-| Warm card       | `--card-bg-warm`          | `#dac7ab`      | Standard cards and framed panels                 |
+| Role            | Token                     | Value                   | Use                                              |
+| --------------- | ------------------------- | ----------------------- | ------------------------------------------------ |
+| Noir            | `--color-noir`            | `#0c0a08`               | Hero, overlays, footer, dark panels              |
+| Noir overlay    | `--color-noir-overlay`    | `rgb(12 10 8)`          | Alpha overlays, `0.52` to `0.95`                 |
+| Dark brown      | `--color-dark-brown`      | `rgba(12, 10, 8, 0.92)` | Deep brown/noir editorial section backgrounds    |
+| Parchment       | `--color-parchment`       | `#f5f0e8`               | Text on dark surfaces                            |
+| Muted gold      | `--color-muted-gold`      | `#c9a96e`               | Kicker lines, metadata, dividers, icons          |
+| Gold highlight  | `--color-gold-highlight`  | `#e8d4a8`               | Hero emphasis and selected accents               |
+| Kicker contrast | `--color-kicker-contrast` | `#6f512f`               | Light-surface kickers, dividers, secondary links |
+| Trust green     | `--color-trust`           | `#24443e`               | Secondary authority and form submit states       |
+| Background      | `--color-background`      | `#f5f0e8`               | Main light page background                       |
+| Document        | `--color-document`        | `#ede2d2`               | Article/editorial light panels                   |
+| Warm card       | `--card-bg-warm`          | `#dac7ab`               | Standard cards and framed panels                 |
 
 Do not introduce bright or saturated brand colors.
 

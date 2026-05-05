@@ -7,7 +7,7 @@ export default function HomeTexturedMessageBand() {
   const content = siteContent.pages.home.texturedMessageBand;
 
   return (
-    <section className="relative overflow-hidden bg-[rgba(12,10,8,0.92)] py-22 backdrop-blur-[1px]">
+    <section className="relative overflow-hidden bg-[var(--color-dark-brown)] py-22 backdrop-blur-[1px]">
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
