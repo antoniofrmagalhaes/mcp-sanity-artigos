@@ -3,27 +3,31 @@
 ## 1. Visual Direction
 
 - Tone: formal, calm, editorial, premium-leaning.
-- Primary contrast: dark green authority surfaces over warm neutral backgrounds.
-- Accent behavior: gold/sand supports hierarchy, never dominates the page.
+- Primary contrast: warm noir authority surfaces over soft parchment text and panels.
+- Accent behavior: muted gold supports hierarchy, marks actions, and creates editorial warmth.
+- Green behavior: institutional green remains available as a secondary authority color, not the dominant surface color.
 - Default emphasis: typography, spacing, surface contrast, and restrained borders.
 
 ## 2. Palette
 
-| Role             | Preview                                                                                                     | Token                  | Value     | Use                                                 |
-| ---------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------- | --------- | --------------------------------------------------- |
-| Authority        | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#24443e;"></span> | `--color-trust`        | `#24443e` | Header, footer, dark panels, emphasis bands         |
-| Secondary dark   | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#365650;"></span> | `--color-lightness`    | `#365650` | Secondary dark text and support content             |
-| Gold accent      | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#a0805d;"></span> | `--color-elegance`     | `#a0805d` | Labels, icons, secondary actions                    |
-| Sand accent      | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#cbaa8b;"></span> | `--color-humanity`     | `#cbaa8b` | Dividers, soft accents, hover borders               |
-| Light text       | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#f7f4ef;"></span> | `--color-transparency` | `#f7f4ef` | Text on dark surfaces                               |
-| Page background  | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#f7f1e8;"></span> | `--color-background`   | `#f7f1e8` | Main page background                                |
-| Document surface | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#f2f0ed;"></span> | `--color-document`     | `#f2f0ed` | Article document sheet and related navigation panel |
-| Standard card    | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#e8dccb;"></span> | `--card-bg-warm`       | `#e8dccb` | Standard light cards and framed panels              |
+| Role                   | Preview                                                                                                     | Token                    | Value          | Use                                                        |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------ | -------------- | ---------------------------------------------------------- |
+| Noir authority         | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#0c0a08;"></span> | `--color-noir`           | `#0c0a08`      | Hero, header overlay, footer, dark panels, emphasis bands  |
+| Noir translucent       | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#2b2520;"></span> | `--color-noir-overlay`   | `rgb(12 10 8)` | Overlays and sticky header backgrounds with alpha          |
+| Parchment text         | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#f5f0e8;"></span> | `--color-parchment`      | `#f5f0e8`      | Primary text on dark surfaces                              |
+| Muted gold             | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#c9a96e;"></span> | `--color-muted-gold`     | `#c9a96e`      | Kicker lines, metadata, dividers, icons, quiet emphasis    |
+| Gold highlight         | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#e8d4a8;"></span> | `--color-gold-highlight` | `#e8d4a8`      | Hero emphasis, selected text accents, premium highlights   |
+| Institutional green    | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#24443e;"></span> | `--color-trust`          | `#24443e`      | Secondary authority color, form submit states, legacy cues |
+| Soft parchment surface | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#f5f0e8;"></span> | `--color-background`     | `#f5f0e8`      | Main light page background                                 |
+| Aged document surface  | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#ede2d2;"></span> | `--color-document`       | `#ede2d2`      | Article sheets and editorial light panels                  |
+| Warm standard card     | <span style="display:inline-block;width:18px;height:18px;border:1px solid #ccc;background:#dac7ab;"></span> | `--card-bg-warm`         | `#dac7ab`      | Standard light cards and framed panels                     |
 
 Notes:
 
 - Yes, Markdown can represent palette previews. In this file, HTML `span` swatches are used because they render well in GitHub-style Markdown.
 - If a renderer strips HTML, keep the `Token` and `Value` columns as the fallback source of truth.
+- The working direction is `Home Hero Editorial`: warm dark surfaces, parchment text, muted gold accents, and restrained use of green.
+- When alpha is needed for overlays, derive it from `rgb(12 10 8)` in the `0.52` to `0.95` range.
 
 ## 3. Typography
 
@@ -105,7 +109,7 @@ Avoid ambiguous names such as:
 
 - Use for left-aligned section intros.
 - Structure: horizontal line plus uppercase label.
-- Color: `var(--color-elegance)`.
+- Color: `var(--color-muted-gold)`.
 - Size: `12px`.
 - Tracking: `0.32em`.
 - Base utilities: `.section-kicker-inline` and `.section-kicker-inline-label`.
@@ -124,7 +128,7 @@ Use this family for:
 - Use for centered section headers and carousel-led editorial blocks.
 - No leading line.
 - Usually `14px`.
-- Usually uses `var(--color-humanity)` or a nearby warm accent.
+- Usually uses `var(--color-muted-gold)` or a nearby warm accent.
 
 Use this family for:
 
@@ -154,9 +158,9 @@ Use the shared semantic utilities from `app/globals.css` for the default light c
 
 Current baseline tokens:
 
-- `--card-bg-warm: #e8dccb`
-- `--card-border-soft: rgba(36, 68, 62, 0.08)`
-- `--card-shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.04)`
+- `--card-bg-warm: #dac7ab`
+- `--card-border-soft: rgba(12, 10, 8, 0.1)`
+- `--card-shadow-soft: 0 10px 28px rgba(12, 10, 8, 0.08)`
 - `--card-hover-opacity: 0.95`
 
 Use this family for:
@@ -169,16 +173,17 @@ Use this family for:
 
 Rules:
 
-- Do not introduce new beige values for standard cards unless the section is intentionally outside this family.
+- Do not introduce new parchment or aged-gold values for standard cards unless the section is intentionally outside this family.
 - Do not repeat custom border/shadow recipes inline when these utilities already fit.
 - Internal layout may vary. Outer surface should stay consistent.
 - Inputs inside forms do not need to inherit card styling. The panel container does.
 
 ### 5.2 Dark Emphasis Panels
 
-- Use dark green surfaces for key authority moments, intros, service detail panels, and major contrast breaks.
-- Text on dark surfaces should use light values from the transparency family.
-- Gold/sand accents should remain restrained.
+- Use warm noir surfaces for key authority moments, intros, service detail panels, and major contrast breaks.
+- Text on dark surfaces should use parchment values.
+- Gold accents should remain restrained and editorial.
+- Use institutional green only when the surrounding composition needs a legal-authority cue distinct from the noir system.
 
 ## 6. Cards and Content Framing
 
@@ -201,12 +206,12 @@ Rules:
 - Keep one primary action per section when possible.
 - Avoid competing CTA treatments inside the same block.
 
-| Family                   | Preview                                                                                                                                                                                                                                                                                              | Typical use                         |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| Primary Gold CTA         | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:linear-gradient(180deg,#f0c688 0%,#dfac66 100%);color:#24443e;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 4px 10px rgba(223,172,102,0.22);">Agendar ↗</span> | Primary conversion                  |
-| Solid Dark CTA           | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#24443e;color:#f7f4ef;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;">Enviar</span>                                                                                         | Submit and confirm actions          |
-| Light Outline CTA        | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(160,128,93,0.44);color:#a0805d;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;background:transparent;">Ver todos ↗</span>                                         | Secondary actions on light surfaces |
-| Dark-Surface Outline CTA | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #f7f4ef;color:#f7f4ef;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;background:transparent;">Contato</span>                                                           | Secondary actions on dark surfaces  |
+| Family                   | Preview                                                                                                                                                                                                                                                                                               | Typical use                         |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Primary Gold CTA         | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:linear-gradient(180deg,#e8d4a8 0%,#c9a96e 100%);color:#0c0a08;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 18px 36px rgba(201,169,110,0.18);">Agendar ↗</span> | Primary conversion                  |
+| Solid Dark CTA           | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#0c0a08;color:#f5f0e8;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;">Enviar</span>                                                                                          | Submit and confirm actions          |
+| Light Outline CTA        | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(201,169,110,0.52);color:#8f744b;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;background:transparent;">Ver todos ↗</span>                                         | Secondary actions on light surfaces |
+| Dark-Surface Outline CTA | <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(245,240,232,0.75);color:#f5f0e8;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;background:transparent;">Contato</span>                                             | Secondary actions on dark surfaces  |
 
 ### 7.1 Action Families
 
@@ -221,7 +226,7 @@ Usage: Use for primary conversion actions only
 
 #### Solid Dark CTA
 
-- `var(--color-trust)` background
+- `var(--color-noir)` background
 - light text
 - no promotional gradient
 - hover by opacity, not by dramatic motion
@@ -231,7 +236,7 @@ Usage: Use for functional actions such as submit, confirm, or service-flow conti
 #### Light Outline CTA
 
 - Transparent background
-- warm gold/sand border
+- muted gold border
 - gold accent text
 - soft warm hover wash
 
@@ -260,7 +265,7 @@ Usage: Use inside cards and lighter editorial contexts
 
 - No border
 - no background
-- dark green text
+- noir or institutional green text
 - uppercase
 - usually paired with a small arrow
 
