@@ -52,6 +52,7 @@ export default function SiteHeaderV2() {
 
   return (
     <header
+      key={pathname}
       className={[
         "sticky top-0 z-[90] -mb-[84px] h-[84px] w-full transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300",
         isTransparentHeader
