@@ -18,6 +18,7 @@
   --color-parchment: #f5f0e8;
   --color-muted-gold: #c9a96e;
   --color-gold-highlight: #e8d4a8;
+  --color-kicker-contrast: #6f512f;
 
   --color-background: #f5f0e8;
   --color-document: #ede2d2;
@@ -321,7 +322,7 @@ button {
 }
 
 .profile-external-link {
-  color: #6f512f;
+  color: var(--color-kicker-contrast);
   transition:
     color 200ms ease,
     opacity 200ms ease;
@@ -740,11 +741,11 @@ button {
   flex-shrink: 0;
   height: 1px;
   width: 2rem;
-  background: var(--color-muted-gold);
+  background: var(--color-kicker-contrast);
 }
 
 .section-kicker-inline-label {
-  color: var(--color-muted-gold);
+  color: var(--color-kicker-contrast);
   font-family: var(--type-kicker-inline-family);
   font-size: var(--type-kicker-inline-size);
   font-weight: var(--type-kicker-inline-weight);

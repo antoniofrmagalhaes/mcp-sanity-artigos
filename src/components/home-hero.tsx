@@ -151,8 +151,8 @@ export default function HomeHero() {
             "max-[760px]:mb-5",
           ].join(" ")}
         >
-          <div className="h-px w-8 shrink-0 bg-[#c9a96e]" />
-          <span className="text-[10px] font-normal uppercase tracking-[0.2em] text-[#c9a96e]">
+          <div className="h-px w-8 shrink-0 bg-[var(--color-kicker-contrast)]" />
+          <span className="text-[10px] font-normal uppercase tracking-[0.2em] text-[var(--color-kicker-contrast)]">
             {content.kicker}
           </span>
         </div>
