@@ -102,7 +102,7 @@ export default function HomeHero() {
   return (
     <section
       className={[
-        "relative flex h-screen min-h-screen w-screen items-center overflow-hidden bg-[#0c0a08]",
+        "relative flex h-screen min-h-screen w-screen items-center overflow-hidden bg-[#0c0a08] lg:h-[860px] lg:min-h-[860px] xl:h-[960px] xl:min-h-[960px]",
         "max-[760px]:[--hero-left-gutter:32px] max-[760px]:[--hero-right-gutter:32px]",
       ].join(" ")}
       style={
