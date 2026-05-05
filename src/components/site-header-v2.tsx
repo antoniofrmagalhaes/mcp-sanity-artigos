@@ -75,8 +75,8 @@ export default function SiteHeaderV2() {
             className={[
               "inline-flex items-center justify-center border px-5 py-[8px] text-[11px] font-normal uppercase tracking-[0.16em] transition-colors duration-200",
               pathname === contactNavigationItem.href
-                ? "border-[#f5f0e8] bg-[#f5f0e8] !text-[#24443e]"
-                : "border-white/75 !text-white hover:bg-white hover:!text-[#24443e]",
+                ? "border-[#f5f0e8] bg-[#f5f0e8] !text-[var(--color-dark-brown)]"
+                : "border-white/75 !text-white hover:bg-white hover:!text-[var(--color-dark-brown)]",
             ].join(" ")}
           >
             {contactNavigationItem.label}

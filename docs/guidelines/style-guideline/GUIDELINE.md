@@ -128,7 +128,7 @@ Cards stay square by default. Separation comes from spacing, border, contrast, a
 
 - Keep one primary action per section when possible.
 - Avoid competing CTA treatments inside the same block.
-- Dark-surface outline CTA hover fills with `--color-parchment`, changes text to `--color-trust`, keeps the border parchment, and does not translate vertically. Use this as the default outline behavior for dark image CTAs and header-style contact actions.
+- Dark-surface outline CTA hover fills with `--color-parchment`, changes text to `--color-dark-brown`, keeps the border parchment, and does not translate vertically. Use this as the default outline behavior for dark image CTAs and header-style contact actions.
 
 ## Interaction
 

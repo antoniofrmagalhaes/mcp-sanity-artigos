@@ -324,7 +324,7 @@ button {
 .cta-outline-dark-surface:hover {
   border-color: var(--color-parchment);
   background: var(--color-parchment);
-  color: var(--color-trust);
+  color: var(--color-dark-brown);
 }
 
 .cta-no-lift:hover {
