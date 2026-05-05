@@ -333,6 +333,18 @@ button {
   opacity: 0.86;
 }
 
+.action-text-contrast {
+  color: var(--color-kicker-contrast);
+  transition:
+    color 200ms ease,
+    opacity 200ms ease;
+}
+
+.action-text-contrast:hover {
+  color: var(--color-noir);
+  opacity: 0.86;
+}
+
 .action-text-dark {
   color: var(--color-noir);
   transition: opacity 200ms ease;

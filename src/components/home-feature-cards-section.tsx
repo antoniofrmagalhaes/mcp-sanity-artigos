@@ -10,7 +10,9 @@ export default function HomeFeatureCardsSection() {
     <section className="py-24">
       <div className="mx-auto w-full max-w-[1336px] px-6 lg:px-10">
         <div className="mx-auto max-w-[740px] text-center">
-          <p className="type-kicker-centered text-[var(--color-muted-gold)]">{content.eyebrow}</p>
+          <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
+            {content.eyebrow}
+          </p>
 
           <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h2>
         </div>
@@ -27,7 +29,10 @@ export default function HomeFeatureCardsSection() {
                 className="card-surface-warm-interactive group min-h-[250px] px-5 py-6"
               >
                 <div className="flex h-full flex-col">
-                  <Icon className="h-11 w-11 text-[var(--color-muted-gold)]" strokeWidth={1.5} />
+                  <Icon
+                    className="h-11 w-11 text-[var(--color-kicker-contrast)]"
+                    strokeWidth={1.5}
+                  />
 
                   <h3 className="type-card-title mt-9 max-w-[210px] text-[var(--color-noir)] [--type-card-title-size:24px]">
                     {title}
@@ -37,7 +42,7 @@ export default function HomeFeatureCardsSection() {
                     {description}
                   </p>
 
-                  <span className="action-base type-action-label action-text-warm mt-6 self-end">
+                  <span className="action-base type-action-label action-text-contrast mt-6 self-end">
                     {content.cta.label}
                     <ArrowUpRight
                       className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
