@@ -64,15 +64,15 @@ export default function AboutBookSection({
       >
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
           {safeVariant === "default" ? (
-            <div className="grid gap-10 border border-[rgba(245,240,232,0.2)] px-6 py-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.52fr)] lg:gap-14 lg:px-10 lg:py-10">
-              <div>
-                <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
+            <div className="grid gap-10 border border-[rgba(245,240,232,0.2)] p-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.52fr)] lg:gap-14 lg:p-5">
+              <div className="bg-[rgba(245,240,232,0.96)] px-6 py-8 lg:px-10 lg:py-10">
+                <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
                   {content.eyebrow}
                 </p>
-                <h2 className="type-section-title mt-4 max-w-[760px] text-[var(--color-parchment)]">
+                <h2 className="type-section-title mt-4 max-w-[760px] text-[var(--color-trust)]">
                   {content.title}
                 </h2>
-                <div className="type-section-body mt-8 space-y-5 text-[rgba(245,240,232,0.86)]">
+                <div className="type-section-body mt-8 space-y-5 text-[rgba(36,68,62,0.74)]">
                   {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -110,14 +110,14 @@ export default function AboutBookSection({
                 <div className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgba(111,81,47,0),rgba(12,10,8,0.84))]" />
               </div>
 
-              <div className="px-1 lg:px-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-muted-gold)]">
+              <div className="bg-[rgba(245,240,232,0.96)] px-6 py-8 lg:px-10 lg:py-10">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-kicker-contrast)]">
                   {content.eyebrow}
                 </p>
-                <h2 className="mt-4 text-[42px] leading-[0.92] tracking-[-0.045em] text-[var(--color-parchment)] lg:text-[48px]">
+                <h2 className="mt-4 text-[42px] leading-[0.92] tracking-[-0.045em] text-[var(--color-trust)] lg:text-[48px]">
                   {content.title}
                 </h2>
-                <div className="type-section-body mt-8 space-y-5 text-[rgba(245,240,232,0.86)]">
+                <div className="type-section-body mt-8 space-y-5 text-[rgba(36,68,62,0.74)]">
                   {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -139,14 +139,14 @@ export default function AboutBookSection({
                   className="h-full w-full object-cover"
                 />
               </article>
-              <article className="border border-[rgba(245,240,232,0.22)] px-7 py-8 lg:px-9 lg:py-9">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-muted-gold)]">
+              <article className="border border-[rgba(245,240,232,0.22)] bg-[rgba(245,240,232,0.96)] px-7 py-8 lg:px-9 lg:py-9">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-kicker-contrast)]">
                   {content.eyebrow}
                 </p>
-                <h2 className="type-section-title mt-6 text-[var(--color-parchment)]">
+                <h2 className="type-section-title mt-6 text-[var(--color-trust)]">
                   {content.title}
                 </h2>
-                <div className="type-section-body mt-8 space-y-5 border-l border-[rgba(245,240,232,0.2)] pl-6 text-[rgba(245,240,232,0.86)]">
+                <div className="type-section-body mt-8 space-y-5 border-l border-[rgba(160,128,93,0.22)] pl-6 text-[rgba(36,68,62,0.74)]">
                   {content.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -159,14 +159,14 @@ export default function AboutBookSection({
           {safeVariant === "v3" ? (
             <div className="relative overflow-hidden border border-[rgba(245,240,232,0.22)]">
               <div className="grid lg:grid-cols-[minmax(0,0.95fr)_minmax(320px,0.5fr)]">
-                <div className="px-7 py-8 lg:px-10 lg:py-10">
-                  <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
+                <div className="bg-[rgba(245,240,232,0.96)] px-7 py-8 lg:px-10 lg:py-10">
+                  <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
                     {content.eyebrow}
                   </p>
-                  <h2 className="type-section-title mt-5 text-[var(--color-parchment)]">
+                  <h2 className="type-section-title mt-5 text-[var(--color-trust)]">
                     {content.title}
                   </h2>
-                  <div className="type-section-body mt-8 space-y-5 text-[rgba(245,240,232,0.86)]">
+                  <div className="type-section-body mt-8 space-y-5 text-[rgba(36,68,62,0.74)]">
                     {content.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
