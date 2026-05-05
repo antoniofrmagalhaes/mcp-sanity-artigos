@@ -420,7 +420,9 @@ export default function HomeTestimonialCarouselSection() {
       <div className="mx-auto w-full max-w-[1336px] px-6 lg:px-10">
         <div className="mx-auto max-w-[760px] text-center">
           <div>
-            <p className="type-kicker-centered text-[var(--color-muted-gold)]">{content.eyebrow}</p>
+            <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
+              {content.eyebrow}
+            </p>
 
             <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h2>
 

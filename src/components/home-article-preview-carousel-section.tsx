@@ -27,7 +27,7 @@ export default function HomeArticlePreviewCarouselSection() {
 
           <Link
             href={content.viewAll.href}
-            className="action-base type-action-label cta-outline-light self-start"
+            className="action-base type-action-label cta-outline-contrast self-start"
           >
             {content.viewAll.label}
             <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
@@ -54,7 +54,7 @@ export default function HomeArticlePreviewCarouselSection() {
                   className="card-surface-warm-interactive group flex h-full min-h-[368px] flex-col p-7"
                 >
                   <div className="flex flex-1 flex-col">
-                    <p className="type-action-label text-[var(--color-muted-gold)]">
+                    <p className="type-action-label text-[var(--color-kicker-contrast)]">
                       {article.category}
                     </p>
 
@@ -66,7 +66,7 @@ export default function HomeArticlePreviewCarouselSection() {
                       {article.excerpt}
                     </p>
 
-                    <span className="action-base type-action-label action-text-warm mt-6 self-end">
+                    <span className="action-base type-action-label action-text-contrast mt-6 self-end">
                       {content.readMoreLabel}
                       <ArrowUpRight
                         className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"

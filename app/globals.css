@@ -293,6 +293,22 @@ button {
   background: rgba(201, 169, 110, 0.12);
 }
 
+.cta-outline-contrast {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-kicker-contrast) 48%, transparent);
+  background: transparent;
+  color: var(--color-kicker-contrast);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    opacity 200ms ease;
+}
+
+.cta-outline-contrast:hover {
+  background: color-mix(in srgb, var(--color-kicker-contrast) 10%, transparent);
+  color: var(--color-noir);
+}
+
 .cta-outline-dark-surface {
   padding: 0.75rem 1.25rem;
   border: 1px solid rgba(245, 240, 232, 0.75);
@@ -830,12 +846,12 @@ summary::-webkit-details-marker {
 .testimonial-swiper .swiper-pagination-bullet {
   width: 10px;
   height: 10px;
-  background: rgba(160, 128, 93, 0.28);
+  background: color-mix(in srgb, var(--color-kicker-contrast) 28%, transparent);
   opacity: 1;
 }
 
 .testimonial-swiper .swiper-pagination-bullet-active {
-  background: var(--color-elegance);
+  background: var(--color-kicker-contrast);
 }
 
 .article-swiper .swiper-pagination {
@@ -845,12 +861,12 @@ summary::-webkit-details-marker {
 .article-swiper .swiper-pagination-bullet {
   width: 10px;
   height: 10px;
-  background: rgba(160, 128, 93, 0.28);
+  background: color-mix(in srgb, var(--color-kicker-contrast) 28%, transparent);
   opacity: 1;
 }
 
 .article-swiper .swiper-pagination-bullet-active {
-  background: var(--color-elegance);
+  background: var(--color-kicker-contrast);
 }
 
 input[type="search"]::-webkit-search-cancel-button {
