@@ -8,16 +8,16 @@ This file records implementation status only. Default style values belong in [`G
 
 ## Snapshot
 
-| Metric                     | Status                                                                          |
-| -------------------------- | ------------------------------------------------------------------------------- |
-| Last updated               | 2026-05-05                                                                      |
-| Standardized visual area   | Home                                                                            |
-| App visual-area coverage   | 1 of 12 mapped areas                                                            |
-| App visual-area percentage | 8%                                                                              |
-| Home component coverage    | 8 of 8 mapped active home components                                            |
-| Home component percentage  | 100%                                                                            |
-| Main standardized rule     | Default shell and section spacing                                               |
-| Main remaining work        | Internal pages, global chrome, policy/editorial pages, and legacy home variants |
+| Metric                     | Status                                                           |
+| -------------------------- | ---------------------------------------------------------------- |
+| Last updated               | 2026-05-05                                                       |
+| Standardized visual areas  | Home; header and footer                                          |
+| App visual-area coverage   | 2 of 12 mapped areas                                             |
+| App visual-area percentage | 17%                                                              |
+| Home component coverage    | 8 of 8 mapped active home components                             |
+| Home component percentage  | 100%                                                             |
+| Main standardized rule     | Default shell and section spacing                                |
+| Main remaining work        | Internal pages, policy/editorial pages, and legacy home variants |
 
 These percentages are manual migration snapshots, not automated code coverage metrics. App visual-area coverage counts product areas. Home component coverage counts active home components that own shell or section-level spacing.
 
@@ -34,7 +34,7 @@ These percentages are manual migration snapshots, not automated code coverage me
 | Article detail              | Pending      |       0% | Uses editorial page constraints that need a separate review before migration.          |
 | Press                       | Pending      |       0% | Uses older shell and section spacing.                                                  |
 | Privacy and cookies         | Pending      |       0% | Uses older shell and policy-page spacing.                                              |
-| Header and footer           | Pending      |       0% | Need review against the default shell when global chrome is revisited.                 |
+| Header and footer           | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.              |
 | Not found and utility pages | Pending      |       0% | Should be migrated after primary user-facing pages.                                    |
 | Legacy or inactive variants | Pending      |       0% | Includes inactive home variants and experimental pages.                                |
 
@@ -55,14 +55,13 @@ These percentages are manual migration snapshots, not automated code coverage me
 
 | Priority | Area                       | Migration Target                              | Why It Matters                                                                |
 | -------: | -------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------- |
-|        1 | Header and footer          | Default shell                                 | Global chrome appears on every page and should anchor the site grid.          |
-|        2 | About page                 | Default shell and section rhythm              | It is a core institutional page with multiple legacy section patterns.        |
-|        3 | Services page              | Default shell, card spacing, split gaps       | It carries the main service hierarchy and conversion path.                    |
-|        4 | Contact and booking        | Default shell, form panel spacing, split gaps | Forms need consistent alignment and comfortable reading rhythm.               |
-|        5 | Articles index             | Default shell, list/card spacing              | Content discovery should align with the editorial system.                     |
-|        6 | Article detail             | Editorial shell review                        | Article pages need a deliberate reading measure before blanket migration.     |
-|        7 | Policy pages               | Default shell and policy content rhythm       | Lower priority, but they should not preserve arbitrary legacy widths forever. |
-|        8 | Utility and inactive pages | Case-by-case cleanup                          | Includes not-found, test, studio, and inactive home variants.                 |
+|        1 | About page                 | Default shell and section rhythm              | It is a core institutional page with multiple legacy section patterns.        |
+|        2 | Services page              | Default shell, card spacing, split gaps       | It carries the main service hierarchy and conversion path.                    |
+|        3 | Contact and booking        | Default shell, form panel spacing, split gaps | Forms need consistent alignment and comfortable reading rhythm.               |
+|        4 | Articles index             | Default shell, list/card spacing              | Content discovery should align with the editorial system.                     |
+|        5 | Article detail             | Editorial shell review                        | Article pages need a deliberate reading measure before blanket migration.     |
+|        6 | Policy pages               | Default shell and policy content rhythm       | Lower priority, but they should not preserve arbitrary legacy widths forever. |
+|        7 | Utility and inactive pages | Case-by-case cleanup                          | Includes not-found, test, studio, and inactive home variants.                 |
 
 ## Migration Checklist
 
