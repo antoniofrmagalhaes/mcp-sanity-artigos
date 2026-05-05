@@ -2,7 +2,7 @@ export default function HomeSectionDivider() {
   return (
     <div
       aria-hidden="true"
-      className="config-divider-root mx-auto flex w-full max-w-[1336px] items-center px-6 lg:px-10"
+      className="config-divider-root mx-auto flex w-full max-w-[1336px] items-center px-4 sm:px-5 md:px-6 lg:px-10"
     >
       <div className="config-divider-line h-px flex-1 bg-[color-mix(in_srgb,var(--color-kicker-contrast)_48%,transparent)]" />
       <div className="config-divider-mark relative mx-3 h-6 w-8 shrink-0">

@@ -7,8 +7,8 @@ export default function HomeFeatureCardsSection() {
   const content = siteContent.pages.home.featureCards;
 
   return (
-    <section className="py-24">
-      <div className="mx-auto w-full max-w-[1336px] px-6 lg:px-10">
+    <section className="py-16 sm:py-18 md:py-20 lg:py-24">
+      <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
         <div className="mx-auto max-w-[740px] text-center">
           <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
             {content.eyebrow}

@@ -12,8 +12,8 @@ export default function HomeArticlePreviewCarouselSection() {
   const content = siteContent.pages.home.articlePreviewCarousel;
 
   return (
-    <section className="py-24">
-      <div className="mx-auto w-full max-w-[1336px] px-6 lg:px-10">
+    <section className="py-16 sm:py-18 md:py-20 lg:py-24">
+      <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[760px]">
             <div className="section-kicker-inline">

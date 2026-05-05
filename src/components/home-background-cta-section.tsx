@@ -17,7 +17,7 @@ export default function HomeBackgroundCtaSection() {
         <div className="absolute inset-0 bg-[rgba(12,10,8,0.78)]" />
 
         <div
-          className={`relative mx-auto flex min-h-[440px] w-full max-w-[1336px] items-center px-6 py-12 lg:px-10 ${
+          className={`relative mx-auto flex min-h-[440px] w-full max-w-[1336px] items-center px-4 py-12 sm:px-5 md:px-6 lg:px-10 ${
             isCardVariant ? "justify-start text-left" : "justify-center text-center"
           }`}
         >

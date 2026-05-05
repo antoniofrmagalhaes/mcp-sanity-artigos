@@ -416,8 +416,11 @@ export default function HomeTestimonialCarouselSection() {
   const [expandedTestimonials, setExpandedTestimonials] = useState<Record<number, boolean>>({});
 
   return (
-    <section data-layout-variant={HOME_TESTIMONIAL_VARIANT} className="py-24">
-      <div className="mx-auto w-full max-w-[1336px] px-6 lg:px-10">
+    <section
+      data-layout-variant={HOME_TESTIMONIAL_VARIANT}
+      className="py-16 sm:py-18 md:py-20 lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
         <div className="mx-auto max-w-[760px] text-center">
           <div>
             <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">

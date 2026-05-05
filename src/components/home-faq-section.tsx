@@ -58,8 +58,8 @@ export default function HomeFaqSection() {
   const content = siteContent.pages.home.faq;
 
   return (
-    <section className="faq-root py-24">
-      <div className="faq-shell mx-auto w-full max-w-[1336px] px-6 lg:px-10">
+    <section className="faq-root py-16 sm:py-18 md:py-20 lg:py-24">
+      <div className="faq-shell mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
         <div className="bg-[rgba(245,240,232,0.72)] px-5 py-14 text-[var(--color-noir)] md:px-8 lg:px-2 lg:py-6">
           <div className="mx-auto max-w-[860px] text-center">
             <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
