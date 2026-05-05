@@ -1,23 +1,16 @@
-import Image from "next/image";
 import { Clock3, Globe2, Mail, MapPin, Phone } from "lucide-react";
 import { IoLogoLinkedin, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
+import Logo from "@/components/logo";
 import { siteContent } from "@/content/site-content";
 
 export default function SiteFooter() {
   const content = siteContent.layout.footer;
-  const footerLogoSrc = "/images/brand/logo-letras-bege-dourado-fosco-coruja.svg";
 
   return (
     <footer className="site-bottom-root border-t border-[#c9a96e]/18 bg-[#0c0a08] text-[#f5f0e8]">
       <div className="mx-auto grid w-full max-w-[1336px] gap-12 px-4 py-16 sm:px-5 md:grid-cols-2 md:px-6 lg:grid-cols-3 lg:px-10 xl:grid-cols-[minmax(0,1fr)_200px_180px_291px]">
         <div className="max-w-[450px] md:col-span-2 lg:order-1 lg:col-span-3 xl:order-none xl:col-span-1 lg:max-w-[550px]">
-          <Image
-            src={footerLogoSrc}
-            alt={content.logoAlt}
-            width={401}
-            height={105}
-            className="mb-6 h-24 w-auto"
-          />
+          <Logo size="footer" className="mb-6" />
 
           <p className="mb-6 text-[15px] leading-[1.75] text-[#f5f0e8]/68">{content.description}</p>
 

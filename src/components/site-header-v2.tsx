@@ -2,17 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Outfit } from "next/font/google";
 import { useEffect, useState } from "react";
+import Logo from "@/components/logo";
 import MobileMenuToggleButton from "@/components/mobile-menu-toggle-button";
 import MobileNavigationDrawer from "@/components/mobile-navigation-drawer";
 import { siteContent } from "@/content/site-content";
-
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-});
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -22,7 +17,6 @@ const outfit = Outfit({
 const transparentHeaderRoutes = ["/"];
 
 export default function SiteHeaderV2() {
-  const heroContent = siteContent.pages.home.hero;
   const navigationItems = siteContent.layout.header.navItems;
   const pathname = usePathname();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -62,16 +56,7 @@ export default function SiteHeaderV2() {
       ].join(" ")}
     >
       <div className="mx-auto grid h-full w-full max-w-[1336px] grid-cols-[minmax(180px,1fr)_auto_minmax(180px,1fr)] items-center gap-8 px-4 sm:px-5 md:px-6 lg:px-10 max-[1024px]:flex max-[1024px]:justify-between">
-        <Link href="/" className="w-fit text-left">
-          <div
-            className={`text-[15px] font-normal uppercase tracking-[0.14em] text-[#f5f0e8] ${cormorantGaramond.className}`}
-          >
-            {heroContent.brandName}
-          </div>
-          <div className="mt-[3px] text-[9px] uppercase tracking-[0.22em] text-[#c9a96e]">
-            {heroContent.brandSubtitle}
-          </div>
-        </Link>
+        <Logo />
 
         <nav className="flex items-center justify-center gap-[38px] max-[1024px]:hidden">
           {centeredNavigationItems.map((item) => (
