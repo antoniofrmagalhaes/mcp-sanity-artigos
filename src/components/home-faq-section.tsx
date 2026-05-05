@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import type { ReactNode } from "react";
 import { siteContent } from "@/content/site-content";
 import type { HomeSectionVariant } from "./site-style";
 
@@ -8,10 +9,22 @@ type FaqItemProps = Readonly<{
   iconClassName: string;
   questionClassName: string;
   summaryClassName: string;
+  summaryOverlay?: ReactNode;
 }>;
 
 const FAQ_ICON_BASE_CLASSNAME =
   "flex h-10 w-10 flex-shrink-0 items-center justify-center border transition-transform duration-200 group-open:rotate-180";
+
+function AnimatedFaqBorder() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
+      <span className="absolute left-0 top-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out group-hover:w-full" />
+      <span className="absolute right-0 top-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out group-hover:h-full" />
+      <span className="absolute bottom-0 right-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out group-hover:w-full" />
+      <span className="absolute bottom-0 left-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out group-hover:h-full" />
+    </div>
+  );
+}
 
 function FaqItem({
   item,
@@ -20,10 +33,13 @@ function FaqItem({
   iconClassName,
   questionClassName,
   summaryClassName,
+  summaryOverlay,
 }: FaqItemProps & { item: (typeof siteContent.pages.home.faq.items)[number] }) {
   return (
     <>
       <summary className={summaryClassName}>
+        {summaryOverlay}
+
         <h3 className={questionClassName}>{item.question}</h3>
 
         <span className={`${FAQ_ICON_BASE_CLASSNAME} ${iconClassName}`}>
@@ -618,15 +634,17 @@ function SegmentedLightAnimatedFaq() {
             key={item.question}
             className="group relative isolate overflow-hidden border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)]"
           >
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
-              <span className="absolute left-0 top-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out group-hover:w-full" />
-              <span className="absolute right-0 top-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out group-hover:h-full" />
-              <span className="absolute bottom-0 right-0 h-px w-0 bg-[var(--color-kicker-contrast)] transition-[width] duration-300 ease-out group-hover:w-full" />
-              <span className="absolute bottom-0 left-0 h-0 w-px bg-[var(--color-kicker-contrast)] transition-[height] duration-300 ease-out group-hover:h-full" />
+            <div className="hidden group-open:block">
+              <AnimatedFaqBorder />
             </div>
             <FaqItem
               item={item}
-              summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 md:px-8"
+              summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 group-open:static md:px-8"
+              summaryOverlay={
+                <div className="group-open:hidden">
+                  <AnimatedFaqBorder />
+                </div>
+              }
               questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-noir)] transition-colors duration-200 group-hover:text-[var(--color-kicker-contrast)]"
               iconClassName="h-8 w-8 border-transparent text-[var(--color-kicker-contrast)] transition-colors duration-200 group-hover:text-[var(--color-noir)]"
               answerWrapperClassName="relative z-10 border-t border-[rgba(12,10,8,0.08)] px-5 py-6 md:px-8"
