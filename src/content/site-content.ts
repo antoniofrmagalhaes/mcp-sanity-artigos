@@ -1036,7 +1036,7 @@ export const siteContent = {
           "A apresentação evidencia não apenas a solidez da pesquisa desenvolvida, mas também a conexão direta com a prática jurídica, reconhecendo a contribuição para a construção de novas perspectivas no Direito de Família contemporâneo. Trata-se de um reconhecimento qualificado, vindo de uma das vozes mais influentes da área, que reforça o compromisso com a evolução do pensamento jurídico e com a abertura de novos caminhos na compreensão das relações familiares.",
         ],
         purchaseLink: {
-          label: "Adquiria o livro",
+          label: "Adquirir o livro",
           href: "https://www.jurua.com.br/shop_item.asp?id=29706&srsltid=AfmBOoqXHpfHVGwnZ75tilfWklttcLUOk6SJBeVSMLan5RFN1jCPGIYa",
         },
         image: {
