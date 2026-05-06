@@ -80,40 +80,39 @@ export default function HomeFaqSection() {
             <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
               {content.eyebrow}
             </p>
+
             <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h2>
+
             <p className="type-section-body mx-auto mt-5 max-w-[680px] text-[rgba(12,10,8,0.7)]">
               {content.description}
             </p>
           </div>
 
           <div className="mx-auto mt-12 grid max-w-[980px] gap-5">
-            {content.items.map((item, index) => {
-              const isLastItem = index === content.items.length - 1;
+            {content.items.map((item) => (
+              <details
+                key={item.question}
+                className="card-shadow-md group relative isolate overflow-hidden border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)]"
+              >
+                <div className="hidden group-open:block">
+                  <AnimatedFaqBorder />
+                </div>
 
-              return (
-                <details
-                  key={item.question}
-                  className="card-shadow-md group relative isolate overflow-hidden border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)]"
-                >
-                  <div className={isLastItem ? "block" : "hidden group-open:block"}>
-                    <AnimatedFaqBorder trigger={isLastItem ? "open" : "hover"} />
-                  </div>
-                  <FaqItem
-                    item={item}
-                    summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 group-open:static md:px-8"
-                    summaryOverlay={
-                      <div className="absolute inset-0 group-open:hidden">
-                        <AnimatedFaqBorder />
-                      </div>
-                    }
-                    questionClassName="max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-noir)] transition-colors duration-200 group-hover:text-[var(--color-kicker-contrast)]"
-                    iconClassName="h-8 w-8 border-transparent text-[var(--color-kicker-contrast)] transition-colors duration-200 group-hover:text-[var(--color-noir)]"
-                    answerWrapperClassName="relative z-10 border-t border-[rgba(12,10,8,0.08)] px-5 py-6 md:px-8"
-                    answerClassName="text-[16px] leading-[1.9] text-[rgba(12,10,8,0.7)]"
-                  />
-                </details>
-              );
-            })}
+                <FaqItem
+                  item={item}
+                  summaryClassName="relative z-10 flex min-h-[92px] cursor-pointer list-none items-center justify-between gap-5 px-5 py-7 md:px-8 [&::-webkit-details-marker]:hidden"
+                  summaryOverlay={
+                    <div className="pointer-events-none absolute inset-0 z-30 group-open:hidden">
+                      <AnimatedFaqBorder />
+                    </div>
+                  }
+                  questionClassName="relative z-10 max-w-[760px] text-[18px] font-medium uppercase leading-[1.45] tracking-[0.02em] text-[var(--color-noir)] transition-colors duration-200 group-hover:text-[var(--color-kicker-contrast)]"
+                  iconClassName="relative z-10 h-8 w-8 border-transparent text-[var(--color-kicker-contrast)] transition-colors duration-200 group-hover:text-[var(--color-noir)]"
+                  answerWrapperClassName="relative z-10 border-t border-[rgba(12,10,8,0.08)] px-5 py-6 md:px-8"
+                  answerClassName="text-[16px] leading-[1.9] text-[rgba(12,10,8,0.7)]"
+                />
+              </details>
+            ))}
           </div>
         </div>
       </div>
