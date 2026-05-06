@@ -141,7 +141,7 @@ Cards stay square by default. Separation comes from spacing, border, contrast, a
 - Default timing: `200ms ease`.
 - Arrow hover: `group-hover:translate-x-1` with `transition-transform duration-200`.
 - Outline CTA hover changes background, border, and text color only; avoid `translateY` on outline CTAs.
-- Pressable CTAs and media previews that use a standard shadow should remove that shadow on `:active` to create a clear click impression.
+- Pressable behavior is reserved for buttons and button-style CTAs. These controls should remove their button shadow on `:active` to create a clear click impression; do not apply pressable shadow behavior to media previews or other generic clickable surfaces.
 - Do not use scale as the default hover treatment.
 - Card hover adjusts opacity, soft shadow, or subtle translation; do not introduce structural colors.
 

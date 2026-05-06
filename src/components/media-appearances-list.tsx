@@ -153,7 +153,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                 key={`${item.category}-${item.href}-${index}`}
                 className="grid gap-5 border-b border-[rgba(12,10,8,0.1)] py-10 md:gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-center lg:gap-10"
               >
-                <div className="card-shadow-pressable relative overflow-hidden border border-[rgba(12,10,8,0.1)] bg-[var(--color-document)]">
+                <div className="card-shadow-md relative overflow-hidden border border-[rgba(12,10,8,0.1)] bg-[var(--color-document)]">
                   {isVideo ? (
                     <button
                       type="button"

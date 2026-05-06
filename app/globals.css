@@ -398,17 +398,6 @@ button {
   box-shadow: var(--card-shadow-md);
 }
 
-.card-shadow-pressable {
-  box-shadow: var(--card-shadow-md);
-  transition: box-shadow 200ms ease;
-}
-
-.card-shadow-pressable:active,
-.card-shadow-pressable:has(:active),
-button:active .card-shadow-pressable {
-  box-shadow: none;
-}
-
 .button-shadow-sm {
   box-shadow: var(--button-shadow-sm);
 }
