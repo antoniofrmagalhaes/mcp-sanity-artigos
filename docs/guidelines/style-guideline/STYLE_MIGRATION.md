@@ -25,20 +25,20 @@ These percentages are manual migration snapshots, not automated code coverage me
 
 ## Adoption By Area
 
-| Area                        | Status       | Coverage | Notes                                                                                                          |
-| --------------------------- | ------------ | -------: | -------------------------------------------------------------------------------------------------------------- |
-| Home                        | Standardized |     100% | Active home sections use default shell/rhythm and unified section kicker style where applicable.               |
-| About                       | Standardized |     100% | About sections use default shell/rhythm, unified kickers, shared text colors, dark book panel, and image CTA.  |
-| Services                    | Standardized |     100% | Uses default shell/rhythm, header offset, unified kickers, noir/dark-brown surfaces, and standard shadows.     |
-| Contact                     | Standardized |     100% | Uses default shell/rhythm, header offset, noir text, standardized warm form panel, and button/card shadows.    |
-| Booking                     | Pending      |       0% | Uses older shell and split-layout spacing.                                                                     |
-| Articles index              | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and standardized cards.    |
-| Article detail              | Standardized |     100% | Uses top offset, default shell, patterned background, standardized article sheet, noir text, and topic nav.    |
-| Press                       | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and restrained media list. |
-| Privacy and cookies         | Pending      |       0% | Uses older shell and policy-page spacing.                                                                      |
-| Header and footer           | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.                                      |
-| Not found and utility pages | Pending      |       0% | Should be migrated after primary user-facing pages.                                                            |
-| Legacy or inactive variants | Pending      |       0% | Includes inactive home variants and experimental pages.                                                        |
+| Area                        | Status       | Coverage | Notes                                                                                                                                 |
+| --------------------------- | ------------ | -------: | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Home                        | Standardized |     100% | Active home sections use default shell/rhythm and unified section kicker style where applicable.                                      |
+| About                       | Standardized |     100% | About sections use default shell/rhythm, unified kickers, shared text colors, dark book panel, and image CTA.                         |
+| Services                    | Standardized |     100% | Uses pattern page surface, default shell/rhythm, header offset, unified kickers, noir/dark surfaces, image CTA, and standard shadows. |
+| Contact                     | Standardized |     100% | Uses default shell/rhythm, header offset, noir text, standardized warm form panel, and button/card shadows.                           |
+| Booking                     | Pending      |       0% | Uses older shell and split-layout spacing.                                                                                            |
+| Articles index              | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and standardized cards.                           |
+| Article detail              | Standardized |     100% | Uses top offset, default shell, patterned background, standardized article sheet, noir text, and topic nav.                           |
+| Press                       | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and restrained media list.                        |
+| Privacy and cookies         | Pending      |       0% | Uses older shell and policy-page spacing.                                                                                             |
+| Header and footer           | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.                                                             |
+| Not found and utility pages | Pending      |       0% | Should be migrated after primary user-facing pages.                                                                                   |
+| Legacy or inactive variants | Pending      |       0% | Includes inactive home variants and experimental pages.                                                                               |
 
 ## Standardized Home Components
 
@@ -77,11 +77,11 @@ These percentages are manual migration snapshots, not automated code coverage me
 
 ## Standardized Services Components
 
-| Component                           | Shell/Surface                    | Visual Standardization                                                                        | Status |
-| ----------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------- | ------ |
-| `ServicesMainSection`               | Default shell and dark detail    | Header offset, default section rhythm, unified kicker, noir cards, dark-brown detail panel    | Done   |
-| `ServicesStructuredApproachSection` | Default shell and warm cards     | Default split gaps, noir text, unified kicker, standardized warm cards and shadows            | Done   |
-| `ServicesCtaSection`                | Default shell and light CTA band | Default section rhythm, noir text, unified kicker, solid dark CTA with standard button shadow | Done   |
+| Component                           | Shell/Surface                            | Visual Standardization                                                                                                         | Status |
+| ----------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------ |
+| `ServicesMainSection`               | Pattern page, default shell, dark detail | Header offset, client-approved copy, default section rhythm, unified kicker, noir cards, dark-brown detail panel               | Done   |
+| `ServicesCtaSection`                | Full-bleed image CTA                     | Background image, noir overlay for contrast, parchment text, muted-gold kicker, dark-surface outline CTA with hover transition | Done   |
+| `ServicesStructuredApproachSection` | Default shell and warm cards             | Client-approved methodology copy, default split gaps, noir text, unified kicker, standardized warm cards and shadows           | Done   |
 
 ## Pending Visual Areas
 
