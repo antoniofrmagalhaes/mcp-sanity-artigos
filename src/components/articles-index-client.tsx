@@ -173,7 +173,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                           <div className="mt-8 hidden lg:block">
                             <Link
                               href={`/artigos/${featuredArticle.slug}`}
-                              className="action-base type-action-label cta-solid-dark button-shadow-pressable"
+                              className="action-base type-action-label cta-solid-dark shadow-[var(--button-shadow-sm)] active:shadow-none"
                             >
                               Ler artigo completo
                             </Link>
@@ -181,7 +181,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                         </div>
 
                         <div className="flex items-end justify-start lg:justify-end">
-                          <div className="card-shadow-md relative w-full max-w-none border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] p-6 lg:max-w-[360px]">
+                          <div className="relative w-full max-w-none border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] p-6 shadow-[var(--card-shadow-md)] lg:max-w-[360px]">
                             <div className="type-paragraph-body space-y-4 text-[var(--color-parchment)] [--type-paragraph-body-line-height:1.5] lg:hidden">
                               <div className="flex items-start justify-between gap-6">
                                 {featuredArticle.topics.length > 0 ? (
@@ -257,7 +257,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                         <div className="flex justify-end lg:hidden">
                           <Link
                             href={`/artigos/${featuredArticle.slug}`}
-                            className="action-base type-action-label cta-solid-dark button-shadow-pressable mt-8"
+                            className="action-base type-action-label cta-solid-dark mt-8 shadow-[var(--button-shadow-sm)] active:shadow-none"
                           >
                             Ler artigo completo
                           </Link>
