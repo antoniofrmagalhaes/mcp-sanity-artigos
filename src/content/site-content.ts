@@ -1510,7 +1510,8 @@ export const siteContent = {
           title: "Mutirão de orientações para mulheres na Defensoria Pública de MG",
           description: "Defensoria Pública de Minas realiza hoje ação a partir das 9 horas.",
           source: "Globoplay",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail:
+            "/images/imprensa/mutirao-orientacoes-mulheres-defensoria-publica-mg-globoplay.png",
           href: "https://globoplay.globo.com/v/14422533/",
           ctaLabel: "Acessar publicação",
         },
