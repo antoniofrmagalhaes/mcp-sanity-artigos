@@ -142,13 +142,13 @@ export default function ContactSection({
             </div>
 
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-[rgba(160,128,93,0.18)] pt-6">
-              <Link href="/sobre" className="action-base type-action-label action-text-warm">
+              <Link href="/sobre" className="action-base type-action-label action-text-contrast">
                 Conhecer trajetória
               </Link>
-              <Link href="/servicos" className="action-base type-action-label action-text-warm">
+              <Link href="/servicos" className="action-base type-action-label action-text-contrast">
                 Ver serviços
               </Link>
-              <Link href="/imprensa" className="action-base type-action-label action-text-warm">
+              <Link href="/imprensa" className="action-base type-action-label action-text-contrast">
                 Ver imprensa
               </Link>
             </div>
