@@ -55,22 +55,26 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
   };
 
   return (
-    <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-20 lg:py-24`.trim()}>
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+    <section
+      className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
+    >
+      <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
         <div className="max-w-[860px]">
-          <div className="section-kicker-inline">
-            <p className="section-kicker-inline-label">{content.eyebrow}</p>
+          <div>
+            <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
+              {content.eyebrow}
+            </p>
           </div>
 
-          <h1 className="type-section-title mt-4 text-[var(--color-trust)]">{content.title}</h1>
+          <h1 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h1>
 
-          <p className="type-section-body mt-6 max-w-[760px] text-[rgba(36,68,62,0.72)]">
+          <p className="type-section-body mt-5 max-w-[760px] text-[rgba(12,10,8,0.74)]">
             {content.description}
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-[0.92fr_1.08fr]">
-          <div className="grid gap-4">
+        <div className="mt-12 grid gap-5 md:gap-6 lg:grid-cols-[0.92fr_1.08fr]">
+          <div className="grid gap-5 md:gap-6">
             {services.map((service, index) => {
               const isActive = service.slug === selectedService.slug;
 
@@ -80,17 +84,19 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                   type="button"
                   onClick={() => handleSelect(service.slug)}
                   aria-pressed={isActive}
-                  className={`group border px-6 py-6 text-left transition-all duration-200 ${
+                  className={`group card-shadow-md border px-6 py-6 text-left transition-all duration-200 ${
                     isActive
-                      ? "border-[var(--color-trust)] bg-[var(--color-trust)] text-[#f7f4ef] shadow-[0_18px_40px_rgba(36,68,62,0.16)]"
-                      : "border-[rgba(36,68,62,0.08)] bg-[var(--card-bg-warm)] text-[var(--color-trust)] hover:border-[rgba(36,68,62,0.2)] hover:shadow-[0_12px_30px_rgba(15,23,42,0.06)]"
+                      ? "border-[rgba(245,240,232,0.18)] bg-[var(--color-noir)] text-[var(--color-parchment)]"
+                      : "card-surface-warm-interactive text-[var(--color-noir)] hover:border-[rgba(12,10,8,0.18)]"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-6">
                     <div>
                       <p
                         className={`text-[12px] font-medium uppercase tracking-[0.24em] ${
-                          isActive ? "text-[#d6b287]" : "text-[var(--color-kicker-contrast)]"
+                          isActive
+                            ? "text-[var(--color-muted-gold)]"
+                            : "text-[var(--color-kicker-contrast)]"
                         }`}
                       >
                         {String(index + 1).padStart(2, "0")}
@@ -102,7 +108,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
 
                       <p
                         className={`type-card-body mt-4 max-w-[460px] text-[16px] leading-[1.6] ${
-                          isActive ? "text-[rgba(247,244,239,0.82)]" : "text-[rgba(36,68,62,0.72)]"
+                          isActive ? "text-[rgba(245,240,232,0.82)]" : "text-[rgba(12,10,8,0.7)]"
                         }`}
                       >
                         {service.description}
@@ -112,7 +118,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                     <ArrowRight
                       className={`mt-1 h-5 w-5 shrink-0 transition-transform duration-200 ${
                         isActive
-                          ? "translate-x-1 text-[#d6b287]"
+                          ? "translate-x-1 text-[var(--color-muted-gold)]"
                           : "text-[var(--color-kicker-contrast)] group-hover:translate-x-1"
                       }`}
                       strokeWidth={1.8}
@@ -125,24 +131,24 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
 
           <article
             id="detalhes-servico"
-            className="relative overflow-hidden bg-[var(--color-trust)] px-6 py-8 text-[#f7f4ef] lg:px-10 lg:py-10"
+            className="card-shadow-md relative overflow-hidden border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] px-6 py-8 text-[var(--color-parchment)] lg:px-10 lg:py-10"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_34%),linear-gradient(180deg,rgba(5,33,38,0.08),rgba(5,33,38,0.22))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(245,240,232,0.04),rgba(12,10,8,0.18))]" />
 
             <div className="relative">
-              <p className="text-[13px] font-medium uppercase tracking-[0.24em] text-[#d6b287]">
+              <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
                 {content.detailEyebrow}
               </p>
 
-              <h2 className="type-section-title mt-3 max-w-[680px] text-[#f7f4ef]">
+              <h2 className="type-section-title mt-4 max-w-[680px] text-[var(--color-parchment)]">
                 {selectedService?.title ?? content.detailFallbackLabel}
               </h2>
 
-              <h3 className="mt-8 max-w-[640px] text-[24px] leading-[1.12] tracking-[-0.03em] text-[#f2e7d8]">
+              <h3 className="mt-8 max-w-[640px] text-[24px] leading-[1.12] tracking-[-0.03em] text-[var(--color-gold-highlight)]">
                 {selectedService.detailTitle}
               </h3>
 
-              <p className="type-section-body mt-6 max-w-[700px] text-[rgba(247,244,239,0.82)]">
+              <p className="type-section-body mt-5 max-w-[700px] text-[rgba(245,240,232,0.82)]">
                 {selectedService.detailDescription}
               </p>
 
@@ -150,7 +156,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                 {selectedService.highlights.map((highlight) => (
                   <div
                     key={highlight}
-                    className="border-l border-[rgba(214,178,135,0.55)] pl-4 text-[16px] leading-[1.6] text-[rgba(247,244,239,0.88)]"
+                    className="border-l border-[rgba(201,169,110,0.52)] pl-4 text-[16px] leading-[1.6] text-[rgba(245,240,232,0.88)]"
                   >
                     {highlight}
                   </div>
@@ -181,21 +187,26 @@ export function ServicesCtaSection({ backgroundStyle = "none" }: ServicesPageSec
   const pageContent = siteContent.pages.services;
 
   return (
-    <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 lg:py-20`.trim()}>
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+    <section
+      className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
+    >
+      <div className="mx-auto flex w-full max-w-[1336px] flex-col gap-8 px-4 sm:px-5 md:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <div className="max-w-[700px]">
-          <p className="text-[13px] font-medium uppercase tracking-[0.26em] text-[var(--color-kicker-contrast)]">
+          <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
             {pageContent.cta.eyebrow}
           </p>
 
-          <h2 className="type-section-title mt-4 text-[var(--color-trust)]">{content.ctaTitle}</h2>
+          <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.ctaTitle}</h2>
 
-          <p className="type-section-body mt-5 text-[rgba(36,68,62,0.72)]">
+          <p className="type-section-body mt-5 text-[rgba(12,10,8,0.74)]">
             {content.ctaDescription}
           </p>
         </div>
 
-        <Link href="/contato" className="action-base type-action-label cta-solid-dark px-8 py-4">
+        <Link
+          href="/contato"
+          className="action-base type-action-label cta-solid-dark button-shadow-pressable px-8 py-4"
+        >
           {pageContent.cta.buttonLabel}
           <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
         </Link>
@@ -210,19 +221,23 @@ export function ServicesStructuredApproachSection({
   const content = siteContent.pages.services.structuredApproach;
 
   return (
-    <section className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 lg:py-20`.trim()}>
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <div className="grid gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
+    <section
+      className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
+    >
+      <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
+        <div className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
           <article>
-            <div className="section-kicker-inline">
-              <p className="section-kicker-inline-label">{content.eyebrow}</p>
+            <div>
+              <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
+                {content.eyebrow}
+              </p>
             </div>
 
-            <h2 className="mt-4 max-w-[640px] text-[36px] leading-[0.92] tracking-[-0.05em] text-[var(--color-trust)] lg:text-[48px]">
+            <h2 className="type-section-title mt-4 max-w-[640px] text-[var(--color-noir)]">
               {content.title}
             </h2>
 
-            <div className="mt-8 space-y-5 text-[16px] leading-[1.5] text-[rgba(36,68,62,0.78)] lg:text-[17px]">
+            <div className="mt-5 space-y-5 text-[16px] leading-[1.6] text-[rgba(12,10,8,0.74)] lg:text-[17px]">
               {content.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -233,19 +248,17 @@ export function ServicesStructuredApproachSection({
             {content.steps.map((step) => (
               <article
                 key={step.eyebrow}
-                className="card-surface-warm border border-[rgba(160,128,93,0.2)] px-6 py-7 lg:px-7 lg:py-8"
+                className="card-surface-warm card-shadow-md px-6 py-7 lg:px-7 lg:py-8"
               >
-                <p className="text-[12px] font-medium uppercase tracking-[0.26em] text-[var(--color-kicker-contrast)]">
+                <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
                   {step.eyebrow}
                 </p>
 
-                <h3 className="mt-4 text-[22px] leading-[1.03] tracking-[-0.03em] text-[var(--color-trust)] lg:text-[24px]">
+                <h3 className="type-card-title mt-4 text-[var(--color-noir)] [--type-card-title-size:clamp(1.375rem,2.8vw,1.5rem)]">
                   {step.title}
                 </h3>
 
-                <p className="mt-5 text-[16px] leading-[1.55] text-[rgba(36,68,62,0.78)]">
-                  {step.description}
-                </p>
+                <p className="type-card-body mt-4 text-[rgba(12,10,8,0.72)]">{step.description}</p>
               </article>
             ))}
           </div>
