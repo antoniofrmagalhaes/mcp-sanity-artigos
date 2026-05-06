@@ -367,7 +367,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                             <p className="type-action-label text-[rgba(12,10,8,0.56)] [--type-action-label-tracking:0.14em]">
                               {article.author.name}
                             </p>
-                            <p className="action-base type-action-label action-text-warm inline-flex items-center gap-2">
+                            <p className="action-base type-action-label action-text-contrast inline-flex items-center gap-2">
                               Ler artigo
                               <ExternalLink
                                 aria-hidden="true"
@@ -409,7 +409,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                                   {article.publishedAt}
                                 </span>
                               </div>
-                              <span className="action-base type-action-label action-text-warm">
+                              <span className="action-base type-action-label action-text-contrast">
                                 Ler artigo
                               </span>
                             </div>
@@ -509,7 +509,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                                 {article.publishedAt}
                               </span>
                             </div>
-                            <span className="action-base type-action-label action-text-warm">
+                            <span className="action-base type-action-label action-text-contrast">
                               Ler artigo
                             </span>
                           </div>
