@@ -100,9 +100,14 @@ const articleSearchFilter = `
     lower(array::join(coalesce(taxonomy.topics, [taxonomy.primaryTopic] + coalesce(taxonomy.secondaryTopics, []), []), " ")) match $search ||
     lower(string(coalesce(sections, []))) match $search ||
     lower(string(coalesce(footnotes, []))) match $search ||
+    lower(string(coalesce(references, []))) match $search ||
     lower(coalesce(author.name, "")) match $search ||
     lower(array::join(coalesce(coAuthors[].name, []), " ")) match $search ||
-    lower(coalesce(publication.publicationLink.title, publication.journalOrSource, "")) match $search)
+    lower(coalesce(publication.publicationLink.title, publication.journalOrSource, "")) match $search ||
+    lower(string(coalesce(publication.originalPublication, ""))) match $search ||
+    lower(string(coalesce(publication.edition, ""))) match $search ||
+    lower(string(coalesce(publication.volume, ""))) match $search ||
+    lower(string(coalesce(publication.pages, ""))) match $search)
 `;
 
 export const mediaAppearancesPageQuery = groq`
