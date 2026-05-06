@@ -364,6 +364,7 @@ export type SiteContent = {
     };
     services: {
       metadata: MetadataContent;
+      items: ServiceItem[];
       structuredApproach: {
         eyebrow: string;
         title: string;
@@ -376,7 +377,10 @@ export type SiteContent = {
       };
       cta: {
         eyebrow: string;
+        title: string;
+        description: string;
         buttonLabel: string;
+        href: string;
       };
     };
     consultationBooking: {
@@ -497,6 +501,106 @@ const serviceItems: ServiceItem[] = [
       label: "Falar sobre acompanhamento integral",
       message: "Olá, gostaria de falar sobre acompanhamento integral.",
       href: buildWhatsAppHref(officePhone, "Olá, gostaria de falar sobre acompanhamento integral."),
+    },
+  },
+];
+
+const servicesPageItems: ServiceItem[] = [
+  {
+    slug: "direito-de-familia-e-resolucao-de-conflito",
+    title: "Direito de Família e Resolução de Conflito",
+    description:
+      "Atuação técnica e sensível em disputas familiares. Clique e conheça nossas frentes de atuação.",
+    detailTitle: "Frentes de atuação em Direito de Família",
+    detailDescription:
+      "Atuação técnica e sensível em disputas familiares, com análise individualizada para definir o caminho jurídico adequado em cada cenário.",
+    highlights: [
+      "Adoção: habilitação, destituição do poder familiar e condução do processo judicial de adoção.",
+      "Alienação Parental: preservação do direito à convivência familiar saudável e intervenção em casos de manipulação ou afastamento injustificado de um dos genitores.",
+      "Alteração de Regime de Bens: consultoria para mudança de regras patrimoniais durante o casamento ou união estável.",
+      "Atuação Extrajudicial em Cartórios: pacto antenupcial, contrato de namoro, contrato de convivência e reconhecimento de socioafetividade.",
+      "Autorização de Viagem Internacional: solicitação judicial para que menores de idade possam se ausentar do país.",
+      "Coparentalidade: elaboração de contratos para geração de filhos e assessoria jurídica em projetos parentais.",
+      "Curatela: representação jurídica e suporte estratégico para a proteção de pessoas vulneráveis e preservação de seus interesses pessoais e patrimoniais.",
+      "Direito Digital: proteção no ambiente online em casos de ghosting, exposição e fraude emocional.",
+      "Divisão Patrimonial: gestão técnica da partilha de bens em divórcios e uniões estáveis.",
+      "Divórcio e Dissolução de União Estável: condução consensual ou litigiosa.",
+      "Homologação de sentença estrangeira: atuação para fazer valer sentença de outro país no Brasil.",
+      "Guarda e Convivência Familiar: definição jurídica do modelo de guarda e formato de convivência com os filhos.",
+      "Multiparentalidade: reconhecimento jurídico de vínculos biológicos e socioafetivos simultâneos.",
+      "Negociação e Acordos: atuação focada na solução consensual para evitar o desgaste do litígio judicial.",
+      "Pareceres e Consultas: análise técnica de riscos para embasar grandes decisões financeiras ou familiares.",
+      "Pensão Alimentícia: pedidos iniciais, revisões de valores e cobranças de alimentos.",
+      "Reconhecimento de Paternidade e Maternidade: exame de DNA, filiação biológica e reconhecimento de vínculos socioafetivos.",
+    ],
+    cta: {
+      label: "Falar com a especialista",
+      message: "Olá, gostaria de falar com a especialista sobre Direito de Família.",
+      href: buildWhatsAppHref(
+        officePhone,
+        "Olá, gostaria de falar com a especialista sobre Direito de Família.",
+      ),
+    },
+  },
+  {
+    slug: "direito-sucessorio-e-inventarios",
+    title: "Direito Sucessório e Inventários",
+    description:
+      "Segurança jurídica na organização da sucessão e preservação do patrimônio. Saiba como podemos atuar no seu caso.",
+    detailTitle: "Frentes de atuação em Direito Sucessório",
+    detailDescription:
+      "Segurança jurídica na organização da sucessão e preservação do patrimônio, com condução técnica de inventários, testamentos e conflitos hereditários.",
+    highlights: [
+      "Anulação de Partilha e Testamentos: atuação jurídica para questionar ou invalidar divisões de bens e disposições testamentárias.",
+      "Cessão de Herança: assessoria na transferência de direitos hereditários de forma segura e legal.",
+      "Composição entre Herdeiros: mediação estratégica para alcançar soluções amigáveis e evitar o desgaste do litígio.",
+      "Exclusão de Herdeiro por Indignidade: atuação jurídica em casos de deserdação ou exclusão de herdeiros.",
+      "Herança Digital: gestão e sucessão de ativos digitais, contas em redes sociais, criptoativos e senhas, bem como elaboração de testamento digital.",
+      "Inventário, Arrolamento e Alvarás: condução completa do processo de levantamento e transferência de bens após o falecimento.",
+      "Inventário Extrajudicial em Cartórios: atuação em inventários realizados diretamente em cartório.",
+      "Inventário Negativo: procedimento para comprovar a inexistência de bens, evitando a responsabilização dos herdeiros por dívidas.",
+      "Planejamento Sucessório: estruturação antecipada da herança para garantir a preservação do patrimônio e a vontade do titular.",
+      "Petição de Herança: defesa dos direitos de herdeiros que foram omitidos ou desconhecidos no momento da partilha.",
+      "Prestação de Contas: fiscalização da gestão de bens realizada pelo inventariante para garantir transparência entre herdeiros.",
+      "Sobrepartilha: realização de nova partilha para bens que foram descobertos ou omitidos.",
+      "Testamentos: elaboração de documentos de última vontade.",
+      "Toda e qualquer matéria em Sucessões: assessoria integral em questões complexas envolvendo heranças e direitos sucessórios.",
+    ],
+    cta: {
+      label: "Falar com a especialista",
+      message: "Olá, gostaria de falar com a especialista sobre Direito Sucessório e Inventários.",
+      href: buildWhatsAppHref(
+        officePhone,
+        "Olá, gostaria de falar com a especialista sobre Direito Sucessório e Inventários.",
+      ),
+    },
+  },
+  {
+    slug: "planejamento-patrimonial-e-holding",
+    title: "Planejamento Patrimonial e Holding",
+    description:
+      "Soluções inteligentes para organizar o patrimônio e evitar custos futuros. Saiba como podemos atuar no seu caso.",
+    detailTitle: "Frentes de atuação em Planejamento Patrimonial",
+    detailDescription:
+      "Soluções inteligentes para organizar o patrimônio, estruturar a sucessão e reduzir riscos futuros com segurança jurídica.",
+    highlights: [
+      "Acordo de Sócios e Acionistas: elaboração de regras para a governança e proteção de participações societárias em empresas familiares.",
+      "Cláusulas de Proteção Patrimonial: inserção estratégica de cláusulas de impenhorabilidade, inalienabilidade e incomunicabilidade em doações ou testamentos.",
+      "Constituição de Holding Familiar: criação de estruturas empresariais para centralizar o patrimônio, facilitar a gestão e reduzir a carga tributária.",
+      "Doação em Vida: estratégias para transferir o patrimônio aos herdeiros de forma antecipada, mantendo o controle e a renda dos bens.",
+      "Governança Familiar: implementação de protocolos e conselhos de família para garantir a perenidade do patrimônio através das gerações.",
+      "Organização de Ativos Digitais: planejamento e sucessão estratégica de criptoativos, contas digitais e ativos intelectuais.",
+      "Proteção de Bens: medidas legais e preventivas para resguardar o patrimônio pessoal contra riscos e contingências externas.",
+      "Testamentos Diversos: elaboração e registro de testamentos públicos, cerrados ou particulares para garantir validade jurídica à vontade do titular.",
+    ],
+    cta: {
+      label: "Falar com a especialista",
+      message:
+        "Olá, gostaria de falar com a especialista sobre Planejamento Patrimonial e Holding.",
+      href: buildWhatsAppHref(
+        officePhone,
+        "Olá, gostaria de falar com a especialista sobre Planejamento Patrimonial e Holding.",
+      ),
     },
   },
 ];
@@ -762,15 +866,16 @@ export const siteContent = {
       },
       services: {
         eyebrow: "Atuação",
-        title: "Serviços jurídicos organizados em uma única jornada de decisão",
+        title:
+          "Gestão jurídica especializada em Direito de Família, Sucessões e Planejamento Patrimonial.",
         description:
-          "Aqui você encontra, de forma organizada, as principais frentes de atuação em família e sucessões, com explicações objetivas para entender qual caminho faz mais sentido para o seu caso em Belo Horizonte/MG ou em atendimento nacional.",
+          "Sediado em Belo Horizonte/MG e com atuação em todo o território nacional, nosso escritório realiza atendimentos presenciais ou por videoconferência. Agende sua consulta de forma ágil e segura através do nosso WhatsApp ou contato telefônico.",
         detailEyebrow: "Detalhamento do serviço",
         detailTitlePrefix: "Serviço selecionado",
         detailFallbackLabel: "Selecione um serviço",
-        ctaTitle: "Precisa entender qual serviço faz mais sentido para o seu caso?",
+        ctaTitle: "Deseja um direcionamento estratégico para o seu caso?",
         ctaDescription:
-          "A avaliação inicial ajuda a identificar a frente adequada, definir prioridades e orientar os próximos passos com clareza.",
+          "Agende uma consulta para analisarmos os pontos sensíveis do seu cenário e definirmos a melhor estratégia de proteção familiar ou patrimonial.",
       },
       texturedMessageBand: {
         eyebrow: "Cada caso exige estratégia.",
@@ -1083,39 +1188,45 @@ export const siteContent = {
         description:
           "Conheça os serviços jurídicos em Direito de Família e Sucessões, com atendimento a clientes de Belo Horizonte/MG e de todo o Brasil.",
       },
+      items: servicesPageItems,
       structuredApproach: {
         eyebrow: "Como o trabalho acontece",
-        title: "Atendimento estruturado para reduzir ruído e aumentar segurança.",
+        title: "Metodologia Jurídica Estratégica: Segurança do Diagnóstico à Execução",
         paragraphs: [
-          "A atuação em Direito de Família, Sucessões e Planejamento Patrimonial é conduzida a partir de uma leitura cuidadosa de cada cenário, com foco na identificação dos pontos sensíveis, dos riscos envolvidos e das prioridades jurídicas de cada caso.",
-          "A partir desse diagnóstico, a estratégia é definida de forma técnica e individualizada, considerando as alternativas possíveis, negociação, organização preventiva ou atuação judicial, alinhada à realidade da família e à estrutura patrimonial envolvida.",
-          "A condução do caso ocorre com acompanhamento próximo ao longo de todas as etapas, garantindo clareza nas decisões, previsibilidade nos próximos passos e proteção dos interesses envolvidos, seja em demandas como divórcio, guarda, pensão alimentícia, inventário, partilha de bens ou planejamento sucessório.",
-          "A atuação também se estende ao planejamento patrimonial, com estruturação de soluções jurídicas voltadas à organização (como holdings), proteção e continuidade do patrimônio, especialmente em contextos que exigem definição estratégica e segurança jurídica.",
+          "Nossa atuação em Direito de Família e Sucessões é pautada por uma análise técnica e individualizada. Identificamos pontos sensíveis e riscos patrimoniais para construir soluções que alinham segurança jurídica à realidade de cada família.",
+          "Seja em demandas judiciais, como divórcios e inventários, ou na estruturação de holdings e planejamento patrimonial, almejamos previsibilidade, clareza para a tomada de decisão e proteção dos interesses do cliente.",
         ],
         steps: [
           {
             eyebrow: "01 · Diagnóstico",
-            title: "Leitura cuidadosa do cenário e definição das prioridades",
+            title: "Mapeamento minucioso de fatos, riscos e ativos",
             description:
-              "O primeiro passo é entender os fatos, os pontos sensíveis e os riscos envolvidos para organizar uma direção juridicamente segura.",
+              "Mapeamento minucioso de fatos, riscos e ativos para organizar uma direção juridicamente segura desde o primeiro contato.",
           },
           {
             eyebrow: "02 · Estratégia",
-            title: "Escolha do caminho mais consistente para o caso",
+            title: "Definição do caminho mais consistente",
             description:
-              "Negociação, organização preventiva ou medida judicial: a estratégia é construída de acordo com o contexto real da família e do patrimônio.",
+              "Definição do caminho mais consistente, seja via negociação extrajudicial, organização preventiva ou medida judicial de alta complexidade.",
           },
           {
             eyebrow: "03 · Condução",
-            title: "Acompanhamento próximo durante as decisões relevantes",
+            title: "Acompanhamento próximo e transparente",
             description:
-              "Cada etapa é tratada com alinhamento claro sobre próximos passos, implicações práticas e proteção dos interesses envolvidos.",
+              "Acompanhamento próximo e transparente em todas as fases, com foco em previsibilidade técnica e proteção do seu patrimônio.",
           },
         ],
       },
       cta: {
         eyebrow: "Direcionamento inicial",
-        buttonLabel: "Agendar uma conversa",
+        title: "Deseja um direcionamento estratégico para o seu caso?",
+        description:
+          "Agende uma consulta para analisarmos os pontos sensíveis do seu cenário e definirmos a melhor estratégia de proteção familiar ou patrimonial.",
+        buttonLabel: "Falar com a especialista",
+        href: buildWhatsAppHref(
+          officePhone,
+          "Olá, gostaria de falar com a especialista para receber um direcionamento estratégico sobre meu caso.",
+        ),
       },
     },
     consultationBooking: {

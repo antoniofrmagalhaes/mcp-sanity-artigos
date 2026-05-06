@@ -7,12 +7,9 @@ import { siteContent } from "@/content/site-content";
 import { getSectionBackgroundClassName, type SectionBackgroundStyle } from "./site-style";
 
 function getSelectedService(slug: string) {
-  const services = siteContent.pages.home.asymmetricServiceGrid.bottomCards;
+  const services = siteContent.pages.services.items;
 
-  return (
-    services.find((service) => service.slug === slug) ??
-    siteContent.pages.home.asymmetricServiceGrid.bottomCards[0]
-  );
+  return services.find((service) => service.slug === slug) ?? services[0];
 }
 
 type ServicesPageSectionProps = Readonly<{
@@ -21,7 +18,7 @@ type ServicesPageSectionProps = Readonly<{
 
 export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSectionProps) {
   const content = siteContent.pages.home.services;
-  const services = siteContent.pages.home.asymmetricServiceGrid.bottomCards;
+  const services = siteContent.pages.services.items;
   const defaultService = services[0];
   const [selectedSlug, setSelectedSlug] = useState(defaultService.slug);
 
@@ -156,7 +153,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                 {selectedService.highlights.map((highlight) => (
                   <div
                     key={highlight}
-                    className="border-l border-[rgba(201,169,110,0.52)] pl-4 text-[16px] leading-[1.6] text-[rgba(245,240,232,0.88)]"
+                    className="border-l border-[rgba(201,169,110,0.52)] pl-4 text-[15px] leading-[1.55] text-[rgba(245,240,232,0.88)]"
                   >
                     {highlight}
                   </div>
@@ -183,29 +180,32 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
 }
 
 export function ServicesCtaSection({ backgroundStyle = "none" }: ServicesPageSectionProps) {
-  const content = siteContent.pages.home.services;
   const pageContent = siteContent.pages.services;
 
   return (
     <section
-      className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
+      className={`${getSectionBackgroundClassName(backgroundStyle)} bg-[var(--color-trust)] py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
     >
       <div className="mx-auto flex w-full max-w-[1336px] flex-col gap-8 px-4 sm:px-5 md:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <div className="max-w-[700px]">
-          <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
+          <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
             {pageContent.cta.eyebrow}
           </p>
 
-          <h2 className="type-section-title mt-4 text-[var(--color-noir)]">{content.ctaTitle}</h2>
+          <h2 className="type-section-title mt-4 text-[var(--color-parchment)]">
+            {pageContent.cta.title}
+          </h2>
 
-          <p className="type-section-body mt-5 text-[rgba(12,10,8,0.74)]">
-            {content.ctaDescription}
+          <p className="type-section-body mt-5 text-[rgba(245,240,232,0.78)]">
+            {pageContent.cta.description}
           </p>
         </div>
 
         <Link
-          href="/contato"
-          className="action-base type-action-label cta-solid-dark button-shadow-pressable px-8 py-4"
+          href={pageContent.cta.href}
+          target="_blank"
+          rel="noreferrer"
+          className="action-base type-action-label cta-outline-dark-surface button-shadow-pressable px-8 py-4"
         >
           {pageContent.cta.buttonLabel}
           <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
@@ -272,8 +272,8 @@ export default function ServicesPageContent() {
   return (
     <>
       <ServicesMainSection />
-      <ServicesStructuredApproachSection />
       <ServicesCtaSection />
+      <ServicesStructuredApproachSection />
     </>
   );
 }
