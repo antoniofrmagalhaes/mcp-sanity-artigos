@@ -444,7 +444,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <p className="type-card-title [--type-card-title-line-height:1.15] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)]">
                     {article.author.name}
                   </p>
-                  <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(12,10,8,0.78)] [--type-paragraph-body-line-height:1.45]">
+                  <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[var(--color-noir)] [--type-paragraph-body-line-height:1.45]">
                     {article.author.description}
                   </p>
                 </div>
@@ -454,7 +454,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     <p className="type-card-title [--type-card-title-line-height:1.15] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)]">
                       {coAuthor.name}
                     </p>
-                    <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(12,10,8,0.78)] [--type-paragraph-body-line-height:1.45]">
+                    <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[var(--color-noir)] [--type-paragraph-body-line-height:1.45]">
                       {coAuthor.description}
                     </p>
                   </div>
@@ -466,7 +466,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   Sumário
                 </h2>
                 <div className="mx-auto mt-3 h-px w-full bg-[rgba(12,10,8,0.62)]" />
-                <p className="type-paragraph-body mx-auto mt-5 max-w-[690px] text-left text-[rgba(12,10,8,0.82)] [--type-paragraph-body-line-height:1.35]">
+                <p className="type-paragraph-body mx-auto mt-5 max-w-[690px] text-left text-[var(--color-noir)] [--type-paragraph-body-line-height:1.35]">
                   {summaryItems.map((item) => (
                     <a
                       key={item.label}
@@ -500,7 +500,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   return (
                     <blockquote
                       key={`citation-${index}`}
-                      className="type-paragraph-body ml-[22%] border-l border-[rgba(160,128,93,0.24)] pl-4 text-[rgba(12,10,8,0.78)] [--type-paragraph-body-line-height:1.45] [--type-paragraph-body-size:clamp(0.8125rem,1.4vw,0.875rem)] sm:ml-[26%] lg:ml-[250px]"
+                      className="type-paragraph-body ml-[22%] border-l border-[rgba(160,128,93,0.24)] pl-4 text-[var(--color-noir)] [--type-paragraph-body-line-height:1.45] [--type-paragraph-body-size:clamp(0.8125rem,1.4vw,0.875rem)] sm:ml-[26%] lg:ml-[250px]"
                     >
                       {renderTextWithFootnoteIndices(block.text)}
                     </blockquote>
@@ -510,7 +510,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 return (
                   <p
                     key={`paragraph-${index}`}
-                    className="type-paragraph-body text-[rgba(12,10,8,0.82)] [--type-paragraph-body-line-height:1.45]"
+                    className="type-paragraph-body text-[var(--color-noir)] [--type-paragraph-body-line-height:1.45]"
                   >
                     {renderTextWithFootnoteIndices(block.text)}
                   </p>
@@ -527,7 +527,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   {article.legends.map((item) => (
                     <p
                       key={item}
-                      className="type-paragraph-body text-[rgba(12,10,8,0.74)] [--type-paragraph-body-line-height:1.4]"
+                      className="type-paragraph-body text-[var(--color-noir)] [--type-paragraph-body-line-height:1.4]"
                     >
                       {item}
                     </p>
@@ -547,7 +547,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 {article.referencesNormalized.map((item) => (
                   <p
                     key={item.text}
-                    className="type-paragraph-body break-words text-[rgba(12,10,8,0.74)] [--type-paragraph-body-line-height:1.4] [overflow-wrap:anywhere]"
+                    className="type-paragraph-body break-words text-[var(--color-noir)] [--type-paragraph-body-line-height:1.4] [overflow-wrap:anywhere]"
                   >
                     {renderTextWithMatches(item.text, item.matches)}
                   </p>

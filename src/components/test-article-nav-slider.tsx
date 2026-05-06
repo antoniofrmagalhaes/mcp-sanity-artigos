@@ -48,7 +48,7 @@ export default function TestArticleNavSlider({ items }: Readonly<TestArticleNavS
           <li key={item.href}>
             <a
               href={item.href}
-              className="block font-serif text-[14px] leading-[1.35] text-[rgba(12,10,8,0.82)] transition-opacity duration-200 hover:opacity-80"
+              className="block font-serif text-[14px] leading-[1.35] text-[var(--color-noir)] transition-opacity duration-200 hover:opacity-80"
             >
               {formatTopicLabel(item.label)}
             </a>
