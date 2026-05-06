@@ -96,7 +96,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
           {!isSearching ? (
             <div data-view="view-1">
               {isLoading ? (
-                <article className="card-surface-warm card-shadow-md grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                <article className="card-surface-document card-shadow-md grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
                   <div className="max-w-[720px]">
                     <div className="h-4 w-44 animate-pulse bg-[rgba(160,128,93,0.35)]" />
                     <div className="mt-4 space-y-3">
@@ -158,7 +158,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                 >
                   {featuredArticles.map((featuredArticle) => (
                     <SwiperSlide key={featuredArticle.id}>
-                      <article className="card-surface-warm card-shadow-md grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                      <article className="card-surface-document card-shadow-md grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
                         <div className="max-w-[720px]">
                           <p className="type-action-label text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.18em]">
                             Artigo em destaque
@@ -313,7 +313,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                   {Array.from({ length: 3 }).map((_, index) => (
                     <div
                       key={`article-skeleton-${index}`}
-                      className="card-surface-warm card-shadow-md flex min-h-[320px] flex-col p-7"
+                      className="card-surface-document card-shadow-md flex min-h-[320px] flex-col p-7"
                     >
                       <div className="h-4 w-36 animate-pulse bg-[rgba(160,128,93,0.35)]" />
                       <div className="mt-5 space-y-1.5">
@@ -351,7 +351,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                           href={`/artigos/${article.slug}`}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="card-surface-warm-interactive card-shadow-md flex min-h-[320px] flex-col p-7"
+                          className="card-surface-document-interactive card-shadow-md flex min-h-[320px] flex-col p-7"
                         >
                           <div className="type-action-label flex flex-wrap gap-3 text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.18em]">
                             <span>{article.publishedAt}</span>

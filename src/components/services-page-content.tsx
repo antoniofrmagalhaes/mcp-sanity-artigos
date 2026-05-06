@@ -86,7 +86,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                   className={`group card-shadow-md border px-6 py-6 text-left transition-all duration-200 ${
                     isActive
                       ? "border-[rgba(245,240,232,0.18)] bg-[var(--color-noir)] text-[var(--color-parchment)]"
-                      : "card-surface-warm-interactive text-[var(--color-noir)] hover:border-[rgba(12,10,8,0.18)]"
+                      : "card-surface-document-interactive text-[var(--color-noir)] hover:border-[rgba(12,10,8,0.18)]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-6">
@@ -258,7 +258,7 @@ export function ServicesStructuredApproachSection({
             {content.steps.map((step) => (
               <article
                 key={step.eyebrow}
-                className="card-surface-warm card-shadow-md px-6 py-7 lg:px-7 lg:py-8"
+                className="card-surface-document card-shadow-md px-6 py-7 lg:px-7 lg:py-8"
               >
                 <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
                   {step.eyebrow}

@@ -394,6 +394,25 @@ button {
   opacity: var(--card-hover-opacity);
 }
 
+.card-surface-document {
+  border: 1px solid var(--card-border-soft);
+  background: var(--color-document);
+  box-shadow: var(--card-shadow-soft);
+}
+
+.card-surface-document-interactive {
+  border: 1px solid var(--card-border-soft);
+  background: var(--color-document);
+  box-shadow: var(--card-shadow-soft);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.card-surface-document-interactive:hover {
+  opacity: var(--card-hover-opacity);
+}
+
 .card-shadow-md {
   box-shadow: var(--card-shadow-md);
 }

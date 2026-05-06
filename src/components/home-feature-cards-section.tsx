@@ -26,7 +26,7 @@ export default function HomeFeatureCardsSection() {
                 key={title}
                 href={content.cta.href}
                 aria-label={`${content.cta.ariaLabelPrefix} ${title}`}
-                className="card-surface-warm-interactive card-shadow-md group min-h-[250px] px-5 py-6"
+                className="card-surface-document-interactive card-shadow-md group min-h-[250px] px-5 py-6"
               >
                 <div className="flex h-full flex-col">
                   <Icon

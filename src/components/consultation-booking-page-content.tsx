@@ -117,7 +117,7 @@ export default function ConsultationBookingPageContent() {
           </div>
         </div>
 
-        <div className="card-surface-warm card-shadow-md p-6 lg:p-8">
+        <div className="card-surface-document card-shadow-md p-6 lg:p-8">
           <form className="grid gap-5" noValidate onSubmit={handleSubmit(onSubmit)}>
             <div className="grid gap-5 md:grid-cols-2">
               <BookingField
