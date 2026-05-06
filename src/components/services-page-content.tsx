@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { siteContent } from "@/content/site-content";
 import { getSectionBackgroundClassName, type SectionBackgroundStyle } from "./site-style";
 
+const SERVICES_CTA_BACKGROUND_IMAGE = "/images/servicos/cta-direcionamento-estrategico.png";
+
 function getSelectedService(slug: string) {
   const services = siteContent.pages.services.items;
 
@@ -184,10 +186,18 @@ export function ServicesCtaSection({ backgroundStyle = "none" }: ServicesPageSec
 
   return (
     <section
-      className={`${getSectionBackgroundClassName(backgroundStyle)} bg-[var(--color-trust)] py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
+      className={`${getSectionBackgroundClassName(backgroundStyle)} relative isolate overflow-hidden bg-[var(--color-trust)] py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
+      style={{
+        backgroundImage: `url('${SERVICES_CTA_BACKGROUND_IMAGE}')`,
+        backgroundPosition: "center",
+        backgroundSize: "cover",
+      }}
     >
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(12,10,8,0.9)_0%,rgba(36,68,62,0.82)_48%,rgba(12,10,8,0.62)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[rgba(12,10,8,0.22)]" />
+
       <div className="mx-auto flex w-full max-w-[1336px] flex-col gap-8 px-4 sm:px-5 md:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-        <div className="max-w-[700px]">
+        <div className="max-w-[720px]">
           <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
             {pageContent.cta.eyebrow}
           </p>
@@ -196,7 +206,7 @@ export function ServicesCtaSection({ backgroundStyle = "none" }: ServicesPageSec
             {pageContent.cta.title}
           </h2>
 
-          <p className="type-section-body mt-5 text-[rgba(245,240,232,0.78)]">
+          <p className="type-section-body mt-5 max-w-[680px] text-[rgba(245,240,232,0.84)]">
             {pageContent.cta.description}
           </p>
         </div>
