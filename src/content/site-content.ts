@@ -1403,7 +1403,7 @@ export const siteContent = {
           description:
             "Entrevista na TV Assembleia sobre o ECA Digital, ao lado de Desembargadora do Tribunal de Justiça de Minas Gerais, abordando os desafios contemporâneos da proteção infantojuvenil no ambiente digital.",
           source: "TV Assembleia",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail: "/images/imprensa/eca-digital-protecao-infantojuvenil-tv-assembleia.png",
           href: "https://www.youtube.com/watch?si=syi4nclYx-jNuMnz&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnI7MzPFZT8SNF9OJ8H1Y22wbevgq5Tq4EdmZ8Fce46M9BYqOMaG3gduWm1jM_aem_WmKeV6l5CZX50AN4iKSpAA&v=JBURXhzUzdo&feature=youtu.be",
           ctaLabel: "Assistir entrevista",
         },
