@@ -1442,7 +1442,7 @@ export const siteContent = {
           description:
             "Participação em podcast do SINDIPOL, abordando o Direito de Família sob uma perspectiva prática.",
           source: "SINDIPOL",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail: "/images/imprensa/direito-familia-perspectiva-pratica-sindipol.png",
           href: "https://www.youtube.com/watch?v=JmIa0fZ9OoA",
           ctaLabel: "Assistir podcast",
         },
