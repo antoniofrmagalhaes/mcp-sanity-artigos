@@ -138,9 +138,10 @@ export default function WhatsAppFloatingButton() {
           aria-label="Voltar ao topo"
           onClick={scrollToTop}
           className={[
-            "cursor-pointer flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(160,128,93,0.36)]",
-            "bg-[#24443e] text-[#f7f4ef] shadow-[0_12px_24px_rgba(36,68,62,0.25)]",
-            "transition-all duration-200 hover:-translate-y-px hover:bg-[#365650]",
+            "cursor-pointer flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(201,169,110,0.42)]",
+            "bg-[var(--color-noir)] text-[var(--color-gold-highlight)] shadow-[var(--button-shadow-sm)]",
+            "transition-all duration-200 hover:-translate-y-px hover:border-[rgba(232,212,168,0.64)] hover:bg-[var(--color-dark-brown)] hover:text-[var(--color-parchment)]",
+            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-muted-gold)] active:shadow-none",
             "sm:h-[3.25rem] sm:w-[3.25rem]",
             showBackToTop
               ? "pointer-events-auto translate-y-0 opacity-100"
