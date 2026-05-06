@@ -27,7 +27,7 @@ export default function HomeArticlePreviewCarouselSection() {
 
           <Link
             href={content.viewAll.href}
-            className="action-base type-action-label cta-outline-contrast self-start"
+            className="action-base type-action-label cta-outline-contrast button-shadow-pressable self-start"
           >
             {content.viewAll.label}
             <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
