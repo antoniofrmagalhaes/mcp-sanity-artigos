@@ -36,19 +36,17 @@ export default function TestArticleNavSlider({ items }: Readonly<TestArticleNavS
   return (
     <aside
       aria-label="Navegação do artigo"
-      className={`fixed left-6 top-1/2 z-40 hidden w-[300px] -translate-y-1/2 border border-[rgba(12,10,8,0.12)] bg-[var(--color-background)] p-4 card-shadow-md transition-all duration-500 min-[1400px]:block ${
+      className={`fixed left-6 top-1/2 z-40 hidden w-[300px] -translate-y-1/2 border border-[rgba(12,10,8,0.12)] bg-[var(--color-background)] p-4 text-[var(--color-kicker-contrast)] card-shadow-md transition-all duration-500 min-[1400px]:block ${
         isVisible ? "translate-x-0 opacity-100" : "-translate-x-8 pointer-events-none opacity-0"
       }`}
     >
-      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-kicker-contrast)]">
-        Tópicos
-      </p>
+      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-current">Tópicos</p>
       <ul className="mt-4 space-y-3">
         {items.map((item) => (
           <li key={item.href}>
             <a
               href={item.href}
-              className="block font-serif text-[14px] leading-[1.35] text-[var(--color-elegance)] transition-opacity duration-200 hover:opacity-80"
+              className="block font-serif text-[14px] leading-[1.35] text-current transition-opacity duration-200 hover:opacity-80"
             >
               {formatTopicLabel(item.label)}
             </a>
