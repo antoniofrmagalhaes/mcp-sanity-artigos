@@ -1462,7 +1462,7 @@ export const siteContent = {
           description:
             "Entrevista concedida ao Estado de Minas sobre ghosting e estelionato emocional nas relações afetivas.",
           source: "Estado de Minas",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail: "/images/imprensa/ghosting-estelionato-emocional-estado-de-minas.png",
           href: "https://www.em.com.br/saude/2025/10/7277995-ghosting-e-violencia-saiba-como-a-justica-brasileira-lida-com-o-tema.html?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnghXSiTDNLj8TsZFb2tJ2m4f7bXbf1qWQKREYj_V7ctEVdE5Zob1njA8I9Vw_aem_OsErfk6UWVpvf8nYyHXUyg",
           ctaLabel: "Acessar publicação",
         },
