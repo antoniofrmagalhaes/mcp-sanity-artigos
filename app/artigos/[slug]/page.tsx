@@ -424,134 +424,136 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--color-background)] pb-12 pt-[84px] lg:pb-16">
+    <div className="min-h-screen bg-[var(--color-background)] pt-[84px]">
       <SeoJsonLd data={articleJsonLd} />
       <TestArticleNavSlider items={sideNavItems} />
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
-        <article className="mx-auto w-full max-w-[860px] border border-[rgba(36,68,62,0.12)] bg-[#f2f0ed] px-8 py-12 shadow-[0_14px_30px_rgba(15,23,42,0.08)] lg:px-14 lg:py-16">
-          <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
+      <section className="py-16 sm:py-18 md:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
+          <article className="mx-auto w-full max-w-[860px] border border-[rgba(36,68,62,0.12)] bg-[#f2f0ed] px-6 py-8 shadow-[0_14px_30px_rgba(15,23,42,0.08)] lg:px-10 lg:py-12">
+            <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
 
-          <header className="flex min-h-[72vh] flex-col justify-between pt-12 text-right lg:min-h-[78vh] lg:pt-14">
-            <h1 className="type-card-title mx-auto max-w-[650px] break-words py-24 text-center uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.35] [--type-card-title-size:clamp(1.125rem,3.2vw,1.375rem)] [--type-card-title-tracking:0.01em] lg:pt-28 [overflow-wrap:anywhere]">
-              {article.title}
-            </h1>
-            <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
-              <div>
-                <p className="type-card-title [--type-card-title-line-height:1.15] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)]">
-                  {article.author.name}
-                </p>
-                <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45]">
-                  {article.author.description}
-                </p>
-              </div>
-
-              {article.coAuthors.map((coAuthor) => (
-                <div key={coAuthor.name}>
+            <header className="flex min-h-[72vh] flex-col justify-between pt-12 text-right lg:min-h-[78vh] lg:pt-14">
+              <h1 className="type-card-title mx-auto max-w-[650px] break-words py-24 text-center uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.35] [--type-card-title-size:clamp(1.125rem,3.2vw,1.375rem)] [--type-card-title-tracking:0.01em] lg:pt-28 [overflow-wrap:anywhere]">
+                {article.title}
+              </h1>
+              <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
+                <div>
                   <p className="type-card-title [--type-card-title-line-height:1.15] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)]">
-                    {coAuthor.name}
+                    {article.author.name}
                   </p>
                   <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45]">
-                    {coAuthor.description}
+                    {article.author.description}
                   </p>
                 </div>
-              ))}
-            </div>
 
-            <section className="mx-auto mt-14 w-full max-w-[720px] text-center">
-              <h2 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.1] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.03em]">
-                Sumário
-              </h2>
-              <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-              <p className="type-paragraph-body mx-auto mt-5 max-w-[690px] text-left text-[rgba(36,68,62,0.95)] [--type-paragraph-body-line-height:1.35]">
-                {summaryItems.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="mr-1 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
-                  >
-                    {item.label}
-                  </a>
+                {article.coAuthors.map((coAuthor) => (
+                  <div key={coAuthor.name}>
+                    <p className="type-card-title [--type-card-title-line-height:1.15] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)]">
+                      {coAuthor.name}
+                    </p>
+                    <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45]">
+                      {coAuthor.description}
+                    </p>
+                  </div>
                 ))}
-              </p>
-              <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-            </section>
-          </header>
+              </div>
 
-          <div className="mt-14 space-y-9">
-            {article.blocks.map((block, index) => {
-              if (block.type === "sectionTitle") {
-                return (
-                  <h2
-                    key={`${block.id}-${block.number}-${block.title}`}
-                    id={block.id}
-                    className="type-card-title break-words uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.01em] [overflow-wrap:anywhere]"
-                  >
-                    <span className="mr-3">{block.number}</span>
-                    {block.title}
-                  </h2>
-                );
-              }
+              <section className="mx-auto mt-14 w-full max-w-[720px] text-center">
+                <h2 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.1] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.03em]">
+                  Sumário
+                </h2>
+                <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+                <p className="type-paragraph-body mx-auto mt-5 max-w-[690px] text-left text-[rgba(36,68,62,0.95)] [--type-paragraph-body-line-height:1.35]">
+                  {summaryItems.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className="mr-1 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </p>
+                <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+              </section>
+            </header>
 
-              if (block.type === "citation") {
+            <div className="mt-14 space-y-9">
+              {article.blocks.map((block, index) => {
+                if (block.type === "sectionTitle") {
+                  return (
+                    <h2
+                      key={`${block.id}-${block.number}-${block.title}`}
+                      id={block.id}
+                      className="type-card-title break-words uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.01em] [overflow-wrap:anywhere]"
+                    >
+                      <span className="mr-3">{block.number}</span>
+                      {block.title}
+                    </h2>
+                  );
+                }
+
+                if (block.type === "citation") {
+                  return (
+                    <blockquote
+                      key={`citation-${index}`}
+                      className="type-paragraph-body ml-[22%] border-l border-[rgba(36,68,62,0.38)] pl-4 text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45] [--type-paragraph-body-size:clamp(0.8125rem,1.4vw,0.875rem)] sm:ml-[26%] lg:ml-[250px]"
+                    >
+                      {renderTextWithFootnoteIndices(block.text)}
+                    </blockquote>
+                  );
+                }
+
                 return (
-                  <blockquote
-                    key={`citation-${index}`}
-                    className="type-paragraph-body ml-[22%] border-l border-[rgba(36,68,62,0.38)] pl-4 text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45] [--type-paragraph-body-size:clamp(0.8125rem,1.4vw,0.875rem)] sm:ml-[26%] lg:ml-[250px]"
+                  <p
+                    key={`paragraph-${index}`}
+                    className="type-paragraph-body text-[rgba(36,68,62,0.95)] [--type-paragraph-body-line-height:1.45]"
                   >
                     {renderTextWithFootnoteIndices(block.text)}
-                  </blockquote>
+                  </p>
                 );
-              }
+              })}
+            </div>
 
-              return (
-                <p
-                  key={`paragraph-${index}`}
-                  className="type-paragraph-body text-[rgba(36,68,62,0.95)] [--type-paragraph-body-line-height:1.45]"
-                >
-                  {renderTextWithFootnoteIndices(block.text)}
-                </p>
-              );
-            })}
-          </div>
+            {article.legends.length > 0 ? (
+              <section className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
+                <h3 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
+                  Legendas e Menções Consolidadas
+                </h3>
+                <div className="mt-5 space-y-4">
+                  {article.legends.map((item) => (
+                    <p
+                      key={item}
+                      className="type-paragraph-body text-[rgba(36,68,62,0.88)] [--type-paragraph-body-line-height:1.4]"
+                    >
+                      {item}
+                    </p>
+                  ))}
+                </div>
+              </section>
+            ) : null}
 
-          {article.legends.length > 0 ? (
-            <section className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
+            <section
+              id="sec-referencias"
+              className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8"
+            >
               <h3 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
-                Legendas e Menções Consolidadas
+                {article.sections.length + 1} REFERÊNCIAS
               </h3>
-              <div className="mt-5 space-y-4">
-                {article.legends.map((item) => (
+              <div className="mt-5 space-y-5">
+                {article.referencesNormalized.map((item) => (
                   <p
-                    key={item}
-                    className="type-paragraph-body text-[rgba(36,68,62,0.88)] [--type-paragraph-body-line-height:1.4]"
+                    key={item.text}
+                    className="type-paragraph-body break-words text-[rgba(36,68,62,0.88)] [--type-paragraph-body-line-height:1.4] [overflow-wrap:anywhere]"
                   >
-                    {item}
+                    {renderTextWithMatches(item.text, item.matches)}
                   </p>
                 ))}
               </div>
             </section>
-          ) : null}
-
-          <section
-            id="sec-referencias"
-            className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8"
-          >
-            <h3 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
-              {article.sections.length + 1} REFERÊNCIAS
-            </h3>
-            <div className="mt-5 space-y-5">
-              {article.referencesNormalized.map((item) => (
-                <p
-                  key={item.text}
-                  className="type-paragraph-body break-words text-[rgba(36,68,62,0.88)] [--type-paragraph-body-line-height:1.4] [overflow-wrap:anywhere]"
-                >
-                  {renderTextWithMatches(item.text, item.matches)}
-                </p>
-              ))}
-            </div>
-          </section>
-        </article>
-      </div>
+          </article>
+        </div>
+      </section>
     </div>
   );
 }
