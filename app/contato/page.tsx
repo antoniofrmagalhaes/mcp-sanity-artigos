@@ -22,9 +22,9 @@ export default function ContactPage() {
   ]);
 
   return (
-    <>
+    <div className="bg-[var(--color-background)] pt-[84px]">
       <SeoJsonLd data={breadcrumbSchema} />
       <ContactSection />
-    </>
+    </div>
   );
 }
