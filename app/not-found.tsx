@@ -20,7 +20,7 @@ const usefulLinks = [
 
 export default function NotFound() {
   return (
-    <section className="px-4 py-16 sm:px-5 sm:py-18 md:px-6 md:py-20 lg:px-10 lg:py-24">
+    <section className="min-h-[calc(100dvh-84px)] px-4 pb-16 pt-[calc(84px+4rem)] sm:px-5 sm:pb-18 sm:pt-[calc(84px+4.5rem)] md:px-6 md:pb-20 md:pt-[calc(84px+5rem)] lg:px-10 lg:pb-24 lg:pt-[calc(84px+6rem)]">
       <div className="mx-auto grid w-full max-w-[1336px] gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.58fr)] lg:items-end lg:gap-14">
         <div>
           <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">404</p>
