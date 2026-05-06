@@ -432,7 +432,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <TestArticleNavSlider items={sideNavItems} />
       <section className="relative z-10 py-4 sm:py-5 md:py-6 lg:py-24">
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
-          <article className="mx-auto w-full max-w-[860px] border border-[rgba(12,10,8,0.12)] bg-[var(--color-background)] px-6 py-8 shadow-[0_14px_30px_rgba(12,10,8,0.08)] lg:px-10 lg:py-12">
+          <article className="mx-auto w-full max-w-[860px] border border-[rgba(12,10,8,0.12)] bg-[var(--color-background)] px-6 py-8 card-shadow-md lg:px-10 lg:py-12">
             <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(12,10,8,0.62)]" />
 
             <header className="flex min-h-[72vh] flex-col justify-between pt-12 text-right lg:min-h-[78vh] lg:pt-14">

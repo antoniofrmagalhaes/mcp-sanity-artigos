@@ -30,7 +30,7 @@ export default function TestArticleNavSlider({ items }: Readonly<TestArticleNavS
   return (
     <aside
       aria-label="Navegação do artigo"
-      className={`fixed left-6 top-1/2 z-40 hidden w-[300px] -translate-y-1/2 border border-[rgba(12,10,8,0.12)] bg-[var(--color-background)] p-4 shadow-[0_12px_24px_rgba(12,10,8,0.08)] transition-all duration-500 min-[1400px]:block ${
+      className={`fixed left-6 top-1/2 z-40 hidden w-[300px] -translate-y-1/2 border border-[rgba(12,10,8,0.12)] bg-[var(--color-background)] p-4 card-shadow-md transition-all duration-500 min-[1400px]:block ${
         isVisible ? "translate-x-0 opacity-100" : "-translate-x-8 pointer-events-none opacity-0"
       }`}
     >

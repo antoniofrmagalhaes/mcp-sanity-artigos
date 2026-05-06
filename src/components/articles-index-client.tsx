@@ -80,7 +80,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
           {!isSearching ? (
             <div data-view="view-1">
               {isLoading ? (
-                <article className="card-surface-warm grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                <article className="card-surface-warm card-shadow-md grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
                   <div className="max-w-[720px]">
                     <div className="h-4 w-44 animate-pulse bg-[rgba(160,128,93,0.35)]" />
                     <div className="mt-4 space-y-3">
@@ -97,7 +97,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                     <div className="mt-8 hidden h-11 w-56 animate-pulse bg-[rgba(12,10,8,0.8)] lg:block" />
                   </div>
                   <div className="flex items-end justify-start lg:justify-end">
-                    <div className="w-full max-w-none border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] p-6 shadow-[0_14px_30px_rgba(12,10,8,0.18)] lg:max-w-[360px]">
+                    <div className="w-full max-w-none border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] p-6 card-shadow-md lg:max-w-[360px]">
                       <div className="space-y-4 lg:hidden">
                         <div className="flex items-start justify-between gap-6">
                           <div className="w-[62%] space-y-3">
@@ -142,7 +142,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                 >
                   {featuredArticles.map((featuredArticle) => (
                     <SwiperSlide key={featuredArticle.id}>
-                      <article className="card-surface-warm grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+                      <article className="card-surface-warm card-shadow-md grid gap-8 p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
                         <div className="max-w-[720px]">
                           <p className="type-action-label text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.18em]">
                             Artigo em destaque
@@ -165,7 +165,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                         </div>
 
                         <div className="flex items-end justify-start lg:justify-end">
-                          <div className="w-full max-w-none border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] p-6 shadow-[0_14px_30px_rgba(12,10,8,0.18)] lg:max-w-[360px]">
+                          <div className="w-full max-w-none border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] p-6 card-shadow-md lg:max-w-[360px]">
                             <div className="type-paragraph-body space-y-4 text-[var(--color-parchment)] [--type-paragraph-body-line-height:1.5] lg:hidden">
                               <div className="flex items-start justify-between gap-6">
                                 {featuredArticle.topics.length > 0 ? (
@@ -262,7 +262,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                   </h2>
                 </div>
 
-                <div className="card-surface-warm inline-flex w-auto self-end p-1">
+                <div className="card-surface-warm card-shadow-md inline-flex w-auto self-end p-1">
                   <button
                     type="button"
                     onClick={() => setViewMode("cards")}
@@ -297,7 +297,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                   {Array.from({ length: 3 }).map((_, index) => (
                     <div
                       key={`article-skeleton-${index}`}
-                      className="card-surface-warm flex min-h-[320px] flex-col p-7"
+                      className="card-surface-warm card-shadow-md flex min-h-[320px] flex-col p-7"
                     >
                       <div className="h-4 w-36 animate-pulse bg-[rgba(160,128,93,0.35)]" />
                       <div className="mt-5 space-y-1.5">
@@ -317,7 +317,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                   ))}
                 </div>
               ) : isEmpty || error ? (
-                <div className="card-surface-warm mt-18 px-6 pb-12 pt-16 text-center">
+                <div className="card-surface-warm card-shadow-md mt-18 px-6 pb-12 pt-16 text-center">
                   <p className="type-section-title text-[var(--color-noir)] [--type-section-title-line-height:1.05] [--type-section-title-size:clamp(1.75rem,5vw,2.125rem)]">
                     Nenhum artigo encontrado.
                   </p>
@@ -470,7 +470,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                   ))}
                 </div>
               ) : isEmpty || error ? (
-                <div className="card-surface-warm mt-18 px-6 pb-12 pt-16 text-center">
+                <div className="card-surface-warm card-shadow-md mt-18 px-6 pb-12 pt-16 text-center">
                   <p className="type-section-title text-[var(--color-noir)] [--type-section-title-line-height:1.05] [--type-section-title-size:clamp(1.75rem,5vw,2.125rem)]">
                     Nenhum artigo encontrado.
                   </p>
