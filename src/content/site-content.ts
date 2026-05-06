@@ -1501,7 +1501,8 @@ export const siteContent = {
           title: "Guarda compartilhada nas decisões judiciais",
           description: "Entrevista para o jornal Edição do Brasil sobre guarda compartilhada.",
           source: "Edição do Brasil",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail:
+            "/images/imprensa/guarda-compartilhada-decisoes-judiciais-edicao-do-brasil.png",
           href: "https://edicaodobrasil.com.br/guarda-compartilhada-se-torna-maioria-nas-decisoes-judiciais/",
           ctaLabel: "Acessar publicação",
         },
