@@ -14,5 +14,9 @@ export const metadata: Metadata = buildPageMetadata({
 export const dynamic = "force-dynamic";
 
 export default function ConsultationBookingPage() {
-  return <ConsultationBookingPageContent />;
+  return (
+    <div className="pattern-surface pt-[84px]">
+      <ConsultationBookingPageContent />
+    </div>
+  );
 }

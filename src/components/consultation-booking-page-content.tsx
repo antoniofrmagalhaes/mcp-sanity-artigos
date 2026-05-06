@@ -91,7 +91,7 @@ export default function ConsultationBookingPageContent() {
   };
 
   return (
-    <section className="bg-[var(--color-background)] pb-16 pt-[calc(84px+4rem)] sm:pb-18 sm:pt-[calc(84px+4.5rem)] md:pb-20 md:pt-[calc(84px+5rem)] lg:pb-24 lg:pt-[calc(84px+6rem)]">
+    <section className="py-16 sm:py-18 md:py-20 lg:py-24">
       <div className="mx-auto grid w-full max-w-[1336px] gap-10 px-4 sm:px-5 md:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:px-10">
         <div className="max-w-[560px]">
           <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">

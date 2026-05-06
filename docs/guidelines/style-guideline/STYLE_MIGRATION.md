@@ -31,7 +31,7 @@ These percentages are manual migration snapshots, not automated code coverage me
 | About                       | Standardized |     100% | About sections use default shell/rhythm, unified kickers, shared text colors, dark book panel, and image CTA.                         |
 | Services                    | Standardized |     100% | Uses pattern page surface, default shell/rhythm, header offset, unified kickers, noir/dark surfaces, image CTA, and standard shadows. |
 | Contact                     | Standardized |     100% | Uses default shell/rhythm, header offset, noir text, standardized warm form panel, and button/card shadows.                           |
-| Booking                     | Standardized |     100% | Uses header offset, default shell/rhythm, unified kicker, noir text, standardized warm form panel, and split gaps.                    |
+| Booking                     | Standardized |     100% | Uses pattern surface, header offset, default shell/rhythm, unified kicker, noir text, standardized warm form panel, and split gaps.   |
 | Articles index              | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and standardized cards.                           |
 | Article detail              | Standardized |     100% | Uses top offset, default shell, patterned background, standardized article sheet, noir text, and topic nav.                           |
 | Press                       | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and restrained media list.                        |
@@ -77,9 +77,9 @@ These percentages are manual migration snapshots, not automated code coverage me
 
 ## Standardized Booking Components
 
-| Component                        | Shell/Surface                  | Visual Standardization                                                                                  | Status |
-| -------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------- | ------ |
-| `ConsultationBookingPageContent` | Default shell and warm surface | Header offset, default section rhythm, noir text, unified kicker, standardized warm form panel and gaps | Done   |
+| Component                        | Shell/Surface                                 | Visual Standardization                                                                                  | Status |
+| -------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------ |
+| `ConsultationBookingPageContent` | Pattern page, default shell, and warm surface | Header offset, default section rhythm, noir text, unified kicker, standardized warm form panel and gaps | Done   |
 
 ## Standardized Services Components
 
