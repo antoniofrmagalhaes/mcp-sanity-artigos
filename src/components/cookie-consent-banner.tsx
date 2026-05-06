@@ -37,12 +37,12 @@ export default function CookieConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Preferências de cookies"
-      className="fixed inset-x-0 bottom-0 z-[70] border-t border-[rgba(245,240,232,0.18)] bg-[rgba(var(--color-noir-overlay),0.96)] px-4 py-5 shadow-[0_-16px_36px_rgba(12,10,8,0.34)] backdrop-blur-sm sm:px-5 md:px-6 lg:px-10"
+      className="fixed inset-x-0 bottom-0 z-[70] border-t border-[rgba(245,240,232,0.18)] bg-[var(--color-noir)] px-4 py-5 text-[var(--color-parchment)] shadow-[0_-16px_36px_rgba(12,10,8,0.34)] sm:px-5 md:px-6 lg:px-10"
     >
       <div className="mx-auto flex w-full max-w-[1336px] flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[860px]">
           <p className="section-kicker-inline-label text-[var(--color-muted-gold)]">COOKIES</p>
-          <p className="mt-3 max-w-[820px] text-[14px] leading-[1.65] text-[rgba(245,240,232,0.88)] sm:text-[15px]">
+          <p className="mt-3 max-w-[820px] text-[14px] leading-[1.65] text-[var(--color-parchment)] sm:text-[15px]">
             Utilizamos cookies essenciais para garantir o funcionamento do site. Com seu
             consentimento, também usamos cookies de medição para analisar desempenho e aprimorar a
             experiência de navegação.
