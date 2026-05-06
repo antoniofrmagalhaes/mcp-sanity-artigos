@@ -164,7 +164,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                       <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(12,10,8,0.02),rgba(12,10,8,0.14))]" />
                       <div className="absolute inset-0 z-20 bg-black/26 transition-colors duration-200 group-hover:bg-black/32" />
                       <div className="absolute inset-0 z-30 flex items-center justify-center">
-                        <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.24)]">
+                        <div className="card-shadow-md relative flex h-14 w-14 items-center justify-center rounded-full bg-white">
                           <div className="absolute h-11 w-11 rounded-full bg-white/34 animate-[ping_1.85s_ease-out_infinite]" />
                           <Play
                             aria-hidden="true"
@@ -220,7 +220,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                       href={item.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="action-base type-action-label cta-outline-light"
+                      className="action-base type-action-label cta-outline-light card-shadow-md"
                     >
                       {item.ctaLabel}
                       <ExternalLink
@@ -288,7 +288,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                   href={activeVideo.originalHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="action-base type-action-label cta-outline-light"
+                  className="action-base type-action-label cta-outline-light card-shadow-md"
                 >
                   Abrir no YouTube
                   <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.8} />
