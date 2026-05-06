@@ -397,6 +397,17 @@ button {
   box-shadow: var(--card-shadow-md);
 }
 
+.card-shadow-pressable {
+  box-shadow: var(--card-shadow-md);
+  transition: box-shadow 200ms ease;
+}
+
+.card-shadow-pressable:active,
+.card-shadow-pressable:has(:active),
+button:active .card-shadow-pressable {
+  box-shadow: none;
+}
+
 .card-accent-frame {
   border: 1px solid var(--card-icon-border-soft);
   background: var(--card-icon-bg-soft);

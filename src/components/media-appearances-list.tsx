@@ -153,7 +153,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                 key={`${item.category}-${item.href}-${index}`}
                 className="grid gap-5 border-b border-[rgba(12,10,8,0.1)] py-10 md:gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-center lg:gap-10"
               >
-                <div className="card-shadow-md relative overflow-hidden border border-[rgba(12,10,8,0.1)] bg-[var(--color-document)]">
+                <div className="card-shadow-pressable relative overflow-hidden border border-[rgba(12,10,8,0.1)] bg-[var(--color-document)]">
                   {isVideo ? (
                     <button
                       type="button"
@@ -164,7 +164,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                       <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(12,10,8,0.02),rgba(12,10,8,0.14))]" />
                       <div className="absolute inset-0 z-20 bg-black/26 transition-colors duration-200 group-hover:bg-black/32" />
                       <div className="absolute inset-0 z-30 flex items-center justify-center">
-                        <div className="card-shadow-md relative flex h-14 w-14 items-center justify-center rounded-full bg-white">
+                        <div className="card-shadow-pressable relative flex h-14 w-14 items-center justify-center rounded-full bg-white">
                           <div className="absolute h-11 w-11 rounded-full bg-white/34 animate-[ping_1.85s_ease-out_infinite]" />
                           <Play
                             aria-hidden="true"
@@ -220,7 +220,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                       href={item.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="action-base type-action-label cta-outline-light card-shadow-md"
+                      className="action-base type-action-label cta-outline-light card-shadow-pressable"
                     >
                       {item.ctaLabel}
                       <ExternalLink
@@ -288,7 +288,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                   href={activeVideo.originalHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="action-base type-action-label cta-outline-light card-shadow-md"
+                  className="action-base type-action-label cta-outline-light card-shadow-pressable"
                 >
                   Abrir no YouTube
                   <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.8} />
