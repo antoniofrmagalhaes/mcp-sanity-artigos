@@ -1413,7 +1413,7 @@ export const siteContent = {
           description:
             "Participação em reportagem da TV TJMG sobre abandono afetivo, com análise das implicações jurídicas decorrentes da violação dos deveres parentais.",
           source: "TV TJMG",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail: "/images/imprensa/abandono-afetivo-deveres-parentais-tv-tjmg.png",
           href: "https://www.youtube.com/watch?v=jBkNNcx6PCM",
           ctaLabel: "Assistir reportagem",
         },
