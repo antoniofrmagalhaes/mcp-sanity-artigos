@@ -1432,7 +1432,7 @@ export const siteContent = {
           description:
             "Participação no programa Tribuna Livre sobre inventário, testamento e herança.",
           source: "Tribuna Livre",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail: "/images/imprensa/inventario-testamento-heranca-tribuna-livre.png",
           href: "https://www.youtube.com/watch?v=v35N622SZVg",
           ctaLabel: "Assistir participação",
         },
