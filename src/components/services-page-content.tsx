@@ -186,15 +186,15 @@ export function ServicesCtaSection({ backgroundStyle = "none" }: ServicesPageSec
 
   return (
     <section
-      className={`${getSectionBackgroundClassName(backgroundStyle)} relative isolate overflow-hidden bg-[var(--color-trust)] py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
+      className={`${getSectionBackgroundClassName(backgroundStyle)} relative isolate overflow-hidden bg-[var(--color-noir)] py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
       style={{
         backgroundImage: `url('${SERVICES_CTA_BACKGROUND_IMAGE}')`,
         backgroundPosition: "center",
         backgroundSize: "cover",
       }}
     >
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(12,10,8,0.9)_0%,rgba(36,68,62,0.82)_48%,rgba(12,10,8,0.62)_100%)]" />
-      <div className="absolute inset-0 -z-10 bg-[rgba(12,10,8,0.22)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(12,10,8,0.92)_0%,rgba(12,10,8,0.76)_48%,rgba(12,10,8,0.5)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[rgba(12,10,8,0.16)]" />
 
       <div className="mx-auto flex w-full max-w-[1336px] flex-col gap-8 px-4 sm:px-5 md:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <div className="max-w-[720px]">
