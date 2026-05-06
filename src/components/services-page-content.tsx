@@ -215,7 +215,7 @@ export function ServicesCtaSection({ backgroundStyle = "none" }: ServicesPageSec
           href={pageContent.cta.href}
           target="_blank"
           rel="noreferrer"
-          className="action-base type-action-label cta-outline-dark-surface button-shadow-pressable px-8 py-4"
+          className="action-base type-action-label cta-outline-dark-surface button-shadow-pressable px-8 py-4 transition-[background-color,border-color,color,box-shadow] duration-200 ease-in-out"
         >
           {pageContent.cta.buttonLabel}
           <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
