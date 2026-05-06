@@ -173,7 +173,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                           <div className="mt-8 hidden lg:block">
                             <Link
                               href={`/artigos/${featuredArticle.slug}`}
-                              className="action-base type-action-label cta-solid-dark"
+                              className="action-base type-action-label cta-solid-dark button-shadow-pressable"
                             >
                               Ler artigo completo
                             </Link>
@@ -257,7 +257,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                         <div className="flex justify-end lg:hidden">
                           <Link
                             href={`/artigos/${featuredArticle.slug}`}
-                            className="action-base type-action-label cta-solid-dark mt-8"
+                            className="action-base type-action-label cta-solid-dark button-shadow-pressable mt-8"
                           >
                             Ler artigo completo
                           </Link>
