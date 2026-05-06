@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink, LayoutGrid, List, Search } from "lucide-react";
-import { useDeferredValue, useState } from "react";
+import { ExternalLink, LayoutGrid, List, Search, X } from "lucide-react";
+import { useDeferredValue, useRef, useState } from "react";
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { type ArticlesResponse, useArticles } from "@/hooks/use-articles";
@@ -16,6 +16,7 @@ type ArticlesIndexClientProps = {
 export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIndexClientProps>) {
   const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const deferredQuery = useDeferredValue(query);
   const normalizedQuery = deferredQuery.trim().toLowerCase();
   const isSearching = query.trim().length > 0;
@@ -60,12 +61,27 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                   strokeWidth={1.8}
                 />
                 <input
+                  ref={searchInputRef}
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Ex.: inventário, sucessões, Nathália..."
                   className="type-paragraph-body w-full bg-transparent text-[var(--color-noir)] outline-none placeholder:text-[rgba(12,10,8,0.42)] [--type-paragraph-body-line-height:1.3] [--type-paragraph-body-size:0.9375rem]"
                 />
+                {query.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery("");
+                      searchInputRef.current?.focus();
+                    }}
+                    aria-label="Limpar busca"
+                    title="Limpar busca"
+                    className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center text-[rgba(12,10,8,0.58)] transition-colors duration-200 hover:text-[var(--color-noir)]"
+                  >
+                    <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                  </button>
+                ) : null}
               </div>
             </label>
             <p className="type-card-body mt-4 text-[rgba(245,240,232,0.72)] [--type-card-body-line-height:1.6] [--type-card-body-size:0.8125rem]">
