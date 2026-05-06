@@ -22,7 +22,7 @@ const bookingFormSchema = z.object({
 type BookingFormValues = z.infer<typeof bookingFormSchema>;
 
 const fieldBaseClassName =
-  "w-full border bg-white text-[15px] text-[var(--color-trust)] outline-none transition-colors duration-200 placeholder:text-[rgba(36,68,62,0.38)]";
+  "w-full border bg-[var(--color-background)] text-[15px] text-[var(--color-noir)] outline-none transition-colors duration-200 placeholder:text-[rgba(12,10,8,0.38)]";
 
 function formatDateForMessage(value: string) {
   return new Intl.DateTimeFormat("pt-BR", {
@@ -91,19 +91,19 @@ export default function ConsultationBookingPageContent() {
   };
 
   return (
-    <section className="bg-[var(--color-background)] py-20 lg:py-24">
-      <div className="mx-auto grid w-full max-w-[1280px] gap-10 px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:px-10">
+    <section className="bg-[var(--color-background)] pb-16 pt-[calc(84px+4rem)] sm:pb-18 sm:pt-[calc(84px+4.5rem)] md:pb-20 md:pt-[calc(84px+5rem)] lg:pb-24 lg:pt-[calc(84px+6rem)]">
+      <div className="mx-auto grid w-full max-w-[1336px] gap-10 px-4 sm:px-5 md:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:px-10">
         <div className="max-w-[560px]">
-          <div className="section-kicker-inline mb-8">
-            <p className="section-kicker-inline-label">{content.eyebrow}</p>
-          </div>
+          <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
+            {content.eyebrow}
+          </p>
 
-          <h1 className="type-section-title max-w-[560px] text-[var(--color-trust)]">
+          <h1 className="type-section-title mt-4 max-w-[560px] text-[var(--color-noir)]">
             {content.title}
           </h1>
 
-          <div className="mt-8 max-w-[520px] border-l border-[rgba(160,128,93,0.28)] pl-5">
-            <p className="type-section-body text-[rgba(36,68,62,0.82)]">{content.description}</p>
+          <div className="mt-5 max-w-[520px] border-l border-[rgba(160,128,93,0.24)] pl-5">
+            <p className="type-section-body text-[rgba(12,10,8,0.74)]">{content.description}</p>
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
@@ -117,8 +117,8 @@ export default function ConsultationBookingPageContent() {
           </div>
         </div>
 
-        <div className="border border-[rgba(36,68,62,0.08)] bg-[#f9f9f6] p-6 shadow-[0_16px_40px_rgba(15,23,42,0.06)] lg:p-8">
-          <form className="grid gap-6" noValidate onSubmit={handleSubmit(onSubmit)}>
+        <div className="card-surface-warm card-shadow-md p-6 lg:p-8">
+          <form className="grid gap-5" noValidate onSubmit={handleSubmit(onSubmit)}>
             <div className="grid gap-5 md:grid-cols-2">
               <BookingField
                 label={content.form.fields.fullName}
@@ -159,7 +159,7 @@ export default function ConsultationBookingPageContent() {
               />
             </BookingField>
 
-            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
               <BookingField
                 label={content.form.fields.preferredDate}
                 error={errors.preferredDate?.message}
@@ -175,7 +175,7 @@ export default function ConsultationBookingPageContent() {
               </BookingField>
 
               <div className="grid gap-2">
-                <span className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-lightness)]">
+                <span className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-kicker-contrast)]">
                   {content.form.fields.preferredTime}
                   <span className="ml-1 text-[#b85c4b]">*</span>
                 </span>
@@ -196,8 +196,8 @@ export default function ConsultationBookingPageContent() {
                         }
                         className={`cursor-pointer border px-4 py-3 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors duration-200 ${
                           isSelected
-                            ? "border-[var(--color-trust)] bg-[var(--color-trust)] text-[#f7f4ef]"
-                            : "border-[rgba(36,68,62,0.12)] bg-white text-[var(--color-trust)] hover:border-[rgba(36,68,62,0.24)]"
+                            ? "border-[var(--color-noir)] bg-[var(--color-noir)] text-[var(--color-parchment)]"
+                            : "border-[rgba(12,10,8,0.12)] bg-[var(--color-background)] text-[var(--color-noir)] hover:border-[rgba(12,10,8,0.24)]"
                         }`}
                       >
                         {slot}
@@ -223,11 +223,11 @@ export default function ConsultationBookingPageContent() {
               />
             </BookingField>
 
-            <div className="border border-[rgba(36,68,62,0.08)] bg-white px-5 py-4">
-              <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-humanity)]">
+            <div className="border border-[rgba(160,128,93,0.18)] bg-[rgba(245,240,232,0.64)] px-5 py-4">
+              <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-kicker-contrast)]">
                 {content.form.summaryTitle}
               </p>
-              <p className="mt-3 text-[15px] leading-[1.65] text-[rgba(36,68,62,0.72)]">
+              <p className="mt-3 text-[15px] leading-[1.65] text-[rgba(12,10,8,0.72)]">
                 {selectedDate
                   ? `${content.form.summaryPrefix} ${formatDateForMessage(selectedDate)}`
                   : content.form.summaryFallback}
@@ -239,7 +239,7 @@ export default function ConsultationBookingPageContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="action-base type-action-label cta-solid-dark min-w-[260px] cursor-pointer px-8 py-4 disabled:cursor-default disabled:opacity-70"
+                className="action-base type-action-label cta-solid-dark button-shadow-pressable min-w-[260px] cursor-pointer px-8 py-4 disabled:cursor-default disabled:opacity-70"
               >
                 {isSubmitting ? content.form.submittingLabel : content.form.submitLabel}
               </button>
@@ -255,7 +255,7 @@ function inputClassName(hasError: boolean) {
   return `${fieldBaseClassName} h-14 px-4 ${
     hasError
       ? "border-[#b85c4b]"
-      : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+      : "border-[rgba(12,10,8,0.12)] focus:border-[var(--color-muted-gold)]"
   }`;
 }
 
@@ -263,7 +263,7 @@ function textareaClassName(hasError: boolean) {
   return `${fieldBaseClassName} min-h-[180px] px-4 py-4 ${
     hasError
       ? "border-[#b85c4b]"
-      : "border-[rgba(36,68,62,0.12)] focus:border-[var(--color-humanity)]"
+      : "border-[rgba(12,10,8,0.12)] focus:border-[var(--color-muted-gold)]"
   }`;
 }
 
@@ -280,7 +280,7 @@ function BookingField({
 }>) {
   return (
     <label className="grid gap-2">
-      <span className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-lightness)]">
+      <span className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-kicker-contrast)]">
         {label}
         {required ? <span className="ml-1 text-[#b85c4b]">*</span> : null}
       </span>
@@ -298,11 +298,11 @@ function BookingInfoItem({
   value: string;
 }>) {
   return (
-    <div className="border-t border-[rgba(36,68,62,0.08)] pt-4">
-      <p className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-humanity)]">
+    <div className="border-t border-[rgba(160,128,93,0.18)] pt-4">
+      <p className="text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-kicker-contrast)]">
         {label}
       </p>
-      <p className="mt-2 text-[17px] leading-[1.45] text-[var(--color-trust)]">{value}</p>
+      <p className="mt-2 text-[17px] leading-[1.45] text-[var(--color-noir)]">{value}</p>
     </div>
   );
 }
