@@ -20,7 +20,7 @@ export default function MediaAppearancesPage() {
   ]);
 
   return (
-    <div className="bg-[var(--color-background)]">
+    <div className="bg-[var(--color-background)] pt-[84px]">
       <SeoJsonLd data={breadcrumbSchema} />
       <section className="relative overflow-hidden bg-[var(--color-dark-brown)] py-16 sm:py-18 md:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
