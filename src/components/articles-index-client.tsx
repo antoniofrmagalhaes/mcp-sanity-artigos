@@ -443,14 +443,14 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                           void loadMore();
                         }}
                         disabled={isLoadingMore}
-                        className="action-base type-action-label cta-primary-gold cursor-pointer"
+                        className="action-base type-action-label action-text-contrast cursor-pointer [--type-action-label-tracking:0.22em] disabled:pointer-events-none disabled:opacity-60"
                       >
                         {isLoadingMore ? "Carregando..." : "Mostrar mais"}
                       </button>
                     </div>
                   ) : (
                     <div className="flex justify-center pt-16">
-                      <p className="type-action-label text-[rgba(12,10,8,0.48)] [--type-action-label-tracking:0.22em]">
+                      <p className="type-action-label text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.22em]">
                         Fim dos artigos
                       </p>
                     </div>
@@ -542,14 +542,14 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                           void loadMore();
                         }}
                         disabled={isLoadingMore}
-                        className="action-base type-action-label cta-primary-gold cursor-pointer"
+                        className="action-base type-action-label action-text-contrast cursor-pointer [--type-action-label-tracking:0.22em] disabled:pointer-events-none disabled:opacity-60"
                       >
                         {isLoadingMore ? "Carregando..." : "Mostrar mais"}
                       </button>
                     </div>
                   ) : (
                     <div className="flex justify-center pt-16">
-                      <p className="type-action-label text-[rgba(12,10,8,0.48)] [--type-action-label-tracking:0.22em]">
+                      <p className="type-action-label text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.22em]">
                         Fim dos resultados
                       </p>
                     </div>

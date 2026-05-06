@@ -243,14 +243,14 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
               onClick={() =>
                 setVisibleCount((current) => Math.min(current + PAGE_SIZE, items.length))
               }
-              className="action-base type-action-label cta-primary-gold cursor-pointer"
+              className="action-base type-action-label action-text-contrast cursor-pointer [--type-action-label-tracking:0.22em]"
             >
               Mostrar mais
             </button>
           </div>
         ) : (
           <div className="flex justify-center pt-8">
-            <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[rgba(12,10,8,0.48)]">
+            <p className="type-action-label text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.22em]">
               Fim das publicações
             </p>
           </div>
