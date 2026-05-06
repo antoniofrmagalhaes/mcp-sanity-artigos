@@ -67,7 +67,7 @@ export default function MobileNavigationDrawer({
         aria-label="Fechar menu"
         onClick={onClose}
         tabIndex={isOpen ? 0 : -1}
-        className={`fixed inset-0 z-[120] bg-black/62 backdrop-blur-[1px] transition-opacity duration-200 ${isOpen ? "opacity-100" : "opacity-0"}`}
+        className={`fixed inset-0 z-[120] bg-[rgba(var(--color-noir-overlay),0.72)] backdrop-blur-[2px] transition-opacity duration-200 ${isOpen ? "opacity-100" : "opacity-0"}`}
       />
 
       <div
@@ -75,9 +75,9 @@ export default function MobileNavigationDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Navegação principal"
-        className={`fixed top-0 right-0 z-[130] flex h-dvh w-[min(88vw,360px)] flex-col border-l border-white/10 bg-[var(--color-trust)] px-6 py-6 shadow-[-18px_0_40px_rgba(0,0,0,0.22)] transition-all duration-300 ${isOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
+        className={`fixed top-0 right-0 z-[130] flex h-dvh w-[min(88vw,360px)] flex-col border-l border-[rgba(245,240,232,0.16)] bg-[var(--color-noir)] px-6 py-6 text-[var(--color-parchment)] shadow-[-18px_0_42px_rgba(12,10,8,0.36)] transition-all duration-300 ${isOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
       >
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-8 flex items-center justify-between border-b border-[rgba(245,240,232,0.14)] pb-6">
           <Image
             src={headerLogoSrc}
             alt="Nathália de Campos Valadares"
@@ -90,12 +90,12 @@ export default function MobileNavigationDrawer({
             open
             controls={drawerId}
             onClick={onClose}
-            className="h-11 w-11"
+            className="h-11 w-11 border-[rgba(245,240,232,0.34)] text-[var(--color-parchment)] hover:border-[var(--color-parchment)] hover:bg-[rgba(245,240,232,0.08)] hover:opacity-100"
             ariaLabelClose="Fechar menu"
           />
         </div>
 
-        <nav className="flex flex-col gap-3 text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--color-transparency)]">
+        <nav className="flex flex-col text-[12px] font-medium uppercase tracking-[0.16em] text-[rgba(245,240,232,0.72)]">
           {mobilePrimaryNavItems.map((item) => (
             <MobileNavLink
               key={item.label}
@@ -144,7 +144,7 @@ function MobileNavLink({
         href={href}
         onClick={onClick}
         tabIndex={isDrawerOpen ? 0 : -1}
-        className="action-base type-action-label cta-outline-dark-surface cta-no-lift w-full px-5 py-4 text-center"
+        className="action-base type-action-label cta-outline-dark-surface cta-no-lift button-shadow-pressable w-full px-5 py-4 text-center"
       >
         {label}
       </Link>
@@ -156,9 +156,13 @@ function MobileNavLink({
       href={href}
       onClick={onClick}
       tabIndex={isDrawerOpen ? 0 : -1}
-      className={`group flex items-center justify-between border-b border-white/10 py-3 transition-colors duration-200 hover:text-[var(--color-humanity)] ${isActive ? "text-[var(--color-humanity)]" : ""}`}
+      className={`group flex items-center justify-between border-b border-[rgba(245,240,232,0.12)] py-4 transition-colors duration-200 hover:text-[var(--color-parchment)] ${isActive ? "text-[var(--color-gold-highlight)]" : ""}`}
     >
       <span>{label}</span>
+      <span
+        aria-hidden="true"
+        className={`h-px w-8 bg-[var(--color-muted-gold)] transition-opacity duration-200 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-70"}`}
+      />
     </Link>
   );
 }
