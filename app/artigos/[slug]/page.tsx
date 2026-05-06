@@ -424,10 +424,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--color-background)] pt-[84px]">
+    <div
+      className="pattern-surface min-h-screen pt-[84px]"
+      data-pattern-preview="identidade-visual"
+    >
       <SeoJsonLd data={articleJsonLd} />
       <TestArticleNavSlider items={sideNavItems} />
-      <section className="py-16 sm:py-18 md:py-20 lg:py-24">
+      <section className="relative z-10 py-16 sm:py-18 md:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
           <article className="mx-auto w-full max-w-[860px] border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)] px-6 py-8 shadow-[0_14px_30px_rgba(12,10,8,0.08)] lg:px-10 lg:py-12">
             <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(12,10,8,0.62)]" />
