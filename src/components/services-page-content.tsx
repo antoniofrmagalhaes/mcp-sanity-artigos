@@ -89,7 +89,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                       : "card-surface-warm-interactive text-[var(--color-noir)] hover:border-[rgba(12,10,8,0.18)]"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-6">
+                  <div className="flex items-center justify-between gap-6">
                     <div>
                       <p
                         className={`text-[12px] font-medium uppercase tracking-[0.24em] ${
@@ -115,7 +115,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                     </div>
 
                     <ArrowRight
-                      className={`mt-1 h-5 w-5 shrink-0 transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
                         isActive
                           ? "translate-x-1 text-[var(--color-muted-gold)]"
                           : "text-[var(--color-kicker-contrast)] group-hover:translate-x-1"
