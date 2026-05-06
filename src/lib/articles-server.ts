@@ -158,15 +158,18 @@ export async function getArticlesListFromSanity(input: {
   const page = Math.max(1, input.page);
   const pageSize = Math.min(Math.max(1, input.pageSize), MAX_ARTICLES_PAGE_SIZE);
   const search = toSearchPattern(input.query ?? "");
+  const hasSearch = search.length > 0;
   const start = (page - 1) * pageSize;
   const end = start + pageSize;
 
   try {
-    const featuredResult = await sanityClient.fetch<ArticleQueryItem[]>(
-      featuredArticlesQuery,
-      { search },
-      { next: { revalidate: 1800 } },
-    );
+    const featuredResult = hasSearch
+      ? []
+      : await sanityClient.fetch<ArticleQueryItem[]>(
+          featuredArticlesQuery,
+          { search },
+          { next: { revalidate: 1800 } },
+        );
     const featuredArticles = (Array.isArray(featuredResult) ? featuredResult : [])
       .map((item) => normalizeArticle(item))
       .filter((item): item is ArticleListItem => item !== null)
