@@ -49,7 +49,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
             </p>
           </div>
 
-          <div className="border border-[rgba(245,240,232,0.18)] bg-[rgba(245,240,232,0.04)] p-6 backdrop-blur-sm">
+          <div className="border border-[rgba(245,240,232,0.18)] bg-[rgba(245,240,232,0.04)] p-6 shadow-[var(--card-shadow-md)] backdrop-blur-sm">
             <label className="block">
               <span className="type-action-label text-[var(--color-muted-gold)] [--type-action-label-tracking:0.22em]">
                 Buscar artigo
