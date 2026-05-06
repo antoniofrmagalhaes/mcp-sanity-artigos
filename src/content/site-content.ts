@@ -1422,7 +1422,7 @@ export const siteContent = {
           title: "Negativa judicial no registro de nome",
           description: "Entrevista para a Rede Globo sobre negativa judicial no registro de nome.",
           source: "G1",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail: "/images/imprensa/negativa-judicial-registro-nome-g1.png",
           href: "https://g1.globo.com/mg/minas-gerais/noticia/2025/09/30/tumi-mboup-justica-nega-parte-de-nome-africano-escolhido-por-pais-para-registro-de-filha.ghtml",
           ctaLabel: "Acessar publicação",
         },
