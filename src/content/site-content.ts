@@ -1482,7 +1482,7 @@ export const siteContent = {
           description:
             "Entrevista abordando o reajuste da pensão alimentícia diante da alteração do salário mínimo e seus reflexos nas obrigações alimentares.",
           source: "Hoje em Dia",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail: "/images/imprensa/pensao-alimenticia-salario-minimo-hoje-em-dia.png",
           href: "https://www.hojeemdia.com.br/economiaefinancas/e-imediato-pens-o-alimenticia-vinculada-a-salario-minimo-tem-que-ser-paga-com-novo-valor-em-janeiro-1.1098585?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnKyzmnBkayy3e8k3AtyMCi_SI4CKHhIctD1IRMIdKAFitfE2shg3OxjLkylo_aem_WQFJBiXD7ltx1oLhwOja7g",
           ctaLabel: "Acessar publicação",
         },
