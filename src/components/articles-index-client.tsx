@@ -97,7 +97,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                     <div className="mt-8 hidden h-11 w-56 animate-pulse bg-[rgba(12,10,8,0.8)] lg:block" />
                   </div>
                   <div className="flex items-end justify-start lg:justify-end">
-                    <div className="w-full max-w-none border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] p-6 card-shadow-md lg:max-w-[360px]">
+                    <div className="card-shadow-md relative w-full max-w-none border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] p-6 lg:max-w-[360px]">
                       <div className="space-y-4 lg:hidden">
                         <div className="flex items-start justify-between gap-6">
                           <div className="w-[62%] space-y-3">
@@ -165,7 +165,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                         </div>
 
                         <div className="flex items-end justify-start lg:justify-end">
-                          <div className="w-full max-w-none border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] p-6 card-shadow-md lg:max-w-[360px]">
+                          <div className="card-shadow-md relative w-full max-w-none border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] p-6 lg:max-w-[360px]">
                             <div className="type-paragraph-body space-y-4 text-[var(--color-parchment)] [--type-paragraph-body-line-height:1.5] lg:hidden">
                               <div className="flex items-start justify-between gap-6">
                                 {featuredArticle.topics.length > 0 ? (
