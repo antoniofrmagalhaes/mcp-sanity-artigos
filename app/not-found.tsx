@@ -1,73 +1,85 @@
 import Link from "next/link";
 
+const usefulLinks = [
+  {
+    href: "/artigos",
+    title: "Artigos",
+    description: "Conteúdo jurídico e publicações recentes.",
+  },
+  {
+    href: "/servicos",
+    title: "Serviços",
+    description: "Áreas de atuação e formatos de atendimento.",
+  },
+  {
+    href: "/agendar-consulta",
+    title: "Agendar consulta",
+    description: "Inicie o contato com uma solicitação de atendimento.",
+  },
+];
+
 export default function NotFound() {
   return (
-    <section className="mx-auto w-full max-w-[1120px] px-6 pb-20 pt-14 sm:px-10 lg:px-14">
-      <p className="section-kicker-inline-label">404</p>
-      <h1 className="type-section-title mt-5 max-w-[920px] text-[var(--color-trust)]">
-        Esta página não foi encontrada.
-      </h1>
-      <p className="type-section-body mt-6 max-w-[720px] text-[var(--color-lightness)]">
-        O conteúdo pode ter sido movido ou removido. Use os atalhos abaixo para seguir navegando.
-      </p>
+    <section className="px-4 py-16 sm:px-5 sm:py-18 md:px-6 md:py-20 lg:px-10 lg:py-24">
+      <div className="mx-auto grid w-full max-w-[1336px] gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.58fr)] lg:items-end lg:gap-14">
+        <div>
+          <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">404</p>
+          <h1 className="type-section-title mt-4 max-w-[760px] text-[var(--color-noir)]">
+            Esta página não foi encontrada.
+          </h1>
+          <p className="type-section-body mt-5 max-w-[620px] text-[rgba(12,10,8,0.72)]">
+            O conteúdo pode ter sido movido ou removido. Use os atalhos abaixo para seguir navegando
+            pelo site.
+          </p>
 
-      <div className="mt-8 flex flex-wrap items-center gap-6">
-        <Link href="/" className="action-base cta-solid-dark type-action-label w-fit">
-          Ir para a página inicial
-        </Link>
-        <Link href="/contato" className="action-base type-action-label action-text-warm">
-          Fale conosco
-        </Link>
-      </div>
-
-      <div className="mt-14">
-        <h2 className="type-action-label text-[var(--color-elegance)]">Acessos úteis</h2>
-        <ul className="mt-5 border-y border-[var(--color-border)]">
-          <li className="border-b border-[var(--color-border)] last:border-b-0">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
-              href="/artigos"
-              className="group flex items-center justify-between gap-4 py-6 transition-opacity duration-200 hover:opacity-90"
+              href="/"
+              className="action-base cta-solid-dark type-action-label button-shadow-pressable w-full px-8 py-4 sm:w-fit"
             >
-              <div>
-                <p className="type-card-title text-[var(--color-trust)]">Artigos</p>
-                <p className="type-card-body mt-2 text-[var(--color-lightness)]">
-                  Conteúdo jurídico e publicações recentes.
-                </p>
-              </div>
-              <span className="type-action-label action-text-warm whitespace-nowrap">Abrir ↗</span>
+              Ir para a página inicial
             </Link>
-          </li>
-
-          <li className="border-b border-[var(--color-border)] last:border-b-0">
             <Link
-              href="/servicos"
-              className="group flex items-center justify-between gap-4 py-6 transition-opacity duration-200 hover:opacity-90"
+              href="/contato"
+              className="action-base cta-outline-contrast type-action-label button-shadow-pressable w-full px-8 py-4 sm:w-fit"
             >
-              <div>
-                <p className="type-card-title text-[var(--color-trust)]">Serviços</p>
-                <p className="type-card-body mt-2 text-[var(--color-lightness)]">
-                  Áreas de atuação e formatos de atendimento.
-                </p>
-              </div>
-              <span className="type-action-label action-text-warm whitespace-nowrap">Abrir ↗</span>
+              Fale conosco
             </Link>
-          </li>
+          </div>
+        </div>
 
-          <li className="last:border-b-0">
-            <Link
-              href="/agendar-consulta"
-              className="group flex items-center justify-between gap-4 py-6 transition-opacity duration-200 hover:opacity-90"
-            >
-              <div>
-                <p className="type-card-title text-[var(--color-trust)]">Agendar consulta</p>
-                <p className="type-card-body mt-2 text-[var(--color-lightness)]">
-                  Inicie o contato com uma solicitação de atendimento.
-                </p>
-              </div>
-              <span className="type-action-label action-text-warm whitespace-nowrap">Abrir ↗</span>
-            </Link>
-          </li>
-        </ul>
+        <div>
+          <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
+            Acessos úteis
+          </p>
+          <ul className="mt-5 space-y-3">
+            {usefulLinks.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="card-surface-warm-interactive group block px-5 py-5 text-[var(--color-noir)]"
+                >
+                  <span className="flex items-start justify-between gap-4">
+                    <span>
+                      <span className="type-card-title block text-[var(--color-noir)] [--type-card-title-size:clamp(1.25rem,2.2vw,1.5rem)]">
+                        {item.title}
+                      </span>
+                      <span className="type-card-body mt-3 block text-[rgba(12,10,8,0.72)]">
+                        {item.description}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="type-action-label mt-1 shrink-0 text-[var(--color-kicker-contrast)] transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      Abrir
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
