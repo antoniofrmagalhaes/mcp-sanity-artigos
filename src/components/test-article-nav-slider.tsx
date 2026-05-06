@@ -42,7 +42,7 @@ export default function TestArticleNavSlider({ items }: Readonly<TestArticleNavS
           <li key={item.href}>
             <a
               href={item.href}
-              className="block font-serif text-[14px] leading-[1.35] text-[var(--color-noir)] transition-colors duration-200 hover:text-[var(--color-kicker-contrast)]"
+              className="block font-serif text-[14px] leading-[1.35] text-[rgba(12,10,8,0.86)] transition-colors duration-200 hover:text-[var(--color-kicker-contrast)]"
             >
               {item.label}
             </a>
