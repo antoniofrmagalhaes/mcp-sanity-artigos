@@ -33,7 +33,7 @@ These percentages are manual migration snapshots, not automated code coverage me
 | Contact                     | Pending      |       0% | Uses older shell and form-section spacing.                                                                     |
 | Booking                     | Pending      |       0% | Uses older shell and split-layout spacing.                                                                     |
 | Articles index              | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and standardized cards.    |
-| Article detail              | Pending      |       0% | Top offset, shell, and panel padding are aligned; editorial constraints still need a separate review.          |
+| Article detail              | Pending      |       0% | Top offset, shell, panel padding, and text colors are aligned; editorial constraints still need review.        |
 | Press                       | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and restrained media list. |
 | Privacy and cookies         | Pending      |       0% | Uses older shell and policy-page spacing.                                                                      |
 | Header and footer           | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.                                      |

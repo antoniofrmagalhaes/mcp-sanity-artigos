@@ -255,7 +255,7 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
           href={matchedText}
           target="_blank"
           rel="noreferrer noopener"
-          className="break-all font-bold text-[var(--color-elegance)] underline-offset-4 transition-colors duration-200 hover:underline"
+          className="break-all font-bold text-[var(--color-kicker-contrast)] underline-offset-4 transition-colors duration-200 hover:underline"
         >
           {matchedText}
         </a>,
@@ -318,7 +318,7 @@ function renderTextWithMatches(text: string, matches?: ReferenceMatch[]) {
           href={href}
           target="_blank"
           rel="noreferrer noopener"
-          className="break-words [overflow-wrap:anywhere] font-bold text-[var(--color-elegance)] underline-offset-4 transition-colors duration-200 hover:underline"
+          className="break-words [overflow-wrap:anywhere] font-bold text-[var(--color-kicker-contrast)] underline-offset-4 transition-colors duration-200 hover:underline"
         >
           {matchedText}
         </a>,
@@ -429,19 +429,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <TestArticleNavSlider items={sideNavItems} />
       <section className="py-16 sm:py-18 md:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
-          <article className="mx-auto w-full max-w-[860px] border border-[rgba(36,68,62,0.12)] bg-[#f2f0ed] px-6 py-8 shadow-[0_14px_30px_rgba(15,23,42,0.08)] lg:px-10 lg:py-12">
-            <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(36,68,62,0.62)]" />
+          <article className="mx-auto w-full max-w-[860px] border border-[rgba(12,10,8,0.12)] bg-[var(--color-document)] px-6 py-8 shadow-[0_14px_30px_rgba(12,10,8,0.08)] lg:px-10 lg:py-12">
+            <div className="mx-auto h-px w-full max-w-[720px] bg-[rgba(12,10,8,0.62)]" />
 
             <header className="flex min-h-[72vh] flex-col justify-between pt-12 text-right lg:min-h-[78vh] lg:pt-14">
-              <h1 className="type-card-title mx-auto max-w-[650px] break-words py-24 text-center uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.35] [--type-card-title-size:clamp(1.125rem,3.2vw,1.375rem)] [--type-card-title-tracking:0.01em] lg:pt-28 [overflow-wrap:anywhere]">
+              <h1 className="type-card-title mx-auto max-w-[650px] break-words py-24 text-center uppercase text-[var(--color-noir)] [--type-card-title-line-height:1.35] [--type-card-title-size:clamp(1.125rem,3.2vw,1.375rem)] [--type-card-title-tracking:0.01em] lg:pt-28 [overflow-wrap:anywhere]">
                 {article.title}
               </h1>
-              <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-trust)]">
+              <div className="ml-auto mt-14 max-w-[720px] space-y-12 text-[var(--color-noir)]">
                 <div>
                   <p className="type-card-title [--type-card-title-line-height:1.15] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)]">
                     {article.author.name}
                   </p>
-                  <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45]">
+                  <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(12,10,8,0.78)] [--type-paragraph-body-line-height:1.45]">
                     {article.author.description}
                   </p>
                 </div>
@@ -451,7 +451,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     <p className="type-card-title [--type-card-title-line-height:1.15] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)]">
                       {coAuthor.name}
                     </p>
-                    <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45]">
+                    <p className="type-paragraph-body ml-auto mt-4 max-w-[680px] text-[rgba(12,10,8,0.78)] [--type-paragraph-body-line-height:1.45]">
                       {coAuthor.description}
                     </p>
                   </div>
@@ -459,22 +459,22 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               </div>
 
               <section className="mx-auto mt-14 w-full max-w-[720px] text-center">
-                <h2 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.1] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.03em]">
+                <h2 className="type-card-title uppercase text-[var(--color-noir)] [--type-card-title-line-height:1.1] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.03em]">
                   Sumário
                 </h2>
-                <div className="mx-auto mt-3 h-px w-full bg-[rgba(36,68,62,0.62)]" />
-                <p className="type-paragraph-body mx-auto mt-5 max-w-[690px] text-left text-[rgba(36,68,62,0.95)] [--type-paragraph-body-line-height:1.35]">
+                <div className="mx-auto mt-3 h-px w-full bg-[rgba(12,10,8,0.62)]" />
+                <p className="type-paragraph-body mx-auto mt-5 max-w-[690px] text-left text-[rgba(12,10,8,0.82)] [--type-paragraph-body-line-height:1.35]">
                   {summaryItems.map((item) => (
                     <a
                       key={item.label}
                       href={item.href}
-                      className="mr-1 font-medium text-[var(--color-elegance)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+                      className="mr-1 font-medium text-[var(--color-kicker-contrast)] underline decoration-[rgba(160,128,93,0.45)] underline-offset-4 transition-opacity duration-200 hover:opacity-80"
                     >
                       {item.label}
                     </a>
                   ))}
                 </p>
-                <div className="mx-auto mt-4 h-px w-full bg-[rgba(36,68,62,0.62)]" />
+                <div className="mx-auto mt-4 h-px w-full bg-[rgba(12,10,8,0.62)]" />
               </section>
             </header>
 
@@ -485,7 +485,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     <h2
                       key={`${block.id}-${block.number}-${block.title}`}
                       id={block.id}
-                      className="type-card-title break-words uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.01em] [overflow-wrap:anywhere]"
+                      className="type-card-title break-words uppercase text-[var(--color-noir)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.01em] [overflow-wrap:anywhere]"
                     >
                       <span className="mr-3">{block.number}</span>
                       {block.title}
@@ -497,7 +497,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   return (
                     <blockquote
                       key={`citation-${index}`}
-                      className="type-paragraph-body ml-[22%] border-l border-[rgba(36,68,62,0.38)] pl-4 text-[rgba(36,68,62,0.92)] [--type-paragraph-body-line-height:1.45] [--type-paragraph-body-size:clamp(0.8125rem,1.4vw,0.875rem)] sm:ml-[26%] lg:ml-[250px]"
+                      className="type-paragraph-body ml-[22%] border-l border-[rgba(160,128,93,0.24)] pl-4 text-[rgba(12,10,8,0.78)] [--type-paragraph-body-line-height:1.45] [--type-paragraph-body-size:clamp(0.8125rem,1.4vw,0.875rem)] sm:ml-[26%] lg:ml-[250px]"
                     >
                       {renderTextWithFootnoteIndices(block.text)}
                     </blockquote>
@@ -507,7 +507,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 return (
                   <p
                     key={`paragraph-${index}`}
-                    className="type-paragraph-body text-[rgba(36,68,62,0.95)] [--type-paragraph-body-line-height:1.45]"
+                    className="type-paragraph-body text-[rgba(12,10,8,0.82)] [--type-paragraph-body-line-height:1.45]"
                   >
                     {renderTextWithFootnoteIndices(block.text)}
                   </p>
@@ -516,15 +516,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </div>
 
             {article.legends.length > 0 ? (
-              <section className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8">
-                <h3 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
+              <section className="mt-14 border-t border-[rgba(12,10,8,0.14)] pt-8">
+                <h3 className="type-card-title uppercase text-[var(--color-noir)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
                   Legendas e Menções Consolidadas
                 </h3>
                 <div className="mt-5 space-y-4">
                   {article.legends.map((item) => (
                     <p
                       key={item}
-                      className="type-paragraph-body text-[rgba(36,68,62,0.88)] [--type-paragraph-body-line-height:1.4]"
+                      className="type-paragraph-body text-[rgba(12,10,8,0.74)] [--type-paragraph-body-line-height:1.4]"
                     >
                       {item}
                     </p>
@@ -535,16 +535,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
             <section
               id="sec-referencias"
-              className="mt-14 border-t border-[rgba(36,68,62,0.25)] pt-8"
+              className="mt-14 border-t border-[rgba(12,10,8,0.14)] pt-8"
             >
-              <h3 className="type-card-title uppercase text-[var(--color-trust)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
+              <h3 className="type-card-title uppercase text-[var(--color-noir)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
                 {article.sections.length + 1} REFERÊNCIAS
               </h3>
               <div className="mt-5 space-y-5">
                 {article.referencesNormalized.map((item) => (
                   <p
                     key={item.text}
-                    className="type-paragraph-body break-words text-[rgba(36,68,62,0.88)] [--type-paragraph-body-line-height:1.4] [overflow-wrap:anywhere]"
+                    className="type-paragraph-body break-words text-[rgba(12,10,8,0.74)] [--type-paragraph-body-line-height:1.4] [overflow-wrap:anywhere]"
                   >
                     {renderTextWithMatches(item.text, item.matches)}
                   </p>
