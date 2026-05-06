@@ -130,6 +130,7 @@ Cards stay square by default. Separation comes from spacing, border, contrast, a
 
 - Keep one primary action per section when possible.
 - Avoid competing CTA treatments inside the same block.
+- Button-style CTAs should use the standard medium card shadow, `var(--card-shadow-md)`, unless the action is intentionally rendered as a text-only link.
 - Dark-surface outline CTA hover fills with `--color-parchment`, changes text to `--color-dark-brown`, keeps the border parchment, and does not translate vertically. Use this as the default outline behavior for dark image CTAs and header-style contact actions.
 
 ## Interaction
@@ -138,6 +139,7 @@ Cards stay square by default. Separation comes from spacing, border, contrast, a
 - Default timing: `200ms ease`.
 - Arrow hover: `group-hover:translate-x-1` with `transition-transform duration-200`.
 - Outline CTA hover changes background, border, and text color only; avoid `translateY` on outline CTAs.
+- Pressable CTAs and media previews that use the standard shadow should remove that shadow on `:active` to create a clear click impression.
 - Do not use scale as the default hover treatment.
 - Card hover adjusts opacity, soft shadow, or subtle translation; do not introduce structural colors.
 
