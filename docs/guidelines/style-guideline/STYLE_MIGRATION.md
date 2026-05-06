@@ -10,10 +10,10 @@ This file records implementation status only. Default style values belong in [`G
 
 | Metric                     | Status                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------ |
-| Last updated               | 2026-05-05                                                                                       |
-| Standardized visual areas  | Home; About; header and footer                                                                   |
-| App visual-area coverage   | 3 of 12 mapped areas                                                                             |
-| App visual-area percentage | 25%                                                                                              |
+| Last updated               | 2026-05-06                                                                                       |
+| Standardized visual areas  | Home; About; Press; header and footer                                                            |
+| App visual-area coverage   | 4 of 12 mapped areas                                                                             |
+| App visual-area percentage | 33%                                                                                              |
 | Home component coverage    | 8 of 8 mapped active home components                                                             |
 | Home component percentage  | 100%                                                                                             |
 | About component coverage   | 4 of 4 mapped active about components                                                            |
@@ -25,20 +25,20 @@ These percentages are manual migration snapshots, not automated code coverage me
 
 ## Adoption By Area
 
-| Area                        | Status       | Coverage | Notes                                                                                                         |
-| --------------------------- | ------------ | -------: | ------------------------------------------------------------------------------------------------------------- |
-| Home                        | Standardized |     100% | Active home sections use default shell/rhythm and unified section kicker style where applicable.              |
-| About                       | Standardized |     100% | About sections use default shell/rhythm, unified kickers, shared text colors, dark book panel, and image CTA. |
-| Services                    | Pending      |       0% | Uses older `max-w-[1280px]`, horizontal padding, and section spacing patterns.                                |
-| Contact                     | Pending      |       0% | Uses older shell and form-section spacing.                                                                    |
-| Booking                     | Pending      |       0% | Uses older shell and split-layout spacing.                                                                    |
-| Articles index              | Pending      |       0% | Uses older shell and list/grid spacing.                                                                       |
-| Article detail              | Pending      |       0% | Uses editorial page constraints that need a separate review before migration.                                 |
-| Press                       | Pending      |       0% | Uses older shell and section spacing.                                                                         |
-| Privacy and cookies         | Pending      |       0% | Uses older shell and policy-page spacing.                                                                     |
-| Header and footer           | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.                                     |
-| Not found and utility pages | Pending      |       0% | Should be migrated after primary user-facing pages.                                                           |
-| Legacy or inactive variants | Pending      |       0% | Includes inactive home variants and experimental pages.                                                       |
+| Area                        | Status       | Coverage | Notes                                                                                                          |
+| --------------------------- | ------------ | -------: | -------------------------------------------------------------------------------------------------------------- |
+| Home                        | Standardized |     100% | Active home sections use default shell/rhythm and unified section kicker style where applicable.               |
+| About                       | Standardized |     100% | About sections use default shell/rhythm, unified kickers, shared text colors, dark book panel, and image CTA.  |
+| Services                    | Pending      |       0% | Uses older `max-w-[1280px]`, horizontal padding, and section spacing patterns.                                 |
+| Contact                     | Pending      |       0% | Uses older shell and form-section spacing.                                                                     |
+| Booking                     | Pending      |       0% | Uses older shell and split-layout spacing.                                                                     |
+| Articles index              | Pending      |       0% | Uses older shell and list/grid spacing.                                                                        |
+| Article detail              | Pending      |       0% | Uses editorial page constraints that need a separate review before migration.                                  |
+| Press                       | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and restrained media list. |
+| Privacy and cookies         | Pending      |       0% | Uses older shell and policy-page spacing.                                                                      |
+| Header and footer           | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.                                      |
+| Not found and utility pages | Pending      |       0% | Should be migrated after primary user-facing pages.                                                            |
+| Legacy or inactive variants | Pending      |       0% | Includes inactive home variants and experimental pages.                                                        |
 
 ## Standardized Home Components
 

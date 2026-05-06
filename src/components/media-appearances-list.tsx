@@ -128,12 +128,12 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
 
   if (isEmpty) {
     return (
-      <div className="mt-10 flex min-h-[340px] items-center justify-center px-6 py-12 text-center sm:min-h-[380px] sm:px-8 lg:min-h-[408px] lg:px-12">
+      <div className="card-surface-warm card-shadow-md mt-12 flex min-h-[340px] items-center justify-center px-6 py-12 text-center sm:min-h-[380px] sm:px-8 lg:min-h-[408px] lg:px-12">
         <div className="mx-auto max-w-[760px]">
-          <h3 className="font-serif text-[34px] leading-[1.02] tracking-[-0.04em] text-[var(--color-trust)] sm:text-[42px] lg:text-[48px]">
+          <h3 className="type-section-title text-[var(--color-noir)]">
             Nenhuma publicação foi encontrada.
           </h3>
-          <p className="type-section-body mx-auto mt-5 max-w-[620px] text-[rgba(36,68,62,0.72)] sm:text-[17px] lg:text-[18px]">
+          <p className="type-section-body mx-auto mt-5 max-w-[620px] text-[rgba(12,10,8,0.7)]">
             Novas entrevistas, reportagens e participações em vídeo serão publicadas em breve.
           </p>
         </div>
@@ -143,17 +143,17 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
 
   return (
     <>
-      <div className="mt-10">
-        <div className="border-t border-[rgba(36,68,62,0.08)]">
+      <div className="mt-12 md:mt-14">
+        <div className="border-t border-[rgba(12,10,8,0.1)]">
           {visibleItems.map((item, index) => {
             const isVideo = item.category === "video";
 
             return (
               <article
                 key={`${item.category}-${item.href}-${index}`}
-                className="grid gap-8 border-b border-[rgba(36,68,62,0.08)] py-10 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-center lg:gap-10"
+                className="grid gap-5 border-b border-[rgba(12,10,8,0.1)] py-10 md:gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-center lg:gap-10"
               >
-                <div className="relative overflow-hidden bg-[var(--color-surface)]">
+                <div className="card-shadow-md relative overflow-hidden border border-[rgba(12,10,8,0.1)] bg-[var(--color-document)]">
                   {isVideo ? (
                     <button
                       type="button"
@@ -161,7 +161,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                       className="group relative block w-full cursor-pointer text-left"
                       aria-label={`Assistir video: ${item.title}`}
                     >
-                      <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(36,68,62,0.02),rgba(36,68,62,0.12))]" />
+                      <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(12,10,8,0.02),rgba(12,10,8,0.14))]" />
                       <div className="absolute inset-0 z-20 bg-black/26 transition-colors duration-200 group-hover:bg-black/32" />
                       <div className="absolute inset-0 z-30 flex items-center justify-center">
                         <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.24)]">
@@ -189,14 +189,14 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                       className="group relative block w-full cursor-pointer text-left"
                       aria-label={`Ampliar imagem da publicação: ${item.title}`}
                     >
-                      <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(36,68,62,0.02),rgba(36,68,62,0.12))]" />
+                      <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(12,10,8,0.02),rgba(12,10,8,0.14))]" />
                       <Image
                         src={item.thumbnail}
                         alt={item.title}
                         width={920}
                         height={640}
                         sizes="(max-width: 1024px) 100vw, 380px"
-                        className="h-[240px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] sm:h-[300px] lg:h-[320px]"
+                        className="h-[240px] w-full object-cover transition-opacity duration-200 group-hover:opacity-95 sm:h-[300px] lg:h-[320px]"
                       />
                     </button>
                   )}
@@ -207,11 +207,11 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
                     <span>{item.source}</span>
                   </div>
 
-                  <h3 className="mt-5 font-serif text-[36px] leading-[0.98] tracking-[-0.04em] text-[var(--color-trust)] lg:text-[44px]">
+                  <h3 className="mt-5 font-serif text-[34px] leading-[1.02] tracking-[-0.04em] text-[var(--color-noir)] lg:text-[42px]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-5 max-w-[620px] text-[17px] leading-[1.8] text-[rgba(36,68,62,0.72)]">
+                  <p className="mt-5 max-w-[620px] text-[17px] leading-[1.8] text-[rgba(12,10,8,0.7)]">
                     {item.description}
                   </p>
 
@@ -250,7 +250,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
           </div>
         ) : (
           <div className="flex justify-center pt-8">
-            <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[rgba(36,68,62,0.48)]">
+            <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[rgba(12,10,8,0.48)]">
               Fim das publicações
             </p>
           </div>

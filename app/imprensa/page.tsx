@@ -20,36 +20,37 @@ export default function MediaAppearancesPage() {
   ]);
 
   return (
-    <div className="bg-[#fcfaf6]">
+    <div className="bg-[var(--color-background)]">
       <SeoJsonLd data={breadcrumbSchema} />
-      <section className="relative overflow-hidden bg-[var(--color-trust)]">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_top_left,rgba(247,244,239,0.08),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent_42%)]" />
-        <div className="mx-auto w-full max-w-[1280px] px-6 py-20 lg:px-10 lg:py-24">
-          <div className="relative max-w-[820px]">
-            <div className="max-w-[820px]">
-              <p className="type-kicker-centered text-[#d8b68a]">{content.eyebrow}</p>
-              <h1 className="type-section-title mt-4 text-[#f7f4ef] [--type-section-title-line-height:0.94] [--type-section-title-size:clamp(2.125rem,7vw,3.625rem)]">
+      <section className="relative overflow-hidden bg-[var(--color-dark-brown)] py-16 sm:py-18 md:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
+          <div className="max-w-[860px]">
+            <div>
+              <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
+                {content.eyebrow}
+              </p>
+              <h1 className="type-section-title mt-4 max-w-[760px] text-[var(--color-parchment)]">
                 {content.title}
               </h1>
-              <p className="type-section-body mt-6 text-[rgba(247,244,239,0.78)] [--type-section-body-line-height:1.75]">
+              <p className="type-section-body mt-5 max-w-[680px] text-[rgba(245,240,232,0.78)]">
                 {content.description}
               </p>
             </div>
           </div>
-          <div className="mt-16 h-px w-full bg-[linear-gradient(90deg,rgba(216,182,138,0.95),rgba(216,182,138,0))]" />
+          <div className="mt-12 h-px w-full bg-[linear-gradient(90deg,var(--color-muted-gold),rgba(201,169,110,0))] md:mt-14" />
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+      <section className="py-16 sm:py-18 md:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
           <div className="max-w-[760px]">
             <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
               Prova institucional
             </p>
-            <h2 className="type-section-title mt-4 text-[var(--color-trust)] [--type-section-title-line-height:0.98] [--type-section-title-size:clamp(1.75rem,5.6vw,2.5rem)] [--type-section-title-tracking:-0.04em]">
+            <h2 className="type-section-title mt-4 text-[var(--color-noir)]">
               Aparições editoriais que ampliam a relevância da atuação
             </h2>
-            <p className="type-section-body mt-5 text-[rgba(36,68,62,0.74)] [--type-section-body-line-height:1.8]">
+            <p className="type-section-body mt-5 max-w-[680px] text-[rgba(12,10,8,0.7)]">
               Esta página reúne entrevistas, reportagens e vídeos usados como sinais públicos de
               autoridade, recorrência temática e presença institucional.
             </p>
