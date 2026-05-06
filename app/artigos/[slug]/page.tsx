@@ -424,7 +424,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--color-background)] py-12 lg:py-16">
+    <div className="min-h-screen bg-[var(--color-background)] pb-12 pt-[84px] lg:pb-16">
       <SeoJsonLd data={articleJsonLd} />
       <TestArticleNavSlider items={sideNavItems} />
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">

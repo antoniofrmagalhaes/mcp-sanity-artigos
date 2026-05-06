@@ -11,9 +11,9 @@ This file records implementation status only. Default style values belong in [`G
 | Metric                     | Status                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------ |
 | Last updated               | 2026-05-06                                                                                       |
-| Standardized visual areas  | Home; About; Press; header and footer                                                            |
-| App visual-area coverage   | 4 of 12 mapped areas                                                                             |
-| App visual-area percentage | 33%                                                                                              |
+| Standardized visual areas  | Home; About; Articles index; Press; header and footer                                            |
+| App visual-area coverage   | 5 of 12 mapped areas                                                                             |
+| App visual-area percentage | 42%                                                                                              |
 | Home component coverage    | 8 of 8 mapped active home components                                                             |
 | Home component percentage  | 100%                                                                                             |
 | About component coverage   | 4 of 4 mapped active about components                                                            |
@@ -32,8 +32,8 @@ These percentages are manual migration snapshots, not automated code coverage me
 | Services                    | Pending      |       0% | Uses older `max-w-[1280px]`, horizontal padding, and section spacing patterns.                                 |
 | Contact                     | Pending      |       0% | Uses older shell and form-section spacing.                                                                     |
 | Booking                     | Pending      |       0% | Uses older shell and split-layout spacing.                                                                     |
-| Articles index              | Pending      |       0% | Uses older shell and list/grid spacing.                                                                        |
-| Article detail              | Pending      |       0% | Uses editorial page constraints that need a separate review before migration.                                  |
+| Articles index              | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and standardized cards.    |
+| Article detail              | Pending      |       0% | Top offset is aligned; editorial page constraints still need a separate review before migration.               |
 | Press                       | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and restrained media list. |
 | Privacy and cookies         | Pending      |       0% | Uses older shell and policy-page spacing.                                                                      |
 | Header and footer           | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.                                      |
