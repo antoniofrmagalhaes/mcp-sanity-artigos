@@ -9,8 +9,20 @@ import {
   type CookieConsentState,
 } from "@/lib/cookie-consent";
 
+const COOKIE_CONSENT_PENDING = "pending";
+
+type CookieConsentSnapshot = CookieConsentState | null | typeof COOKIE_CONSENT_PENDING;
+
+function readPendingCookieConsent(): CookieConsentSnapshot {
+  return COOKIE_CONSENT_PENDING;
+}
+
 export default function CookieConsentBanner() {
-  const consent = useSyncExternalStore(subscribeCookieConsent, readCookieConsent, () => null);
+  const consent = useSyncExternalStore<CookieConsentSnapshot>(
+    subscribeCookieConsent,
+    readCookieConsent,
+    readPendingCookieConsent,
+  );
 
   const setConsentChoice = (value: CookieConsentState) => {
     writeCookieConsent(value);
