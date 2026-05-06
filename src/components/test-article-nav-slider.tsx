@@ -11,6 +11,12 @@ type TestArticleNavSliderProps = {
   items: SummaryItem[];
 };
 
+function formatTopicLabel(label: string) {
+  const normalizedLabel = label.trim().toLocaleLowerCase("pt-BR");
+
+  return normalizedLabel.replace(/\p{L}/u, (letter) => letter.toLocaleUpperCase("pt-BR"));
+}
+
 export default function TestArticleNavSlider({ items }: Readonly<TestArticleNavSliderProps>) {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -44,7 +50,7 @@ export default function TestArticleNavSlider({ items }: Readonly<TestArticleNavS
               href={item.href}
               className="block font-serif text-[14px] leading-[1.35] text-[rgba(12,10,8,0.86)] transition-colors duration-200 hover:text-[var(--color-kicker-contrast)]"
             >
-              {item.label}
+              {formatTopicLabel(item.label)}
             </a>
           </li>
         ))}
