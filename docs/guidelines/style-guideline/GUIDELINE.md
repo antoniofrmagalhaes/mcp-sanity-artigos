@@ -130,7 +130,7 @@ Cards stay square by default. Separation comes from spacing, border, contrast, a
 
 - Keep one primary action per section when possible.
 - Avoid competing CTA treatments inside the same block.
-- Button-style CTAs should use the standard medium card shadow, `var(--card-shadow-md)`, unless the action is intentionally rendered as a text-only link.
+- Button-style CTAs should use the standard medium card shadow, `var(--card-shadow-md)`, unless the action is intentionally rendered as a text-only link or uses the primary gold CTA treatment, which keeps its own gold shadow.
 - Dark-surface outline CTA hover fills with `--color-parchment`, changes text to `--color-dark-brown`, keeps the border parchment, and does not translate vertically. Use this as the default outline behavior for dark image CTAs and header-style contact actions.
 
 ## Interaction
