@@ -8,18 +8,18 @@ This file records implementation status only. Default style values belong in [`G
 
 ## Snapshot
 
-| Metric                     | Status                                                                                            |
-| -------------------------- | ------------------------------------------------------------------------------------------------- |
-| Last updated               | 2026-05-06                                                                                        |
-| Standardized visual areas  | Home; About; Services; Contact; Booking; Articles index; Article detail; Press; header and footer |
-| App visual-area coverage   | 9 of 12 mapped areas                                                                              |
-| App visual-area percentage | 75%                                                                                               |
-| Home component coverage    | 8 of 8 mapped active home components                                                              |
-| Home component percentage  | 100%                                                                                              |
-| About component coverage   | 4 of 4 mapped active about components                                                             |
-| About component percentage | 100%                                                                                              |
-| Main standardized rule     | Default shell, section spacing, palette tokens, unified section kickers, and editorial dark CTAs  |
-| Main remaining work        | Policy pages, utility pages, and legacy home variants                                             |
+| Metric                     | Status                                                                                                       |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Last updated               | 2026-05-08                                                                                                   |
+| Standardized visual areas  | Home; About; Services; Contact; Booking; Articles index; Article detail; Press; Not found; header and footer |
+| App visual-area coverage   | 10 of 13 mapped areas                                                                                        |
+| App visual-area percentage | 77%                                                                                                          |
+| Home component coverage    | 8 of 8 mapped active home components                                                                         |
+| Home component percentage  | 100%                                                                                                         |
+| About component coverage   | 4 of 4 mapped active about components                                                                        |
+| About component percentage | 100%                                                                                                         |
+| Main standardized rule     | Default shell, section spacing, palette tokens, unified section kickers, and editorial dark CTAs             |
+| Main remaining work        | Policy pages, remaining utility pages, and legacy home variants                                              |
 
 These percentages are manual migration snapshots, not automated code coverage metrics. App visual-area coverage counts product areas. Home component coverage counts active home components that own shell or section-level spacing.
 
@@ -37,7 +37,8 @@ These percentages are manual migration snapshots, not automated code coverage me
 | Press                       | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and restrained media list.                        |
 | Privacy and cookies         | Pending      |       0% | Uses older shell and policy-page spacing.                                                                                             |
 | Header and footer           | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.                                                             |
-| Not found and utility pages | Pending      |       0% | Should be migrated after primary user-facing pages.                                                                                   |
+| Not found                   | Standardized |     100% | Uses header offset, default shell/rhythm, unified kicker, noir text, standardized CTAs, and warm cards.                               |
+| Utility pages               | Pending      |       0% | Remaining utility pages should be migrated after primary user-facing pages.                                                           |
 | Legacy or inactive variants | Pending      |       0% | Includes inactive home variants and experimental pages.                                                                               |
 
 ## Standardized Home Components
@@ -89,12 +90,18 @@ These percentages are manual migration snapshots, not automated code coverage me
 | `ServicesCtaSection`                | Full-bleed image CTA                     | Background image, noir overlay for contrast, parchment text, muted-gold kicker, dark-surface outline CTA with hover transition | Done   |
 | `ServicesStructuredApproachSection` | Default shell and warm cards             | Client-approved methodology copy, default split gaps, noir text, unified kicker, standardized warm cards and shadows           | Done   |
 
+## Standardized Utility Components
+
+| Component           | Shell/Surface                    | Visual Standardization                                                        | Status |
+| ------------------- | -------------------------------- | ----------------------------------------------------------------------------- | ------ |
+| `app/not-found.tsx` | Default shell and patterned page | Header offset, default section rhythm, noir text, unified kicker, CTAs, cards | Done   |
+
 ## Pending Visual Areas
 
 | Priority | Area                       | Migration Target                        | Why It Matters                                                                |
 | -------: | -------------------------- | --------------------------------------- | ----------------------------------------------------------------------------- |
 |        3 | Policy pages               | Default shell and policy content rhythm | Lower priority, but they should not preserve arbitrary legacy widths forever. |
-|        4 | Utility and inactive pages | Case-by-case cleanup                    | Includes not-found, test, studio, and inactive home variants.                 |
+|        4 | Utility and inactive pages | Case-by-case cleanup                    | Includes remaining utility pages, test, studio, and inactive home variants.   |
 
 ## Migration Checklist
 
