@@ -13,19 +13,19 @@ static public assets, local MCP integrations, and project documentation.
 
 ```text
 .
-├── app/                 # Route boundaries, route handlers, metadata, global app files
-├── src/                 # Reusable application code consumed by routes
-├── public/              # Files served directly by the web app
-├── sanity/              # Sanity Studio/runtime configuration, schemas, client, queries
-├── mcp/                 # Local MCP servers, shared MCP helpers, examples, seeds, scripts
-├── scripts/             # Repository automation outside runtime app and MCP ownership
-├── docs/                # Guidelines, feature docs, runbooks, skills, plans, reports, archive
 ├── .agents/             # Local agent configuration and marketplace metadata
 ├── .github/             # GitHub workflows, templates, and repository automation
 ├── .husky/              # Git hooks
 ├── .sanity/             # Tool-managed Sanity local metadata
 ├── .vercel/             # Tool-managed Vercel local metadata
-└── --help/              # Existing stray local artifact; do not use for new project files
+├── --help/              # Existing stray local artifact; do not use for new project files
+├── app/                 # Route boundaries, route handlers, metadata, global app files
+├── docs/                # Guidelines, feature docs, runbooks, skills, plans, reports, archive
+├── mcp/                 # Local MCP servers, shared MCP helpers, examples, seeds, scripts
+├── public/              # Files served directly by the web app
+├── sanity/              # Sanity Studio/runtime configuration, schemas, client, queries
+├── scripts/             # Repository automation outside runtime app and MCP ownership
+└── src/                 # Reusable application code consumed by routes
 ```
 
 Tool-managed and generated directories such as `node_modules/`, `.next/`,
