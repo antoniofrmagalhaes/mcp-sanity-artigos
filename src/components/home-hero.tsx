@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Cormorant_Garamond } from "next/font/google";
@@ -26,10 +26,6 @@ export default function HomeHero() {
   const slideCount = slides.length;
   const [current, setCurrent] = useState(0);
   const [mounted, setMounted] = useState(false);
-  const [captionVisible, setCaptionVisible] = useState(false);
-  const fillsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const captionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -42,63 +38,14 @@ export default function HomeHero() {
   }, []);
 
   useEffect(() => {
-    const showCurrentSlide = () => {
+    const timer = setInterval(() => {
       setCurrent((previous) => (previous + 1) % slideCount);
-    };
-
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-    }
-
-    timerRef.current = setInterval(showCurrentSlide, DURATION);
+    }, DURATION);
 
     return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-      }
+      clearInterval(timer);
     };
-  }, [current, slideCount]);
-
-  useEffect(() => {
-    fillsRef.current.forEach((fill) => {
-      if (!fill) {
-        return;
-      }
-
-      fill.style.transition = "none";
-      fill.style.clipPath = "inset(0 0 100% 0)";
-    });
-
-    const activeFill = fillsRef.current[current];
-    if (activeFill) {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          activeFill.style.transition = `clip-path ${DURATION}ms linear`;
-          activeFill.style.clipPath = "inset(0 0 0 0)";
-        });
-      });
-    }
-
-    const resetFrame = requestAnimationFrame(() => {
-      setCaptionVisible(false);
-    });
-
-    if (captionTimerRef.current) {
-      clearTimeout(captionTimerRef.current);
-    }
-
-    captionTimerRef.current = setTimeout(() => {
-      setCaptionVisible(true);
-    }, 500);
-
-    return () => {
-      cancelAnimationFrame(resetFrame);
-
-      if (captionTimerRef.current) {
-        clearTimeout(captionTimerRef.current);
-      }
-    };
-  }, [current]);
+  }, [slideCount]);
 
   return (
     <section
@@ -243,10 +190,10 @@ export default function HomeHero() {
 
       <div
         className={[
-          "absolute bottom-[46px] right-[var(--hero-right-gutter)] z-10 text-right transition-opacity duration-700",
-          captionVisible ? "opacity-100" : "opacity-0",
+          "animate-hero-caption-reveal absolute bottom-[46px] right-[var(--hero-right-gutter)] z-10 text-right",
           "max-[760px]:hidden",
         ].join(" ")}
+        key={`caption-${current}`}
       >
         <div className="mb-1 text-[9px] uppercase tracking-[0.18em] text-[#c9a96e]">
           {slides[current]?.context}
@@ -273,10 +220,10 @@ export default function HomeHero() {
             aria-label={`Ir para o slide ${index + 1}`}
           >
             <div
-              className="absolute inset-x-0 top-0 h-full rounded-[2px] bg-[#c9a96e] [clip-path:inset(0_0_100%_0)]"
-              ref={(element) => {
-                fillsRef.current[index] = element;
-              }}
+              className={[
+                "absolute inset-x-0 top-0 h-full origin-top rounded-[2px] bg-[#c9a96e]",
+                index === current ? "animate-hero-dot-progress" : "scale-y-0",
+              ].join(" ")}
             />
           </button>
         ))}

@@ -868,8 +868,45 @@ button:active .button-shadow-pressable {
   }
 }
 
+@keyframes hero-dot-progress {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes hero-caption-reveal {
+  0%,
+  9% {
+    opacity: 0;
+  }
+
+  18%,
+  100% {
+    opacity: 1;
+  }
+}
+
 .animate-fade-up {
   animation: fade-up-soft 420ms ease-out both;
+}
+
+.animate-hero-dot-progress {
+  animation: hero-dot-progress 5500ms linear both;
+}
+
+.animate-hero-caption-reveal {
+  animation: hero-caption-reveal 5500ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-dot-progress,
+  .animate-hero-caption-reveal {
+    animation: none;
+  }
 }
 
 summary::-webkit-details-marker {
