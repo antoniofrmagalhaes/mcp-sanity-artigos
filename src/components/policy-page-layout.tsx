@@ -112,7 +112,7 @@ export default function PolicyPageLayout({ content }: PolicyPageLayoutProps) {
             </p>
           </div>
 
-          <aside className="mt-12 max-w-[860px] bg-[var(--color-dark-brown)] px-6 py-8 text-[var(--color-parchment)] lg:px-10 lg:py-10">
+          <aside className="mt-12 w-full bg-[var(--color-dark-brown)] px-6 py-8 text-[var(--color-parchment)] lg:px-10 lg:py-10">
             <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
               {content.contactCard.eyebrow}
             </p>
