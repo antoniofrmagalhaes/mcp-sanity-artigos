@@ -164,7 +164,7 @@ export default function HomeHero() {
           "absolute bottom-[42px] left-[var(--hero-left-gutter)] right-[var(--hero-right-gutter)] z-10 flex flex-wrap items-start gap-y-[14px] gap-x-7",
           "translate-y-4 transition-all duration-[900ms] delay-[1300ms]",
           mounted ? "translate-y-0 opacity-100" : "opacity-0",
-          "max-[760px]:hidden",
+          "max-[760px]:grid max-[760px]:grid-cols-2 max-[760px]:gap-0 max-[760px]:bottom-6",
         ].join(" ")}
       >
         {content.credentials.map((credential, index, array) => (
@@ -172,15 +172,24 @@ export default function HomeHero() {
             key={credential.label}
             className={[
               "pr-6",
-              index > 0 ? "border-l border-[rgba(201,169,110,0.25)] pl-6" : "",
-              index === array.length - 1 ? "border-r border-[rgba(201,169,110,0.25)]" : "",
+              index > 0
+                ? `border-l border-[rgba(201,169,110,0.25)] pl-6 ${
+                    index % 2 === 0 ? "max-[760px]:border-l-0 max-[760px]:pl-0" : "max-[760px]:pl-4"
+                  }`
+                : "max-[760px]:pl-0",
+              index === array.length - 1
+                ? "border-r border-[rgba(201,169,110,0.25)] max-[760px]:border-r-0"
+                : "",
+              "max-[760px]:py-3",
+              index % 2 === 0 ? "max-[760px]:pr-4" : "max-[760px]:pr-0",
+              index < 2 ? "max-[760px]:border-b max-[760px]:border-b-[rgba(201,169,110,0.15)]" : "",
             ].join(" ")}
           >
             <div className="mb-1 text-[9px] uppercase tracking-[0.18em] text-[#c9a96e]">
               {credential.label}
             </div>
             <div
-              className={`whitespace-nowrap text-[15px] font-normal tracking-[0.01em] text-[rgba(245,240,232,0.7)] ${cormorantGaramond.className}`}
+              className={`whitespace-nowrap text-[15px] font-normal tracking-[0.01em] text-[rgba(245,240,232,0.7)] max-[760px]:whitespace-normal max-[760px]:text-[14px] ${cormorantGaramond.className}`}
             >
               {credential.value}
             </div>
