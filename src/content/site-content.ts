@@ -1303,12 +1303,11 @@ export const siteContent = {
         submitLabel: "AGENDAR CONSULTA",
         submittingLabel: "Preparando...",
         defaultValues: {
-          fullName: "Cliente Teste",
-          email: "cliente.teste@exemplo.com",
-          phone: "(11) 99999-1234",
-          preferredTime: "10:00",
-          notes:
-            "Gostaria de uma conversa inicial para entender a melhor orientação jurídica para o meu caso.",
+          fullName: "",
+          email: "",
+          phone: "",
+          preferredTime: "",
+          notes: "",
         },
       },
     },
