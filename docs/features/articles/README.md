@@ -96,3 +96,4 @@ Entregar acervo editorial com descoberta rápida (busca + paginação incrementa
 ## Documento Detalhado
 
 - fluxo funcional completo: [`FUNCTIONALITY.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/features/articles/FUNCTIONALITY.md)
+- guia de publicação no Studio: [`PUBLISHING_GUIDE.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/features/articles/PUBLISHING_GUIDE.md)

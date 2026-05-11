@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">Print anotado: hero, autoria e abertura</title>
+  <desc id="desc">Tela ilustrativa com campos de Hero, Autor e Abertura do artigo.</desc>
+  <rect width="1280" height="760" fill="#f6f3ed"/>
+  <rect x="54" y="42" width="1172" height="676" rx="16" fill="#ffffff" stroke="#d7d0c3"/>
+  <rect x="54" y="42" width="1172" height="58" rx="16" fill="#1f3f3a"/>
+  <text x="84" y="78" fill="#fffaf0" font-family="Arial, sans-serif" font-size="22" font-weight="700">Artigo</text>
+  <g font-family="Arial, sans-serif">
+    <text x="94" y="146" fill="#1f3f3a" font-size="26" font-weight="700">Hero</text>
+    <rect x="94" y="166" width="530" height="126" rx="8" fill="#fbfaf7" stroke="#cfc7b8"/>
+    <text x="116" y="198" fill="#304b46" font-size="16" font-weight="700">Imagem de capa / Texto alternativo / Modo</text>
+    <text x="116" y="224" fill="#6b746f" font-size="15">Imagem é opcional; alt text é obrigatório quando houver imagem.</text>
+    <text x="94" y="350" fill="#1f3f3a" font-size="26" font-weight="700">Autor</text>
+    <rect x="94" y="370" width="530" height="112" rx="8" fill="#fbfaf7" stroke="#cfc7b8"/>
+    <text x="116" y="402" fill="#304b46" font-size="16" font-weight="700">Nome e Descrição editorial</text>
+    <text x="116" y="428" fill="#6b746f" font-size="15">A descrição aparece na página do artigo.</text>
+    <text x="94" y="540" fill="#1f3f3a" font-size="26" font-weight="700">Abertura</text>
+    <rect x="94" y="560" width="530" height="116" rx="8" fill="#fbfaf7" stroke="#cfc7b8"/>
+    <text x="116" y="592" fill="#304b46" font-size="16" font-weight="700">Subtítulo, resumo acadêmico, sumário e lead</text>
+    <text x="116" y="618" fill="#6b746f" font-size="15">Bloco editorial que aparece antes do corpo do texto.</text>
+  </g>
+  <rect x="708" y="162" width="430" height="106" rx="12" fill="#fff7e8" stroke="#b23a3a" stroke-width="2"/>
+  <text x="732" y="194" fill="#7a2020" font-family="Arial, sans-serif" font-size="17" font-weight="700">4. Hero define apresentação</text>
+  <text x="732" y="220" fill="#7a2020" font-family="Arial, sans-serif" font-size="14">Use editorial-header quando não houver imagem.</text>
+  <path d="M706 214 C665 214 648 214 624 214" fill="none" stroke="#b23a3a" stroke-width="4"/>
+  <circle cx="624" cy="214" r="7" fill="#b23a3a"/>
+  <rect x="708" y="354" width="430" height="106" rx="12" fill="#eef6f3" stroke="#1f7a68" stroke-width="2"/>
+  <text x="732" y="386" fill="#145245" font-family="Arial, sans-serif" font-size="17" font-weight="700">5. Bio não pode ficar vazia</text>
+  <text x="732" y="412" fill="#145245" font-family="Arial, sans-serif" font-size="14">O site exige nome e descrição do autor.</text>
+  <path d="M706 408 C665 408 648 408 624 408" fill="none" stroke="#1f7a68" stroke-width="4"/>
+  <circle cx="624" cy="408" r="7" fill="#1f7a68"/>
+  <rect x="708" y="548" width="430" height="122" rx="12" fill="#f3f0ff" stroke="#5d4aa0" stroke-width="2"/>
+  <text x="732" y="580" fill="#3e3175" font-family="Arial, sans-serif" font-size="17" font-weight="700">6. Abertura prepara a leitura</text>
+  <text x="732" y="606" fill="#3e3175" font-family="Arial, sans-serif" font-size="14">Resumo acadêmico e lead não devem ser inventados.</text>
+  <text x="732" y="628" fill="#3e3175" font-family="Arial, sans-serif" font-size="14">Peça esses textos ao cliente quando faltarem.</text>
+  <path d="M706 610 C665 610 648 610 624 610" fill="none" stroke="#5d4aa0" stroke-width="4"/>
+  <circle cx="624" cy="610" r="7" fill="#5d4aa0"/>
+</svg>
