@@ -85,7 +85,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                   aria-pressed={isActive}
                   className={`group card-shadow-md border px-6 py-6 text-left transition-all duration-200 ${
                     isActive
-                      ? "border-[rgba(201,169,110,0.34)] bg-[var(--color-trust)] text-[var(--color-parchment)]"
+                      ? "border-[rgba(201,169,110,0.34)] bg-[var(--color-kicker-contrast)] text-[var(--color-parchment)]"
                       : "card-surface-document-interactive text-[var(--color-noir)] hover:border-[rgba(12,10,8,0.18)]"
                   }`}
                 >
