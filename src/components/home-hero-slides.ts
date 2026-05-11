@@ -4,7 +4,7 @@ export type Slide = {
   context: string;
 };
 
-export const HOME_HERO_V2_SLIDES: Slide[] = [
+export const HOME_HERO_SLIDES: Slide[] = [
   {
     src: "/images/home/hero/tv-globo-bom-dia-minas.jpg",
     caption: "TV Globo — Bom Dia Minas",

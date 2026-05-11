@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Cormorant_Garamond } from "next/font/google";
 import CtaButton from "./cta-button";
-import { HOME_HERO_V2_SLIDES } from "./home-hero-slides";
+import { HOME_HERO_SLIDES } from "./home-hero-slides";
 import { siteContent } from "@/content/site-content";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -18,7 +18,7 @@ const DURATION = 5500;
 
 export default function HomeHero() {
   const content = siteContent.pages.home.hero;
-  const slides = HOME_HERO_V2_SLIDES.map((slide, index) => ({
+  const slides = HOME_HERO_SLIDES.map((slide, index) => ({
     ...slide,
     context: content.slideTexts[index]?.context ?? slide.context,
     caption: content.slideTexts[index]?.caption ?? slide.caption,
