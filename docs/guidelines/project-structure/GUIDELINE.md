@@ -13,23 +13,27 @@ static public assets, local MCP integrations, and project documentation.
 
 ```text
 .
+├── --help/              # Existing stray local artifact; do not use for new project files
 ├── .agents/             # Local agent configuration and marketplace metadata
 ├── .github/             # GitHub workflows, templates, and repository automation
 ├── .husky/              # Git hooks
+├── .next/               # Tool-generated Next.js build/dev metadata
 ├── .sanity/             # Tool-managed Sanity local metadata
 ├── .vercel/             # Tool-managed Vercel local metadata
-├── --help/              # Existing stray local artifact; do not use for new project files
 ├── app/                 # Route boundaries, route handlers, metadata, global app files
 ├── docs/                # Guidelines, feature docs, runbooks, skills, plans, reports, archive
 ├── mcp/                 # Local MCP servers, shared MCP helpers, examples, seeds, scripts
+├── node_modules/        # Tool-generated package dependencies
 ├── public/              # Files served directly by the web app
 ├── sanity/              # Sanity Studio/runtime configuration, schemas, client, queries
 ├── scripts/             # Repository automation outside runtime app and MCP ownership
-└── src/                 # Reusable application code consumed by routes
+├── src/                 # Reusable application code consumed by routes
+└── .codex/              # Tool-managed local Codex metadata
 ```
 
-Tool-managed and generated directories such as `node_modules/`, `.next/`,
-`.codex/`, and cache/build metadata are not part of the authored project model.
+Tool-managed and generated directories such as `node_modules/`, `.next/`, `.codex/`,
+and cache/build metadata appear in local snapshots but are not part of the authored
+project model.
 
 Root-level configuration stays at the root when the owning tool expects it there:
 
