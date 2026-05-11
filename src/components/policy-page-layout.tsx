@@ -74,61 +74,13 @@ export default function PolicyPageLayout({ content }: PolicyPageLayoutProps) {
       </section>
 
       <section className="py-16 sm:py-18 md:py-20 lg:py-24">
-        <div className="mx-auto grid w-full max-w-[1336px] gap-10 px-4 sm:px-5 md:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-14 lg:px-10">
-          <div className="card-surface-warm card-shadow-md px-6 py-8 lg:px-10 lg:py-10">
-            <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
-              Navegação
-            </p>
-            <h2 className="type-card-title mt-4 text-[var(--color-noir)]">{content.indexTitle}</h2>
-            <ul className="mt-6 grid gap-3 text-[15px] leading-[1.65] text-[rgba(12,10,8,0.74)] md:grid-cols-2">
-              {content.sections.map((section) => (
-                <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    className="transition-opacity duration-200 hover:opacity-80"
-                  >
-                    {section.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <aside className="card-surface-document card-shadow-md px-6 py-8 lg:px-8">
-            <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
-              {content.contactCard.eyebrow}
-            </p>
-            <p className="type-card-body mt-4 text-[rgba(12,10,8,0.72)]">
-              {content.contactCard.description}
-            </p>
-            <p className="mt-6 text-[15px] font-medium leading-[1.6] text-[var(--color-noir)]">
-              {content.contactCard.primaryValue}
-            </p>
-            <p className="mt-2 text-[15px] font-medium leading-[1.6] text-[var(--color-noir)]">
-              {content.contactCard.secondaryValue}
-            </p>
-            <Link
-              href={content.contactCard.ctaHref}
-              className="action-base type-action-label action-text-dark group mt-8 justify-start"
-            >
-              {content.contactCard.ctaLabel}
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                strokeWidth={1.8}
-              />
-            </Link>
-          </aside>
-        </div>
-      </section>
-
-      <section>
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
-          <div className="mx-auto max-w-[860px] space-y-5 md:space-y-6">
+          <div className="max-w-[860px] space-y-12 md:space-y-14">
             {content.sections.map((section) => (
               <article
                 id={section.id}
                 key={section.id}
-                className="card-surface-document card-shadow-md scroll-mt-28 px-6 py-8 lg:px-10 lg:py-10"
+                className="scroll-mt-28 border-b border-[rgba(12,10,8,0.12)] pb-12 last:border-b-0 last:pb-0 md:pb-14"
               >
                 <h2 className="type-card-title text-[var(--color-noir)] [--type-card-title-size:clamp(1.625rem,2.3vw,2.1875rem)]">
                   {section.title}
@@ -151,7 +103,7 @@ export default function PolicyPageLayout({ content }: PolicyPageLayoutProps) {
             ))}
           </div>
 
-          <div className="mx-auto mt-10 max-w-[860px] border-t border-[rgba(12,10,8,0.12)] pt-6">
+          <div className="mt-12 max-w-[860px] border-t border-[rgba(12,10,8,0.12)] pt-6">
             <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
               {content.lastUpdatedLabel}
             </p>
@@ -159,6 +111,35 @@ export default function PolicyPageLayout({ content }: PolicyPageLayoutProps) {
               {content.lastUpdatedText}
             </p>
           </div>
+
+          <aside className="mt-12 max-w-[860px] bg-[var(--color-dark-brown)] px-6 py-8 text-[var(--color-parchment)] lg:px-10 lg:py-10">
+            <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
+              {content.contactCard.eyebrow}
+            </p>
+            <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+              <div>
+                <p className="type-section-body max-w-[680px] text-[rgba(245,240,232,0.8)]">
+                  {content.contactCard.description}
+                </p>
+                <p className="mt-6 text-[15px] font-medium leading-[1.6] text-[var(--color-parchment)]">
+                  {content.contactCard.primaryValue}
+                </p>
+                <p className="mt-2 text-[15px] font-medium leading-[1.6] text-[rgba(245,240,232,0.82)]">
+                  {content.contactCard.secondaryValue}
+                </p>
+              </div>
+              <Link
+                href={content.contactCard.ctaHref}
+                className="action-base type-action-label cta-outline-dark-surface group justify-center"
+              >
+                {content.contactCard.ctaLabel}
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  strokeWidth={1.8}
+                />
+              </Link>
+            </div>
+          </aside>
         </div>
       </section>
     </div>
