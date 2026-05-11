@@ -85,7 +85,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                   aria-pressed={isActive}
                   className={`group card-shadow-md border px-6 py-6 text-left transition-all duration-200 ${
                     isActive
-                      ? "border-[rgba(245,240,232,0.18)] bg-[var(--color-noir)] text-[var(--color-parchment)]"
+                      ? "border-[rgba(201,169,110,0.34)] bg-[var(--color-trust)] text-[var(--color-parchment)]"
                       : "card-surface-document-interactive text-[var(--color-noir)] hover:border-[rgba(12,10,8,0.18)]"
                   }`}
                 >
@@ -94,7 +94,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                       <p
                         className={`text-[12px] font-medium uppercase tracking-[0.24em] ${
                           isActive
-                            ? "text-[var(--color-muted-gold)]"
+                            ? "text-[var(--color-gold-highlight)]"
                             : "text-[var(--color-kicker-contrast)]"
                         }`}
                       >
@@ -107,7 +107,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
 
                       <p
                         className={`type-card-body mt-4 max-w-[460px] text-[16px] leading-[1.6] ${
-                          isActive ? "text-[rgba(245,240,232,0.82)]" : "text-[rgba(12,10,8,0.7)]"
+                          isActive ? "text-[rgba(245,240,232,0.86)]" : "text-[rgba(12,10,8,0.7)]"
                         }`}
                       >
                         {service.description}
@@ -117,7 +117,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                     <ArrowRight
                       className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
                         isActive
-                          ? "translate-x-1 text-[var(--color-muted-gold)]"
+                          ? "translate-x-1 text-[var(--color-gold-highlight)]"
                           : "text-[var(--color-kicker-contrast)] group-hover:translate-x-1"
                       }`}
                       strokeWidth={1.8}
