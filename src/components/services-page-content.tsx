@@ -83,10 +83,10 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                   type="button"
                   onClick={() => handleSelect(service.slug)}
                   aria-pressed={isActive}
-                  className={`group card-shadow-md border px-6 py-6 text-left transition-all duration-200 ${
+                  className={`group card-shadow-md cursor-pointer border px-6 py-6 text-left transition-all duration-200 ${
                     isActive
                       ? "border-[rgba(201,169,110,0.34)] bg-[var(--color-kicker-contrast)] text-[var(--color-parchment)]"
-                      : "card-surface-document-interactive text-[var(--color-noir)] hover:border-[rgba(12,10,8,0.18)]"
+                      : "card-surface-document-interactive text-[var(--color-noir)] hover:border-[rgba(201,169,110,0.34)] hover:bg-[var(--color-kicker-contrast)] hover:text-[var(--color-parchment)]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-6">
@@ -95,7 +95,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                         className={`text-[12px] font-medium uppercase tracking-[0.24em] ${
                           isActive
                             ? "text-[var(--color-gold-highlight)]"
-                            : "text-[var(--color-kicker-contrast)]"
+                            : "text-[var(--color-kicker-contrast)] transition-colors duration-200 group-hover:text-[var(--color-gold-highlight)]"
                         }`}
                       >
                         {String(index + 1).padStart(2, "0")}
@@ -107,7 +107,9 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
 
                       <p
                         className={`type-card-body mt-4 max-w-[460px] text-[16px] leading-[1.6] ${
-                          isActive ? "text-[rgba(245,240,232,0.86)]" : "text-[rgba(12,10,8,0.7)]"
+                          isActive
+                            ? "text-[rgba(245,240,232,0.86)]"
+                            : "text-[rgba(12,10,8,0.7)] transition-colors duration-200 group-hover:text-[rgba(245,240,232,0.86)]"
                         }`}
                       >
                         {service.description}
@@ -118,7 +120,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                       className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
                         isActive
                           ? "translate-x-1 text-[var(--color-gold-highlight)]"
-                          : "text-[var(--color-kicker-contrast)] group-hover:translate-x-1"
+                          : "text-[var(--color-kicker-contrast)] group-hover:translate-x-1 group-hover:text-[var(--color-gold-highlight)]"
                       }`}
                       strokeWidth={1.8}
                     />
