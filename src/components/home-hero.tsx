@@ -92,7 +92,6 @@ export default function HomeHero() {
       <div
         className={[
           "absolute left-[var(--hero-left-gutter)] top-1/2 z-10 w-[min(660px,calc(100vw-var(--hero-left-gutter)-var(--hero-right-gutter)-80px))] -translate-y-1/2",
-          "max-[1024px]:top-[calc(50%+84px)]",
           "max-[760px]:right-[var(--hero-right-gutter)] max-[760px]:w-auto",
         ].join(" ")}
       >
