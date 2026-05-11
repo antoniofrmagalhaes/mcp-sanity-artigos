@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Outfit } from "next/font/google";
 import { Suspense } from "react";
-// import AnnouncementBar from "@/components/announcement-bar";
 import CookieConsentBanner from "@/components/cookie-consent-banner";
 import TrackingLoader from "@/components/tracking-loader.client";
 import SiteFooter from "@/components/site-footer";

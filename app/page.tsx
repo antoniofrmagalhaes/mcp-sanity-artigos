@@ -4,7 +4,6 @@ import HomeBackgroundCtaSection from "@/components/home-background-cta-section";
 import HomeFaqSection from "@/components/home-faq-section";
 import HomeFeatureCardsSection from "@/components/home-feature-cards-section";
 import HomeHero from "@/components/home-hero";
-// import HomeHeroV2 from "@/components/home-hero-v2";
 import SharedProfileIntroSection from "@/components/shared-profile-intro-section";
 import HomeSectionDivider from "@/components/home-section-divider";
 import HomeTestimonialCarouselSection from "@/components/home-testimonial-carousel-section";
@@ -26,7 +25,6 @@ export default function Home() {
     <>
       <SeoJsonLd data={faqSchema} />
       <HomeHero />
-      {/* <HomeHeroV2 /> */}
       <SharedProfileIntroSection simplified />
       <HomeSectionDivider />
       <HomeFeatureCardsSection />

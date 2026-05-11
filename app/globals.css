@@ -778,11 +778,6 @@ button:active .button-shadow-pressable {
   min-height: 760px;
 }
 
-.hero-root[data-layout-variant="v2-triptych-image-rotator"] .hero-stage,
-.hero-root[data-layout-variant="v2-triptych-image-rotator"] .hero-content-shell {
-  min-height: 860px;
-}
-
 .hero-root[data-hero-style="estilo_3"] .hero-video-background {
   filter: saturate(0.9) contrast(0.94);
 }
