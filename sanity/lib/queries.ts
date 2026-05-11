@@ -110,22 +110,6 @@ const articleSearchFilter = `
     lower(string(coalesce(publication.pages, ""))) match $search)
 `;
 
-export const mediaAppearancesPageQuery = groq`
-  {
-    "items": *[_type == "mediaAppearance"] | order(publishedAt desc, _createdAt desc)[$start...$end] {
-      _id,
-      category,
-      title,
-      description,
-      source,
-      href,
-      ctaLabel,
-      "thumbnail": thumbnail.asset->url
-    },
-    "total": count(*[_type == "mediaAppearance"])
-  }
-`;
-
 export const featuredArticlesQuery = groq`
   *[
     ${articleSearchFilter} &&
