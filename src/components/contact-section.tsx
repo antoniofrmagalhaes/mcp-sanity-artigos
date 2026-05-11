@@ -44,12 +44,11 @@ export default function ContactSection({
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
-      fullName: "Nathália Teste",
-      phone: "(67) 99999-1234",
-      email: "teste@nathaliavaladares.adv.br",
-      subject: "Agendamento de consulta",
-      message:
-        "Gostaria de agendar uma conversa inicial para entender a melhor estratégia para o meu caso.",
+      fullName: "",
+      phone: "",
+      email: "",
+      subject: "",
+      message: "",
       botcheck: "",
     },
     mode: "onBlur",
