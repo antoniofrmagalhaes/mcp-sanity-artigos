@@ -43,6 +43,7 @@ Use these when the task has an execution sequence that should be repeated.
 Recommended entrypoint:
 
 - [`Bugfix Development Fast Track`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/runbooks/bugfix-development-fast-track/RUNBOOK.md)
+- [`Product Delivery Eject`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/runbooks/product-delivery-eject/RUNBOOK.md)
 
 ### `docs/skills`
 
