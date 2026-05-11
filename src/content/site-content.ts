@@ -726,6 +726,7 @@ export const siteContent = {
           "Artigos",
           "Contato",
           "Política de Privacidade",
+          "Política de Cookies",
         ],
       },
       contactItems: [

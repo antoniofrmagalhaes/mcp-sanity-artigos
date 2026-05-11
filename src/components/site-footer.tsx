@@ -122,6 +122,7 @@ function toExploreHref(label: string) {
     Artigos: "/artigos",
     Contato: "/contato",
     "Política de Privacidade": "/politica-de-privacidade",
+    "Política de Cookies": "/politica-de-cookies",
   };
 
   return hrefByLabel[label] ?? "#";
