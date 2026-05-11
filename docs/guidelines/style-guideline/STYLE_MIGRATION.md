@@ -8,18 +8,18 @@ This file records implementation status only. Default style values belong in [`G
 
 ## Snapshot
 
-| Metric                     | Status                                                                                                       |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Last updated               | 2026-05-11                                                                                                   |
-| Standardized visual areas  | Home; About; Services; Contact; Booking; Articles index; Article detail; Press; Not found; header and footer |
-| App visual-area coverage   | 10 of 12 mapped areas                                                                                        |
-| App visual-area percentage | 83%                                                                                                          |
-| Home component coverage    | 8 of 8 mapped active home components                                                                         |
-| Home component percentage  | 100%                                                                                                         |
-| About component coverage   | 4 of 4 mapped active about components                                                                        |
-| About component percentage | 100%                                                                                                         |
-| Main standardized rule     | Default shell, section spacing, palette tokens, unified section kickers, and editorial dark CTAs             |
-| Main remaining work        | Policy pages and remaining utility pages                                                                     |
+| Metric                     | Status                                                                                                                            |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Last updated               | 2026-05-11                                                                                                                        |
+| Standardized visual areas  | Home; About; Services; Contact; Booking; Articles index; Article detail; Press; Privacy and cookies; Not found; header and footer |
+| App visual-area coverage   | 11 of 12 mapped areas                                                                                                             |
+| App visual-area percentage | 92%                                                                                                                               |
+| Home component coverage    | 8 of 8 mapped active home components                                                                                              |
+| Home component percentage  | 100%                                                                                                                              |
+| About component coverage   | 4 of 4 mapped active about components                                                                                             |
+| About component percentage | 100%                                                                                                                              |
+| Main standardized rule     | Default shell, section spacing, palette tokens, unified section kickers, and editorial dark CTAs                                  |
+| Main remaining work        | Remaining utility pages                                                                                                           |
 
 These percentages are manual migration snapshots, not automated code coverage metrics. App visual-area coverage counts product areas. Home component coverage counts active home components that own shell or section-level spacing.
 
@@ -35,7 +35,7 @@ These percentages are manual migration snapshots, not automated code coverage me
 | Articles index      | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and standardized cards.                           |
 | Article detail      | Standardized |     100% | Uses top offset, default shell, patterned background, standardized article sheet, noir text, and topic nav.                           |
 | Press               | Standardized |     100% | Uses default shell/rhythm, dark editorial hero surface, unified kickers, noir text, and restrained media list.                        |
-| Privacy and cookies | Pending      |       0% | Uses older shell and policy-page spacing.                                                                                             |
+| Privacy and cookies | Standardized |     100% | Uses header offset, dark editorial hero surface, default shell/rhythm, unified kickers, noir text, and standardized cards.            |
 | Header and footer   | Standardized |     100% | Active global chrome uses the default shell width and horizontal padding.                                                             |
 | Not found           | Standardized |     100% | Uses header offset, default shell/rhythm, unified kicker, noir text, standardized CTAs, and warm cards.                               |
 | Utility pages       | Pending      |       0% | Remaining utility pages should be migrated after primary user-facing pages.                                                           |
@@ -95,12 +95,17 @@ These percentages are manual migration snapshots, not automated code coverage me
 | ------------------- | -------------------------------- | ----------------------------------------------------------------------------- | ------ |
 | `app/not-found.tsx` | Default shell and patterned page | Header offset, default section rhythm, noir text, unified kicker, CTAs, cards | Done   |
 
+## Standardized Policy Components
+
+| Component          | Shell/Surface                       | Visual Standardization                                                                                          | Status |
+| ------------------ | ----------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------ |
+| `PolicyPageLayout` | Default shell and dark hero surface | Header offset, default section rhythm, unified kickers, noir text, standardized warm/document cards and anchors | Done   |
+
 ## Pending Visual Areas
 
-| Priority | Area          | Migration Target                        | Why It Matters                                                                |
-| -------: | ------------- | --------------------------------------- | ----------------------------------------------------------------------------- |
-|        3 | Policy pages  | Default shell and policy content rhythm | Lower priority, but they should not preserve arbitrary legacy widths forever. |
-|        4 | Utility pages | Case-by-case cleanup                    | Includes remaining utility pages such as the studio fallback state.           |
+| Priority | Area          | Migration Target     | Why It Matters                                                      |
+| -------: | ------------- | -------------------- | ------------------------------------------------------------------- |
+|        4 | Utility pages | Case-by-case cleanup | Includes remaining utility pages such as the studio fallback state. |
 
 ## Migration Checklist
 
