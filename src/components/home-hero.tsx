@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Cormorant_Garamond } from "next/font/google";
 import CtaButton from "./cta-button";
@@ -121,9 +122,12 @@ export default function HomeHero() {
               index === current ? "opacity-100" : "opacity-0",
             ].join(" ")}
           >
-            <img
+            <Image
               src={slide.src}
               alt={slide.caption}
+              fill
+              priority={index === 0}
+              sizes="100vw"
               className={[
                 "h-full w-full object-cover object-top",
                 "[filter:brightness(0.36)_saturate(0.55)]",
