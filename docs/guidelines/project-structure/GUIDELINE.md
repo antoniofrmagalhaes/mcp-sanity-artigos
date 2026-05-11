@@ -17,7 +17,6 @@ Define where project files belong so new work follows the existing repository sh
 - `.github/`: GitHub workflows, templates, and repository automation.
 - `.husky/`: Git hooks.
 - `.sanity/` and `.vercel/`: tool-managed local configuration or deployment metadata.
-- `teste/`, `todo/`, and `public/remova-me/`: temporary or migration material; do not expand without explicit reason.
 
 Keep project configuration files at the root when the tool expects them there, such as
 `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`,
@@ -77,10 +76,16 @@ index. Keep frontend data mapping outside schema files unless it is Sanity-speci
 - `docs/skills/<skill>/SKILL.md`: reusable agent workflow contracts.
 - `docs/plans/`: implementation plans and rollout sequencing.
 - `docs/reports/`: completed assessments and evidence-backed findings.
+- `docs/archive/`: historical, temporary, migration, and working artifacts that are
+  preserved for context but are not active app, CI, or automation inputs.
 - `docs/workers/`: handoff files for long-running work.
 
 When adding a new documentation area or guideline, update `docs/README.md` in the same
 change.
+
+Do not keep loose `todo/`, `teste/`, or temporary migration folders at the repository
+root. Move preserved material to `docs/archive/` and promote still-active work to
+`docs/plans/`, `docs/reports/`, or `docs/features/` based on intent.
 
 ## 7. MCP And Automation
 

@@ -80,6 +80,14 @@ Completed assessments, audits, and implementation-oriented documentation artifac
 
 Use these when the work is finished or when the goal is to record findings with evidence.
 
+### `docs/archive`
+
+Historical, temporary, migration, and working artifacts that are preserved for context
+but are not part of the active application, CI, or repository automation.
+
+Use this for old `todo/` notes, imported references, exported reports, and one-off
+recommendations that should not stay at the repository root.
+
 ### `docs/workers`
 
 Execution handoff files for long-running initiatives.
