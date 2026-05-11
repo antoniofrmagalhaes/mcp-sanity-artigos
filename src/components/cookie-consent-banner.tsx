@@ -44,8 +44,8 @@ export default function CookieConsentBanner() {
           <p className="section-kicker-inline-label text-[var(--color-muted-gold)]">COOKIES</p>
           <p className="mt-3 max-w-[820px] text-[14px] leading-[1.65] text-[var(--color-parchment)] sm:text-[15px]">
             Utilizamos cookies essenciais para garantir o funcionamento do site. Com seu
-            consentimento, também usamos cookies de medição para analisar desempenho e aprimorar a
-            experiência de navegação.
+            consentimento, também usamos cookies de medição e marketing para analisar desempenho,
+            campanhas e aprimorar a experiência de navegação.
           </p>
           <p className="mt-2 flex items-center gap-3 text-[12px] leading-[1.6] text-[rgba(245,240,232,0.7)]">
             <Link

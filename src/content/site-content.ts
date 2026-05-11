@@ -422,6 +422,27 @@ export type SiteContent = {
       lastUpdatedLabel: string;
       lastUpdatedText: string;
     };
+    termsOfUse: {
+      metadata: MetadataContent;
+      hero: {
+        eyebrow: string;
+        title: string;
+        description: string;
+      };
+      facts: PrivacyPolicyFactItem[];
+      indexTitle: string;
+      contactCard: {
+        eyebrow: string;
+        description: string;
+        primaryValue: string;
+        secondaryValue: string;
+        ctaLabel: string;
+        ctaHref: string;
+      };
+      sections: PrivacyPolicySection[];
+      lastUpdatedLabel: string;
+      lastUpdatedText: string;
+    };
     mediaAppearances: {
       eyebrow: string;
       title: string;
@@ -727,6 +748,7 @@ export const siteContent = {
           "Contato",
           "Política de Privacidade",
           "Política de Cookies",
+          "Termos de Uso",
         ],
       },
       contactItems: [
@@ -1303,21 +1325,21 @@ export const siteContent = {
           "Esta política descreve, de forma clara e objetiva, como tratamos dados pessoais em nosso site e nos canais de contato vinculados a ele.",
       },
       facts: [
-        { label: "Controlador dos dados", value: "[NOME DA EMPRESA]" },
+        { label: "Controlador dos dados", value: "Nathália Valadares Advocacia" },
         {
           label: "Canal para direitos do titular",
-          value: "[EMAIL DE CONTATO]",
+          value: "contato@nathaliavaladares.adv.br",
         },
-        { label: "Site de referência", value: "[URL DO SITE]" },
-        { label: "Atendimento", value: "[CANAL DE ATENDIMENTO]" },
+        { label: "Site de referência", value: "nathaliavaladares.adv.br" },
+        { label: "Atendimento", value: "Presencial e online em todo o Brasil" },
       ],
       indexTitle: "Índice da política",
       contactCard: {
         eyebrow: "Canal de contato",
         description:
           "Para dúvidas sobre dados pessoais ou para exercer seus direitos de titular, utilize:",
-        primaryValue: "[EMAIL DE CONTATO]",
-        secondaryValue: "[CANAL DE ATENDIMENTO]",
+        primaryValue: "contato@nathaliavaladares.adv.br",
+        secondaryValue: "Atendimento presencial e online em todo o Brasil",
         ctaLabel: "Ir para página de contato",
         ctaHref: "/contato",
       },
@@ -1334,13 +1356,13 @@ export const siteContent = {
           id: "controlador",
           title: "2. Quem somos e quem é o controlador",
           paragraphs: [
-            "O controlador dos dados pessoais tratados neste site é [NOME DA EMPRESA].",
+            "O controlador dos dados pessoais tratados neste site é Nathália Valadares Advocacia.",
             "Para assuntos relacionados a dados pessoais, solicitações de titulares ou dúvidas sobre esta política, utilize o canal:",
           ],
           listItems: [
-            "E-mail: [EMAIL DE CONTATO]",
-            "Site: [URL DO SITE]",
-            "Atendimento: [CANAL DE ATENDIMENTO]",
+            "E-mail: contato@nathaliavaladares.adv.br",
+            "Site: nathaliavaladares.adv.br",
+            "Atendimento: presencial e online em todo o Brasil.",
           ],
         },
         {
@@ -1352,7 +1374,7 @@ export const siteContent = {
           listItems: [
             "Dados informados em formulários: nome, e-mail, telefone e conteúdo de mensagens enviadas.",
             "Dados de navegação: endereço IP, tipo de dispositivo, navegador, páginas acessadas, data e hora de acesso e dados técnicos semelhantes.",
-            "Dados de cookies e tecnologias correlatas quando necessários para funcionamento, medição de desempenho e melhoria da experiência.",
+            "Dados de cookies e tecnologias correlatas quando necessários para funcionamento, medição de desempenho, campanhas, remarketing e melhoria da experiência, sempre observada a escolha de consentimento aplicável.",
           ],
         },
         {
@@ -1361,17 +1383,32 @@ export const siteContent = {
           paragraphs: [
             "Tratamos dados pessoais para finalidades legítimas e específicas, como responder solicitações, prestar atendimento, aprimorar segurança e cumprir obrigações legais.",
           ],
+          listItems: [
+            "Responder mensagens, pedidos de contato e solicitações de agendamento.",
+            "Manter segurança, prevenção a abuso e funcionamento adequado do site.",
+            "Mensurar navegação e desempenho quando você aceitar cookies não essenciais.",
+            "Apoiar campanhas, segmentação e remarketing por meio de Google Tag Manager, Google Ads e Meta Pixel quando você aceitar cookies não essenciais.",
+          ],
+        },
+        {
+          id: "compartilhamento",
+          title: "5. Compartilhamento e operadores",
+          paragraphs: [
+            "Podemos compartilhar dados com fornecedores técnicos necessários para hospedagem, segurança, formulários, mensuração e campanhas digitais, sempre conforme a finalidade informada e as configurações de consentimento.",
+            "Quando você aceita cookies não essenciais, ferramentas como Google Tag Manager, Google Ads e Meta Pixel podem receber dados técnicos de navegação para medição, análise de campanhas e remarketing.",
+          ],
         },
         {
           id: "direitos",
-          title: "5. Direitos do titular",
+          title: "6. Direitos do titular",
           paragraphs: [
             "Nos termos da LGPD, você pode solicitar, quando cabível, confirmação da existência de tratamento, acesso, correção, anonimização, bloqueio, eliminação, portabilidade e informações sobre compartilhamento.",
+            "Você também pode revogar consentimentos dados anteriormente, inclusive mantendo apenas cookies essenciais por meio das escolhas disponíveis no site e das configurações do seu navegador.",
           ],
         },
         {
           id: "alteracoes",
-          title: "6. Alterações desta política",
+          title: "7. Alterações desta política",
           paragraphs: [
             "Esta política pode ser atualizada para refletir melhorias de processo, mudanças legais ou evoluções operacionais.",
             "A versão vigente estará sempre disponível nesta página, com a indicação da data da última atualização.",
@@ -1379,7 +1416,104 @@ export const siteContent = {
         },
       ],
       lastUpdatedLabel: "Data da última atualização",
-      lastUpdatedText: "Esta política foi atualizada em 15 de abril de 2026.",
+      lastUpdatedText: "Esta política foi atualizada em 11 de maio de 2026.",
+    },
+    termsOfUse: {
+      metadata: {
+        title: "Termos de Uso | Nathália Valadares",
+        description:
+          "Conheça as condições de acesso e uso do site Nathália Valadares Advocacia, incluindo conteúdo informativo, canais de contato e tecnologias de terceiros.",
+      },
+      hero: {
+        eyebrow: "Condições de navegação",
+        title: "Termos de Uso",
+        description:
+          "Estes termos orientam o acesso ao site, o uso dos conteúdos publicados e a interação com formulários, canais de contato e tecnologias vinculadas ao ambiente digital.",
+      },
+      facts: [
+        { label: "Aplicação", value: "Site institucional Nathália Valadares Advocacia." },
+        { label: "Conteúdo", value: "Informativo e editorial, sem substituir consulta jurídica." },
+        { label: "Contato", value: "Formulários, WhatsApp, e-mail e páginas de agendamento." },
+        {
+          label: "Tecnologias",
+          value: "Cookies essenciais e ferramentas de terceiros com consentimento.",
+        },
+      ],
+      indexTitle: "Índice dos termos",
+      contactCard: {
+        eyebrow: "Canal de contato",
+        description:
+          "Para dúvidas sobre estes termos, uso do site ou solicitações relacionadas aos canais digitais, utilize:",
+        primaryValue: "contato@nathaliavaladares.adv.br",
+        secondaryValue: "Atendimento presencial e online em todo o Brasil",
+        ctaLabel: "Ir para página de contato",
+        ctaHref: "/contato",
+      },
+      sections: [
+        {
+          id: "aceitacao",
+          title: "1. Aceitação dos termos",
+          paragraphs: [
+            "Ao acessar este site, você declara estar ciente destes Termos de Uso e das políticas de privacidade e cookies vinculadas ao ambiente digital.",
+            "Se você não concordar com estas condições, recomenda-se interromper a navegação e não enviar dados por formulários ou canais digitais do site.",
+          ],
+        },
+        {
+          id: "finalidade",
+          title: "2. Finalidade do site",
+          paragraphs: [
+            "O site tem finalidade institucional, informativa e de contato, apresentando áreas de atuação, conteúdos editoriais, participação na imprensa e canais para solicitação de atendimento.",
+            "As informações publicadas não substituem consulta jurídica individualizada, análise documental ou contratação formal de serviços advocatícios.",
+          ],
+        },
+        {
+          id: "uso-conteudo",
+          title: "3. Uso adequado do conteúdo",
+          paragraphs: [
+            "O usuário deve utilizar o site de forma lícita, respeitosa e compatível com sua finalidade institucional.",
+            "É vedado empregar conteúdos, formulários ou canais de contato para fins abusivos, fraudulentos, automatizados, ofensivos ou incompatíveis com a legislação aplicável.",
+          ],
+          listItems: [
+            "Não reproduzir conteúdos autorais sem autorização ou indicação adequada de fonte.",
+            "Não tentar comprometer segurança, disponibilidade ou integridade do site.",
+            "Não enviar dados de terceiros sem base legítima ou autorização cabível.",
+          ],
+        },
+        {
+          id: "contato-atendimento",
+          title: "4. Formulários, mensagens e atendimento",
+          paragraphs: [
+            "O envio de mensagens por formulários, WhatsApp, e-mail ou página de agendamento não gera, por si só, relação advogado-cliente, obrigação de atendimento ou contratação automática.",
+            "A prestação de serviços jurídicos depende de análise do caso, verificação de disponibilidade, ausência de conflitos de interesse e formalização de contratação quando aplicável.",
+          ],
+        },
+        {
+          id: "cookies-terceiros",
+          title: "5. Cookies e tecnologias de terceiros",
+          paragraphs: [
+            "O site utiliza cookies essenciais para funcionamento e pode utilizar tecnologias de medição e marketing, como Google Tag Manager, Google Ads e Meta Pixel, somente após consentimento para cookies não essenciais.",
+            "As preferências de cookies podem ser gerenciadas pelo banner do site e pelas configurações do navegador. Mais detalhes estão disponíveis na Política de Cookies e na Política de Privacidade.",
+          ],
+        },
+        {
+          id: "responsabilidades",
+          title: "6. Responsabilidades e limitações",
+          paragraphs: [
+            "Empregamos esforços razoáveis para manter as informações atualizadas, acessíveis e seguras, mas o site pode passar por indisponibilidades, ajustes técnicos ou atualizações de conteúdo.",
+            "Links externos, plataformas de terceiros e ferramentas integradas estão sujeitos às suas próprias regras, políticas e condições de funcionamento.",
+          ],
+        },
+        {
+          id: "alteracoes",
+          title: "7. Alterações dos termos",
+          paragraphs: [
+            "Estes termos podem ser atualizados para refletir mudanças técnicas, operacionais, legais ou de conteúdo.",
+            "A versão vigente estará sempre disponível nesta página, com indicação da data da última atualização.",
+          ],
+        },
+      ],
+      lastUpdatedLabel: "Data da última atualização",
+      lastUpdatedText: "Estes termos foram atualizados em 11 de maio de 2026.",
     },
     mediaAppearances: {
       eyebrow: "Imprensa",

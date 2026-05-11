@@ -123,6 +123,7 @@ function toExploreHref(label: string) {
     Contato: "/contato",
     "Política de Privacidade": "/politica-de-privacidade",
     "Política de Cookies": "/politica-de-cookies",
+    "Termos de Uso": "/termos-de-uso",
   };
 
   return hrefByLabel[label] ?? "#";
