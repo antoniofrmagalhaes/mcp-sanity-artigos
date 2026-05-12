@@ -41,11 +41,12 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
               Conteúdo editorial
             </p>
             <h1 className="type-section-title mt-4 text-[var(--color-parchment)]">
-              Artigos jurídicos para informar e aprofundar com clareza
+              Conteúdos para entender seus direitos
             </h1>
             <p className="type-section-body mt-5 max-w-[680px] text-[rgba(245,240,232,0.78)]">
-              Conteúdos para tirar dúvidas do dia a dia, reunidos a publicações técnicas e
-              científicas que aprofundam temas de família e sucessões de quem entende do assunto.
+              Conteúdos com linguagem clara e acessível para ajudar você a entender questões
+              relacionadas à família, patrimônio, inventário, guarda, sucessão e planejamento
+              patrimonial.
             </p>
           </div>
 

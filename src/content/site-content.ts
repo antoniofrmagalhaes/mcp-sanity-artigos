@@ -1571,7 +1571,8 @@ export const siteContent = {
         {
           category: "news",
           title: "Negativa judicial no registro de nome",
-          description: "Entrevista para a Rede Globo sobre negativa judicial no registro de nome.",
+          description:
+            "Participação em entrevista à Rede Globo cujo tema inspirou artigo científico publicado em revista jurídica de circulação nacional.",
           source: "G1",
           thumbnail: "/images/imprensa/negativa-judicial-registro-nome-g1.png",
           href: "https://g1.globo.com/mg/minas-gerais/noticia/2025/09/30/tumi-mboup-justica-nega-parte-de-nome-africano-escolhido-por-pais-para-registro-de-filha.ghtml",
@@ -1581,7 +1582,7 @@ export const siteContent = {
           category: "video",
           title: "Inventário, testamento e herança",
           description:
-            "Participação no programa Tribuna Livre sobre inventário, testamento e herança.",
+            "Presença no programa Tribuna Livre para falar sobre inventário, testamento e herança.",
           source: "Tribuna Livre",
           thumbnail: "/images/imprensa/inventario-testamento-heranca-tribuna-livre.png",
           href: "https://www.youtube.com/watch?v=v35N622SZVg",
@@ -1591,22 +1592,22 @@ export const siteContent = {
           category: "video",
           title: "Direito de Família sob uma perspectiva prática",
           description:
-            "Participação em podcast do SINDIPOL, abordando o Direito de Família sob uma perspectiva prática.",
-          source: "SINDIPOL",
-          thumbnail: "/images/imprensa/direito-familia-perspectiva-pratica-sindipol.png",
+            "Participação em podcast do SINDPOL, abordando o Direito de Família sob uma perspectiva prática.",
+          source: "SINDPOL",
+          thumbnail: "/images/imprensa/direito-familia-perspectiva-pratica-sindipol-2.png",
           href: "https://www.youtube.com/watch?v=JmIa0fZ9OoA",
           ctaLabel: "Assistir podcast",
         },
-        {
-          category: "video",
-          title: "Inventário, testamento e herança",
-          description:
-            "Participação no programa Tribuna Livre sobre inventário, testamento e herança.",
-          source: "Tribuna Livre",
-          thumbnail: "/images/imprensa/inventario-testamento-heranca-tribuna-livre-2.png",
-          href: "https://www.youtube.com/watch?v=v35N622SZVg",
-          ctaLabel: "Assistir participação",
-        },
+        // {
+        //   category: "video",
+        //   title: "Inventário, testamento e herança",
+        //   description:
+        //     "Participação no programa Tribuna Livre sobre inventário, testamento e herança.",
+        //   source: "Tribuna Livre",
+        //   thumbnail: "/images/imprensa/inventario-testamento-heranca-tribuna-livre-2.png",
+        //   href: "https://www.youtube.com/watch?v=v35N622SZVg",
+        //   ctaLabel: "Assistir participação",
+        // },
         {
           category: "news",
           title: "Ghosting e estelionato emocional nas relações afetivas",
@@ -1617,16 +1618,16 @@ export const siteContent = {
           href: "https://www.em.com.br/saude/2025/10/7277995-ghosting-e-violencia-saiba-como-a-justica-brasileira-lida-com-o-tema.html?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnghXSiTDNLj8TsZFb2tJ2m4f7bXbf1qWQKREYj_V7ctEVdE5Zob1njA8I9Vw_aem_OsErfk6UWVpvf8nYyHXUyg",
           ctaLabel: "Acessar publicação",
         },
-        {
-          category: "video",
-          title: "Direito de Família sob uma perspectiva prática",
-          description:
-            "Participação em podcast do SINDIPOL, abordando o Direito de Família sob uma perspectiva prática.",
-          source: "SINDIPOL",
-          thumbnail: "/images/imprensa/direito-familia-perspectiva-pratica-sindipol-2.png",
-          href: "https://www.youtube.com/watch?v=JmIa0fZ9OoA",
-          ctaLabel: "Assistir podcast",
-        },
+        // {
+        //   category: "video",
+        //   title: "Direito de Família sob uma perspectiva prática",
+        //   description:
+        //     "Participação em podcast do SINDPOL, abordando o Direito de Família sob uma perspectiva prática.",
+        //   source: "SINDPOL",
+        //   thumbnail: "/images/imprensa/direito-familia-perspectiva-pratica-sindipol-2.png",
+        //   href: "https://www.youtube.com/watch?v=JmIa0fZ9OoA",
+        //   ctaLabel: "Assistir podcast",
+        // },
         {
           category: "news",
           title: "Pensão alimentícia vinculada ao salário mínimo",
@@ -1643,7 +1644,7 @@ export const siteContent = {
           description:
             "Entrevista ao Estado de Minas, no Dia Mundial de Conscientização sobre o Autismo, a respeito do abandono afetivo de crianças e adolescentes.",
           source: "Estado de Minas",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail: "/images/imprensa/abandono-efetivo-de-crianas-autistas.png",
           href: "https://www.em.com.br/gerais/2026/04/7389246-os-desafios-de-quem-vive-para-cuidar.html",
           ctaLabel: "Acessar publicação",
         },
@@ -1654,19 +1655,19 @@ export const siteContent = {
           source: "Edição do Brasil",
           thumbnail:
             "/images/imprensa/guarda-compartilhada-decisoes-judiciais-edicao-do-brasil.png",
-          href: "https://edicaodobrasil.com.br/guarda-compartilhada-se-torna-maioria-nas-decisoes-judiciais/",
+          href: "https://edicaodobrasil.com.br/destaques/guarda-compartilhada-se-torna-maioria-nas-decisoes-judiciais/",
           ctaLabel: "Acessar publicação",
         },
-        {
-          category: "news",
-          title: "Mutirão de orientações para mulheres na Defensoria Pública de MG",
-          description: "Defensoria Pública de Minas realiza hoje ação a partir das 9 horas.",
-          source: "Globoplay",
-          thumbnail:
-            "/images/imprensa/mutirao-orientacoes-mulheres-defensoria-publica-mg-globoplay.png",
-          href: "https://globoplay.globo.com/v/14422533/",
-          ctaLabel: "Acessar publicação",
-        },
+        // {
+        //   category: "news",
+        //   title: "Mutirão de orientações para mulheres na Defensoria Pública de MG",
+        //   description: "Defensoria Pública de Minas realiza hoje ação a partir das 9 horas.",
+        //   source: "Globoplay",
+        //   thumbnail:
+        //     "/images/imprensa/mutirao-orientacoes-mulheres-defensoria-publica-mg-globoplay.png",
+        //   href: "https://globoplay.globo.com/v/14422533/",
+        //   ctaLabel: "Acessar publicação",
+        // },
       ],
     },
   },
