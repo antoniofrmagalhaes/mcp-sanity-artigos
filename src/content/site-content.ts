@@ -1192,7 +1192,10 @@ export const siteContent = {
         },
         secondaryCta: {
           label: "Fale conosco",
-          href: "/contato",
+          href: buildWhatsAppHref(
+            officePhone,
+            "Olá, gostaria de falar com o escritório para receber orientação jurídica sobre meu caso.",
+          ),
         },
       },
     },
