@@ -198,7 +198,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                                 )}
                                 <p className="text-right">
                                   <span className="type-action-label block text-[var(--color-muted-gold)] [--type-action-label-tracking:0.18em]">
-                                    Autoria principal
+                                    Autoria
                                   </span>
                                   <span className="mt-1 block">{featuredArticle.author.name}</span>
                                 </p>
@@ -222,7 +222,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                             <div className="type-paragraph-body hidden space-y-4 text-[var(--color-parchment)] [--type-paragraph-body-line-height:1.5] lg:block">
                               <p>
                                 <span className="type-action-label block text-[var(--color-muted-gold)] [--type-action-label-tracking:0.18em]">
-                                  Autoria principal
+                                  Autoria
                                 </span>
                                 <span className="mt-1 block">{featuredArticle.author.name}</span>
                               </p>
