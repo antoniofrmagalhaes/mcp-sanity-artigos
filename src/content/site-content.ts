@@ -1095,8 +1095,11 @@ export const siteContent = {
           "Casos que envolvem família, patrimônio e sucessão exigem análise cuidadosa e definição estratégica desde o início.",
         backgroundImageSrc: "/images/home/cta-background.png",
         cta: {
-          label: "Agendar Consulta",
-          href: "/agendar-consulta",
+          label: "como proteger meus direitos",
+          href: buildWhatsAppHref(
+            officePhone,
+            "Olá, gostaria de saber como proteger meus direitos em Direito de Família e Sucessões.",
+          ),
         },
       },
       contact: {
