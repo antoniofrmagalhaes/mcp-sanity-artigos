@@ -35,60 +35,63 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
   return (
     <div className="bg-[var(--color-background)] pb-24 pt-[84px]">
       <section className="bg-[var(--color-dark-brown)] py-16 sm:py-18 md:py-20 lg:py-24">
-        <div className="mx-auto grid w-full max-w-[1336px] gap-10 px-4 sm:px-5 md:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-14 lg:px-10">
-          <div className="max-w-[760px]">
-            <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
-              Conteúdo editorial
-            </p>
-            <h1 className="type-section-title mt-4 text-[var(--color-parchment)]">
-              Conteúdos para entender seus direitos
-            </h1>
-            <p className="type-section-body mt-5 max-w-[680px] text-[rgba(245,240,232,0.78)]">
-              Conteúdos com linguagem clara e acessível para ajudar você a entender questões
-              relacionadas à família, patrimônio, inventário, guarda, sucessão e planejamento
-              patrimonial.
-            </p>
-          </div>
+        <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
+          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-14">
+            <div className="max-w-[760px]">
+              <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
+                Conteúdo editorial
+              </p>
+              <h1 className="type-section-title mt-4 text-[var(--color-parchment)]">
+                Conteúdos para entender seus direitos
+              </h1>
+              <p className="type-section-body mt-5 max-w-[680px] text-[rgba(245,240,232,0.78)]">
+                Conteúdos com linguagem clara e acessível para ajudar você a entender questões
+                relacionadas à família, patrimônio, inventário, guarda, sucessão e planejamento
+                patrimonial.
+              </p>
+            </div>
 
-          <div className="border border-[rgba(245,240,232,0.18)] bg-[rgba(245,240,232,0.04)] p-6 shadow-[var(--card-shadow-md)] backdrop-blur-sm">
-            <label className="block">
-              <span className="type-action-label text-[var(--color-muted-gold)] [--type-action-label-tracking:0.22em]">
-                Buscar artigo
-              </span>
-              <div className="mt-3 flex items-center gap-3 border border-[rgba(245,240,232,0.22)] bg-[var(--color-parchment)] px-4 py-4">
-                <Search
-                  aria-hidden="true"
-                  className="h-4.5 w-4.5 shrink-0 text-[var(--color-kicker-contrast)]"
-                  strokeWidth={1.8}
-                />
-                <input
-                  ref={searchInputRef}
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Ex.: inventário, sucessões, Nathália..."
-                  className="type-paragraph-body w-full bg-transparent text-[var(--color-noir)] outline-none placeholder:text-[rgba(12,10,8,0.42)] [--type-paragraph-body-line-height:1.3] [--type-paragraph-body-size:0.9375rem]"
-                />
-                {query.length > 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuery("");
-                      searchInputRef.current?.focus();
-                    }}
-                    aria-label="Limpar busca"
-                    title="Limpar busca"
-                    className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center text-[rgba(12,10,8,0.58)] transition-colors duration-200 hover:text-[var(--color-noir)]"
-                  >
-                    <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
-                  </button>
-                ) : null}
-              </div>
-            </label>
-            <p className="type-card-body mt-4 text-[rgba(245,240,232,0.72)] [--type-card-body-line-height:1.6] [--type-card-body-size:0.8125rem]">
-              {total} artigo{total === 1 ? "" : "s"} publicado{total === 1 ? "" : "s"}.
-            </p>
+            <div className="border border-[rgba(245,240,232,0.18)] bg-[rgba(245,240,232,0.04)] p-6 shadow-[var(--card-shadow-md)] backdrop-blur-sm">
+              <label className="block">
+                <span className="type-action-label text-[var(--color-muted-gold)] [--type-action-label-tracking:0.22em]">
+                  Buscar artigo
+                </span>
+                <div className="mt-3 flex items-center gap-3 border border-[rgba(245,240,232,0.22)] bg-[var(--color-parchment)] px-4 py-4">
+                  <Search
+                    aria-hidden="true"
+                    className="h-4.5 w-4.5 shrink-0 text-[var(--color-kicker-contrast)]"
+                    strokeWidth={1.8}
+                  />
+                  <input
+                    ref={searchInputRef}
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Ex.: inventário, sucessões, Nathália..."
+                    className="type-paragraph-body w-full bg-transparent text-[var(--color-noir)] outline-none placeholder:text-[rgba(12,10,8,0.42)] [--type-paragraph-body-line-height:1.3] [--type-paragraph-body-size:0.9375rem]"
+                  />
+                  {query.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        searchInputRef.current?.focus();
+                      }}
+                      aria-label="Limpar busca"
+                      title="Limpar busca"
+                      className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center text-[rgba(12,10,8,0.58)] transition-colors duration-200 hover:text-[var(--color-noir)]"
+                    >
+                      <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                    </button>
+                  ) : null}
+                </div>
+              </label>
+              <p className="type-card-body mt-4 text-[rgba(245,240,232,0.72)] [--type-card-body-line-height:1.6] [--type-card-body-size:0.8125rem]">
+                {total} artigo{total === 1 ? "" : "s"} publicado{total === 1 ? "" : "s"}.
+              </p>
+            </div>
           </div>
+          <div className="mt-12 h-px w-full bg-[linear-gradient(90deg,var(--color-muted-gold),rgba(201,169,110,0))] md:mt-14" />
         </div>
       </section>
 
