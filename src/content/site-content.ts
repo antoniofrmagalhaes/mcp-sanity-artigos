@@ -1009,7 +1009,7 @@ export const siteContent = {
           {
             question: "A atuação jurídica do escritório abrange todo o território nacional?",
             answer:
-              "Sim. É possível conduzir demandas em diferentes estados, inclusive de forma digital, o que permite atendimento próximo, estratégico e eficiente, independentemente da localização do cliente.",
+              "Sim. O escritório possui atuação em diferentes estados do país, inclusive de forma digital, com experiência perante tribunais como TJMG, TJSP, TJRJ, TJSC, TJAP, TJMS, TJPE e também junto aos Tribunais Superiores, como STJ e STF, permitindo atendimento próximo, estratégico e eficiente independentemente da localização do cliente e do processo.",
           },
           {
             question: "É possível agendar uma conversa inicial para entender o cenário?",
@@ -1251,7 +1251,7 @@ export const siteContent = {
         title: "Deseja um direcionamento estratégico para o seu caso?",
         description:
           "Agende uma consulta para analisarmos os pontos sensíveis do seu cenário e definirmos a melhor estratégia de proteção familiar ou patrimonial.",
-        buttonLabel: "Falar com a especialista",
+        buttonLabel: "Planejar com segurança",
         href: buildWhatsAppHref(
           officePhone,
           "Olá, gostaria de falar com a especialista para receber um direcionamento estratégico sobre meu caso.",
