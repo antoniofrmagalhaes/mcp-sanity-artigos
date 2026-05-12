@@ -701,7 +701,7 @@ export const siteContent = {
     },
     announcementBar: {
       phone: officePhone,
-      email: "contato@nathaliavaladares.adv.br",
+      email: "contato@ncv.adv.br",
     },
     header: {
       logoAlt: "Nathália Valadares Advocacia",
@@ -752,9 +752,9 @@ export const siteContent = {
         ],
       },
       contactItems: [
-        { label: "Horário", value: "Seg-Sex 10:00-18:00" },
+        { label: "Horário", value: "Seg-Sex 09:00 - 18:00" },
         { label: "Telefone", value: officePhone },
-        { label: "Email", value: "contato@nathaliavaladares.adv.br" },
+        { label: "Email", value: "contato@ncv.adv.br" },
         { label: "Localização", value: "Belo Horizonte/MG" },
         { label: "Atendimento", value: "Presencial e online em todo o Brasil" },
       ],
@@ -1106,10 +1106,10 @@ export const siteContent = {
           "Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato, com base em Belo Horizonte/MG e atuação online em todo o Brasil.",
         infoItems: [
           { label: "Telefone", value: "+55 31 9931-8186" },
-          { label: "E-mail", value: "contato@nathaliavaladares.adv.br" },
+          { label: "E-mail", value: "contato@ncv.adv.br" },
           { label: "Localização", value: "Belo Horizonte/MG" },
           { label: "Abrangência", value: "Atendimento presencial e nacional" },
-          { label: "Atendimento", value: "Segunda a sexta, 09h às 18h" },
+          { label: "Atendimento", value: "Segunda a sexta, 09:00 - 18:00" },
           { label: "Resposta", value: "Retorno inicial em até 1 dia útil" },
         ],
         form: {
@@ -1264,7 +1264,7 @@ export const siteContent = {
       infoItems: [
         {
           label: "Atendimento",
-          value: "Consultas entre 10h e 18h, de segunda a sexta.",
+          value: "Consultas entre 09:00 - 18:00, de segunda a sexta.",
         },
         {
           label: "Canal",
@@ -1279,7 +1279,18 @@ export const siteContent = {
           value: "+55 31 9931-8186",
         },
       ],
-      timeSlots: ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"],
+      timeSlots: [
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+      ],
       form: {
         fields: {
           fullName: "Nome completo",
@@ -1327,7 +1338,7 @@ export const siteContent = {
         { label: "Controlador dos dados", value: "Nathália Valadares Advocacia" },
         {
           label: "Canal para direitos do titular",
-          value: "contato@nathaliavaladares.adv.br",
+          value: "contato@ncv.adv.br",
         },
         { label: "Site de referência", value: "nathaliavaladares.adv.br" },
         { label: "Atendimento", value: "Presencial e online em todo o Brasil" },
@@ -1337,7 +1348,7 @@ export const siteContent = {
         eyebrow: "Canal de contato",
         description:
           "Para dúvidas sobre dados pessoais ou para exercer seus direitos de titular, utilize:",
-        primaryValue: "contato@nathaliavaladares.adv.br",
+        primaryValue: "contato@ncv.adv.br",
         secondaryValue: "Atendimento presencial e online em todo o Brasil",
         ctaLabel: "Ir para página de contato",
         ctaHref: "/contato",
@@ -1359,7 +1370,7 @@ export const siteContent = {
             "Para assuntos relacionados a dados pessoais, solicitações de titulares ou dúvidas sobre esta política, utilize o canal:",
           ],
           listItems: [
-            "E-mail: contato@nathaliavaladares.adv.br",
+            "E-mail: contato@ncv.adv.br",
             "Site: nathaliavaladares.adv.br",
             "Atendimento: presencial e online em todo o Brasil.",
           ],
@@ -1443,7 +1454,7 @@ export const siteContent = {
         eyebrow: "Canal de contato",
         description:
           "Para dúvidas sobre estes termos, uso do site ou solicitações relacionadas aos canais digitais, utilize:",
-        primaryValue: "contato@nathaliavaladares.adv.br",
+        primaryValue: "contato@ncv.adv.br",
         secondaryValue: "Atendimento presencial e online em todo o Brasil",
         ctaLabel: "Ir para página de contato",
         ctaHref: "/contato",

@@ -9,7 +9,7 @@ export const officeCity = "Belo Horizonte";
 export const officeState = "MG";
 export const officeCountry = "BR";
 export const officePhone = "+55 31 9931-8186";
-export const officeEmail = "contato@nathaliavaladares.adv.br";
+export const officeEmail = "contato@ncv.adv.br";
 export const linkedinUrl =
   "https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/";
 export const lattesUrl = "http://lattes.cnpq.br/2654924105669407";

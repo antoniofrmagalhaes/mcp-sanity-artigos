@@ -19,7 +19,7 @@ import MobileMenuToggleButton from "@/components/mobile-menu-toggle-button";
 
 const WHATSAPP_HREF =
   "https://wa.me/553199318186?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20conversa%20inicial.";
-const EMAIL_HREF = "mailto:contato@nathaliavaladares.adv.br";
+const EMAIL_HREF = "mailto:contato@ncv.adv.br";
 
 type MobileNavigationDrawerProps = {
   isOpen: boolean;

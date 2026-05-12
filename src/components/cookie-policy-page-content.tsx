@@ -21,7 +21,7 @@ const cookiePolicyContent = {
     eyebrow: "Canal de contato",
     description:
       "Para dúvidas sobre cookies, bases legais e preferências de consentimento, utilize:",
-    primaryValue: "contato@nathaliavaladares.adv.br",
+    primaryValue: "contato@ncv.adv.br",
     secondaryValue: "Atendimento presencial e online em todo o Brasil",
     ctaLabel: "Ir para página de contato",
     ctaHref: "/contato",
