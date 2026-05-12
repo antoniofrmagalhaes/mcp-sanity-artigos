@@ -86,7 +86,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                   className={`group card-shadow-md cursor-pointer border px-6 py-6 text-left transition-all duration-200 ${
                     isActive
                       ? "border-[rgba(201,169,110,0.34)] bg-[var(--color-kicker-contrast)] text-[var(--color-parchment)]"
-                      : "card-surface-document-interactive text-[var(--color-noir)] hover:border-[rgba(201,169,110,0.34)] hover:bg-[var(--color-kicker-contrast)] hover:text-[var(--color-parchment)]"
+                      : "border-[rgba(12,10,8,0.1)] bg-[var(--color-document)] text-[var(--color-noir)] hover:border-[rgba(201,169,110,0.34)] hover:bg-[var(--color-kicker-contrast)] hover:text-[var(--color-parchment)]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-6">
@@ -101,7 +101,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
                         {String(index + 1).padStart(2, "0")}
                       </p>
 
-                      <h2 className="type-card-title mt-4 text-[28px] leading-[0.98] tracking-[-0.04em]">
+                      <h2 className="type-card-title mt-4 text-[28px] leading-[0.98] tracking-[-0.04em] transition-colors duration-200">
                         {service.title}
                       </h2>
 
