@@ -13,7 +13,6 @@ import {
   Shield,
   ChevronRight,
   Headphones,
-  ArrowRight,
 } from "lucide-react";
 import { IoLogoLinkedin, IoLogoWhatsapp, IoMailOutline } from "react-icons/io5";
 import MobileMenuToggleButton from "@/components/mobile-menu-toggle-button";
@@ -137,7 +136,7 @@ export default function MobileNavigationDrawer({
                     href={href}
                     onClick={onClose}
                     tabIndex={isOpen ? 0 : -1}
-                    className={`group flex items-center gap-3 border-b border-[rgba(245,240,232,0.08)] py-3.5 transition-colors duration-200 ${isActive ? "text-[var(--color-gold-highlight)]" : "text-[rgba(245,240,232,0.78)] hover:text-[var(--color-parchment)]"}`}
+                    className={`group flex items-center gap-3 py-3.5 transition-colors duration-200 ${isActive ? "text-[var(--color-gold-highlight)]" : "text-[rgba(245,240,232,0.78)] hover:text-[var(--color-parchment)]"}`}
                   >
                     <Icon
                       className={`h-[17px] w-[17px] shrink-0 transition-colors duration-200 ${isActive ? "text-[var(--color-muted-gold)]" : "text-[rgba(201,169,110,0.6)] group-hover:text-[var(--color-muted-gold)]"}`}
@@ -168,7 +167,7 @@ export default function MobileNavigationDrawer({
                   href={href}
                   onClick={onClose}
                   tabIndex={isOpen ? 0 : -1}
-                  className="group flex items-center gap-3 border-b border-[rgba(245,240,232,0.08)] py-3.5 text-[rgba(245,240,232,0.6)] transition-colors duration-200 hover:text-[rgba(245,240,232,0.88)]"
+                  className="group flex items-center gap-3 py-3.5 text-[rgba(245,240,232,0.6)] transition-colors duration-200 hover:text-[rgba(245,240,232,0.88)]"
                 >
                   <Shield
                     className="h-[17px] w-[17px] shrink-0 text-[rgba(201,169,110,0.5)] transition-colors duration-200 group-hover:text-[var(--color-muted-gold)]"
@@ -196,10 +195,10 @@ export default function MobileNavigationDrawer({
               />
               <div>
                 <p className="text-[13px] font-medium tracking-[0.04em] text-[var(--color-parchment)]">
-                  Atendimento humanizado
+                  Atendimento online e presencial
                 </p>
                 <p className="mt-0.5 text-[12px] leading-[1.5] text-[rgba(245,240,232,0.55)]">
-                  Presencial e online em todo o Brasil
+                  Presencial em Belo Horizonte e online em todo o Brasil
                 </p>
               </div>
             </div>
@@ -209,13 +208,9 @@ export default function MobileNavigationDrawer({
               target="_blank"
               rel="noreferrer"
               tabIndex={isOpen ? 0 : -1}
-              className="group flex w-full items-center justify-between border border-[rgba(201,169,110,0.5)] px-5 py-3.5 text-[11px] font-medium tracking-[0.14em] text-[var(--color-muted-gold)] uppercase transition-colors duration-200 hover:border-[var(--color-muted-gold)] hover:bg-[rgba(201,169,110,0.06)]"
+              className="action-base type-action-label cta-primary-gold w-full"
             >
-              <span>Agendar conversa inicial</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                strokeWidth={1.5}
-              />
+              Agendar conversa inicial
             </a>
           </div>
         </div>
