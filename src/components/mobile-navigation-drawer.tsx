@@ -188,7 +188,7 @@ export default function MobileNavigationDrawer({
             <p className="mb-3 text-[10px] font-medium tracking-[0.2em] text-[var(--color-muted-gold)] uppercase">
               Atendimento
             </p>
-            <div className="flex items-start gap-3 mb-5">
+            <div className="flex items-start gap-3">
               <Headphones
                 className="mt-0.5 h-[17px] w-[17px] shrink-0 text-[var(--color-muted-gold)]"
                 strokeWidth={1.6}
@@ -202,17 +202,20 @@ export default function MobileNavigationDrawer({
                 </p>
               </div>
             </div>
-
-            <a
-              href={WHATSAPP_HREF}
-              target="_blank"
-              rel="noreferrer"
-              tabIndex={isOpen ? 0 : -1}
-              className="action-base type-action-label cta-primary-gold w-full"
-            >
-              Agendar conversa inicial
-            </a>
           </div>
+        </div>
+
+        {/* CTA pinned */}
+        <div className="px-6 pb-4">
+          <a
+            href={WHATSAPP_HREF}
+            target="_blank"
+            rel="noreferrer"
+            tabIndex={isOpen ? 0 : -1}
+            className="action-base type-action-label cta-primary-gold w-full"
+          >
+            Agendar conversa inicial
+          </a>
         </div>
 
         {/* Social footer */}
