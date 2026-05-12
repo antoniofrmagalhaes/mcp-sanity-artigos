@@ -353,13 +353,9 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                           rel="noreferrer noopener"
                           className="card-surface-document-interactive card-shadow-md flex min-h-[320px] flex-col p-7"
                         >
-                          <div className="type-action-label flex flex-wrap gap-3 text-[var(--color-kicker-contrast)] [--type-action-label-tracking:0.18em]">
-                            <span>{article.publishedAt}</span>
-                          </div>
-
                           <h3
                             title={article.title}
-                            className="type-card-title mt-5 overflow-hidden text-[var(--color-noir)] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:4]"
+                            className="type-card-title overflow-hidden text-[var(--color-noir)] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:4]"
                           >
                             {article.title}
                           </h3>
