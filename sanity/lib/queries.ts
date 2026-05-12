@@ -114,7 +114,7 @@ export const featuredArticlesQuery = groq`
   *[
     ${articleSearchFilter} &&
     seo.featured == true
-  ] | order(publication.publishedAt desc, _createdAt desc)[0...7] {
+  ] | order(publication.publishedAt desc, _createdAt desc, _id asc)[0...7] {
     ${articleListProjection}
   }
 `;
@@ -122,8 +122,9 @@ export const featuredArticlesQuery = groq`
 export const articlesListQuery = groq`
   *[
     ${articleSearchFilter} &&
-    (!defined($featuredArticleIds) || !(_id in $featuredArticleIds))
-  ] | order(publication.publishedAt desc, _createdAt desc)[$start...$end] {
+    (!defined($featuredArticleIds) || !(_id in $featuredArticleIds)) &&
+    (!defined($featuredArticleSlugs) || !(slug.current in $featuredArticleSlugs))
+  ] | order(publication.publishedAt desc, _createdAt desc, _id asc)[$start...$end] {
     ${articleListProjection}
   }
 `;
@@ -131,7 +132,8 @@ export const articlesListQuery = groq`
 export const articlesCountQuery = groq`
   count(*[
     ${articleSearchFilter} &&
-    (!defined($featuredArticleIds) || !(_id in $featuredArticleIds))
+    (!defined($featuredArticleIds) || !(_id in $featuredArticleIds)) &&
+    (!defined($featuredArticleSlugs) || !(slug.current in $featuredArticleSlugs))
   ])
 `;
 
@@ -142,7 +144,7 @@ export const articleBySlugQuery = groq`
 `;
 
 export const articleSlugsQuery = groq`
-  *[_type == "article" && defined(slug.current)] | order(publication.publishedAt desc, _createdAt desc) {
+  *[_type == "article" && defined(slug.current)] | order(publication.publishedAt desc, _createdAt desc, _id asc) {
     "slug": slug.current,
     "publishedAt": publication.publishedAt
   }

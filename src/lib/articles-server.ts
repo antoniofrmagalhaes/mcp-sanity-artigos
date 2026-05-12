@@ -110,6 +110,19 @@ function normalizeArticle(item: ArticleQueryItem | null | undefined): ArticleLis
   };
 }
 
+function uniqueArticlesBySlug(items: ArticleListItem[]) {
+  const seenSlugs = new Set<string>();
+
+  return items.filter((item) => {
+    if (seenSlugs.has(item.slug)) {
+      return false;
+    }
+
+    seenSlugs.add(item.slug);
+    return true;
+  });
+}
+
 export function normalizeArticleDetail(
   item: SanityArticle | null | undefined,
 ): ArticleDetail | null {
@@ -169,28 +182,32 @@ export async function getArticlesListFromSanity(input: {
           { search },
           { next: { revalidate: 1800 } },
         );
-    const featuredArticles = (Array.isArray(featuredResult) ? featuredResult : [])
-      .map((item) => normalizeArticle(item))
-      .filter((item): item is ArticleListItem => item !== null)
-      .slice(0, FEATURED_ARTICLES_LIMIT);
+    const featuredArticles = uniqueArticlesBySlug(
+      (Array.isArray(featuredResult) ? featuredResult : [])
+        .map((item) => normalizeArticle(item))
+        .filter((item): item is ArticleListItem => item !== null),
+    ).slice(0, FEATURED_ARTICLES_LIMIT);
     const featuredArticleIds = featuredArticles.map((item) => item.id);
+    const featuredArticleSlugs = featuredArticles.map((item) => item.slug);
 
     const [listResult, listTotal] = await Promise.all([
       sanityClient.fetch<ArticleQueryItem[]>(
         articlesListQuery,
-        { search, start, end, featuredArticleIds },
+        { search, start, end, featuredArticleIds, featuredArticleSlugs },
         { next: { revalidate: 1800 } },
       ),
       sanityClient.fetch<number>(
         articlesCountQuery,
-        { search, featuredArticleIds },
+        { search, featuredArticleIds, featuredArticleSlugs },
         { next: { revalidate: 1800 } },
       ),
     ]);
 
-    const items = (Array.isArray(listResult) ? listResult : [])
-      .map((item) => normalizeArticle(item))
-      .filter((item): item is ArticleListItem => item !== null);
+    const items = uniqueArticlesBySlug(
+      (Array.isArray(listResult) ? listResult : [])
+        .map((item) => normalizeArticle(item))
+        .filter((item): item is ArticleListItem => item !== null),
+    );
     const total = listTotal + featuredArticles.length;
     const loadedCount = start + items.length;
 

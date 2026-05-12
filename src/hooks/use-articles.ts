@@ -29,6 +29,20 @@ type UseArticlesResult = {
   loadMore: () => Promise<void>;
 };
 
+function mergeUniqueArticlesBySlug(currentItems: ArticleListItem[], nextItems: ArticleListItem[]) {
+  const existingSlugs = new Set(currentItems.map((item) => item.slug));
+  const uniqueNextItems = nextItems.filter((item) => {
+    if (existingSlugs.has(item.slug)) {
+      return false;
+    }
+
+    existingSlugs.add(item.slug);
+    return true;
+  });
+
+  return [...currentItems, ...uniqueNextItems];
+}
+
 export function useArticles(query: string, initialData?: ArticlesResponse): UseArticlesResult {
   const [featuredArticles, setFeaturedArticles] = useState<ArticleListItem[]>(
     initialData?.featuredArticles ?? [],
@@ -141,7 +155,7 @@ export function useArticles(query: string, initialData?: ArticlesResponse): UseA
 
     try {
       const data = await fetchArticles(currentPage + 1);
-      setArticles((currentItems) => [...currentItems, ...data.items]);
+      setArticles((currentItems) => mergeUniqueArticlesBySlug(currentItems, data.items));
       setTotal(data.total);
       setHasMore(data.hasMore);
       setCurrentPage(data.page);
