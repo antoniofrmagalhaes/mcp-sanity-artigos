@@ -353,27 +353,31 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                           rel="noreferrer noopener"
                           className="card-surface-document-interactive card-shadow-md flex min-h-[320px] flex-col p-7"
                         >
+                          {article.topics.length > 0 ? (
+                            <div>
+                              {article.topics.length <= 1 ? (
+                                <p className="type-card-body text-[rgba(12,10,8,0.72)]">
+                                  {article.topics[0]}
+                                </p>
+                              ) : (
+                                <p className="type-card-body text-[rgba(12,10,8,0.72)]">
+                                  {article.topics[0]}{" "}
+                                  <span className="font-medium text-[var(--color-kicker-contrast)]">
+                                    +{article.topics.length - 1}
+                                  </span>
+                                </p>
+                              )}
+                            </div>
+                          ) : null}
+
                           <h3
                             title={article.title}
-                            className="type-card-title overflow-hidden text-[var(--color-noir)] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:4]"
+                            className="type-card-title mt-5 overflow-hidden text-[var(--color-noir)] [--type-card-title-size:clamp(1.125rem,2.6vw,1.375rem)] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:4]"
                           >
                             {article.title}
                           </h3>
 
-                          <div className="mt-5 flex-1">
-                            {article.topics.length <= 1 ? (
-                              <p className="type-card-body text-[rgba(12,10,8,0.72)]">
-                                {article.topics[0] ?? ""}
-                              </p>
-                            ) : (
-                              <p className="type-card-body text-[rgba(12,10,8,0.72)]">
-                                {article.topics[0]}{" "}
-                                <span className="font-medium text-[var(--color-kicker-contrast)]">
-                                  +{article.topics.length - 1}
-                                </span>
-                              </p>
-                            )}
-                          </div>
+                          <div className="flex-1" />
 
                           <div className="mt-6 space-y-4">
                             <p className="type-action-label text-[rgba(12,10,8,0.56)] [--type-action-label-tracking:0.14em]">
