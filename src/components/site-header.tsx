@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Outfit } from "next/font/google";
+import { Sora } from "next/font/google";
 import { useEffect, useState } from "react";
 import Logo from "@/components/logo";
 import MobileMenuToggleButton from "@/components/mobile-menu-toggle-button";
 import MobileNavigationDrawer from "@/components/mobile-navigation-drawer";
 import { siteContent } from "@/content/site-content";
 
-const outfit = Outfit({
+const sora = Sora({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
 });
@@ -52,7 +52,7 @@ export default function SiteHeader() {
         isTransparentHeader
           ? "border-b border-transparent bg-transparent shadow-none backdrop-blur-0"
           : "border-b border-white/10 bg-[#0c0a08]/72 shadow-[0_18px_42px_rgba(0,0,0,0.18)] backdrop-blur-md",
-        outfit.className,
+        sora.className,
       ].join(" ")}
     >
       <div className="mx-auto grid h-full w-full max-w-[1336px] grid-cols-[minmax(180px,1fr)_auto_minmax(180px,1fr)] items-center gap-8 px-4 sm:px-5 md:px-6 lg:px-10 max-[1024px]:flex max-[1024px]:justify-between">

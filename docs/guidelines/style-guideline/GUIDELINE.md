@@ -32,12 +32,12 @@ Do not introduce bright or saturated brand colors.
 | Role             | Size             | Line Height      | Tracking               | Family               |
 | ---------------- | ---------------- | ---------------- | ---------------------- | -------------------- |
 | `section-title`  | `52px` to `58px` | `0.9` to `0.96`  | `-0.04em` to `-0.05em` | `Cormorant Garamond` |
-| `section-body`   | `18px` to `19px` | `1.6` to `1.75`  | neutral                | `Outfit`             |
-| `paragraph-body` | `15px` to `17px` | `1.45` to `1.8`  | neutral                | `Outfit`             |
-| `card-title`     | `23px` to `35px` | `0.95` to `1.05` | `-0.03em` to `-0.04em` | usually `Outfit`     |
-| `card-body`      | `14px` to `16px` | `1.28` to `1.7`  | neutral                | `Outfit`             |
-| `action-label`   | `13px` to `15px` | `1.4` to `1.65`  | `0.08em` to `0.16em`   | `Outfit`             |
-| `kicker`         | `10px`           | default          | `0.2em`                | `Outfit`             |
+| `section-body`   | `18px` to `19px` | `1.6` to `1.75`  | neutral                | `Sora`               |
+| `paragraph-body` | `15px` to `17px` | `1.45` to `1.8`  | neutral                | `Sora`               |
+| `card-title`     | `23px` to `35px` | `0.95` to `1.05` | `-0.03em` to `-0.04em` | usually `Sora`       |
+| `card-body`      | `14px` to `16px` | `1.28` to `1.7`  | neutral                | `Sora`               |
+| `action-label`   | `13px` to `15px` | `1.4` to `1.65`  | `0.08em` to `0.16em`   | `Sora`               |
+| `kicker`         | `10px`           | default          | `0.2em`                | `Sora`               |
 
 - Serif is default for major headings, featured titles, and editorial emphasis.
 - Sans is default for body, metadata, labels, navigation, forms, and utility content.

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --font-family-sans: var(--font-outfit), Helvetica, Arial, var(--font-arpona-sans), sans-serif;
+  --font-family-sans: var(--font-sora), Helvetica, Arial, var(--font-arpona-sans), sans-serif;
   --font-family-serif: var(--font-family-sans);
   --font-weight-regular: 400;
   --font-weight-medium: 500;

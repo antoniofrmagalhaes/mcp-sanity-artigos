@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Outfit } from "next/font/google";
+import { Sora } from "next/font/google";
 import { Suspense } from "react";
 import CookieConsentBanner from "@/components/cookie-consent-banner";
 import TrackingLoader from "@/components/tracking-loader.client";
@@ -20,10 +20,10 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 
-const outfit = Outfit({
+const sora = Sora({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-outfit",
+  variable: "--font-sora",
 });
 
 const arponaSans = localFont({
@@ -107,7 +107,7 @@ export default function RootLayout({
       lang="pt-BR"
       data-pattern-preview="identidade-visual"
       data-pattern-parallax="true"
-      className={`${outfit.variable} ${arponaSans.variable}`}
+      className={`${sora.variable} ${arponaSans.variable}`}
     >
       <body className="min-h-screen overflow-x-hidden">
         <Suspense fallback={null}>

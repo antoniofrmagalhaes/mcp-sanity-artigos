@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Cormorant_Garamond, Sora } from "next/font/google";
 import { siteContent } from "@/content/site-content";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -8,7 +8,7 @@ const cormorantGaramond = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
-const outfit = Outfit({
+const sora = Sora({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
 });
@@ -38,7 +38,7 @@ export default function Logo({ className, href = "/", size = "header" }: LogoPro
     <Link
       href={href}
       aria-label={siteContent.layout.header.logoAlt}
-      className={["block w-fit text-left", outfit.className, className].filter(Boolean).join(" ")}
+      className={["block w-fit text-left", sora.className, className].filter(Boolean).join(" ")}
     >
       <div
         className={[
