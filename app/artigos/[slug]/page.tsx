@@ -384,15 +384,17 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const summaryItems: SummaryItem[] = article.sections
-    .map((section) => ({
-      label: `${section.number}. ${section.title.toLowerCase()}.`,
-      href: `#${section.id}`,
-    }))
-    .concat({
-      label: `${article.sections.length + 1}. referências.`,
-      href: "#sec-referencias",
-    });
+  const hasReferences = article.referencesNormalized.length > 0;
+  const sectionSummaryItems: SummaryItem[] = article.sections.map((section) => ({
+    label: `${section.number}. ${section.title.toLowerCase()}.`,
+    href: `#${section.id}`,
+  }));
+  const summaryItems: SummaryItem[] = hasReferences
+    ? sectionSummaryItems.concat({
+        label: `${article.sections.length + 1}. referências.`,
+        href: "#sec-referencias",
+      })
+    : sectionSummaryItems;
 
   const sideNavItems = summaryItems.map((item) => ({ href: item.href, label: item.label }));
   const articleUrl = `${siteUrl}/artigos/${article.slug}`;
@@ -536,24 +538,26 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               </section>
             ) : null}
 
-            <section
-              id="sec-referencias"
-              className="mt-14 border-t border-[rgba(12,10,8,0.14)] pt-8"
-            >
-              <h3 className="type-card-title uppercase text-[var(--color-noir)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
-                {article.sections.length + 1} REFERÊNCIAS
-              </h3>
-              <div className="mt-5 space-y-5">
-                {article.referencesNormalized.map((item) => (
-                  <p
-                    key={item.text}
-                    className="type-paragraph-body break-words text-[var(--color-noir)] [--type-paragraph-body-line-height:1.4] [overflow-wrap:anywhere]"
-                  >
-                    {renderTextWithMatches(item.text, item.matches)}
-                  </p>
-                ))}
-              </div>
-            </section>
+            {hasReferences ? (
+              <section
+                id="sec-referencias"
+                className="mt-14 border-t border-[rgba(12,10,8,0.14)] pt-8"
+              >
+                <h3 className="type-card-title uppercase text-[var(--color-noir)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.02em]">
+                  {article.sections.length + 1} REFERÊNCIAS
+                </h3>
+                <div className="mt-5 space-y-5">
+                  {article.referencesNormalized.map((item) => (
+                    <p
+                      key={item.text}
+                      className="type-paragraph-body break-words text-[var(--color-noir)] [--type-paragraph-body-line-height:1.4] [overflow-wrap:anywhere]"
+                    >
+                      {renderTextWithMatches(item.text, item.matches)}
+                    </p>
+                  ))}
+                </div>
+              </section>
+            ) : null}
           </article>
         </div>
       </section>
