@@ -495,7 +495,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     <h2
                       key={`${block.id}-${block.number}-${block.title}`}
                       id={block.id}
-                      className="type-card-title break-words uppercase text-[var(--color-noir)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.01em] [overflow-wrap:anywhere]"
+                      className="type-card-title break-words text-[var(--color-noir)] [--type-card-title-line-height:1.2] [--type-card-title-size:clamp(1.125rem,2.4vw,1.375rem)] [--type-card-title-tracking:0.01em] [overflow-wrap:anywhere]"
                     >
                       <span className="mr-3">{block.number}</span>
                       {block.title}
