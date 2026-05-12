@@ -48,11 +48,11 @@ export default function MediaAppearancesPage() {
               Prova institucional
             </p>
             <h2 className="type-section-title mt-4 text-[var(--color-noir)]">
-              Aparições editoriais que ampliam a relevância da atuação
+              Quando o assunto é família e sucessões, a mídia chama o escritório Campos Valadares
             </h2>
             <p className="type-section-body mt-5 max-w-[680px] text-[rgba(12,10,8,0.7)]">
-              Esta página reúne entrevistas, reportagens e vídeos usados como sinais públicos de
-              autoridade, recorrência temática e presença institucional.
+              Acompanhe as participações da Dra. Nathália de Campos Valadares em entrevistas e
+              reportagens sobre inventário, divórcio, herança e muito mais.
             </p>
           </div>
           <MediaAppearancesList items={content.items} />
