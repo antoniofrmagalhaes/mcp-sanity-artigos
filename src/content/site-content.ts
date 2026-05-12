@@ -1108,7 +1108,7 @@ export const siteContent = {
           { label: "Telefone", value: "+55 31 9931-8186" },
           { label: "E-mail", value: "contato@nathaliavaladares.adv.br" },
           { label: "Localização", value: "Belo Horizonte/MG" },
-          { label: "Abrangência", value: "Atendimento presencial e nacional" },
+          { label: "Abrangência", value: "Atendimento nacional" },
           { label: "Atendimento", value: "Segunda a sexta, 09:00 - 18:00" },
           { label: "Resposta", value: "Retorno inicial em até 1 dia útil" },
         ],
