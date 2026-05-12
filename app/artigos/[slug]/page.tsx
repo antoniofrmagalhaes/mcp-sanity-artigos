@@ -60,8 +60,13 @@ function getPortableTextPlain(blocks: ArticlePortableTextBlock[]) {
 function normalizeReferenceMatches(references: ArticleReference[]) {
   const urlRegex = /https?:\/\/[^\s)]+/g;
 
-  return references.map((reference) => {
-    const text = reference.text;
+  return references.flatMap((reference) => {
+    const text = reference.text?.trim();
+
+    if (!text) {
+      return [];
+    }
+
     const autoMatches = text.match(urlRegex) ?? [];
     const matches = Array.isArray(reference.matches)
       ? reference.matches
@@ -153,7 +158,7 @@ function flattenSectionBlocks(sections: ArticleSection[]) {
 function normalizeArticle(item: SanityArticle | null | undefined): ArticlePageData | null {
   const detail = normalizeArticleDetail(item ?? null);
 
-  if (!detail || !item || !Array.isArray(item.footnotes) || !Array.isArray(item.references)) {
+  if (!detail || !item || !Array.isArray(item.footnotes)) {
     return null;
   }
 

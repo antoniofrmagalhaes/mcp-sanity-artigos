@@ -107,7 +107,7 @@ export type ArticleFootnote = {
 export type ArticleReference = {
   _key?: string;
   label?: string;
-  text: string;
+  text?: string;
   matches?: Array<{
     _key?: string;
     pattern: string;

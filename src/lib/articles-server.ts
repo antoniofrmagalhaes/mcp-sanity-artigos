@@ -119,8 +119,7 @@ export function normalizeArticleDetail(
     !listItem ||
     !item?.frontMatter ||
     !Array.isArray(item.sections) ||
-    !Array.isArray(item.footnotes) ||
-    !Array.isArray(item.references)
+    !Array.isArray(item.footnotes)
   ) {
     return null;
   }
@@ -131,7 +130,7 @@ export function normalizeArticleDetail(
     publication: item.publication ?? {},
     sections: item.sections,
     footnotes: item.footnotes,
-    references: item.references,
+    references: Array.isArray(item.references) ? item.references : [],
   };
 }
 

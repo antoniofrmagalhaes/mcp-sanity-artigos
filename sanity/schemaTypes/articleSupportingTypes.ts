@@ -192,7 +192,9 @@ export const articleHeroType = defineType({
       type: "string",
       validation: (rule) =>
         rule.custom((value, context) => {
-          const hasImage = Boolean((context.parent as { coverImage?: unknown } | undefined)?.coverImage);
+          const hasImage = Boolean(
+            (context.parent as { coverImage?: unknown } | undefined)?.coverImage,
+          );
           if (hasImage && !value) {
             return "Informe o texto alternativo quando houver imagem de capa.";
           }
@@ -448,7 +450,7 @@ export const articleReferenceType = defineType({
       title: "Texto",
       type: "text",
       rows: 4,
-      validation: (rule) => rule.required().min(20),
+      validation: (rule) => rule.min(20),
     }),
     defineField({
       name: "matches",

@@ -107,7 +107,6 @@ export const articleType = defineType({
       name: "references",
       title: "Referencias",
       type: "array",
-      validation: (rule) => rule.required().min(3),
       of: [defineArrayMember({ type: "articleReference" })],
     }),
   ],
