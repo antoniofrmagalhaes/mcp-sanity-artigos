@@ -69,7 +69,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
 
           <h1 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h1>
 
-          <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_320px] lg:items-center lg:gap-12">
+          <div className="mt-5 grid gap-14 lg:grid-cols-[1fr_320px] lg:items-center lg:gap-40">
             <p className="type-section-body text-[rgba(12,10,8,0.74)]">{content.description}</p>
 
             <Link
