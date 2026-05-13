@@ -1229,22 +1229,22 @@ export const siteContent = {
         ],
         steps: [
           {
-            eyebrow: "01 · Diagnóstico",
+            eyebrow: "01 · DIAGNÓSTICO",
             title: "Mapeamento minucioso de fatos, riscos e ativos",
             description:
-              "Mapeamento minucioso de fatos, riscos e ativos para organizar uma direção juridicamente segura desde o primeiro contato.",
+              "O primeiro contato visa entender o que está em jogo, identificar os riscos reais e organizar uma direção juridicamente segura.",
           },
           {
-            eyebrow: "02 · Estratégia",
+            eyebrow: "02 · ESTRATÉGIA",
             title: "Definição do caminho mais consistente",
             description:
-              "Definição do caminho mais consistente, seja via negociação extrajudicial, organização preventiva ou medida judicial de alta complexidade.",
+              "Negociação extrajudicial, organização preventiva ou medida judicial. O caminho escolhido é o que melhor protege você, não o mais fácil.",
           },
           {
-            eyebrow: "03 · Condução",
+            eyebrow: "03 · CONDUÇÃO",
             title: "Acompanhamento próximo e transparente",
             description:
-              "Acompanhamento próximo e transparente em todas as fases, com foco em previsibilidade técnica e proteção do seu patrimônio.",
+              "Você não fica no escuro. Em cada fase do processo, sabe o que está acontecendo, o por quê, e o que vem a seguir.",
           },
         ],
       },
