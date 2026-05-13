@@ -7,6 +7,8 @@ import { siteContent } from "@/content/site-content";
 import { getSectionBackgroundClassName, type SectionBackgroundStyle } from "./site-style";
 
 const SERVICES_CTA_BACKGROUND_IMAGE = "/images/servicos/cta-direcionamento-estrategico.png";
+const SERVICES_INTRO_CTA_HREF =
+  "https://wa.me/553199318186?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20meu%20caso.";
 
 function getSelectedService(slug: string) {
   const services = siteContent.pages.services.items;
@@ -58,7 +60,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
       className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
     >
       <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
-        <div className="max-w-[860px]">
+        <div>
           <div>
             <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
               {content.eyebrow}
@@ -67,9 +69,19 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
 
           <h1 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h1>
 
-          <p className="type-section-body mt-5 max-w-[760px] text-[rgba(12,10,8,0.74)]">
-            {content.description}
-          </p>
+          <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,760px)_1fr] lg:items-start">
+            <p className="type-section-body text-[rgba(12,10,8,0.74)]">{content.description}</p>
+
+            <Link
+              href={SERVICES_INTRO_CTA_HREF}
+              target="_blank"
+              rel="noreferrer"
+              className="action-base type-action-label cta-solid-dark button-shadow-pressable w-full px-8 py-4 sm:w-fit lg:justify-self-start"
+            >
+              Conversar sobre meu caso
+              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+            </Link>
+          </div>
         </div>
 
         <div className="mt-12 grid gap-5 md:gap-6 lg:grid-cols-[0.92fr_1.08fr]">
