@@ -43,14 +43,14 @@ export default function MediaAppearancesPage() {
 
       <section className="py-16 sm:py-18 md:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
-          <div className="max-w-[960px]">
+          <div className="">
             <p className="type-kicker-centered text-[var(--color-kicker-contrast)]">
               Prova institucional
             </p>
             <h2 className="type-section-title mt-4 text-[var(--color-noir)]">
               Quando o assunto é família e sucessões, a mídia chama o escritório Campos Valadares
             </h2>
-            <p className="type-section-body mt-5 max-w-[960px] text-[rgba(12,10,8,0.7)]">
+            <p className="type-section-body mt-5  text-[rgba(12,10,8,0.7)]">
               Acompanhe as participações da Dra. Nathália de Campos Valadares em entrevistas e
               reportagens sobre inventário, divórcio, herança e muito mais.
             </p>
