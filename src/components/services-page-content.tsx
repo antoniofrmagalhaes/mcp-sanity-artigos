@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { siteContent } from "@/content/site-content";
+import HomeSectionDivider from "./home-section-divider";
 import { getSectionBackgroundClassName, type SectionBackgroundStyle } from "./site-style";
 
 const SERVICES_CTA_BACKGROUND_IMAGE = "/images/servicos/cta-direcionamento-estrategico.png";
@@ -55,12 +56,14 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
     }
   };
 
+  const sectionBackgroundClassName = getSectionBackgroundClassName(backgroundStyle);
+
   return (
-    <section
-      className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
-    >
-      <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
-        <div>
+    <>
+      <section
+        className={`${sectionBackgroundClassName} pt-16 pb-8 sm:pt-18 sm:pb-9 md:pt-20 md:pb-10 lg:pt-24 lg:pb-12`.trim()}
+      >
+        <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
           <div>
             <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
               {content.eyebrow}
@@ -83,115 +86,124 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
             </Link>
           </div>
         </div>
+      </section>
 
-        <div className="mt-12 grid gap-5 md:gap-6 lg:grid-cols-[0.92fr_1.08fr]">
-          <div className="grid gap-5 md:gap-6">
-            {services.map((service, index) => {
-              const isActive = service.slug === selectedService.slug;
+      <HomeSectionDivider />
 
-              return (
-                <button
-                  key={service.slug}
-                  type="button"
-                  onClick={() => handleSelect(service.slug)}
-                  aria-pressed={isActive}
-                  className={`group card-shadow-md cursor-pointer border px-6 py-6 text-left transition-all duration-200 ${
-                    isActive
-                      ? "border-[rgba(201,169,110,0.34)] bg-[var(--color-kicker-contrast)] text-[var(--color-parchment)]"
-                      : "border-[rgba(12,10,8,0.1)] bg-[var(--color-document)] text-[var(--color-noir)] hover:border-[rgba(201,169,110,0.34)] hover:bg-[var(--color-kicker-contrast)] hover:text-[var(--color-parchment)]"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-6">
-                    <div>
-                      <p
-                        className={`text-[12px] font-medium uppercase tracking-[0.24em] ${
-                          isActive
-                            ? "text-[var(--color-gold-highlight)]"
-                            : "text-[var(--color-kicker-contrast)] transition-colors duration-200 group-hover:text-[var(--color-gold-highlight)]"
-                        }`}
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </p>
+      <section
+        aria-label="Serviços disponíveis"
+        className={`${sectionBackgroundClassName} pt-8 pb-16 sm:pt-9 sm:pb-18 md:pt-10 md:pb-20 lg:pt-12 lg:pb-24`.trim()}
+      >
+        <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
+          <div className="grid gap-5 md:gap-6 lg:grid-cols-[0.92fr_1.08fr]">
+            <div className="grid gap-5 md:gap-6">
+              {services.map((service, index) => {
+                const isActive = service.slug === selectedService.slug;
 
-                      <h2 className="type-card-title mt-4 text-[28px] leading-[0.98] tracking-[-0.04em] transition-colors duration-200">
-                        {service.title}
-                      </h2>
-
-                      <p
-                        className={`type-card-body mt-4 max-w-[460px] text-[16px] leading-[1.6] ${
-                          isActive
-                            ? "text-[rgba(245,240,232,0.86)]"
-                            : "text-[rgba(12,10,8,0.7)] transition-colors duration-200 group-hover:text-[rgba(245,240,232,0.86)]"
-                        }`}
-                      >
-                        {service.description}
-                      </p>
-                    </div>
-
-                    <ArrowRight
-                      className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
-                        isActive
-                          ? "translate-x-1 text-[var(--color-gold-highlight)]"
-                          : "text-[var(--color-kicker-contrast)] group-hover:translate-x-1 group-hover:text-[var(--color-gold-highlight)]"
-                      }`}
-                      strokeWidth={1.8}
-                    />
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          <article
-            id="detalhes-servico"
-            className="card-shadow-md relative overflow-hidden border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] px-6 py-8 text-[var(--color-parchment)] lg:px-10 lg:py-10"
-          >
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(245,240,232,0.04),rgba(12,10,8,0.18))]" />
-
-            <div className="relative">
-              <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
-                {content.detailEyebrow}
-              </p>
-
-              <h2 className="type-section-title mt-4 max-w-[680px] text-[var(--color-parchment)]">
-                {selectedService?.title ?? content.detailFallbackLabel}
-              </h2>
-
-              <h3 className="mt-8 max-w-[640px] text-[24px] leading-[1.12] tracking-[-0.03em] text-[var(--color-gold-highlight)]">
-                {selectedService.detailTitle}
-              </h3>
-
-              <p className="type-section-body mt-5 max-w-[700px] text-[rgba(245,240,232,0.82)]">
-                {selectedService.detailDescription}
-              </p>
-
-              <div className="mt-10 grid gap-4">
-                {selectedService.highlights.map((highlight) => (
-                  <div
-                    key={highlight}
-                    className="border-l border-[rgba(201,169,110,0.52)] pl-4 text-[15px] leading-[1.55] text-[rgba(245,240,232,0.88)]"
+                return (
+                  <button
+                    key={service.slug}
+                    type="button"
+                    onClick={() => handleSelect(service.slug)}
+                    aria-pressed={isActive}
+                    className={`group card-shadow-md cursor-pointer border px-6 py-6 text-left transition-all duration-200 ${
+                      isActive
+                        ? "border-[rgba(201,169,110,0.34)] bg-[var(--color-kicker-contrast)] text-[var(--color-parchment)]"
+                        : "border-[rgba(12,10,8,0.1)] bg-[var(--color-document)] text-[var(--color-noir)] hover:border-[rgba(201,169,110,0.34)] hover:bg-[var(--color-kicker-contrast)] hover:text-[var(--color-parchment)]"
+                    }`}
                   >
-                    {highlight}
-                  </div>
-                ))}
-              </div>
+                    <div className="flex items-center justify-between gap-6">
+                      <div>
+                        <p
+                          className={`text-[12px] font-medium uppercase tracking-[0.24em] ${
+                            isActive
+                              ? "text-[var(--color-gold-highlight)]"
+                              : "text-[var(--color-kicker-contrast)] transition-colors duration-200 group-hover:text-[var(--color-gold-highlight)]"
+                          }`}
+                        >
+                          {String(index + 1).padStart(2, "0")}
+                        </p>
 
-              <div className="mt-10">
-                <Link
-                  href={selectedService.cta.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="action-base type-action-label action-text-warm"
-                >
-                  {selectedService.cta.label}
-                  <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-                </Link>
-              </div>
+                        <h2 className="type-card-title mt-4 text-[28px] leading-[0.98] tracking-[-0.04em] transition-colors duration-200">
+                          {service.title}
+                        </h2>
+
+                        <p
+                          className={`type-card-body mt-4 max-w-[460px] text-[16px] leading-[1.6] ${
+                            isActive
+                              ? "text-[rgba(245,240,232,0.86)]"
+                              : "text-[rgba(12,10,8,0.7)] transition-colors duration-200 group-hover:text-[rgba(245,240,232,0.86)]"
+                          }`}
+                        >
+                          {service.description}
+                        </p>
+                      </div>
+
+                      <ArrowRight
+                        className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
+                          isActive
+                            ? "translate-x-1 text-[var(--color-gold-highlight)]"
+                            : "text-[var(--color-kicker-contrast)] group-hover:translate-x-1 group-hover:text-[var(--color-gold-highlight)]"
+                        }`}
+                        strokeWidth={1.8}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
             </div>
-          </article>
+
+            <article
+              id="detalhes-servico"
+              className="card-shadow-md relative overflow-hidden border border-[rgba(245,240,232,0.16)] bg-[var(--color-dark-brown)] px-6 py-8 text-[var(--color-parchment)] lg:px-10 lg:py-10"
+            >
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(245,240,232,0.04),rgba(12,10,8,0.18))]" />
+
+              <div className="relative">
+                <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
+                  {content.detailEyebrow}
+                </p>
+
+                <h2 className="type-section-title mt-4 max-w-[680px] text-[var(--color-parchment)]">
+                  {selectedService?.title ?? content.detailFallbackLabel}
+                </h2>
+
+                <h3 className="mt-8 max-w-[640px] text-[24px] leading-[1.12] tracking-[-0.03em] text-[var(--color-gold-highlight)]">
+                  {selectedService.detailTitle}
+                </h3>
+
+                <p className="type-section-body mt-5 max-w-[700px] text-[rgba(245,240,232,0.82)]">
+                  {selectedService.detailDescription}
+                </p>
+
+                <div className="mt-10 grid gap-4">
+                  {selectedService.highlights.map((highlight) => (
+                    <div
+                      key={highlight}
+                      className="border-l border-[rgba(201,169,110,0.52)] pl-4 text-[15px] leading-[1.55] text-[rgba(245,240,232,0.88)]"
+                    >
+                      {highlight}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-10">
+                  <Link
+                    href={selectedService.cta.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="action-base type-action-label action-text-warm"
+                  >
+                    {selectedService.cta.label}
+                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
