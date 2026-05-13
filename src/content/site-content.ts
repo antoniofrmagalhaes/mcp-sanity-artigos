@@ -816,24 +816,24 @@ export const siteContent = {
         title: "Direito de Família e Sucessões com atuação ampla e qualificada",
         items: [
           {
-            title: "Dinâmicas familiares conduzidas com precisão jurídica",
+            title: "Medo de perder os filhos ou o que construiu no casamento?",
             description:
-              "Divórcio, guarda, convivência e alimentos tratados com rigor técnico e sensibilidade estratégica.",
+              "Divórcio, guarda e pensão conduzidos com firmeza para você não perder o que é seu.",
           },
           {
-            title: "Sucessão patrimonial com previsibilidade e estrutura",
+            title: "A herança virou briga entre irmãos?",
             description:
-              "Organização jurídica voltada à redução de conflitos, à preservação do patrimônio e continuidade dos negócios.",
+              "Inventário e sucessão organizados para preservar o patrimônio e o legado da família.",
           },
           {
-            title: "Definição de estratégias em cenários de alta complexidade",
+            title: "Seu caso é complicado e você já ouviu que não tem saída?",
             description:
-              "Condução de casos que exigem conhecimento aprofundado e tomada de decisão qualificada.",
+              "Casos difíceis são a especialidade. Quanto mais complexo, mais estratégia e menos improvisação.",
           },
           {
-            title: "Planejamento patrimonial para continuidade e proteção",
+            title: "Quer proteger o que tem antes que um conflito decida por você?",
             description:
-              "Estruturação jurídica orientada à proteção do patrimônio e à perpetuidade da empresa.",
+              "Planejamento patrimonial e holding para quem quer segurança agora, não remédio depois.",
           },
         ],
         cta: {
