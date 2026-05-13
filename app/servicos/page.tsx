@@ -19,7 +19,7 @@ export default function ServicesPage() {
   ]);
 
   return (
-    <div className="pattern-surface pt-21">
+    <div className="bg-[var(--color-background)] pt-21">
       <SeoJsonLd data={breadcrumbSchema} />
       <ServicesPageContent />
     </div>

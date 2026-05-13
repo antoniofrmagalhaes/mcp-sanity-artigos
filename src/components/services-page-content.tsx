@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { siteContent } from "@/content/site-content";
-import HomeSectionDivider from "./home-section-divider";
 import { getSectionBackgroundClassName, type SectionBackgroundStyle } from "./site-style";
 
 const SERVICES_CTA_BACKGROUND_IMAGE = "/images/servicos/cta-direcionamento-estrategico.png";
@@ -60,39 +59,43 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
 
   return (
     <>
-      <section
-        className={`${sectionBackgroundClassName} pt-16 pb-8 sm:pt-18 sm:pb-9 md:pt-20 md:pb-10 lg:pt-24 lg:pb-12`.trim()}
-      >
+      <section className="bg-[var(--color-dark-brown)] py-16 sm:py-18 md:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
-          <div>
-            <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
-              {content.eyebrow}
-            </p>
+          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-14">
+            <div className="max-w-[860px]">
+              <p className="type-kicker-centered text-left text-[var(--color-muted-gold)]">
+                {content.eyebrow}
+              </p>
+              <h1 className="type-section-title mt-4 max-w-[760px] text-[var(--color-parchment)]">
+                {content.title}
+              </h1>
+              <p className="type-section-body mt-5 max-w-[680px] text-[rgba(245,240,232,0.78)]">
+                {content.description}
+              </p>
+            </div>
+
+            <div className="w-full border border-[rgba(245,240,232,0.18)] bg-[rgba(245,240,232,0.04)] p-6 shadow-[var(--card-shadow-md)] backdrop-blur-sm lg:w-[480px] lg:justify-self-end">
+              <p className="type-action-label text-[var(--color-muted-gold)] [--type-action-label-tracking:0.22em]">
+                Atendimento
+              </p>
+              <Link
+                href={SERVICES_INTRO_CTA_HREF}
+                target="_blank"
+                rel="noreferrer"
+                className="action-base type-action-label cta-primary-gold mt-3 w-full justify-center whitespace-nowrap px-6 py-4"
+              >
+                Conversar sobre meu caso
+                <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+              </Link>
+            </div>
           </div>
-
-          <h1 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h1>
-
-          <div className="mt-5 grid gap-14 lg:grid-cols-[1fr_320px] lg:items-center lg:gap-40">
-            <p className="type-section-body text-[rgba(12,10,8,0.74)]">{content.description}</p>
-
-            <Link
-              href={SERVICES_INTRO_CTA_HREF}
-              target="_blank"
-              rel="noreferrer"
-              className="action-base type-action-label cta-primary-gold justify-self-start whitespace-nowrap lg:justify-self-end"
-            >
-              Conversar sobre meu caso
-              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-            </Link>
-          </div>
+          <div className="mt-12 h-px w-full bg-[linear-gradient(90deg,var(--color-muted-gold),rgba(201,169,110,0))] md:mt-14" />
         </div>
       </section>
 
-      <HomeSectionDivider />
-
       <section
         aria-label="Serviços disponíveis"
-        className={`${sectionBackgroundClassName} pt-8 pb-16 sm:pt-9 sm:pb-18 md:pt-10 md:pb-20 lg:pt-12 lg:pb-24`.trim()}
+        className={`${sectionBackgroundClassName} pt-16 pb-16 sm:pt-18 sm:pb-18 md:pt-20 md:pb-20 lg:pt-24 lg:pb-24`.trim()}
       >
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
           <div className="grid gap-5 md:gap-6 lg:grid-cols-[0.92fr_1.08fr]">

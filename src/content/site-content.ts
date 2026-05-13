@@ -774,7 +774,7 @@ export const siteContent = {
         emphasizedTitle: "Clareza jurídica.",
         descriptionLines: [
           "Advocacia especializada em Direito de Família, Sucessões e Planejamento Patrimonial.",
-          "Atuação presencial em Belo Horizonte e online em todo o país.",
+          "Sede em Belo Horizonte com atuação em todo o país.",
         ],
         primaryCta: {
           label: "conversar sobre meu caso",
