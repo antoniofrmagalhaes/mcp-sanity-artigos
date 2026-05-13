@@ -25,6 +25,9 @@
         --radius-xxl: 30px;
         --radius-pill: 100px;
         --radius-full: 9999px;
+        --shadow-light-edge:
+          inset 0 0.5px 0 rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.25);
+        --shadow-focus-blue: 0 0 0 1px rgba(0, 153, 255, 0.15);
         --display: "Mona Sans", "Geist", "Inter", Arial, sans-serif;
         --body: "Sora", "Inter Variable", "Inter", Arial, sans-serif;
       }
@@ -150,12 +153,47 @@
         color: var(--ink);
       }
 
+      .b-secondary,
+      .b-icon-circle {
+        box-shadow: var(--shadow-light-edge);
+      }
+
       .b-translucent {
         min-height: auto;
         border-radius: var(--radius-xxl);
         padding: 8px 14px;
         background: var(--surface-2);
         color: var(--ink);
+      }
+
+      .b-state-hover.b-primary {
+        transform: translateY(-1px);
+      }
+
+      .b-state-hover.b-secondary,
+      .b-state-hover.b-translucent,
+      .b-state-hover.b-icon-circle,
+      .b-state-hover.b-tab-default {
+        background: var(--surface-2);
+        color: var(--ink);
+      }
+
+      .b-state-pressed {
+        transform: scale(0.96);
+      }
+
+      .b-state-focus {
+        box-shadow: var(--shadow-focus-blue);
+      }
+
+      .b-state-focus.b-secondary,
+      .b-state-focus.b-icon-circle {
+        box-shadow: var(--shadow-focus-blue), var(--shadow-light-edge);
+      }
+
+      .b-state-disabled {
+        cursor: default;
+        opacity: 0.44;
       }
 
       .nav-cta:active,
@@ -433,6 +471,10 @@
         grid-column: span 2;
       }
 
+      .button-state-cell {
+        min-height: 104px;
+      }
+
       .button-label {
         display: block;
         margin-bottom: 14px;
@@ -440,6 +482,18 @@
         font-size: 13px;
         font-weight: 500;
         letter-spacing: -0.13px;
+      }
+
+      .button-stage {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        min-width: 184px;
+        min-height: 68px;
+        padding: 12px;
+        border: 1px solid var(--hairline-soft);
+        border-radius: var(--radius-xxl);
+        background: var(--canvas);
       }
 
       .b-icon-circle {
@@ -1293,25 +1347,77 @@
       <div class="section-eyebrow">03 - Button Variants</div>
       <h2 class="section-heading">Buttons</h2>
       <div class="button-grid">
-        <div class="button-cell">
+        <div class="button-cell button-state-cell">
           <span class="button-label">button-primary</span>
-          <button class="b-pill b-primary">Agendar consulta</button>
+          <div class="button-stage">
+            <button class="b-pill b-primary">Agendar consulta</button>
+          </div>
         </div>
-        <div class="button-cell">
+        <div class="button-cell button-state-cell">
           <span class="button-label">button-secondary</span>
-          <button class="b-pill b-secondary">Conhecer servicos</button>
+          <div class="button-stage">
+            <button class="b-pill b-secondary">Conhecer servicos</button>
+          </div>
         </div>
-        <div class="button-cell">
+        <div class="button-cell button-state-cell">
           <span class="button-label">button-translucent</span>
-          <button class="b-pill b-translucent">Ler artigo</button>
+          <div class="button-stage">
+            <button class="b-pill b-translucent">Ler artigo</button>
+          </div>
         </div>
-        <div class="button-cell">
+        <div class="button-cell button-state-cell">
           <span class="button-label">button-icon-circular</span>
-          <button class="b-icon-circle">&rarr;</button>
+          <div class="button-stage">
+            <button class="b-icon-circle">&rarr;</button>
+          </div>
         </div>
-        <div class="button-cell">
+        <div class="button-cell button-state-cell">
+          <span class="button-label">button-primary-hover</span>
+          <div class="button-stage">
+            <button class="b-pill b-primary b-state-hover">Agendar consulta</button>
+          </div>
+        </div>
+        <div class="button-cell button-state-cell">
+          <span class="button-label">button-secondary-hover</span>
+          <div class="button-stage">
+            <button class="b-pill b-secondary b-state-hover">Conhecer servicos</button>
+          </div>
+        </div>
+        <div class="button-cell button-state-cell">
           <span class="button-label">button-primary-pressed</span>
-          <button class="b-pill b-primary" style="transform: scale(0.95)">Agendar consulta</button>
+          <div class="button-stage">
+            <button class="b-pill b-primary b-state-pressed">Agendar consulta</button>
+          </div>
+        </div>
+        <div class="button-cell button-state-cell">
+          <span class="button-label">button-secondary-pressed</span>
+          <div class="button-stage">
+            <button class="b-pill b-secondary b-state-pressed">Conhecer servicos</button>
+          </div>
+        </div>
+        <div class="button-cell button-state-cell">
+          <span class="button-label">button-primary-focus</span>
+          <div class="button-stage">
+            <button class="b-pill b-primary b-state-focus">Agendar consulta</button>
+          </div>
+        </div>
+        <div class="button-cell button-state-cell">
+          <span class="button-label">button-secondary-focus</span>
+          <div class="button-stage">
+            <button class="b-pill b-secondary b-state-focus">Conhecer servicos</button>
+          </div>
+        </div>
+        <div class="button-cell button-state-cell">
+          <span class="button-label">button-primary-disabled</span>
+          <div class="button-stage">
+            <button class="b-pill b-primary b-state-disabled" disabled>Agendar consulta</button>
+          </div>
+        </div>
+        <div class="button-cell button-state-cell">
+          <span class="button-label">button-secondary-disabled</span>
+          <div class="button-stage">
+            <button class="b-pill b-secondary b-state-disabled" disabled>Conhecer servicos</button>
+          </div>
         </div>
         <div class="button-cell wide">
           <span class="button-label">service-tab-default + service-tab-selected</span>
