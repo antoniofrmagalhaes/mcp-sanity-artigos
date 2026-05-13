@@ -1196,7 +1196,7 @@ export const siteContent = {
           href: "/agendar-consulta",
         },
         secondaryCta: {
-          label: "Fale conosco",
+          label: "Falar sobre meu caso",
           href: buildWhatsAppHref(
             officePhone,
             "Olá, gostaria de falar com o escritório para receber orientação jurídica sobre meu caso.",
