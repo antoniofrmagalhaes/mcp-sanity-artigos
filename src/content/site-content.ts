@@ -342,7 +342,7 @@ export type SiteContent = {
       cta: {
         eyebrow: string;
         title: string;
-        description: string;
+        paragraphs: string[];
         primaryCta: {
           label: string;
           href: string;
@@ -1187,8 +1187,10 @@ export const siteContent = {
       cta: {
         eyebrow: "Próximo passo",
         title: "Uma decisão bem conduzida começa com orientação jurídica precisa",
-        description:
-          "Casos que envolvem família, patrimônio e sucessão exigem análise cuidadosa e definição estratégica desde o início, em Belo Horizonte/MG ou em atendimento nacional.",
+        paragraphs: [
+          "Demandas envolvendo família, patrimônio e sucessão exigem análise técnica cuidadosa e estratégia jurídica individualizada desde o início.",
+          "Sede em Belo Horizonte/MG e atuação em todo o Brasil.",
+        ],
         primaryCta: {
           label: "Agendar Consulta",
           href: "/agendar-consulta",

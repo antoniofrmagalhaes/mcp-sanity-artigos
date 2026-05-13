@@ -28,9 +28,13 @@ export default function AboutCtaSection() {
                 {cta.eyebrow}
               </p>
               <h2 className="type-section-title mt-4 text-[var(--color-parchment)]">{cta.title}</h2>
-              <p className="type-section-body mt-5 max-w-[680px] text-[rgba(245,240,232,0.78)]">
-                {cta.description}
-              </p>
+              <div className="mt-5 max-w-[680px] space-y-4">
+                {cta.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="type-section-body text-[rgba(245,240,232,0.78)]">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
               <div className="mt-10 flex flex-wrap gap-4">
                 <CtaButton
                   href={cta.primaryCta.href}
