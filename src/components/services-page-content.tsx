@@ -76,7 +76,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
               href={SERVICES_INTRO_CTA_HREF}
               target="_blank"
               rel="noreferrer"
-              className="action-base type-action-label cta-solid-dark button-shadow-pressable justify-self-start whitespace-nowrap px-6 py-4 sm:px-8 lg:justify-self-end"
+              className="action-base type-action-label cta-primary-gold justify-self-start whitespace-nowrap lg:justify-self-end"
             >
               Conversar sobre meu caso
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
