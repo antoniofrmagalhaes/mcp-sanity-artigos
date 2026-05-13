@@ -22,6 +22,9 @@
         --color-muted-gold: #c9a96e;
         --color-gold-highlight: #e8d4a8;
         --button-shadow-sm: 0 8px 18px rgba(12, 10, 8, 0.12), 0 1px 3px rgba(12, 10, 8, 0.1);
+        --radius-xxl: 30px;
+        --radius-pill: 100px;
+        --radius-full: 9999px;
         --display: "Mona Sans", "Geist", "Inter", Arial, sans-serif;
         --body: "Sora", "Inter Variable", "Inter", Arial, sans-serif;
       }
@@ -121,7 +124,7 @@
       .b-pill {
         min-height: 44px;
         border: 0;
-        border-radius: 100px;
+        border-radius: var(--radius-pill);
         padding: 10px 15px;
         cursor: pointer;
         font-size: 14px;
@@ -148,10 +151,11 @@
       }
 
       .b-translucent {
-        min-height: 38px;
-        background: rgba(36, 36, 36, 0.72);
+        min-height: auto;
+        border-radius: var(--radius-xxl);
+        padding: 8px 14px;
+        background: var(--surface-2);
         color: var(--ink);
-        backdrop-filter: blur(16px);
       }
 
       .nav-cta:active,
@@ -445,7 +449,7 @@
         width: 40px;
         height: 40px;
         border: 0;
-        border-radius: 9999px;
+        border-radius: var(--radius-full);
         background: var(--surface-1);
         color: var(--ink);
         cursor: pointer;
@@ -866,6 +870,11 @@
         .product-mockup-tile,
         .form-field[style*="grid-column"] {
           grid-column: auto !important;
+        }
+
+        .b-icon-circle {
+          width: 44px;
+          height: 44px;
         }
 
         .type-row {
