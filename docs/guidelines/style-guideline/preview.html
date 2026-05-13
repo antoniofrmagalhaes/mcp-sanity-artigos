@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nathalia Valadares - Design System Preview</title>
+    <style>
+      :root {
+        --canvas: #050403;
+        --surface-1: #171717;
+        --surface-2: #242424;
+        --hairline: rgba(255, 255, 255, 0.14);
+        --hairline-soft: rgba(255, 255, 255, 0.08);
+        --primary: #ffffff;
+        --on-primary: #050505;
+        --accent-blue: #0099ff;
+        --ink: #ffffff;
+        --ink-muted: #999999;
+        --success: #22c55e;
+        --display: "Mona Sans", "Geist", "Inter", Arial, sans-serif;
+        --body: "Inter Variable", "Inter", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--canvas);
+        color: var(--ink);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: var(--body);
+        font-feature-settings: "cv01", "cv05", "cv09", "cv11", "ss03", "ss07", "dlig";
+        letter-spacing: -0.15px;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 56px;
+        padding: 8px 30px;
+        background: rgba(5, 4, 3, 0.84);
+        border-bottom: 1px solid var(--hairline-soft);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .nav-brand {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+        white-space: nowrap;
+      }
+
+      .nav-github {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 34px;
+        padding: 0 12px;
+        border-radius: 100px;
+        background: var(--surface-1);
+        color: var(--ink-muted);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--ink-muted);
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .nav-links a:hover,
+      .nav-github:hover {
+        color: var(--ink);
+      }
+
+      .nav-cta,
+      .btn,
+      .b-pill {
+        min-height: 44px;
+        border: 0;
+        border-radius: 100px;
+        padding: 10px 15px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.14px;
+        transition:
+          transform 160ms ease,
+          background 160ms ease,
+          color 160ms ease;
+      }
+
+      .nav-cta,
+      .btn-primary,
+      .b-primary {
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+
+      .btn-secondary,
+      .b-secondary {
+        background: var(--surface-1);
+        color: var(--ink);
+      }
+
+      .b-translucent {
+        min-height: 38px;
+        background: rgba(36, 36, 36, 0.72);
+        color: var(--ink);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav-cta:active,
+      .btn:active,
+      .b-pill:active {
+        transform: scale(0.96);
+      }
+
+      .hero {
+        display: flex;
+        align-items: center;
+        min-height: calc(100vh - 56px);
+        padding: 96px 30px;
+      }
+
+      .hero-content {
+        width: min(1199px, 100%);
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        max-width: 1040px;
+        margin: 0;
+        font-family: var(--display);
+        font-size: clamp(52px, 8vw, 110px);
+        font-weight: 500;
+        line-height: 0.85;
+        letter-spacing: clamp(-5.5px, -0.5vw, -2px);
+      }
+
+      .hero p {
+        max-width: 760px;
+        margin: 30px 0 0;
+        color: var(--ink-muted);
+        font-size: 18px;
+        line-height: 1.3;
+        letter-spacing: -0.18px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      section {
+        padding: 96px 30px;
+        border-top: 1px solid var(--hairline-soft);
+      }
+
+      section > * {
+        width: min(1199px, 100%);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .section-eyebrow {
+        color: var(--ink-muted);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.13px;
+        text-transform: uppercase;
+      }
+
+      .section-heading {
+        margin-top: 12px;
+        margin-bottom: 40px;
+        font-family: var(--display);
+        font-size: clamp(44px, 6vw, 85px);
+        font-weight: 500;
+        line-height: 0.95;
+        letter-spacing: clamp(-4.25px, -0.4vw, -1.8px);
+      }
+
+      .palette-group-heading {
+        margin-top: 34px;
+        margin-bottom: 14px;
+        color: var(--ink);
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+      }
+
+      .palette-grid,
+      .button-grid,
+      .card-grid,
+      .elevation-grid,
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .swatch,
+      .button-cell,
+      .pricing-card,
+      .pricing-card-featured,
+      .template-card,
+      .product-mockup-tile,
+      .form-field,
+      .elev-card {
+        border: 1px solid var(--hairline-soft);
+        background: var(--surface-1);
+        border-radius: 20px;
+      }
+
+      .swatch {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 16px;
+      }
+
+      .swatch-color {
+        width: 74px;
+        height: 74px;
+        flex: 0 0 auto;
+        border-radius: 15px;
+      }
+
+      .swatch-name {
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .swatch-hex {
+        margin-top: 4px;
+        color: var(--ink);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .swatch-role {
+        margin-top: 8px;
+        color: var(--ink-muted);
+        font-size: 14px;
+        line-height: 1.35;
+      }
+
+      .type-row {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+        padding: 28px 0;
+        border-top: 1px solid var(--hairline-soft);
+      }
+
+      .type-meta {
+        color: var(--ink-muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .type-meta strong {
+        display: block;
+        color: var(--ink);
+        font-size: 14px;
+      }
+
+      .type-sample {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .button-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        min-height: 132px;
+        padding: 24px;
+      }
+
+      .button-cell.wide {
+        grid-column: span 2;
+      }
+
+      .button-label {
+        display: block;
+        margin-bottom: 14px;
+        color: var(--ink-muted);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: -0.13px;
+      }
+
+      .b-icon-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 9999px;
+        background: var(--surface-1);
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .b-tab-default {
+        min-height: 40px;
+        background: var(--canvas);
+        color: var(--ink-muted);
+      }
+
+      .b-tab-selected {
+        min-height: 40px;
+        background: var(--surface-2);
+        color: var(--ink);
+      }
+
+      .block-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .grad-card {
+        display: flex;
+        min-height: 360px;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        border-radius: 30px;
+        padding: 32px;
+        color: var(--ink);
+      }
+
+      .gc-violet {
+        background:
+          radial-gradient(circle at 25% 15%, #ff3fb4 0, transparent 34%),
+          radial-gradient(circle at 85% 35%, #0099ff 0, transparent 26%),
+          linear-gradient(135deg, #6a4cf5 0%, #2c1468 100%);
+      }
+
+      .gc-magenta {
+        background:
+          radial-gradient(circle at 80% 20%, #ff8a1f 0, transparent 28%),
+          linear-gradient(135deg, #d44df0 0%, #781154 100%);
+      }
+
+      .gc-orange {
+        background:
+          radial-gradient(circle at 20% 15%, #ffe27a 0, transparent 26%),
+          linear-gradient(145deg, #ff7a3d 0%, #6f1b49 100%);
+      }
+
+      .gc-coral {
+        background:
+          radial-gradient(circle at 80% 20%, #ffb3c1 0, transparent 30%),
+          linear-gradient(145deg, #ff5577 0%, #4c1438 100%);
+      }
+
+      .grad-card-eyebrow {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 13px;
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+
+      .grad-card-heading {
+        margin: 18px 0 0;
+        font-family: var(--display);
+        font-size: clamp(32px, 4vw, 62px);
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -3.1px;
+      }
+
+      .grad-card-body {
+        max-width: 430px;
+        margin: 16px 0 0;
+        font-size: 24px;
+        line-height: 1.3;
+        letter-spacing: -0.01px;
+      }
+
+      .pricing-card,
+      .pricing-card-featured,
+      .template-card,
+      .product-mockup-tile {
+        padding: 24px;
+      }
+
+      .pricing-card-featured {
+        background: var(--surface-2);
+        box-shadow:
+          inset 0 0.5px 0 rgba(255, 255, 255, 0.1),
+          0 10px 30px rgba(0, 0, 0, 0.25);
+      }
+
+      .pricing-card-tier {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.8px;
+      }
+
+      .pricing-card-price {
+        margin-top: 16px;
+        font-family: var(--display);
+        font-size: 62px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -3.1px;
+      }
+
+      .pricing-card-list {
+        min-height: 96px;
+        margin: 18px 0 24px;
+        padding-left: 18px;
+        color: var(--ink-muted);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .template-card-thumb,
+      .product-mockup-frame {
+        height: 180px;
+        margin-bottom: 16px;
+        border-radius: 15px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent), var(--surface-2);
+      }
+
+      .product-mockup-tile {
+        grid-column: span 2;
+      }
+
+      .product-mockup-frame {
+        height: 260px;
+        border-radius: 20px;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 18%, transparent 18%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent), var(--surface-2);
+      }
+
+      .check-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        border-bottom: 1px solid var(--hairline-soft);
+        color: var(--ink-muted);
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .check-glyph {
+        color: var(--success);
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 24px;
+      }
+
+      .form-label {
+        color: var(--ink-muted);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .form-input {
+        width: 100%;
+        min-height: 44px;
+        border: 1px solid var(--hairline);
+        border-radius: 10px;
+        background: var(--surface-1);
+        color: var(--ink);
+        padding: 10px 14px;
+        font-size: 15px;
+        line-height: 1.3;
+        outline: 0;
+      }
+
+      textarea.form-input {
+        min-height: 116px;
+        resize: vertical;
+      }
+
+      .form-input::placeholder {
+        color: var(--ink-muted);
+      }
+
+      .form-input:focus,
+      .form-input.focused {
+        box-shadow: 0 0 0 1px rgba(0, 153, 255, 0.15);
+      }
+
+      .spacing-row,
+      .radius-row,
+      .device-ladder {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-end;
+      }
+
+      .spacing-cell,
+      .radius-cell {
+        min-width: 120px;
+        padding: 16px;
+        border: 1px solid var(--hairline-soft);
+        border-radius: 20px;
+        background: var(--surface-1);
+      }
+
+      .spacing-bar {
+        height: 42px;
+        border-radius: 100px;
+        background: var(--primary);
+      }
+
+      .spacing-meta,
+      .radius-meta {
+        margin-top: 12px;
+        color: var(--ink-muted);
+        font-size: 13px;
+      }
+
+      .radius-box {
+        width: 96px;
+        height: 70px;
+        background: var(--surface-2);
+        border: 1px solid var(--hairline);
+      }
+
+      .elev-card {
+        min-height: 160px;
+        padding: 24px;
+        color: var(--ink-muted);
+      }
+
+      .elev-0 {
+        background: var(--canvas);
+      }
+
+      .elev-1 {
+        background: var(--surface-1);
+      }
+
+      .elev-2 {
+        background: var(--surface-1);
+        box-shadow:
+          inset 0 0.5px 0 rgba(255, 255, 255, 0.1),
+          0 10px 30px rgba(0, 0, 0, 0.25);
+      }
+
+      .elev-3 {
+        background: var(--surface-1);
+        box-shadow: 0 0 0 1px rgba(0, 153, 255, 0.15);
+      }
+
+      .responsive-table {
+        width: min(1199px, 100%);
+        border-collapse: collapse;
+        color: var(--ink-muted);
+        font-size: 14px;
+      }
+
+      .responsive-table th,
+      .responsive-table td {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--hairline-soft);
+        text-align: left;
+      }
+
+      .responsive-table th {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .device-ladder {
+        margin-top: 32px;
+      }
+
+      .device-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--hairline);
+        border-radius: 20px;
+        background: var(--canvas);
+        color: var(--ink-muted);
+        font-size: 13px;
+      }
+
+      .footer {
+        padding: 64px 30px;
+        border-top: 1px solid var(--hairline-soft);
+        background: var(--canvas);
+      }
+
+      .footer-shell {
+        width: min(1199px, 100%);
+        margin: 0 auto;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 30px;
+      }
+
+      .footer-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        color: var(--ink-muted);
+        font-size: 13px;
+      }
+
+      .footer-col h6 {
+        margin: 0 0 6px;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .footer-credit {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 48px;
+        color: var(--ink-muted);
+        font-size: 13px;
+      }
+
+      .footer-credit a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--ink);
+      }
+
+      .footer-credit img {
+        border-radius: 9999px;
+      }
+
+      @media (max-width: 810px) {
+        .nav {
+          padding: 8px 16px;
+        }
+
+        .nav-github,
+        .nav-links {
+          display: none;
+        }
+
+        .hero,
+        section,
+        .footer {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+
+        .hero {
+          min-height: auto;
+          padding-top: 72px;
+          padding-bottom: 72px;
+        }
+
+        .hero h1,
+        .section-heading {
+          letter-spacing: -2px;
+        }
+
+        .palette-grid,
+        .button-grid,
+        .card-grid,
+        .block-grid,
+        .elevation-grid,
+        .form-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .button-cell.wide,
+        .product-mockup-tile,
+        .form-field[style*="grid-column"] {
+          grid-column: auto !important;
+        }
+
+        .type-row {
+          grid-template-columns: 1fr;
+        }
+
+        .type-sample[style*="96px"] {
+          font-size: 52px !important;
+          letter-spacing: -2.6px !important;
+        }
+
+        .type-sample[style*="80px"] {
+          font-size: 48px !important;
+          letter-spacing: -2.4px !important;
+        }
+
+        .type-sample[style*="60px"] {
+          font-size: 42px !important;
+          letter-spacing: -2.1px !important;
+        }
+
+        .grad-card {
+          min-height: 320px;
+          padding: 26px;
+        }
+
+        .grad-card-body {
+          font-size: 20px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .nav-cta {
+          display: none;
+        }
+
+        .swatch {
+          align-items: flex-start;
+        }
+
+        .swatch-color {
+          width: 58px;
+          height: 58px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-left">
+        <a href="/" class="nav-brand-link">
+          <span class="nav-brand">Nathalia Valadares</span>
+        </a>
+        <a
+          class="nav-github"
+          href="nathalia-valadares-site-design.md"
+          aria-label="Abrir guia de design"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M2 1.75A1.75 1.75 0 0 1 3.75 0h6.5A1.75 1.75 0 0 1 12 1.75V3h.25A1.75 1.75 0 0 1 14 4.75v9.5A1.75 1.75 0 0 1 12.25 16h-8.5A1.75 1.75 0 0 1 2 14.25V1.75Zm8.5 0a.25.25 0 0 0-.25-.25h-6.5a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25H12v8.25a.75.75 0 0 1-1.2.6L9 12 7.2 13.35a.75.75 0 0 1-1.2-.6v-11h4.5Z"
+            ></path>
+          </svg>
+          design core
+        </a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#palette">Palette</a></li>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#blocks">Spotlight Cards</a></li>
+      </ul>
+      <button class="nav-cta">Agendar consulta</button>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Design System Nathalia Valadares</h1>
+        <p>
+          Um sistema de marketing juridico em canvas escuro, com superficies quase pretas, headlines
+          brancas de alto impacto, ritmo editorial e um unico azul funcional reservado para links,
+          foco e selecao. A quebra de ritmo vem de cards atmosfericos em gradiente, usados como
+          vitrines de conteudo, autoridade e servicos.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary">Agendar consulta</button>
+          <button class="btn btn-secondary">Conhecer atuacao</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="palette">
+      <div class="section-eyebrow">01 - Color Palette</div>
+      <h2 class="section-heading">Palette</h2>
+
+      <div class="palette-group-heading">Brand &amp; Accent</div>
+      <div class="palette-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #ffffff"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Pure White</div>
+            <div class="swatch-hex">#ffffff</div>
+            <div class="swatch-role">
+              Superficie primaria de CTA, headlines e textos de maior enfase.
+            </div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #0099ff"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Sky Blue</div>
+            <div class="swatch-hex">#0099ff</div>
+            <div class="swatch-role">
+              Acento unico para links, foco, selecao e halos funcionais.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-group-heading">Surface</div>
+      <div class="palette-grid">
+        <div class="swatch">
+          <div
+            class="swatch-color"
+            style="background: #050403; border: 1px solid var(--hairline)"
+          ></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Canvas</div>
+            <div class="swatch-hex">#050403</div>
+            <div class="swatch-role">
+              Fundo padrao de hero, corpo, FAQ, rodape e secoes institucionais.
+            </div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #171717"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Surface 1</div>
+            <div class="swatch-hex">#171717</div>
+            <div class="swatch-role">Cards de servicos, botoes secundarios, mockups e tiles.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #242424"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Surface 2</div>
+            <div class="swatch-hex">#242424</div>
+            <div class="swatch-role">Cards destacados, tabs selecionadas e paineis elevados.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #262626"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Hairline</div>
+            <div class="swatch-hex">rgba(255,255,255,.14)</div>
+            <div class="swatch-role">Bordas de formularios, cards e comparativos.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #1a1a1a"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Hairline Soft</div>
+            <div class="swatch-hex">rgba(255,255,255,.08)</div>
+            <div class="swatch-role">Divisorias discretas de FAQ, footer e listas.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #ffffff"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Inverse Canvas</div>
+            <div class="swatch-hex">#ffffff</div>
+            <div class="swatch-role">Superficie clara pontual para CTAs e previews embutidos.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-group-heading">Text</div>
+      <div class="palette-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #ffffff"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Ink</div>
+            <div class="swatch-hex">#ffffff</div>
+            <div class="swatch-role">Titulos, chamadas principais e corpo enfatizado.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #999999"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Ink Muted</div>
+            <div class="swatch-hex">#999999</div>
+            <div class="swatch-role">Metadados, textos secundarios, rodape e tabs inativas.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-group-heading">Brand Gradient (signature)</div>
+      <div class="palette-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #ff3fb4"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Gradient Magenta</div>
+            <div class="swatch-hex">#ff3fb4</div>
+            <div class="swatch-role">Card spotlight para temas editoriais.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #7c3cff"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Gradient Violet</div>
+            <div class="swatch-hex">#7c3cff</div>
+            <div class="swatch-role">
+              Card spotlight principal para autoridade e posicionamento.
+            </div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #ff8a1f"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Gradient Orange</div>
+            <div class="swatch-hex">#ff8a1f</div>
+            <div class="swatch-role">Card spotlight de convite, agenda e chamadas quentes.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #ff5f6d"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Gradient Coral</div>
+            <div class="swatch-hex">#ff5f6d</div>
+            <div class="swatch-role">
+              Card spotlight para imprensa, artigos e conteudos humanos.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-group-heading">Semantic</div>
+      <div class="palette-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #22c55e"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Success Green</div>
+            <div class="swatch-hex">#22c55e</div>
+            <div class="swatch-role">Confirmacoes pontuais, checkmarks e estados positivos.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="typography" style="background: var(--surface-1)">
+      <div class="section-eyebrow">02 - Typography Scale</div>
+      <h2 class="section-heading">Typography</h2>
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>display-xxl</strong>110px - 500 - 0.85 - -5.5px - Display
+        </div>
+        <div
+          class="type-sample"
+          style="
+            font-family: var(--display);
+            font-size: 96px;
+            font-weight: 500;
+            line-height: 0.85;
+            letter-spacing: -5.5px;
+          "
+        >
+          Direito com estrategia
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>display-xl</strong>85px - 500 - 0.95 - -4.25px - Display
+        </div>
+        <div
+          class="type-sample"
+          style="
+            font-family: var(--display);
+            font-size: 80px;
+            font-weight: 500;
+            line-height: 0.95;
+            letter-spacing: -4.25px;
+          "
+        >
+          Planejamento patrimonial
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>display-lg</strong>62px - 500 - 1.00 - -3.1px - Display</div>
+        <div
+          class="type-sample"
+          style="
+            font-family: var(--display);
+            font-size: 60px;
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: -3.1px;
+          "
+        >
+          Consultoria juridica para decisoes relevantes
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>display-md</strong>32px - 500 - 1.13 - -1.0px - Display</div>
+        <div
+          class="type-sample"
+          style="
+            font-family: var(--display);
+            font-size: 32px;
+            font-weight: 500;
+            line-height: 1.13;
+            letter-spacing: -1px;
+          "
+        >
+          Atuacao consultiva, tecnica e proxima.
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>headline</strong>22px - 700 - 1.20 - -0.8px - Inter</div>
+        <div
+          class="type-sample"
+          style="font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.8px"
+        >
+          Areas de atuacao
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>subhead</strong>24px - 400 - 1.30 - -0.01px - Inter Variable
+        </div>
+        <div
+          class="type-sample"
+          style="font-size: 24px; font-weight: 400; line-height: 1.3; letter-spacing: -0.01px"
+        >
+          Orientacao juridica clara para proteger patrimonio, familia e empresas.
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>body-lg</strong>18px - 400 - 1.30 - -0.18px - Inter Variable
+        </div>
+        <div
+          class="type-sample"
+          style="font-size: 18px; font-weight: 400; line-height: 1.3; letter-spacing: -0.18px"
+        >
+          Texto de apoio para hero, leads e secoes com carga institucional.
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>body</strong>15px - 400 - 1.30 - -0.15px - Inter Variable
+        </div>
+        <div
+          class="type-sample"
+          style="font-size: 15px; font-weight: 400; line-height: 1.3; letter-spacing: -0.15px"
+        >
+          Corpo padrao para descricoes, cards, perguntas frequentes e conteudos institucionais.
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>body-sm</strong>14px - 500 - 1.40 - -0.14px - Inter Variable
+        </div>
+        <div
+          class="type-sample"
+          style="font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: -0.14px"
+        >
+          Linhas densas, dados de atuacao e listas de beneficios.
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>caption</strong>13px - 500 - 1.20 - -0.13px - Inter Variable
+        </div>
+        <div
+          class="type-sample"
+          style="
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: -0.13px;
+            text-transform: uppercase;
+          "
+        >
+          Especialista em direito privado
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>micro</strong>12px - 400 - 1.20 - -0.12px - Inter Variable
+        </div>
+        <div
+          class="type-sample"
+          style="font-size: 12px; font-weight: 400; line-height: 1.2; letter-spacing: -0.12px"
+        >
+          Observacoes legais, politicas e notas de rodape.
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>button</strong>14px - 500 - 1.0 - -0.14px - Inter Variable
+        </div>
+        <div
+          class="type-sample"
+          style="font-size: 14px; font-weight: 500; line-height: 1; letter-spacing: -0.14px"
+        >
+          Agendar consulta
+        </div>
+      </div>
+    </section>
+
+    <section id="components">
+      <div class="section-eyebrow">03 - Button Variants</div>
+      <h2 class="section-heading">Buttons</h2>
+      <div class="button-grid">
+        <div class="button-cell">
+          <span class="button-label">button-primary</span>
+          <button class="b-pill b-primary">Agendar consulta</button>
+        </div>
+        <div class="button-cell">
+          <span class="button-label">button-secondary</span>
+          <button class="b-pill b-secondary">Conhecer servicos</button>
+        </div>
+        <div class="button-cell">
+          <span class="button-label">button-translucent</span>
+          <button class="b-pill b-translucent">Ler artigo</button>
+        </div>
+        <div class="button-cell">
+          <span class="button-label">button-icon-circular</span>
+          <button class="b-icon-circle">&rarr;</button>
+        </div>
+        <div class="button-cell">
+          <span class="button-label">button-primary-pressed</span>
+          <button class="b-pill b-primary" style="transform: scale(0.95)">Agendar consulta</button>
+        </div>
+        <div class="button-cell wide">
+          <span class="button-label">service-tab-default + service-tab-selected</span>
+          <div
+            style="
+              display: flex;
+              gap: 4px;
+              flex-wrap: wrap;
+              background: var(--canvas);
+              border-radius: 100px;
+              padding: 4px;
+              border: 1px solid var(--hairline);
+            "
+          >
+            <button class="b-pill b-tab-default">Familia</button>
+            <button class="b-pill b-tab-selected">Patrimonial</button>
+            <button class="b-pill b-tab-default">Contratos</button>
+            <button class="b-pill b-tab-default">Consultivo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blocks" style="background: var(--surface-1)">
+      <div class="section-eyebrow">04 - Gradient Spotlight Cards</div>
+      <h2 class="section-heading">Spotlight</h2>
+      <p
+        style="
+          max-width: 720px;
+          margin: 0 auto 32px;
+          font-size: 16px;
+          line-height: 1.5;
+          color: var(--ink-muted);
+        "
+      >
+        Cada card e uma peca atmosferica dentro de uma pagina monocromatica. Eles destacam temas,
+        artigos e chamadas institucionais sem transformar o gradiente em fundo de secao.
+      </p>
+      <div class="block-grid">
+        <div class="grad-card gc-violet">
+          <div>
+            <div class="grad-card-eyebrow">gradient-spotlight-card</div>
+            <h3 class="grad-card-heading">Planejamento patrimonial</h3>
+            <p class="grad-card-body">
+              Estrategia juridica para organizar bens, sucessao e protecao familiar com clareza.
+            </p>
+          </div>
+          <button class="b-pill b-translucent">Conhecer area</button>
+        </div>
+        <div class="grad-card gc-magenta">
+          <div>
+            <div class="grad-card-eyebrow">gradient-spotlight-card-magenta</div>
+            <h3 class="grad-card-heading">Artigos e analises</h3>
+            <p class="grad-card-body">
+              Conteudo juridico editorial para decisores, familias e empresas.
+            </p>
+          </div>
+          <button class="b-pill b-translucent">Ler artigos</button>
+        </div>
+        <div class="grad-card gc-orange">
+          <div>
+            <div class="grad-card-eyebrow">gradient-spotlight-card-orange</div>
+            <h3 class="grad-card-heading">Consulta estrategica</h3>
+            <p class="grad-card-body">
+              Uma conversa objetiva para mapear riscos, oportunidades e proximos passos.
+            </p>
+          </div>
+          <button class="b-pill b-translucent">Agendar horario</button>
+        </div>
+        <div class="grad-card gc-coral">
+          <div>
+            <div class="grad-card-eyebrow">gradient-spotlight-card - coral</div>
+            <h3 class="grad-card-heading">Imprensa e autoridade</h3>
+            <p class="grad-card-body">
+              Presenca publica, entrevistas e producoes que fortalecem reputacao tecnica.
+            </p>
+          </div>
+          <button class="b-pill b-translucent">Ver imprensa</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-eyebrow">05 - Cards &amp; Containers</div>
+      <h2 class="section-heading">Cards</h2>
+      <div class="card-grid">
+        <div class="pricing-card">
+          <div class="button-label" style="margin-bottom: 12px">content-card - Familia</div>
+          <div class="pricing-card-tier">Direito de familia</div>
+          <div class="pricing-card-price">01</div>
+          <ul class="pricing-card-list">
+            <li>Planejamento e acordos</li>
+            <li>Sucessao e inventario</li>
+            <li>Resolucao com discricao</li>
+          </ul>
+          <button class="b-pill b-secondary">Conhecer</button>
+        </div>
+        <div class="pricing-card-featured">
+          <div class="button-label" style="margin-bottom: 12px">featured-card - Patrimonial</div>
+          <div class="pricing-card-tier">Patrimonial</div>
+          <div class="pricing-card-price">02</div>
+          <ul class="pricing-card-list">
+            <li>Organizacao de bens</li>
+            <li>Protecao familiar</li>
+            <li>Governanca e sucessao</li>
+          </ul>
+          <button class="b-pill b-primary">Agendar</button>
+        </div>
+        <div class="pricing-card">
+          <div class="button-label" style="margin-bottom: 12px">content-card - Contratos</div>
+          <div class="pricing-card-tier">Contratos</div>
+          <div class="pricing-card-price">03</div>
+          <ul class="pricing-card-list">
+            <li>Revisao de riscos</li>
+            <li>Negociacao juridica</li>
+            <li>Seguranca documental</li>
+          </ul>
+          <button class="b-pill b-secondary">Conhecer</button>
+        </div>
+        <div class="template-card">
+          <div class="template-card-thumb"></div>
+          <div class="button-label" style="margin-bottom: 6px">article-card</div>
+          <div>Entre registro, reconhecimento e prova.</div>
+        </div>
+        <div class="product-mockup-tile">
+          <div class="product-mockup-frame"></div>
+          <div class="button-label" style="margin-bottom: 6px">product-mockup-tile</div>
+          <div>Preview editorial de uma pagina institucional.</div>
+        </div>
+      </div>
+
+      <div style="margin: 48px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+        <div>
+          <div class="button-label" style="margin-bottom: 12px">comparison-checkmark</div>
+          <div class="check-row">
+            <span class="check-glyph">&check;</span><span>Atendimento consultivo</span>
+          </div>
+          <div class="check-row">
+            <span class="check-glyph">&check;</span><span>Analise documental</span>
+          </div>
+          <div class="check-row">
+            <span class="check-glyph">&check;</span><span>Estrategia personalizada</span>
+          </div>
+        </div>
+        <div>
+          <div class="button-label" style="margin-bottom: 12px">faq-row</div>
+          <div
+            style="
+              background: var(--canvas);
+              border: 1px solid var(--hairline);
+              border-radius: 10px;
+              padding: 24px;
+              font-size: 15px;
+              line-height: 1.4;
+            "
+          >
+            <strong style="font-weight: 600">Como funciona a primeira consulta?</strong><br />
+            <span style="color: var(--ink-muted)"
+              >O encontro inicial organiza contexto, documentos, riscos e caminhos juridicos
+              possiveis.</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: var(--surface-1)">
+      <div class="section-eyebrow">06 - Form Elements</div>
+      <h2 class="section-heading">Forms</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">text-input - default</label>
+          <input class="form-input" type="email" placeholder="Seu email" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">text-input - focused</label>
+          <input class="form-input focused" type="text" value="Maria Silva" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">text-input - disabled</label>
+          <input
+            class="form-input"
+            type="text"
+            value="Indisponivel"
+            disabled
+            style="opacity: 0.5"
+          />
+        </div>
+        <div class="form-field" style="grid-column: span 2; min-width: 0">
+          <label class="form-label">textarea</label>
+          <textarea
+            class="form-input"
+            placeholder="Conte brevemente o contexto juridico..."
+          ></textarea>
+        </div>
+        <div class="form-field">
+          <button class="b-pill b-primary">Enviar mensagem</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-eyebrow">07 - Spacing Scale</div>
+      <h2 class="section-heading">Spacing</h2>
+      <div class="spacing-row">
+        <div class="spacing-cell">
+          <div class="spacing-bar" style="width: 1px"></div>
+          <div class="spacing-meta">hair - 1px</div>
+        </div>
+        <div class="spacing-cell">
+          <div class="spacing-bar" style="width: 4px"></div>
+          <div class="spacing-meta">xxs - 4px</div>
+        </div>
+        <div class="spacing-cell">
+          <div class="spacing-bar" style="width: 8px"></div>
+          <div class="spacing-meta">xs - 8px</div>
+        </div>
+        <div class="spacing-cell">
+          <div class="spacing-bar" style="width: 12px"></div>
+          <div class="spacing-meta">sm - 12px</div>
+        </div>
+        <div class="spacing-cell">
+          <div class="spacing-bar" style="width: 15px"></div>
+          <div class="spacing-meta">md - 15px</div>
+        </div>
+        <div class="spacing-cell">
+          <div class="spacing-bar" style="width: 20px"></div>
+          <div class="spacing-meta">lg - 20px</div>
+        </div>
+        <div class="spacing-cell">
+          <div class="spacing-bar" style="width: 30px"></div>
+          <div class="spacing-meta">xl - 30px</div>
+        </div>
+        <div class="spacing-cell">
+          <div class="spacing-bar" style="width: 40px"></div>
+          <div class="spacing-meta">xxl - 40px</div>
+        </div>
+        <div class="spacing-cell">
+          <div class="spacing-bar" style="width: 96px"></div>
+          <div class="spacing-meta">section - 96px</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: var(--surface-1)">
+      <div class="section-eyebrow">08 - Border Radius Scale</div>
+      <h2 class="section-heading">Radius</h2>
+      <div class="radius-row">
+        <div class="radius-cell">
+          <div class="radius-box" style="border-radius: 4px"></div>
+          <div class="radius-meta">xs - 4px</div>
+        </div>
+        <div class="radius-cell">
+          <div class="radius-box" style="border-radius: 6px"></div>
+          <div class="radius-meta">sm - 6px</div>
+        </div>
+        <div class="radius-cell">
+          <div class="radius-box" style="border-radius: 10px"></div>
+          <div class="radius-meta">md - 10px</div>
+        </div>
+        <div class="radius-cell">
+          <div class="radius-box" style="border-radius: 15px"></div>
+          <div class="radius-meta">lg - 15px</div>
+        </div>
+        <div class="radius-cell">
+          <div class="radius-box" style="border-radius: 20px"></div>
+          <div class="radius-meta">xl - 20px</div>
+        </div>
+        <div class="radius-cell">
+          <div class="radius-box" style="border-radius: 30px"></div>
+          <div class="radius-meta">xxl - 30px</div>
+        </div>
+        <div class="radius-cell">
+          <div class="radius-box" style="border-radius: 100px"></div>
+          <div class="radius-meta">pill - 100px</div>
+        </div>
+        <div class="radius-cell">
+          <div class="radius-box" style="border-radius: 9999px; width: 96px"></div>
+          <div class="radius-meta">full - 9999px</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-eyebrow">09 - Elevation &amp; Depth</div>
+      <h2 class="section-heading">Elevation</h2>
+      <div class="elevation-grid">
+        <div class="elev-card elev-0">Level 0 - flat</div>
+        <div class="elev-card elev-1">Level 1 - charcoal</div>
+        <div class="elev-card elev-2">Level 2 - light-edge</div>
+        <div class="elev-card elev-3">Level 3 - selected ring</div>
+      </div>
+    </section>
+
+    <section style="background: var(--surface-1)">
+      <div class="section-eyebrow">10 - Responsive Behavior</div>
+      <h2 class="section-heading">Responsive</h2>
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Width</th>
+            <th>Key Changes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Desktop</td>
+            <td>1199px</td>
+            <td>Layout padrao e grid 2-up</td>
+          </tr>
+          <tr>
+            <td>Tablet</td>
+            <td>810px</td>
+            <td>Grids reduzem e nav simplifica</td>
+          </tr>
+          <tr>
+            <td>Mobile-Lg</td>
+            <td>809px</td>
+            <td>Uma coluna, CTA preservado e cards empilhados</td>
+          </tr>
+          <tr>
+            <td>Mobile-XS</td>
+            <td>98px</td>
+            <td>Conteudo linear e tipografia compacta</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="device-ladder">
+        <div class="device-cell" style="width: 60px; height: 120px">375</div>
+        <div class="device-cell" style="width: 130px; height: 170px">810</div>
+        <div class="device-cell" style="width: 220px; height: 230px">1199</div>
+        <div class="device-cell" style="width: 280px; height: 260px">1440</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 32px auto 0">
+        <div>
+          <div class="button-label" style="margin-bottom: 12px">Touch Targets</div>
+          <ul
+            style="
+              font-size: 15px;
+              line-height: 1.6;
+              padding-left: 20px;
+              margin: 0;
+              color: var(--ink-muted);
+            "
+          >
+            <li>Botoes pill mantem altura minima de 44px.</li>
+            <li>Botoes circulares crescem de 40px para 44px em touch.</li>
+            <li>Tabs preservam pelo menos 40px de altura.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="button-label" style="margin-bottom: 12px">Collapsing Strategy</div>
+          <ul
+            style="
+              font-size: 15px;
+              line-height: 1.6;
+              padding-left: 20px;
+              margin: 0;
+              color: var(--ink-muted);
+            "
+          >
+            <li>Nav reduz links abaixo de 810px.</li>
+            <li>Card grids mudam de 2 colunas para 1 coluna.</li>
+            <li>Comparativos viram blocos empilhados.</li>
+            <li>Display escala preservando tracking negativo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-shell">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h6>Nathalia Valadares</h6>
+            <span>Advocacia estrategica</span>
+            <span>Atendimento consultivo</span>
+            <span>Conteudo juridico</span>
+          </div>
+          <div class="footer-col">
+            <h6>Atuacao</h6>
+            <span>Familia e sucessoes</span>
+            <span>Planejamento patrimonial</span>
+            <span>Contratos</span>
+          </div>
+          <div class="footer-col">
+            <h6>Conteudo</h6>
+            <span>Artigos</span>
+            <span>Imprensa</span>
+            <span>Analises</span>
+          </div>
+          <div class="footer-col">
+            <h6>Contato</h6>
+            <span>Agendar consulta</span>
+            <span>Formulario</span>
+            <span>Politicas legais</span>
+          </div>
+        </div>
+        <div class="footer-credit">
+          Design preview para
+          <a href="/">
+            <img
+              src="../../../public/images/brand/site-mark.svg"
+              alt=""
+              width="14"
+              height="14"
+            />Nathalia Valadares
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
