@@ -69,14 +69,14 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
 
           <h1 className="type-section-title mt-4 text-[var(--color-noir)]">{content.title}</h1>
 
-          <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_326px] lg:items-center lg:gap-12">
+          <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_326px] lg:items-center lg:gap-12">
             <p className="type-section-body text-[rgba(12,10,8,0.74)]">{content.description}</p>
 
             <Link
               href={SERVICES_INTRO_CTA_HREF}
               target="_blank"
               rel="noreferrer"
-              className="action-base type-action-label cta-solid-dark button-shadow-pressable w-full px-8 py-4 sm:w-fit lg:w-[302px] lg:justify-self-center"
+              className="action-base type-action-label cta-solid-dark button-shadow-pressable w-full max-w-[302px] justify-self-start whitespace-nowrap px-6 py-4 sm:px-8 lg:w-[302px] lg:justify-self-center"
             >
               Conversar sobre meu caso
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.8} />
