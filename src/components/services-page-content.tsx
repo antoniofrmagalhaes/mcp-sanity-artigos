@@ -238,7 +238,7 @@ export function ServicesStructuredApproachSection({
     >
       <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
-          <article>
+          <article className="lg:self-center">
             <div>
               <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
                 {content.eyebrow}
