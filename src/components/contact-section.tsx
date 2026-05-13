@@ -234,17 +234,17 @@ export default function ContactSection({
         </div>
       ) : (
         <ContactFeedbackView
-          actionLabel={viewIndex === 1 ? "Enviar nova mensagem" : "Voltar ao formulario"}
-          eyebrow={viewIndex === 1 ? "Contato recebido" : "Envio indisponivel"}
+          actionLabel={viewIndex === 1 ? "Enviar nova mensagem" : "Voltar ao formulário"}
+          eyebrow={viewIndex === 1 ? "Contato recebido" : "Erro ao enviar mensagem"}
           helperText={
             viewIndex === 1
               ? "Se desejar, voce pode retornar ao formulario e enviar uma nova solicitacao."
-              : "Voce pode voltar ao formulario e tentar o envio novamente em alguns instantes."
+              : "Você pode voltar ao formulário e tentar o envio novamente em alguns instantes."
           }
           message={feedbackMessage}
           onAction={resetToForm}
           title={
-            viewIndex === 1 ? "Sua mensagem foi recebida." : "Nao conseguimos enviar sua mensagem."
+            viewIndex === 1 ? "Sua mensagem foi recebida." : "Não conseguimos enviar sua mensagem."
           }
           tone={viewIndex === 1 ? "success" : "error"}
         />
