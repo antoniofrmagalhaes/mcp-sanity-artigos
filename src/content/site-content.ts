@@ -1222,10 +1222,11 @@ export const siteContent = {
       items: servicesPageItems,
       structuredApproach: {
         eyebrow: "Como o trabalho acontece",
-        title: "Metodologia Jurídica Estratégica: Segurança do Diagnóstico à Execução",
+        title: "Atrás de cada processo, há uma história que merece atenção",
         paragraphs: [
-          "Nossa atuação em Direito de Família e Sucessões é pautada por uma análise técnica e individualizada. Identificamos pontos sensíveis e riscos patrimoniais para construir soluções que alinham segurança jurídica à realidade de cada família.",
-          "Seja em demandas judiciais, como divórcios e inventários, ou na estruturação de holdings e planejamento patrimonial, almejamos previsibilidade, clareza para a tomada de decisão e proteção dos interesses do cliente.",
+          "Tem quem chegue aqui no meio de um divórcio que não esperava. Quem está com medo de perder o acesso aos filhos e não sabe quais são seus direitos. Quem viu uma herança virar motivo de briga entre irmãos. Quem construiu um patrimônio a vida inteira e agora precisa protegê-lo.",
+          "Cada um desses casos é diferente. Cada família carrega sua própria história.",
+          "O meu trabalho é entender a sua realidade, com profundidade técnica e sem julgamento, para que você tome as melhores decisões no momento mais difícil.",
         ],
         steps: [
           {
