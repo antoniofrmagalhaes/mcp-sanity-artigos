@@ -69,21 +69,24 @@ export default function ContactSection({
       return;
     }
 
-    const formData = new FormData();
-    formData.append("access_key", accessKey);
-    formData.append("from_name", "Site Nathalia Valadares");
-    formData.append("subject", values.subject);
-    formData.append("name", values.fullName);
-    formData.append("email", values.email);
-    formData.append("phone", values.phone);
-    formData.append("message", values.message);
-    formData.append("replyto", values.email);
-    formData.append("botcheck", values.botcheck ?? "");
-
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: formData,
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          from_name: "Site Nathalia Valadares",
+          subject: values.subject,
+          name: values.fullName,
+          email: values.email,
+          phone: values.phone,
+          message: values.message,
+          replyto: values.email,
+          botcheck: values.botcheck ?? "",
+        }),
       });
 
       const data = (await response.json()) as {
