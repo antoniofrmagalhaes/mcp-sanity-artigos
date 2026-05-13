@@ -50,7 +50,7 @@ export default function MediaAppearancesPage() {
             <h2 className="type-section-title mt-4 text-[var(--color-noir)]">
               Quando o assunto é família e sucessões, a mídia chama o escritório Campos Valadares
             </h2>
-            <p className="type-section-body mt-5  text-[rgba(12,10,8,0.7)]">
+            <p className="type-section-body mt-5 text-[rgba(12,10,8,0.7)]">
               Acompanhe as participações da Dra. Nathália de Campos Valadares em entrevistas e
               reportagens sobre inventário, divórcio, herança e muito mais.
             </p>
