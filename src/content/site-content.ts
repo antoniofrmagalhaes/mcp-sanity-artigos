@@ -453,7 +453,7 @@ export type SiteContent = {
   };
 };
 
-const officePhone = "+55 31 9931-8186";
+const officePhone = "+55 31 97224-1802";
 
 function buildWhatsAppHref(phone: string, message: string) {
   const sanitizedPhone = phone.replace(/\D/g, "");
@@ -1108,7 +1108,7 @@ export const siteContent = {
         description:
           "Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato, com base em Belo Horizonte/MG e atuação online em todo o Brasil.",
         infoItems: [
-          { label: "Telefone", value: "+55 31 9931-8186" },
+          { label: "Telefone", value: officePhone },
           { label: "E-mail", value: "contato@nathaliavaladares.adv.br" },
           { label: "Localização", value: "Belo Horizonte/MG" },
           { label: "Abrangência", value: "Atendimento nacional" },
@@ -1285,7 +1285,7 @@ export const siteContent = {
         },
         {
           label: "Telefone",
-          value: "+55 31 9931-8186",
+          value: officePhone,
         },
       ],
       timeSlots: [

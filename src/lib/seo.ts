@@ -8,7 +8,7 @@ export const attorneyName = "Nathália de Campos Valadares";
 export const officeCity = "Belo Horizonte";
 export const officeState = "MG";
 export const officeCountry = "BR";
-export const officePhone = "+55 31 9931-8186";
+export const officePhone = "+55 31 97224-1802";
 export const officeEmail = "contato@nathaliavaladares.adv.br";
 export const linkedinUrl =
   "https://www.linkedin.com/in/nath%C3%A1lia-de-campos-valadares-124462113/";

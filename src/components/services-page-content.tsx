@@ -8,7 +8,7 @@ import { getSectionBackgroundClassName, type SectionBackgroundStyle } from "./si
 
 const SERVICES_CTA_BACKGROUND_IMAGE = "/images/servicos/cta-direcionamento-estrategico.png";
 const SERVICES_INTRO_CTA_HREF =
-  "https://wa.me/553199318186?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20meu%20caso.";
+  "https://wa.me/5531972241802?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20meu%20caso.";
 
 function getSelectedService(slug: string) {
   const services = siteContent.pages.services.items;
