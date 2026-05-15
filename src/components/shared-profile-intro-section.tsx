@@ -3,9 +3,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { IoLogoLinkedin } from "react-icons/io5";
-import type { SectionBackgroundStyle } from "./site-style";
 import { siteContent } from "@/content/site-content";
-import { getSectionBackgroundClassName } from "./site-style";
 
 function ProfileExternalLinkIcon({ href, label }: Readonly<{ href: string; label: string }>) {
   if (href.includes("linkedin.com")) {
@@ -25,10 +23,8 @@ function ProfileExternalLinkIcon({ href, label }: Readonly<{ href: string; label
 }
 
 export default function SharedProfileIntroSection({
-  backgroundStyle = "none",
   simplified = false,
 }: Readonly<{
-  backgroundStyle?: SectionBackgroundStyle;
   simplified?: boolean;
 }>) {
   const profile = siteContent.pages.home.profileSplit;
@@ -37,8 +33,8 @@ export default function SharedProfileIntroSection({
     : siteContent.pages.about.intro;
   const profileImageSrc = simplified ? "/images/sobre/retrato-introducao.jpeg" : profile.imageSrc;
   const sectionClassName = simplified
-    ? `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden`
-    : `${getSectionBackgroundClassName(backgroundStyle)} relative overflow-hidden border-b border-[rgba(201,169,110,0.18)]`;
+    ? "relative overflow-hidden"
+    : "relative overflow-hidden border-b border-[rgba(201,169,110,0.18)]";
   const shellClassName = simplified
     ? "mx-auto grid w-full max-w-[1336px] items-center gap-10 px-4 py-16 sm:px-5 sm:py-18 md:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:gap-14 lg:px-10 lg:py-24"
     : "mx-auto grid w-full max-w-[1336px] items-center gap-10 px-4 py-16 sm:px-5 sm:py-18 md:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:gap-14 lg:px-10 lg:py-24";

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { siteContent } from "@/content/site-content";
-import { getSectionBackgroundClassName, type SectionBackgroundStyle } from "./site-style";
 
 const SERVICES_CTA_BACKGROUND_IMAGE = "/images/servicos/cta-direcionamento-estrategico.png";
 const SERVICES_INTRO_CTA_HREF =
@@ -16,11 +15,7 @@ function getSelectedService(slug: string) {
   return services.find((service) => service.slug === slug) ?? services[0];
 }
 
-type ServicesPageSectionProps = Readonly<{
-  backgroundStyle?: SectionBackgroundStyle;
-}>;
-
-export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSectionProps) {
+export function ServicesMainSection() {
   const content = siteContent.pages.home.services;
   const services = siteContent.pages.services.items;
   const defaultService = services[0];
@@ -54,8 +49,6 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
-
-  const sectionBackgroundClassName = getSectionBackgroundClassName(backgroundStyle);
 
   return (
     <>
@@ -95,7 +88,7 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
 
       <section
         aria-label="Serviços disponíveis"
-        className={`${sectionBackgroundClassName} pt-16 pb-16 sm:pt-18 sm:pb-18 md:pt-20 md:pb-20 lg:pt-24 lg:pb-24`.trim()}
+        className="pt-16 pb-16 sm:pt-18 sm:pb-18 md:pt-20 md:pb-20 lg:pt-24 lg:pb-24"
       >
         <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
           <div className="grid gap-5 md:gap-6 lg:grid-cols-[0.92fr_1.08fr]">
@@ -210,12 +203,12 @@ export function ServicesMainSection({ backgroundStyle = "none" }: ServicesPageSe
   );
 }
 
-export function ServicesCtaSection({ backgroundStyle = "none" }: ServicesPageSectionProps) {
+export function ServicesCtaSection() {
   const pageContent = siteContent.pages.services;
 
   return (
     <section
-      className={`${getSectionBackgroundClassName(backgroundStyle)} relative isolate overflow-hidden bg-[var(--color-noir)] py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
+      className="relative isolate overflow-hidden bg-[var(--color-noir)] py-16 sm:py-18 md:py-20 lg:py-24"
       style={{
         backgroundImage: `url('${SERVICES_CTA_BACKGROUND_IMAGE}')`,
         backgroundPosition: "center",
@@ -254,15 +247,11 @@ export function ServicesCtaSection({ backgroundStyle = "none" }: ServicesPageSec
   );
 }
 
-export function ServicesStructuredApproachSection({
-  backgroundStyle = "none",
-}: ServicesPageSectionProps) {
+export function ServicesStructuredApproachSection() {
   const content = siteContent.pages.services.structuredApproach;
 
   return (
-    <section
-      className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
-    >
+    <section className="py-16 sm:py-18 md:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
           <article className="lg:self-center">

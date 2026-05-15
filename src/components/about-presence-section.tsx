@@ -3,9 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { siteContent, type AboutPresenceItem } from "@/content/site-content";
-import type { SectionBackgroundStyle } from "./site-style";
 import SharedOverlay from "./shared-overlay";
-import { getSectionBackgroundClassName } from "./site-style";
 
 function SectionIntro({
   centered = true,
@@ -141,19 +139,13 @@ function V2DualParallaxGallery({
   );
 }
 
-export default function AboutPresenceSection({
-  backgroundStyle = "none",
-}: Readonly<{
-  backgroundStyle?: SectionBackgroundStyle;
-}>) {
+export default function AboutPresenceSection() {
   const content = siteContent.pages.about.presence;
   const [activeItem, setActiveItem] = useState<AboutPresenceItem | null>(null);
 
   return (
     <>
-      <section
-        className={`${getSectionBackgroundClassName(backgroundStyle)} relative isolate overflow-hidden border-t border-[rgba(160,128,93,0.16)] py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
-      >
+      <section className="relative isolate overflow-hidden border-t border-[rgba(160,128,93,0.16)] py-16 sm:py-18 md:py-20 lg:py-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(247,241,232,0.72)_0%,rgba(247,241,232,0.72)_95%,rgba(247,241,232,0)_100%)]"

@@ -6,7 +6,6 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { siteContent } from "@/content/site-content";
-import { getSectionBackgroundClassName, type SectionBackgroundStyle } from "./site-style";
 
 const contactFormSchema = z.object({
   fullName: z.string().trim().min(3, "Informe seu nome completo."),
@@ -27,11 +26,7 @@ type ViewIndex = 0 | 1 | 2;
 const fieldBaseClassName =
   "w-full border bg-[var(--color-background)] text-[15px] text-[var(--color-noir)] outline-none transition-colors duration-200 placeholder:text-[rgba(12,10,8,0.38)]";
 
-export default function ContactSection({
-  backgroundStyle = "none",
-}: {
-  backgroundStyle?: SectionBackgroundStyle;
-}) {
+export default function ContactSection() {
   const content = siteContent.pages.home.contact;
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
   const [viewIndex, setViewIndex] = useState<ViewIndex>(0);
@@ -116,10 +111,7 @@ export default function ContactSection({
   };
 
   return (
-    <section
-      id="contato"
-      className={`${getSectionBackgroundClassName(backgroundStyle)} py-16 sm:py-18 md:py-20 lg:py-24`.trim()}
-    >
+    <section id="contato" className="py-16 sm:py-18 md:py-20 lg:py-24">
       {viewIndex === 0 ? (
         <div className="mx-auto grid w-full max-w-[1336px] gap-10 px-4 sm:px-5 md:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10">
           <div className="relative max-w-[560px]">
