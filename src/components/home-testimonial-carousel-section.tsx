@@ -6,51 +6,12 @@ import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
-import type { HomeSectionVariant } from "./site-style";
 
 type TestimonialItem = (typeof siteContent.pages.home.testimonials.items)[number];
 const MIN_CHARACTERS_FOR_TRUNCATION_TOGGLE = 170;
 
-type WarmTestimonialLayout =
-  | "classic"
-  | "editorial-badge"
-  | "accent-column"
-  | "quote-panel"
-  | "statement-band"
-  | "signature-footer"
-  | "eyebrow-chip"
-  | "side-kicker"
-  | "framed-quote"
-  | "ornamental-rule"
-  | "meta-card"
-  | "corner-emphasis"
-  | "floating-seal"
-  | "service-ribbon"
-  | "minimal-archive"
-  | "divider-stack";
-
-const warmLayoutByVariant: Record<HomeSectionVariant, WarmTestimonialLayout> = {
-  default: "classic",
-  v1: "editorial-badge",
-  v2: "accent-column",
-  v3: "quote-panel",
-  v4: "statement-band",
-  v5: "signature-footer",
-  v6: "eyebrow-chip",
-  v7: "side-kicker",
-  v8: "framed-quote",
-  v9: "ornamental-rule",
-  v10: "meta-card",
-  v11: "corner-emphasis",
-  v12: "floating-seal",
-  v13: "service-ribbon",
-  v14: "minimal-archive",
-  v15: "divider-stack",
-};
-
 function renderWarmTestimonialCard(
   testimonial: TestimonialItem,
-  layout: WarmTestimonialLayout,
   ui: typeof siteContent.pages.home.testimonials.ui,
   quoteConfig: {
     isTruncationEnabled: boolean;
@@ -108,318 +69,37 @@ function renderWarmTestimonialCard(
     </div>
   );
 
-  const footer = (extraClassName?: string) =>
-    (hasName || hasRole) && (
-      <div
-        className={`relative z-[1] mt-8 border-t border-[rgba(12,10,8,0.10)] pt-5 ${extraClassName ?? ""}`}
-      >
-        {hasName && <p className={nameClassName}>{testimonial.name}</p>}
-        {hasRole && <p className={roleClassName}>{testimonial.role}</p>}
+  const footer = (hasName || hasRole) && (
+    <div className="relative z-[1] mt-8 border-t border-[rgba(12,10,8,0.10)] pt-5">
+      {hasName && <p className={nameClassName}>{testimonial.name}</p>}
+      {hasRole && <p className={roleClassName}>{testimonial.role}</p>}
+    </div>
+  );
+
+  return (
+    <>
+      <div className="relative z-[1] mb-6 space-y-2">
+        <div className="h-px w-full bg-[rgba(160,128,93,0.18)]" />
+        <div className="h-px w-[78%] bg-[rgba(160,128,93,0.28)]" />
+        <div className="h-px w-[56%] bg-[rgba(160,128,93,0.38)]" />
       </div>
-    );
 
-  switch (layout) {
-    case "classic":
-      return (
-        <>
-          <div className="relative z-[1] flex-1">{renderQuote()}</div>
+      <div className="relative z-[1] flex-1">{renderQuote()}</div>
 
-          {footer()}
-        </>
-      );
-
-    case "editorial-badge":
-      return (
-        <>
-          <div className="relative z-[1] flex items-start justify-between gap-5">
-            <span className="type-kicker-centered text-[12px] text-[var(--color-elegance)]">
-              {ui.editorialBadgeLabel}
-            </span>
-
-            <div className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-[rgba(160,128,93,0.28)] bg-[rgba(160,128,93,0.08)] text-[26px] leading-none text-[var(--color-elegance)]">
-              ”
-            </div>
-          </div>
-
-          <div className="relative z-[1] mt-6 flex-1">{renderQuote()}</div>
-
-          {footer()}
-        </>
-      );
-
-    case "accent-column":
-      return (
-        <div className="relative z-[1] grid h-full grid-cols-[56px_minmax(0,1fr)] gap-5">
-          <div className="flex flex-col justify-between py-1">
-            <div className="h-14 w-px bg-[rgba(160,128,93,0.32)]" />
-            <div className="type-kicker-centered rotate-180 text-[11px] text-[var(--color-humanity)] [writing-mode:vertical-rl]">
-              {ui.accentColumnLabel}
-            </div>
-            <div className="h-14 w-px bg-[rgba(160,128,93,0.32)]" />
-          </div>
-
-          <div className="flex min-h-0 flex-col justify-between">
-            {renderQuote()}
-            {footer()}
-          </div>
-        </div>
-      );
-
-    case "quote-panel":
-      return (
-        <>
-          <div className="relative z-[1] flex-1 rounded-[22px] border border-[rgba(160,128,93,0.22)] bg-[rgba(247,244,239,0.38)] px-5 py-5">
-            <span className="type-kicker-centered text-[12px] text-[var(--color-humanity)]">
-              {ui.quotePanelLabel}
-            </span>
-
-            {renderQuote("mt-4")}
-          </div>
-
-          {footer("mt-5")}
-        </>
-      );
-
-    case "statement-band":
-      return (
-        <>
-          <div className="relative z-[1] flex items-center gap-3">
-            <div className="h-px flex-1 bg-[rgba(160,128,93,0.34)]" />
-            <span className="type-kicker-centered text-[12px] text-[var(--color-elegance)]">
-              {ui.statementBandLabel}
-            </span>
-            <div className="h-px flex-1 bg-[rgba(160,128,93,0.34)]" />
-          </div>
-
-          <div className="relative z-[1] mt-6 flex-1">{renderQuote()}</div>
-
-          {footer()}
-        </>
-      );
-
-    case "signature-footer":
-      return (
-        <>
-          <div className="relative z-[1] flex-1">{renderQuote()}</div>
-
-          {(hasName || hasRole) && (
-            <div className="relative z-[1] mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-[rgba(36,68,62,0.10)] pt-5">
-              <div>
-                {hasName && <p className={nameClassName}>{testimonial.name}</p>}
-                {hasRole && <p className={roleClassName}>{testimonial.role}</p>}
-              </div>
-
-              <div className="rounded-full border border-[rgba(160,128,93,0.24)] bg-[rgba(160,128,93,0.08)] px-3 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-elegance)]">
-                {ui.signatureFooterLabel}
-              </div>
-            </div>
-          )}
-        </>
-      );
-
-    case "eyebrow-chip":
-      return (
-        <>
-          <div className="relative z-[1] flex items-center justify-between gap-4">
-            <div className="rounded-full border border-[rgba(160,128,93,0.24)] bg-[rgba(160,128,93,0.08)] px-3 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-elegance)]">
-              {ui.eyebrowChipLabel}
-            </div>
-
-            <div className="h-px w-16 bg-[rgba(160,128,93,0.28)]" />
-          </div>
-
-          <div className="relative z-[1] mt-6 flex-1">{renderQuote()}</div>
-
-          {footer()}
-        </>
-      );
-
-    case "side-kicker":
-      return (
-        <div className="relative z-[1] grid h-full grid-cols-[minmax(0,1fr)_92px] gap-5">
-          <div className="flex min-h-0 flex-col justify-between">
-            {renderQuote()}
-            {footer()}
-          </div>
-
-          <div className="flex flex-col items-center justify-between rounded-[18px] border border-[rgba(160,128,93,0.2)] bg-[rgba(247,244,239,0.3)] px-3 py-4">
-            <div className="h-10 w-px bg-[rgba(160,128,93,0.28)]" />
-            <span className="type-kicker-centered text-[11px] text-[var(--color-humanity)] [writing-mode:vertical-rl]">
-              {ui.sideKickerLabel}
-            </span>
-            <div className="h-10 w-px bg-[rgba(160,128,93,0.28)]" />
-          </div>
-        </div>
-      );
-
-    case "framed-quote":
-      return (
-        <>
-          <div className="relative z-[1] flex-1 border border-[rgba(160,128,93,0.2)] px-6 py-6">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="h-px w-10 bg-[rgba(160,128,93,0.32)]" />
-              <span className="type-kicker-centered text-[12px] text-[var(--color-humanity)]">
-                {ui.framedQuoteLabel}
-              </span>
-            </div>
-
-            {renderQuote()}
-          </div>
-
-          {footer("mt-5")}
-        </>
-      );
-
-    case "ornamental-rule":
-      return (
-        <>
-          <div className="relative z-[1] mb-6 flex items-center gap-4">
-            <div className="h-px flex-1 bg-[rgba(160,128,93,0.34)]" />
-            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(160,128,93,0.22)] text-[14px] text-[var(--color-elegance)]">
-              §
-            </div>
-            <div className="h-px flex-1 bg-[rgba(160,128,93,0.34)]" />
-          </div>
-
-          <div className="relative z-[1] flex-1">{renderQuote()}</div>
-
-          {footer()}
-        </>
-      );
-
-    case "meta-card":
-      return (
-        <>
-          <div className="relative z-[1] mb-6 grid grid-cols-[minmax(0,1fr)_120px] gap-4 rounded-[18px] border border-[rgba(160,128,93,0.18)] bg-[rgba(247,244,239,0.28)] px-4 py-4">
-            <div>
-              <p className="type-kicker-centered text-[11px] text-[var(--color-humanity)]">
-                {ui.metaCardTitle}
-              </p>
-              <p className="mt-2 text-[13px] leading-[1.5] text-[rgba(36,68,62,0.64)]">
-                {ui.metaCardDescription}
-              </p>
-            </div>
-
-            <div className="border-l border-[rgba(160,128,93,0.18)] pl-4 text-right">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--color-elegance)]">
-                {ui.metaCardLabel}
-              </p>
-              <p className="mt-3 text-[28px] leading-none text-[var(--color-humanity)]">01</p>
-            </div>
-          </div>
-
-          <div className="relative z-[1] flex-1">{renderQuote()}</div>
-
-          {footer()}
-        </>
-      );
-
-    case "corner-emphasis":
-      return (
-        <>
-          <div className="relative z-[1] flex-1 border-t border-[rgba(160,128,93,0.22)] pt-6">
-            <div className="mb-5 flex items-center justify-between">
-              <span className="type-kicker-centered text-[12px] text-[var(--color-elegance)]">
-                {ui.cornerEmphasisLabel}
-              </span>
-              <div className="h-12 w-12 rounded-bl-[18px] border border-[rgba(160,128,93,0.2)] bg-[rgba(160,128,93,0.08)]" />
-            </div>
-
-            {renderQuote()}
-          </div>
-
-          {footer()}
-        </>
-      );
-
-    case "floating-seal":
-      return (
-        <>
-          <div className="relative z-[1] flex-1 pt-5">
-            <div className="absolute top-0 right-0 rounded-full border border-[rgba(160,128,93,0.22)] bg-[rgba(247,244,239,0.78)] px-3 py-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-elegance)]">
-              {ui.floatingSealLabel}
-            </div>
-
-            {renderQuote("pr-[4.5rem]")}
-          </div>
-
-          {footer()}
-        </>
-      );
-
-    case "service-ribbon":
-      return (
-        <>
-          <div className="relative z-[1] mb-6 inline-flex items-center gap-3 border-b border-[rgba(160,128,93,0.22)] pb-3 pr-8">
-            <span className="type-kicker-centered text-[12px] text-[var(--color-elegance)]">
-              {ui.serviceRibbonTitle}
-            </span>
-            <span className="text-[13px] leading-none text-[rgba(36,68,62,0.62)]">
-              {ui.serviceRibbonLabel}
-            </span>
-          </div>
-
-          <div className="relative z-[1] flex-1">{renderQuote()}</div>
-
-          {footer()}
-        </>
-      );
-
-    case "minimal-archive":
-      return (
-        <>
-          <div className="relative z-[1] mb-6 flex items-end justify-between gap-4 border-b border-[rgba(160,128,93,0.2)] pb-4">
-            <div>
-              <p className="type-kicker-centered text-[11px] text-[var(--color-humanity)]">
-                {ui.minimalArchiveTitle}
-              </p>
-              <p className="mt-2 text-[13px] text-[rgba(36,68,62,0.62)]">
-                {ui.minimalArchiveLabel}
-              </p>
-            </div>
-
-            <p className="text-[34px] leading-none tracking-[-0.04em] text-[rgba(160,128,93,0.52)]">
-              15
-            </p>
-          </div>
-
-          <div className="relative z-[1] flex-1">{renderQuote()}</div>
-
-          {footer()}
-        </>
-      );
-
-    case "divider-stack":
-      return (
-        <>
-          <div className="relative z-[1] mb-6 space-y-2">
-            <div className="h-px w-full bg-[rgba(160,128,93,0.18)]" />
-            <div className="h-px w-[78%] bg-[rgba(160,128,93,0.28)]" />
-            <div className="h-px w-[56%] bg-[rgba(160,128,93,0.38)]" />
-          </div>
-
-          <div className="relative z-[1] flex-1">{renderQuote()}</div>
-
-          {footer()}
-        </>
-      );
-  }
+      {footer}
+    </>
+  );
 }
 
-const HOME_TESTIMONIAL_VARIANT: HomeSectionVariant = "v15";
 const HOME_ENABLE_FIXED_HEIGHT_TRUNCATION = true;
 
 export default function HomeTestimonialCarouselSection() {
   const content = siteContent.pages.home.testimonials;
   const testimonialUi = content.ui;
-  const selectedWarmLayout = warmLayoutByVariant[HOME_TESTIMONIAL_VARIANT] ?? "classic";
   const [expandedTestimonials, setExpandedTestimonials] = useState<Record<number, boolean>>({});
 
   return (
-    <section
-      data-layout-variant={HOME_TESTIMONIAL_VARIANT}
-      className="py-16 sm:py-18 md:py-20 lg:py-24"
-    >
+    <section className="py-16 sm:py-18 md:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-[1336px] px-4 sm:px-5 md:px-6 lg:px-10">
         <div className="mx-auto max-w-[760px] text-center">
           <div>
@@ -475,7 +155,7 @@ export default function HomeTestimonialCarouselSection() {
                     />
 
                     <div className="relative z-[1] flex h-full flex-1 flex-col">
-                      {renderWarmTestimonialCard(testimonial, selectedWarmLayout, testimonialUi, {
+                      {renderWarmTestimonialCard(testimonial, testimonialUi, {
                         isTruncationEnabled: HOME_ENABLE_FIXED_HEIGHT_TRUNCATION,
                         isExpanded: Boolean(expandedTestimonials[index]),
                         onToggle: () =>

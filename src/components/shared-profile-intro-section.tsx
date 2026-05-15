@@ -3,19 +3,9 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { IoLogoLinkedin } from "react-icons/io5";
-import type { SectionBackgroundStyle, SiteSectionVariant } from "./site-style";
+import type { SectionBackgroundStyle } from "./site-style";
 import { siteContent } from "@/content/site-content";
 import { getSectionBackgroundClassName } from "./site-style";
-
-type ProfileIntroVariant = "default" | "v1";
-
-function normalizeProfileIntroVariant(variant: SiteSectionVariant): ProfileIntroVariant {
-  if (variant === "default" || variant === "v1") {
-    return variant;
-  }
-
-  return "default";
-}
 
 function ProfileExternalLinkIcon({ href, label }: Readonly<{ href: string; label: string }>) {
   if (href.includes("linkedin.com")) {
@@ -37,13 +27,10 @@ function ProfileExternalLinkIcon({ href, label }: Readonly<{ href: string; label
 export default function SharedProfileIntroSection({
   backgroundStyle = "none",
   simplified = false,
-  variant = "default",
 }: Readonly<{
   backgroundStyle?: SectionBackgroundStyle;
   simplified?: boolean;
-  variant?: SiteSectionVariant;
 }>) {
-  const safeVariant = normalizeProfileIntroVariant(variant);
   const profile = siteContent.pages.home.profileSplit;
   const profileIntro = simplified
     ? siteContent.pages.home.profileSplit.intro
@@ -57,7 +44,7 @@ export default function SharedProfileIntroSection({
     : "mx-auto grid w-full max-w-[1336px] items-center gap-10 px-4 py-16 sm:px-5 sm:py-18 md:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:gap-14 lg:px-10 lg:py-24";
 
   return (
-    <section data-layout-variant={safeVariant} className={sectionClassName}>
+    <section className={sectionClassName}>
       <div className={shellClassName}>
         <div className="relative z-10 max-w-[720px]">
           <p className="type-kicker-centered text-left text-[var(--color-kicker-contrast)]">
