@@ -52,12 +52,12 @@ export default function SharedProfileIntroSection({
           </h1>
 
           <p className="type-section-body mt-5 max-w-[620px] text-[rgba(12,10,8,0.72)]">
-            {profileIntro.summary}
+            {simplified ? profileIntro.summary : profileIntro.extendedSummary}
           </p>
 
           {!simplified ? (
             <p className="type-section-body mt-5 max-w-[620px] text-[rgba(12,10,8,0.72)]">
-              {profileIntro.extendedSummary}
+              {profileIntro.summary}
             </p>
           ) : null}
 
