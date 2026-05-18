@@ -153,6 +153,280 @@
     }
   },
   {
+    "id": "article-como-proteger-patrimonio-antes-do-casamento",
+    "slug": "como-proteger-patrimonio-antes-do-casamento",
+    "author": {
+      "description": "Mestra cum laude em Direito Privado. Pós-Graduada em Direito Civil. Autora do livro Famílias Coparentais. Professora. Advogada Especialista em Direito de Família, Sucessões e Infância e Juventude.",
+      "name": "Nathália de Campos Valadares"
+    },
+    "cid": "cidv1-0ec769faecec8c474ee4a5956f9992e2ee4a8c19",
+    "coAuthors": [],
+    "footnotes": [],
+    "frontMatter": {
+      "abstract": "Falar sobre proteção patrimonial antes do casamento ainda desperta desconforto nos casais. Há quem associe o tema à desconfiança ou à ideia de fragilidade da relação. Na prática, porém, o planejamento patrimonial prévio representa justamente o contrário: ma...",
+      "kicker": "",
+      "lead": "Falar sobre proteção patrimonial antes do casamento ainda desperta desconforto nos casais. Há quem associe o tema à desconfiança ou à ideia de fragilidade da relação. Na prática, porém, o planejamento patrimonial prévio representa justamente o contrário: ma...",
+      "subtitle": "",
+      "summaryItems": [
+        "Como proteger patrimônio antes do casamento",
+        "Falar sobre proteção patrimonial antes do casamento ainda desperta desconforto nos casais. Há quem associe o tema à desconfiança ou à ideia de fragilidade da relação. Na prática, porém, o planejamento patrimonial prévio representa justamente o contrário: ma...",
+        "O casamento produz importantes efeitos jurídicos e patrimoniais. Dependendo do regime de bens adotado, patrimônios particulares podem se comunicar, empresas familiares podem sofrer impactos e bens recebidos ao longo da vida podem gerar discussões futuras. E...",
+        "Por isso, cada vez mais casais, empresários, produtores rurais, famílias com patrimônio consolidado e pessoas que receberam bens por herança ou doação têm buscado orientação jurídica antes do casamento ou da formalização da união estável.",
+        "O planejamento patrimonial não deve ser visto como um instrumento voltado à ruptura da relação. Seu principal objetivo é trazer previsibilidade e organização patrimonial, preservando tanto o patrimônio individual quanto a estabilidade familiar.",
+        "Um dos primeiros pontos que precisam ser analisados é o regime de bens. Muitas pessoas acreditam que existe apenas a comunhão parcial de bens, justamente por ser o regime aplicado automaticamente quando não há escolha diversa. Entretanto, a lei brasileira p..."
+      ],
+      "titleNote": "Como proteger patrimônio antes do casamento"
+    },
+    "hero": {
+      "coverImageAlt": "",
+      "displayMode": "editorial-header"
+    },
+    "publication": {
+      "originalPublication": "Blog",
+      "publishedAt": "2026-05-18T12:00:00.000Z"
+    },
+    "references": [],
+    "sections": [
+      {
+        "_key": "section-01",
+        "content": [
+          {
+            "_key": "rich-text-01",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_key": "pt-01",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-01",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Falar sobre proteção patrimonial antes do casamento ainda desperta desconforto nos casais. Há quem associe o tema à desconfiança ou à ideia de fragilidade da relação. Na prática, porém, o planejamento patrimonial prévio representa justamente o contrário: maturidade, transparência e responsabilidade na construção da vida em comum."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-02",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-02",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "O casamento produz importantes efeitos jurídicos e patrimoniais. Dependendo do regime de bens adotado, patrimônios particulares podem se comunicar, empresas familiares podem sofrer impactos e bens recebidos ao longo da vida podem gerar discussões futuras. Em muitos casos, a ausência de orientação adequada leva casais a descobrirem as consequências jurídicas da relação apenas quando já existe um conflito instalado."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-03",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-03",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Por isso, cada vez mais casais, empresários, produtores rurais, famílias com patrimônio consolidado e pessoas que receberam bens por herança ou doação têm buscado orientação jurídica antes do casamento ou da formalização da união estável."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-04",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-04",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "O planejamento patrimonial não deve ser visto como um instrumento voltado à ruptura da relação. Seu principal objetivo é trazer previsibilidade e organização patrimonial, preservando tanto o patrimônio individual quanto a estabilidade familiar."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-05",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-05",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Um dos primeiros pontos que precisam ser analisados é o regime de bens. Muitas pessoas acreditam que existe apenas a comunhão parcial de bens, justamente por ser o regime aplicado automaticamente quando não há escolha diversa. Entretanto, a lei brasileira prevê diferentes possibilidades, e cada uma delas produz consequências específicas sobre patrimônio, sucessão, administração de bens e eventual partilha."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-06",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-06",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A depender do contexto familiar e patrimonial, pode ser recomendável a adoção da separação convencional de bens, da comunhão universal, da participação final nos aquestos ou até mesmo de um regime misto."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-07",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-07",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "O pacto antenupcial, aliás, tem ganhado destaque justamente por permitir uma construção mais estratégica e personalizada das regras patrimoniais do casal. Diferentemente do que muitos imaginam, ele não serve apenas para escolher o regime de bens. É possível estabelecer disposições relacionadas à administração patrimonial, critérios sobre bens particulares, incomunicabilidade de determinados bens e até cláusulas relacionadas à sucessão patrimonial, observados os limites legais."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-08",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-08",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em famílias empresárias, o cuidado precisa ser ainda maior. Empresas familiares frequentemente se tornam foco de disputas em divórcios e inventários justamente pela ausência de organização prévia. Estruturas societárias, holdings familiares, acordos de sócios e instrumentos patrimoniais bem elaborados podem evitar conflitos futuros e preservar a continuidade da atividade empresarial."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-09",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-09",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Outro aspecto relevante envolve bens recebidos por herança ou doação. Embora, em muitos casos, esses bens possuam natureza particular, a ausência de documentação adequada, a mistura patrimonial e determinadas condutas praticadas ao longo da relação podem gerar discussões judiciais complexas sobre eventual comunicabilidade."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-10",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-10",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Também é importante compreender que proteção patrimonial não significa ocultação de patrimônio. Pelo contrário. Planejamento patrimonial legítimo exige transparência, regularidade documental e estruturação jurídica adequada. O objetivo é prevenir litígios, reduzir insegurança e conferir estabilidade às relações familiares e patrimoniais."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-11",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-11",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Além disso, o planejamento realizado antes do casamento costuma ser muito mais eficiente do que medidas adotadas apenas após o surgimento de conflitos. Quando o casal consegue discutir essas questões de maneira preventiva, há maior liberdade para construir soluções equilibradas, alinhadas à realidade da família e aos objetivos patrimoniais de ambos."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-12",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-12",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Nos últimos anos, o Direito de Família passou a dialogar de forma cada vez mais intensa com questões patrimoniais, empresariais e sucessórias. Casamentos e uniões estáveis não envolvem apenas vínculos afetivos. Muitas vezes, envolvem empresas, imóveis, investimentos, sucessão familiar, participação societária e proteção de gerações futuras."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-13",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-13",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Por isso, pensar juridicamente a estrutura patrimonial antes do casamento não representa pessimismo. Representa cuidado."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-14",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-14",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Cada família possui características próprias, e não existem soluções padronizadas. A definição da melhor estratégia exige análise individualizada da estrutura patrimonial, da composição familiar, da atividade profissional exercida pelas partes e dos objetivos que o casal pretende construir ao longo da vida em comum."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-15",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-15",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A atuação preventiva no Direito de Família e no planejamento patrimonial permite não apenas proteger bens, mas também preservar relações, reduzir conflitos futuros e trazer maior segurança jurídica para decisões que impactarão toda a estrutura familiar."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ]
+          }
+        ],
+        "id": "como-proteger-patrimonio-antes-do-casamento",
+        "number": "1",
+        "title": "Como proteger patrimônio antes do casamento"
+      }
+    ],
+    "seo": {
+      "excerpt": "Falar sobre proteção patrimonial antes do casamento ainda desperta desconforto nos casais. Há quem associe o tema à desconfiança ou à ideia de fragilidade da relação. Na prática, porém, o planejamento patrimonial prévio representa justamente o contrário: ma...",
+      "featured": false
+    },
+    "taxonomy": {
+      "topics": ["Planejamento patrimonial", "Pacto antenupcial", "Regime de bens"]
+    },
+    "title": "Como proteger patrimônio antes do casamento",
+    "_source": {
+      "createdAt": "2026-05-18T11:38:42Z",
+      "updatedAt": "2026-05-18T11:38:42Z",
+      "rev": "X7YNNs5Qbi9vRjPu1kVVJP"
+    }
+  },
+  {
     "id": "article-divorcio-nao-e-o-fim-da-familia-e-uma-transformacao",
     "slug": "divorcio-nao-e-o-fim-da-familia-e-uma-transformacao",
     "author": {
@@ -3999,6 +4273,694 @@
     }
   },
   {
+    "id": "article-quando-revisar-o-valor-da-pensao-alimenticia",
+    "slug": "quando-revisar-o-valor-da-pensao-alimenticia",
+    "author": {
+      "description": "Mestra cum laude em Direito Privado. Pós-Graduada em Direito Civil. Autora do livro Famílias Coparentais. Professora. Advogada Especialista em Direito de Família, Sucessões e Infância e Juventude.",
+      "name": "Nathália de Campos Valadares"
+    },
+    "cid": "cidv1-a82f18609e049af98d4cd2f97e1f38a4946a34ee",
+    "coAuthors": [],
+    "footnotes": [],
+    "frontMatter": {
+      "abstract": "A definição da pensão alimentícia costuma ser um dos temas mais sensíveis dentro do Direito de Família. Isso porque os alimentos não envolvem apenas números ou cálculos financeiros. Eles estão diretamente ligados às necessidades da criança, à dinâmica famil...",
+      "kicker": "",
+      "lead": "A definição da pensão alimentícia costuma ser um dos temas mais sensíveis dentro do Direito de Família. Isso porque os alimentos não envolvem apenas números ou cálculos financeiros. Eles estão diretamente ligados às necessidades da criança, à dinâmica famil...",
+      "subtitle": "",
+      "summaryItems": [
+        "Quando revisar o valor da pensão alimentícia?",
+        "A definição da pensão alimentícia costuma ser um dos temas mais sensíveis dentro do Direito de Família. Isso porque os alimentos não envolvem apenas números ou cálculos financeiros. Eles estão diretamente ligados às necessidades da criança, à dinâmica famil...",
+        "Uma dúvida muito frequente é justamente saber quando o valor da pensão pode ser revisado.",
+        "Muitas pessoas acreditam que a pensão fixada judicialmente permanecerá imutável até a maioridade do filho. Entretanto, a legislação brasileira permite a revisão dos alimentos quando houver alteração relevante na necessidade de quem recebe ou na possibilidad...",
+        "Em outras palavras: a pensão alimentícia pode ser aumentada, reduzida ou até extinta, dependendo das mudanças ocorridas ao longo do tempo.",
+        "A lógica jurídica dos alimentos está baseada no chamado binômio necessidade-possibilidade, amplamente reconhecido pela jurisprudência. Isso significa que o valor da pensão deve buscar equilíbrio entre as necessidades do filho e a capacidade contributiva do..."
+      ],
+      "titleNote": "Quando revisar o valor da pensão alimentícia?"
+    },
+    "hero": {
+      "coverImageAlt": "",
+      "displayMode": "editorial-header"
+    },
+    "publication": {
+      "originalPublication": "Blog",
+      "publishedAt": "2026-05-18T16:00:00.000Z"
+    },
+    "references": [],
+    "sections": [
+      {
+        "_key": "section-01",
+        "content": [
+          {
+            "_key": "rich-text-01",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_key": "pt-01",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-01",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A definição da pensão alimentícia costuma ser um dos temas mais sensíveis dentro do Direito de Família. Isso porque os alimentos não envolvem apenas números ou cálculos financeiros. Eles estão diretamente ligados às necessidades da criança, à dinâmica familiar, à economia do cuidado e às possibilidades financeiras de quem realiza o pagamento."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-02",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-02",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Uma dúvida muito frequente é justamente saber quando o valor da pensão pode ser revisado."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-03",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-03",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Muitas pessoas acreditam que a pensão fixada judicialmente permanecerá imutável até a maioridade do filho. Entretanto, a legislação brasileira permite a revisão dos alimentos quando houver alteração relevante na necessidade de quem recebe ou na possibilidade financeira de quem paga."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-04",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-04",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em outras palavras: a pensão alimentícia pode ser aumentada, reduzida ou até extinta, dependendo das mudanças ocorridas ao longo do tempo."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-05",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-05",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A lógica jurídica dos alimentos está baseada no chamado binômio necessidade-possibilidade, amplamente reconhecido pela jurisprudência. Isso significa que o valor da pensão deve buscar equilíbrio entre as necessidades do filho e a capacidade contributiva do genitor responsável pelo pagamento."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-06",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-06",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Na prática, porém, a realidade familiar muda constantemente."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-07",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-07",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Crianças crescem, despesas aumentam, rotinas escolares se alteram, tratamentos médicos podem surgir, atividades extracurriculares passam a integrar a rotina e o próprio custo de vida sofre impacto da inflação. Da mesma forma, quem paga a pensão pode enfrentar mudanças relevantes na renda, desemprego, redução de faturamento, aposentadoria ou até aumento significativo de patrimônio e capacidade financeira."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-08",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-08",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Tudo isso pode justificar uma ação revisional de alimentos."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-09",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-09",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Entre as situações mais comuns que levam ao pedido de aumento da pensão alimentícia estão justamente o crescimento das despesas da criança, necessidade de tratamentos médicos, mudança de padrão escolar, aumento do custo de vida e melhora financeira do genitor alimentante."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-10",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-10",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Nos últimos anos, inclusive, o Judiciário passou a observar de maneira mais cuidadosa a chamada economia do cuidado, expressão utilizada para reconhecer que a criação dos filhos não envolve apenas despesas financeiras diretas, mas também trabalho invisível de cuidado, organização da rotina, acompanhamento escolar, deslocamentos, suporte emocional e disponibilidade cotidiana."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-11",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-11",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Esse aspecto é especialmente relevante em famílias nas quais um dos genitores assume de forma mais intensa a rotina prática da criança. O debate contemporâneo no Direito de Família vem ampliando a compreensão de que os alimentos não podem ser analisados apenas sob uma ótica matemática ou exclusivamente patrimonial."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-12",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-12",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Por outro lado, também existem situações em que a revisão para redução dos alimentos pode ser juridicamente cabível."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-13",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-13",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Perda de emprego, diminuição comprovada de renda, incapacidade laboral, surgimento de novas obrigações familiares e alterações patrimoniais relevantes podem justificar a readequação do valor anteriormente fixado."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-14",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-14",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Entretanto, é importante destacar que simples alegações genéricas de dificuldade financeira normalmente não são suficientes. O Judiciário costuma exigir demonstração concreta da alteração da capacidade financeira daquele que pretende revisar a obrigação alimentar."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-15",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-15",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Outro ponto importante é que a revisão da pensão não ocorre automaticamente."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-16",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-16",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Mesmo quando há mudança significativa da realidade financeira ou das necessidades da criança, normalmente será necessária análise judicial ou homologação de acordo para alteração formal do valor anteriormente estabelecido."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-17",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-17",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Também é comum surgirem dúvidas sobre pensões fixadas em percentual do salário mínimo, especialmente diante dos reajustes anuais. Neste caso, a atualização acompanha justamente o aumento do salário mínimo nacional e é automática, produzindo reflexos diretos no valor mensal da obrigação alimentar."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-18",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-18",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Além disso, despesas extraordinárias frequentemente geram discussões entre os genitores. Gastos com plano de saúde, coparticipações médicas, terapias, atividades extracurriculares, viagens escolares e despesas educacionais podem demandar análise específica sobre divisão proporcional entre os pais."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-19",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-19",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A experiência em processos litigiosos demonstra também que decisões precipitadas podem gerar consequências relevantes. Suspender pagamentos unilateralmente, deixar de cumprir obrigações definidas judicialmente ou transformar a pensão em instrumento de conflito entre os pais costuma ampliar o desgaste familiar e dificultar soluções futuras."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-20",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-20",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Por isso, a análise sobre eventual revisão de alimentos deve ser feita de forma técnica, cuidadosa e individualizada, considerando não apenas documentos financeiros, mas também a realidade concreta da criança e a dinâmica familiar envolvida."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-21",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-21",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Mais do que discutir valores, o Direito de Família contemporâneo busca assegurar proteção integral da criança e equilíbrio nas responsabilidades parentais, observando as particularidades de cada família."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ]
+          }
+        ],
+        "id": "quando-revisar-o-valor-da-pensao-alimenticia",
+        "number": "1",
+        "title": "Quando revisar o valor da pensão alimentícia?"
+      }
+    ],
+    "seo": {
+      "excerpt": "A definição da pensão alimentícia costuma ser um dos temas mais sensíveis dentro do Direito de Família. Isso porque os alimentos não envolvem apenas números ou cálculos financeiros. Eles estão diretamente ligados às necessidades da criança, à dinâmica famil...",
+      "featured": false
+    },
+    "taxonomy": {
+      "topics": ["Pensão alimentícia", "Revisional de alimentos", "Direito de Família"]
+    },
+    "title": "Quando revisar o valor da pensão alimentícia?",
+    "_source": {
+      "createdAt": "2026-05-18T11:38:42Z",
+      "updatedAt": "2026-05-18T11:38:42Z",
+      "rev": "X7YNNs5Qbi9vRjPu1kVVJP"
+    }
+  },
+  {
+    "id": "article-quando-vale-a-pena-fazer-holding-familiar",
+    "slug": "quando-vale-a-pena-fazer-holding-familiar",
+    "author": {
+      "description": "Mestra cum laude em Direito Privado. Pós-Graduada em Direito Civil. Autora do livro Famílias Coparentais. Professora. Advogada Especialista em Direito de Família, Sucessões e Infância e Juventude.",
+      "name": "Nathália de Campos Valadares"
+    },
+    "cid": "cidv1-fc85406610234d4e35fd01ba3f7832cf0de1a781",
+    "coAuthors": [],
+    "footnotes": [],
+    "frontMatter": {
+      "abstract": "Nos últimos anos, a holding familiar deixou de ser um instrumento utilizado apenas por grandes empresários e passou a integrar o planejamento patrimonial de famílias que desejam organizar bens, proteger patrimônio e estruturar a sucessão de forma mais segur...",
+      "kicker": "",
+      "lead": "Nos últimos anos, a holding familiar deixou de ser um instrumento utilizado apenas por grandes empresários e passou a integrar o planejamento patrimonial de famílias que desejam organizar bens, proteger patrimônio e estruturar a sucessão de forma mais segur...",
+      "subtitle": "",
+      "summaryItems": [
+        "Quando vale a pena fazer holding familiar?",
+        "Nos últimos anos, a holding familiar deixou de ser um instrumento utilizado apenas por grandes empresários e passou a integrar o planejamento patrimonial de famílias que desejam organizar bens, proteger patrimônio e estruturar a sucessão de forma mais segur...",
+        "Com a reforma tributária e as mudanças que impactam diretamente o mercado imobiliário e a tributação sobre aluguéis, o tema ganhou ainda mais relevância. Em muitos casos, famílias que possuem imóveis locados, empresas familiares ou patrimônio consolidado pa...",
+        "Apesar da popularização do tema, é importante compreender que holding familiar não é uma solução padronizada. Ela não serve para todas as famílias. A criação de uma holding exige análise cuidadosa do patrimônio, da dinâmica familiar, dos objetivos sucessóri...",
+        "A holding familiar é, em linhas gerais, uma pessoa jurídica criada para concentrar e administrar bens da família, especialmente imóveis e participações societárias. Além da organização patrimonial, ela pode trazer benefícios relacionados à sucessão, governa...",
+        "Em famílias que possuem imóveis locados, por exemplo, a discussão ganhou força em razão dos impactos da reforma tributária sobre a tributação das receitas de aluguel. A partir da implementação gradual do IBS e da CBS, receitas decorrentes de locação imobili..."
+      ],
+      "titleNote": "Quando vale a pena fazer holding familiar?"
+    },
+    "hero": {
+      "coverImageAlt": "",
+      "displayMode": "editorial-header"
+    },
+    "publication": {
+      "originalPublication": "Blog",
+      "publishedAt": "2026-05-18T14:00:00.000Z"
+    },
+    "references": [],
+    "sections": [
+      {
+        "_key": "section-01",
+        "content": [
+          {
+            "_key": "rich-text-01",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_key": "pt-01",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-01",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Nos últimos anos, a holding familiar deixou de ser um instrumento utilizado apenas por grandes empresários e passou a integrar o planejamento patrimonial de famílias que desejam organizar bens, proteger patrimônio e estruturar a sucessão de forma mais segura e estratégica."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-02",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-02",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Com a reforma tributária e as mudanças que impactam diretamente o mercado imobiliário e a tributação sobre aluguéis, o tema ganhou ainda mais relevância. Em muitos casos, famílias que possuem imóveis locados, empresas familiares ou patrimônio consolidado passaram a buscar orientação jurídica para compreender se a constituição de uma holding familiar realmente faz sentido para sua realidade."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-03",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-03",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Apesar da popularização do tema, é importante compreender que holding familiar não é uma solução padronizada. Ela não serve para todas as famílias. A criação de uma holding exige análise cuidadosa do patrimônio, da dinâmica familiar, dos objetivos sucessórios e dos impactos tributários envolvidos."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-04",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-04",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A holding familiar é, em linhas gerais, uma pessoa jurídica criada para concentrar e administrar bens da família, especialmente imóveis e participações societárias. Além da organização patrimonial, ela pode trazer benefícios relacionados à sucessão, governança familiar, proteção patrimonial e administração de bens."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-05",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-05",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em famílias que possuem imóveis locados, por exemplo, a discussão ganhou força em razão dos impactos da reforma tributária sobre a tributação das receitas de aluguel. A partir da implementação gradual do IBS e da CBS, receitas decorrentes de locação imobiliária passarão a sofrer incidência dos novos tributos, alterando significativamente a lógica tributária que existia até então."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-06",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-06",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "O cenário exige atenção principalmente para pessoas físicas que possuem múltiplos imóveis locados ou renda elevada proveniente de aluguéis. Estudos e análises publicadas após a regulamentação da reforma tributária apontam que, em determinadas situações, a carga tributária da locação realizada por pessoa física poderá se tornar significativamente mais onerosa do que aquela estruturada por meio de pessoa jurídica."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-07",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-07",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A própria regulamentação da reforma tributária criou regras específicas para operações imobiliárias, inclusive prevendo redução de alíquotas para atividades de locação de imóveis. Isso fez com que muitas famílias passassem a avaliar a constituição de holdings patrimoniais como forma de reorganizar a gestão dos bens e adaptar a estrutura patrimonial ao novo cenário tributário. Contudo, essa análise não pode ser feita de maneira superficial."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-08",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-08",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Existe um erro muito comum de acreditar que basta transferir imóveis para uma empresa para que automaticamente exista vantagem tributária ou proteção patrimonial. Na prática, estruturas mal elaboradas podem gerar custos desnecessários, problemas societários, aumento de carga tributária, dificuldades sucessórias e até conflitos familiares futuros."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-09",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-09",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A holding familiar precisa ser pensada de forma integrada."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-10",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-10",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Questões sucessórias, tributárias, societárias e familiares caminham juntas. Uma decisão tomada exclusivamente sob o aspecto tributário pode criar problemas relevantes no âmbito sucessório ou patrimonial no futuro."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-11",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-11",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Além disso, a realidade de cada família é completamente diferente. Há situações em que a holding se mostra extremamente eficiente para organização patrimonial e sucessória. Em outras, os custos de manutenção e as características do patrimônio fazem com que a estrutura não seja recomendada."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-12",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-12",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Outro ponto importante é que holding familiar não serve apenas para economia tributária. Muitas vezes, seu principal benefício está justamente na organização sucessória e na redução de conflitos futuros."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-13",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-13",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Famílias que possuem patrimônio construído ao longo de gerações frequentemente buscam mecanismos capazes de conferir maior previsibilidade à sucessão, evitar litígios entre herdeiros, facilitar a administração dos bens e preservar a continuidade patrimonial familiar."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-14",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-14",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A experiência prática demonstra que grande parte dos inventários litigiosos decorre justamente da ausência de planejamento sucessório adequado. Disputas envolvendo imóveis, administração patrimonial, empresas familiares e divergências entre herdeiros costumam gerar processos longos, emocionalmente desgastantes e financeiramente onerosos."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-15",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-15",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Por isso, a elaboração de uma holding familiar exige atuação multidisciplinar. A estruturação adequada depende da participação conjunta de advogado especializado em Direito de Família, Sucessões e planejamento patrimonial, além de contador de confiança, capaz de realizar análise tributária concreta da operação."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-16",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-16",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Ao longo de mais de uma década de atuação exclusiva em Direito de Família e Sucessões, especialmente em disputas patrimoniais e inventários complexos, torna-se possível perceber que estruturas patrimoniais mal planejadas frequentemente se transformam em fonte de conflitos familiares futuros."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-17",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-17",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "É justamente essa vivência prática em litígios complexos que permite um olhar mais cuidadoso na elaboração de estratégias patrimoniais preventivas. Muitas cláusulas societárias, mecanismos de governança familiar e estratégias sucessórias surgem exatamente da análise dos problemas que mais aparecem em processos judiciais envolvendo herança, imóveis, empresas familiares e conflitos entre herdeiros."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-18",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-18",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A holding familiar pode ser uma ferramenta extremamente eficiente de proteção patrimonial, planejamento sucessório e organização familiar. Mas sua utilização exige cautela, análise individualizada e estruturação técnica adequada."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-19",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-19",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Mais do que buscar economia tributária, o planejamento patrimonial deve ter como objetivo principal preservar patrimônio, reduzir conflitos e conferir segurança jurídica para as próximas gerações."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ]
+          }
+        ],
+        "id": "quando-vale-a-pena-fazer-holding-familiar",
+        "number": "1",
+        "title": "Quando vale a pena fazer holding familiar?"
+      }
+    ],
+    "seo": {
+      "excerpt": "Nos últimos anos, a holding familiar deixou de ser um instrumento utilizado apenas por grandes empresários e passou a integrar o planejamento patrimonial de famílias que desejam organizar bens, proteger patrimônio e estruturar a sucessão de forma mais segur...",
+      "featured": false
+    },
+    "taxonomy": {
+      "topics": ["Holding familiar", "Planejamento patrimonial", "Sucessão familiar"]
+    },
+    "title": "Quando vale a pena fazer holding familiar?",
+    "_source": {
+      "createdAt": "2026-05-18T11:38:42Z",
+      "updatedAt": "2026-05-18T11:38:42Z",
+      "rev": "X7YNNs5Qbi9vRjPu1kVVJP"
+    }
+  },
+  {
     "id": "article-separacao-total-de-bens-o-conjuge-tem-direito-a-heranca",
     "slug": "separacao-total-de-bens-o-conjuge-tem-direito-a-heranca",
     "author": {
@@ -4418,6 +5380,252 @@
     }
   },
   {
+    "id": "article-testamento-por-que-ele-nao-e-apenas-para-pessoas-com-muito-patrimonio",
+    "slug": "testamento-por-que-ele-nao-e-apenas-para-pessoas-com-muito-patrimonio",
+    "author": {
+      "description": "Mestra cum laude em Direito Privado. Pós-Graduada em Direito Civil. Autora do livro Famílias Coparentais. Professora. Advogada Especialista em Direito de Família, Sucessões e Infância e Juventude.",
+      "name": "Nathália de Campos Valadares"
+    },
+    "cid": "cidv1-578cd438047e9bb4d8f59c81aacf586dc7ae960e",
+    "coAuthors": [],
+    "footnotes": [],
+    "frontMatter": {
+      "abstract": "Quando se fala em testamento, muitas pessoas ainda associam o tema exclusivamente à divisão de bens ou acreditam que esse instrumento é destinado apenas a famílias extremamente ricas. Na prática, a experiência na atuação em Direito de Família e Sucessões mo...",
+      "kicker": "",
+      "lead": "Quando se fala em testamento, muitas pessoas ainda associam o tema exclusivamente à divisão de bens ou acreditam que esse instrumento é destinado apenas a famílias extremamente ricas. Na prática, a experiência na atuação em Direito de Família e Sucessões mo...",
+      "subtitle": "",
+      "summaryItems": [
+        "Testamento: por que ele não é apenas para pessoas com muito patrimônio?",
+        "Quando se fala em testamento, muitas pessoas ainda associam o tema exclusivamente à divisão de bens ou acreditam que esse instrumento é destinado apenas a famílias extremamente ricas. Na prática, a experiência na atuação em Direito de Família e Sucessões mo...",
+        "O testamento é uma das ferramentas mais importantes do planejamento sucessório e patrimonial justamente porque permite organizar previamente questões familiares sensíveis, minimizar conflitos futuros e preservar patrimônio de forma estratégica.",
+        "Ao longo de mais de uma década de atuação exclusiva em Direito de Família e Sucessões, especialmente em inventários litigiosos e disputas patrimoniais complexas, é possível perceber que grande parte dos conflitos familiares nasce da ausência de planejamento...",
+        "Diferentemente do que muitos imaginam, o testamento não serve apenas para indicar quem ficará com determinado patrimônio após o falecimento. Ele também pode ser utilizado como instrumento de proteção familiar e preservação patrimonial.",
+        "Em muitos casos, famílias possuem imóveis, empresas, propriedades rurais ou patrimônio construído ao longo de gerações e desejam evitar que esses bens acabem saindo do núcleo familiar em decorrência de futuros conflitos, divórcios ou disputas sucessórias. O..."
+      ],
+      "titleNote": "Testamento: por que ele não é apenas para pessoas com muito patrimônio?"
+    },
+    "hero": {
+      "coverImageAlt": "",
+      "displayMode": "editorial-header"
+    },
+    "publication": {
+      "originalPublication": "Blog",
+      "publishedAt": "2026-05-18T13:00:00.000Z"
+    },
+    "references": [],
+    "sections": [
+      {
+        "_key": "section-01",
+        "content": [
+          {
+            "_key": "rich-text-01",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_key": "pt-01",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-01",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Quando se fala em testamento, muitas pessoas ainda associam o tema exclusivamente à divisão de bens ou acreditam que esse instrumento é destinado apenas a famílias extremamente ricas. Na prática, a experiência na atuação em Direito de Família e Sucessões mostra uma realidade muito diferente."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-02",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-02",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "O testamento é uma das ferramentas mais importantes do planejamento sucessório e patrimonial justamente porque permite organizar previamente questões familiares sensíveis, minimizar conflitos futuros e preservar patrimônio de forma estratégica."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-03",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-03",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Ao longo de mais de uma década de atuação exclusiva em Direito de Família e Sucessões, especialmente em inventários litigiosos e disputas patrimoniais complexas, é possível perceber que grande parte dos conflitos familiares nasce da ausência de planejamento sucessório adequado. Muitas vezes, famílias inteiras acabam envolvidas em disputas longas, emocionalmente desgastantes e financeiramente onerosas porque determinadas questões poderiam ter sido previamente organizadas por meio de um testamento bem estruturado."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-04",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-04",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Diferentemente do que muitos imaginam, o testamento não serve apenas para indicar quem ficará com determinado patrimônio após o falecimento. Ele também pode ser utilizado como instrumento de proteção familiar e preservação patrimonial."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-05",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-05",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em muitos casos, famílias possuem imóveis, empresas, propriedades rurais ou patrimônio construído ao longo de gerações e desejam evitar que esses bens acabem saindo do núcleo familiar em decorrência de futuros conflitos, divórcios ou disputas sucessórias. O planejamento sucessório adequado pode contribuir para minimizar esses riscos."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-06",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-06",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Existem situações, por exemplo, em que o testamento pode ser elaborado em conjunto com outras estratégias patrimoniais justamente para conferir maior proteção ao patrimônio familiar, buscando evitar que bens historicamente pertencentes à família sejam atingidos por conflitos externos ou acabem sendo indiretamente acessados por terceiros estranhos ao núcleo familiar, como genros, noras ou companheiros em determinadas circunstâncias patrimoniais."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-07",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-07",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Além disso, o testamento permite que a pessoa exerça sua autonomia patrimonial dentro dos limites previstos pela legislação brasileira. É possível estabelecer legados específicos, reconhecer situações familiares particulares, organizar disposições relacionadas à administração patrimonial e até prever mecanismos destinados à proteção de herdeiros."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-08",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-08",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Outro ponto importante é que o planejamento sucessório não beneficia apenas famílias com patrimônio elevado. Mesmo patrimônios considerados pequenos ou médios, frequentemente, há litígios complexos quando não há organização prévia. Imóveis indivisíveis, empresas familiares, conflitos entre herdeiros, relações recompostas, filhos de diferentes relacionamentos e divergências sobre administração de bens são situações muito comuns no cotidiano forense."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-09",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-09",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Por isso, o testamento deve ser compreendido não apenas como um documento patrimonial, mas como um instrumento jurídico preventivo, capaz de trazer maior segurança para a família e reduzir a possibilidade de disputas futuras."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-10",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-10",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A experiência prática em demandas litigiosas oferece uma percepção muito diferente daquela construída apenas na teoria. A vivência diária em ações judiciais, especialmente em inventários complexos e conflitos sucessórios, permite identificar com maior precisão os problemas que mais frequentemente surgem após o falecimento de um familiar."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-11",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-11",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "É justamente dessa experiência prática que nasce um olhar mais estratégico na elaboração de cláusulas testamentárias. Muitas disposições inseridas em testamentos decorrem da análise concreta de conflitos familiares já vivenciados em processos judiciais, permitindo antecipar riscos e estruturar soluções jurídicas mais seguras e eficazes."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-12",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-12",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "O Direito das Sucessões deixou de ser um tema restrito ao momento posterior ao falecimento. Hoje, o planejamento sucessório é compreendido como ferramenta essencial de proteção patrimonial, organização familiar e preservação de patrimônio construído ao longo de uma vida inteira."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-13",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-13",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Pensar em testamento não significa pensar apenas em patrimônio. Significa pensar em proteção, continuidade familiar, prevenção de conflitos e segurança para as próximas gerações."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ]
+          }
+        ],
+        "id": "testamento-por-que-ele-nao-e-apenas-para-pessoas-com-muito-patrimonio",
+        "number": "1",
+        "title": "Testamento: por que ele não é apenas para pessoas com muito patrimônio?"
+      }
+    ],
+    "seo": {
+      "excerpt": "Quando se fala em testamento, muitas pessoas ainda associam o tema exclusivamente à divisão de bens ou acreditam que esse instrumento é destinado apenas a famílias extremamente ricas. Na prática, a experiência na atuação em Direito de Família e Sucessões mo...",
+      "featured": false
+    },
+    "taxonomy": {
+      "topics": ["Testamento", "Planejamento sucessório", "Direito das Sucessões"]
+    },
+    "title": "Testamento: por que ele não é apenas para pessoas com muito patrimônio?",
+    "_source": {
+      "createdAt": "2026-05-18T11:38:42Z",
+      "updatedAt": "2026-05-18T11:38:42Z",
+      "rev": "X7YNNs5Qbi9vRjPu1kVVJP"
+    }
+  },
+  {
     "id": "article-testamento-vital-diretriz-antecipada-de-vontade-o-documento-que-garante-que-sua-vontade-seja-res",
     "slug": "testamento-vital-diretriz-antecipada-de-vontade-o-documento-que-garante-que-sua-vontade-seja-res",
     "_system": {
@@ -4815,6 +6023,308 @@
       "createdAt": "2026-05-11T19:22:15Z",
       "updatedAt": "2026-05-12T22:42:45Z",
       "rev": "fRifhrPsvkjg0M55hCteSV"
+    }
+  },
+  {
+    "id": "article-uniao-estavel-da-direito-aos-bens",
+    "slug": "uniao-estavel-da-direito-aos-bens",
+    "author": {
+      "description": "Mestra cum laude em Direito Privado. Pós-Graduada em Direito Civil. Autora do livro Famílias Coparentais. Professora. Advogada Especialista em Direito de Família, Sucessões e Infância e Juventude.",
+      "name": "Nathália de Campos Valadares"
+    },
+    "cid": "cidv1-3afbb8a738a71be2a14220af69815d711d6b3be4",
+    "coAuthors": [],
+    "footnotes": [],
+    "frontMatter": {
+      "abstract": "Uma das dúvidas mais frequentes no Direito de Família envolve justamente os efeitos patrimoniais da união estável. Muitas pessoas acreditam que, por não existir casamento civil formalizado, não haveria consequências jurídicas relevantes sobre patrimônio, he...",
+      "kicker": "",
+      "lead": "Uma das dúvidas mais frequentes no Direito de Família envolve justamente os efeitos patrimoniais da união estável. Muitas pessoas acreditam que, por não existir casamento civil formalizado, não haveria consequências jurídicas relevantes sobre patrimônio, he...",
+      "subtitle": "",
+      "summaryItems": [
+        "União estável dá direito aos bens?",
+        "Uma das dúvidas mais frequentes no Direito de Família envolve justamente os efeitos patrimoniais da união estável. Muitas pessoas acreditam que, por não existir casamento civil formalizado, não haveria consequências jurídicas relevantes sobre patrimônio, he...",
+        "A união estável é reconhecida pela Constituição Federal como entidade familiar e produz diversos efeitos jurídicos semelhantes aos do casamento, como direitos patrimoniais, sucessórios e previdenciários.",
+        "Um ponto importante, e que ainda gera muita confusão, é que a união estável não altera o estado civil da pessoa. Diferentemente do casamento, quem vive em união estável continua formalmente com estado civil de solteiro, divorciado ou viúvo, conforme o caso....",
+        "Ou seja: o fato de o casal não ter “casado no papel” não significa ausência de direitos.",
+        "No Brasil, a união estável pode ser reconhecida mesmo sem contrato escrito ou registro em cartório. O que normalmente será analisado é a existência de convivência pública, contínua, duradoura e com intenção de constituir família."
+      ],
+      "titleNote": "União estável dá direito aos bens?"
+    },
+    "hero": {
+      "coverImageAlt": "",
+      "displayMode": "editorial-header"
+    },
+    "publication": {
+      "originalPublication": "Blog",
+      "publishedAt": "2026-05-18T15:00:00.000Z"
+    },
+    "references": [],
+    "sections": [
+      {
+        "_key": "section-01",
+        "content": [
+          {
+            "_key": "rich-text-01",
+            "_type": "articleRichTextBlock",
+            "content": [
+              {
+                "_key": "pt-01",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-01",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Uma das dúvidas mais frequentes no Direito de Família envolve justamente os efeitos patrimoniais da união estável. Muitas pessoas acreditam que, por não existir casamento civil formalizado, não haveria consequências jurídicas relevantes sobre patrimônio, herança ou divisão de bens. Na prática, a realidade é bastante diferente."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-02",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-02",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A união estável é reconhecida pela Constituição Federal como entidade familiar e produz diversos efeitos jurídicos semelhantes aos do casamento, como direitos patrimoniais, sucessórios e previdenciários."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-03",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-03",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Um ponto importante, e que ainda gera muita confusão, é que a união estável não altera o estado civil da pessoa. Diferentemente do casamento, quem vive em união estável continua formalmente com estado civil de solteiro, divorciado ou viúvo, conforme o caso. Isso, porém, não impede o reconhecimento da união estável e seus efeitos jurídicos."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-04",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-04",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Ou seja: o fato de o casal não ter “casado no papel” não significa ausência de direitos."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-05",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-05",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "No Brasil, a união estável pode ser reconhecida mesmo sem contrato escrito ou registro em cartório. O que normalmente será analisado é a existência de convivência pública, contínua, duradoura e com intenção de constituir família."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-06",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-06",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "E justamente por isso surgem muitos conflitos judiciais."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-07",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-07",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Em diversas situações, uma das partes acredita estar vivendo apenas um namoro, enquanto a outra sustenta a existência de união estável, especialmente quando há patrimônio relevante envolvido. Dependendo das provas produzidas, haverá o reconhecimento judicial da união estável gerando partilha de bens, discussão sucessória, pensão alimentícia para o(a) companheiro(a) e outros efeitos jurídicos importantes."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-08",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-08",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Por essa razão, para evitar depender que o judiciário tenha que analisar provas e ouvir testemunhas para dizer se o seu relacionamento era (ou não) uma união estável, o contrato de união estável se tornou ferramenta extremamente importante no planejamento patrimonial e familiar."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-09",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-09",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "O contrato permite que o casal estabeleça regras patrimoniais mais claras sobre a relação, inclusive escolhendo regime de bens diverso daquele aplicado automaticamente pela legislação. É possível, por exemplo, estipular separação convencional de bens, disciplinar administração patrimonial, prever regras sobre bens particulares, deliberar sobre a guarda de filhos, renunciar ao direito de concorrência, entre outras tantas possibilidades."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-10",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-10",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Além do aspecto patrimonial, o contrato também ajuda a reduzir conflitos futuros e dificuldades probatórias. A ausência de formalização costuma gerar discussões intensas sobre data de início da convivência, existência ou não de união estável, comunicação patrimonial e direitos sucessórios."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-11",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-11",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Outro ponto relevante é a possibilidade de lavratura de escritura pública declaratória de união estável em cartório. Popularmente chamada de “certidão de união estável”, ela funciona como importante instrumento de formalização da relação, conferindo maior segurança jurídica às partes."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-12",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-12",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A escritura pode ser utilizada para diversas finalidades, como inclusão em plano de saúde, comprovação perante instituições financeiras, organização patrimonial e definição do regime de bens aplicável à convivência."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-13",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-13",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Nos últimos anos, o aumento das disputas patrimoniais envolvendo união estável fez com que o tema ganhasse ainda mais relevância no Direito de Família e Sucessões. O próprio IBDFAM – Instituto Brasileiro de Direito de Família - destaca constantemente a importância do planejamento patrimonial preventivo e da adequada formalização das relações familiares diante dos impactos patrimoniais e sucessórios da união estável."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-14",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-14",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Ao longo de mais de uma década de atuação exclusiva em Direito de Família e Sucessões, especialmente em disputas patrimoniais complexas, inventários litigiosos e dissoluções de união estável, torna-se possível perceber que grande parte dos conflitos familiares nasce justamente da ausência de organização jurídica prévia."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-15",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-15",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "A experiência prática demonstra que muitos litígios poderiam ser significativamente reduzidos com orientação preventiva adequada, elaboração de contratos bem estruturados e definição clara das regras patrimoniais da convivência."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-16",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-16",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "Por isso, falar sobre união estável não significa apenas falar sobre relacionamento afetivo. Significa também compreender os impactos patrimoniais, sucessórios e jurídicos que essa relação pode produzir ao longo do tempo."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              },
+              {
+                "_key": "pt-17",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "span-17",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "O planejamento familiar e patrimonial adequado não tem como objetivo fragilizar relações. Pelo contrário, busca trazer segurança jurídica, previsibilidade e proteção tanto para o patrimônio quanto para a própria dinâmica familiar."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ]
+          }
+        ],
+        "id": "uniao-estavel-da-direito-aos-bens",
+        "number": "1",
+        "title": "União estável dá direito aos bens?"
+      }
+    ],
+    "seo": {
+      "excerpt": "Uma das dúvidas mais frequentes no Direito de Família envolve justamente os efeitos patrimoniais da união estável. Muitas pessoas acreditam que, por não existir casamento civil formalizado, não haveria consequências jurídicas relevantes sobre patrimônio, he...",
+      "featured": false
+    },
+    "taxonomy": {
+      "topics": ["União estável", "Direito de Família", "Planejamento patrimonial"]
+    },
+    "title": "União estável dá direito aos bens?",
+    "_source": {
+      "createdAt": "2026-05-18T11:38:42Z",
+      "updatedAt": "2026-05-18T11:38:42Z",
+      "rev": "X7YNNs5Qbi9vRjPu1kVVJP"
     }
   }
 ]
