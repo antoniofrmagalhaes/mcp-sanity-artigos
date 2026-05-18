@@ -46,7 +46,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
               </h1>
               <p className="type-section-body mt-5 max-w-[680px] text-[rgba(245,240,232,0.78)]">
                 Textos com linguagem clara e acessível para ajudar você a entender questões
-                relacionadas à família, patrimônio, inventário, guarda, sucessão e planejamento
+                relacionadas ao direito de família, inventário, guarda, sucessão e planejamento
                 patrimonial.
               </p>
             </div>
