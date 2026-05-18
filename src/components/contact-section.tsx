@@ -270,7 +270,7 @@ function ContactFeedbackView({
 
   return (
     <div className="mx-auto flex w-full max-w-[1336px] justify-center px-4 sm:px-5 md:px-6 lg:px-10">
-      <div className="card-surface-warm card-shadow-md animate-fade-up relative w-full max-w-[980px] overflow-hidden px-8 py-16 text-center sm:px-12 lg:px-18 lg:py-20">
+      <div className="card-surface-document card-shadow-md animate-fade-up relative w-full max-w-[980px] overflow-hidden px-8 py-16 text-center sm:px-12 lg:px-18 lg:py-20">
         <div className="relative mx-auto max-w-[640px]">
           <div className="mx-auto flex w-fit items-center">
             <p
