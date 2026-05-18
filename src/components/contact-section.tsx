@@ -73,14 +73,16 @@ export default function ContactSection() {
         },
         body: JSON.stringify({
           access_key: accessKey,
-          from_name: "Site Nathalia Valadares",
-          subject: values.subject,
-          name: values.fullName,
-          email: values.email,
-          phone: values.phone,
-          message: values.message,
+          from_name: "Contato pelo site | Nathalia Valadares",
+          subject: `Novo contato pelo site - ${values.fullName}`,
           replyto: values.email,
           botcheck: values.botcheck ?? "",
+          "Nome completo": values.fullName,
+          "E-mail para resposta": values.email,
+          Telefone: values.phone,
+          "Assunto informado": values.subject,
+          Mensagem: values.message,
+          Origem: "Formulario de contato do site",
         }),
       });
 
