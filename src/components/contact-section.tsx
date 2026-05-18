@@ -39,12 +39,11 @@ export default function ContactSection() {
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
-      fullName: "Maria Silva",
-      phone: "(31) 99999-9999",
-      email: "maria.silva@email.com",
-      subject: "Dúvida sobre atendimento",
-      message:
-        "Olá, gostaria de receber mais informações sobre o atendimento jurídico e os próximos passos para agendar uma conversa.",
+      fullName: "",
+      phone: "",
+      email: "",
+      subject: "",
+      message: "",
     },
     mode: "onBlur",
   });
