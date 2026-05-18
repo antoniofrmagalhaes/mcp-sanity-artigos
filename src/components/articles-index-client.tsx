@@ -191,7 +191,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                                 {featuredArticle.topics.length > 0 ? (
                                   <p className="max-w-[70%]">
                                     <span className="type-action-label block text-[var(--color-muted-gold)] [--type-action-label-tracking:0.18em]">
-                                      Temas
+                                      Tema{featuredArticle.topics.length === 1 ? "" : "s"}
                                     </span>
                                     <span className="mt-1 block">
                                       {featuredArticle.topics.join(" • ")}
@@ -248,7 +248,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                               {featuredArticle.topics.length > 0 ? (
                                 <p>
                                   <span className="type-action-label block text-[var(--color-muted-gold)] [--type-action-label-tracking:0.18em]">
-                                    Temas
+                                    Tema{featuredArticle.topics.length === 1 ? "" : "s"}
                                   </span>
                                   <span className="mt-1 block">
                                     {featuredArticle.topics.join(" • ")}
