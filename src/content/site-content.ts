@@ -857,7 +857,7 @@ export const siteContent = {
         imageAlt: "Retrato profissional de Nathália Valadares",
         intro: {
           eyebrow: "Sobre a advogada",
-          title: "Especialização não é detalhe, é o que muda o resultado do seu caso",
+          title: "Atuação qualificada em Direito de Família e Sucessões",
           summary:
             "Autora do livro Famílias Coparentais, pós-graduada e mestra em Direito, Nathália Valadares é presença recorrente na mídia em temas jurídicos ligados à família, ao patrimônio e à sucessão. " +
             "Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. " +
