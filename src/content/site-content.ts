@@ -701,7 +701,7 @@ export const siteContent = {
     },
     announcementBar: {
       phone: officePhone,
-      email: "contato@nathaliavaladares.adv.br",
+      email: "contato@nathaliavaladares.com.br",
     },
     header: {
       logoAlt: "Nathália Valadares Advocacia",
@@ -754,7 +754,7 @@ export const siteContent = {
       contactItems: [
         { label: "Horário", value: "Seg-Sex 09:00 - 18:00" },
         { label: "Telefone", value: officePhone },
-        { label: "Email", value: "contato@nathaliavaladares.adv.br" },
+        { label: "Email", value: "contato@nathaliavaladares.com.br" },
         { label: "Localização", value: "Belo Horizonte/MG" },
         { label: "Atendimento", value: "Presencial e online em todo o Brasil" },
       ],
@@ -1109,7 +1109,7 @@ export const siteContent = {
           "Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato, com base em Belo Horizonte/MG e atuação online em todo o Brasil.",
         infoItems: [
           { label: "Telefone", value: officePhone },
-          { label: "E-mail", value: "contato@nathaliavaladares.adv.br" },
+          { label: "E-mail", value: "contato@nathaliavaladares.com.br" },
           { label: "Localização", value: "Belo Horizonte/MG" },
           { label: "Abrangência", value: "Atendimento nacional" },
           { label: "Atendimento", value: "Segunda a sexta, 09:00 - 18:00" },
@@ -1347,7 +1347,7 @@ export const siteContent = {
         { label: "Controlador dos dados", value: "Nathália Valadares Advocacia" },
         {
           label: "Canal para direitos do titular",
-          value: "contato@nathaliavaladares.adv.br",
+          value: "contato@nathaliavaladares.com.br",
         },
         { label: "Site de referência", value: "nathaliavaladares.com.br" },
         { label: "Atendimento", value: "Presencial e online em todo o Brasil" },
@@ -1357,7 +1357,7 @@ export const siteContent = {
         eyebrow: "Canal de contato",
         description:
           "Para dúvidas sobre dados pessoais ou para exercer seus direitos de titular, utilize:",
-        primaryValue: "contato@nathaliavaladares.adv.br",
+        primaryValue: "contato@nathaliavaladares.com.br",
         secondaryValue: "Atendimento presencial e online em todo o Brasil",
         ctaLabel: "Ir para página de contato",
         ctaHref: "/contato",
@@ -1379,7 +1379,7 @@ export const siteContent = {
             "Para assuntos relacionados a dados pessoais, solicitações de titulares ou dúvidas sobre esta política, utilize o canal:",
           ],
           listItems: [
-            "E-mail: contato@nathaliavaladares.adv.br",
+            "E-mail: contato@nathaliavaladares.com.br",
             "Site: nathaliavaladares.com.br",
             "Atendimento: presencial e online em todo o Brasil.",
           ],
@@ -1463,7 +1463,7 @@ export const siteContent = {
         eyebrow: "Canal de contato",
         description:
           "Para dúvidas sobre estes termos, uso do site ou solicitações relacionadas aos canais digitais, utilize:",
-        primaryValue: "contato@nathaliavaladares.adv.br",
+        primaryValue: "contato@nathaliavaladares.com.br",
         secondaryValue: "Atendimento presencial e online em todo o Brasil",
         ctaLabel: "Ir para página de contato",
         ctaHref: "/contato",
