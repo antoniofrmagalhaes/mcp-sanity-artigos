@@ -1349,7 +1349,7 @@ export const siteContent = {
           label: "Canal para direitos do titular",
           value: "contato@nathaliavaladares.adv.br",
         },
-        { label: "Site de referência", value: "nathaliavaladares.adv.br" },
+        { label: "Site de referência", value: "nathaliavaladares.com.br" },
         { label: "Atendimento", value: "Presencial e online em todo o Brasil" },
       ],
       indexTitle: "Índice da política",
@@ -1380,7 +1380,7 @@ export const siteContent = {
           ],
           listItems: [
             "E-mail: contato@nathaliavaladares.adv.br",
-            "Site: nathaliavaladares.adv.br",
+            "Site: nathaliavaladares.com.br",
             "Atendimento: presencial e online em todo o Brasil.",
           ],
         },
