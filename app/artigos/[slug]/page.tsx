@@ -431,10 +431,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   };
 
   return (
-    <div
-      className="pattern-surface min-h-screen pt-[84px]"
-      data-pattern-preview="identidade-visual"
-    >
+    <div className="min-h-screen pt-[84px]">
       <SeoJsonLd data={articleJsonLd} />
       <TestArticleNavSlider items={sideNavItems} />
       <section className="relative z-10 py-4 sm:py-5 md:py-6 lg:py-24">
