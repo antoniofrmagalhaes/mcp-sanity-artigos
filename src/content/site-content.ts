@@ -859,7 +859,9 @@ export const siteContent = {
           eyebrow: "Sobre a advogada",
           title: "Atuação qualificada em Direito de Família e Sucessões",
           summary:
-            "É autora do livro Famílias Coparentais, Pós-Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.",
+            "Autora do livro Famílias Coparentais, pós-graduada e mestra em Direito, Nathália Valadares é presença recorrente na mídia em temas jurídicos ligados à família, ao patrimônio e à sucessão. " +
+            "Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. " +
+            "Coordenou a pós-graduação em Direito de Família e Sucessões do CEDIN e atua como professora em cursos de pós-graduação em todo o país.",
           extendedSummary:
             "Com atuação dedicada ao Direito de Família e Sucessões, atende clientes de Belo Horizonte e de outras regiões do país, com formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.",
           links: [
@@ -1144,7 +1146,9 @@ export const siteContent = {
         eyebrow: "Sobre a advogada",
         title: "Atuação qualificada em Direito de Família e Sucessões",
         summary:
-          "É autora do livro Famílias Coparentais, Pós-Graduada e Mestra em Direito, além de presença recorrente na mídia em temas jurídicos relacionados à família, patrimônio e sucessão. Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. Foi coordenadora de pós-graduação em Direito de Família e Sucessões no CEDIN e atua como professora em cursos de pós-graduação.",
+          "Autora do livro Famílias Coparentais, pós-graduada e mestra em Direito, Nathália Valadares é presença recorrente na mídia em temas jurídicos ligados à família, ao patrimônio e à sucessão. " +
+          "Integra a Comissão Nacional de Agronegócio e a Comissão de Direito e Tecnologia do Instituto Brasileiro de Direito de Família (IBDFAM), sendo coordenadora desta última no núcleo de Minas Gerais. " +
+          "Coordenou a pós-graduação em Direito de Família e Sucessões do CEDIN e atua como professora em cursos de pós-graduação em todo o país.",
         extendedSummary:
           "Com atuação dedicada ao Direito de Família e Sucessões, atende famílias e estruturas patrimoniais em Belo Horizonte e em outras regiões do país, com formação pela Pontifícia Universidade Católica de Minas Gerais, onde também concluiu especialização em Direito Civil e mestrado em Direito Privado, obtido com nota máxima e distinção.",
         links: [
