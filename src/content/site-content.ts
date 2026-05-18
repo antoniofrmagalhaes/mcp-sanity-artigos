@@ -1551,7 +1551,7 @@ export const siteContent = {
           description:
             "Entrevista concedida à Rede Globo sobre violência patrimonial nas relações familiares.",
           source: "Globoplay",
-          thumbnail: "/images/imprensa/placeholder-imprensa.png",
+          thumbnail: "/images/imprensa/multirao-de-orientacao-para-mulheres.png",
           href: "https://globoplay.globo.com/v/14422533/",
           ctaLabel: "Acessar publicação",
         },
