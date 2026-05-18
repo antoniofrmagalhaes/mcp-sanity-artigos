@@ -1108,7 +1108,7 @@ export const siteContent = {
         eyebrow: "Entre em contato",
         title: "Receba orientação jurídica em família e sucessões com clareza e estratégia",
         description:
-          "Conte seu caso com tranquilidade. O atendimento é conduzido com clareza, sensibilidade e estratégia desde o primeiro contato, com base em Belo Horizonte/MG e atuação online em todo o Brasil.",
+          "Conte seu caso com tranquilidade. O atendimento é realizado com clareza, sensibilidade e estratégia desde o primeiro contato, presencialmente em Belo Horizonte/MG ou de forma online, para todo o Brasil.",
         infoItems: [
           { label: "Telefone", value: officePhone },
           { label: "E-mail", value: "contato@nathaliavaladares.com.br" },
