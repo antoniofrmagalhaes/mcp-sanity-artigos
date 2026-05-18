@@ -16,10 +16,8 @@ import {
   articleSeoType,
   articleTaxonomyType,
 } from "./articleSupportingTypes";
-import { mediaAppearanceType } from "./mediaAppearanceType";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
-  mediaAppearanceType,
   articleAuthorType,
   articleTaxonomyType,
   articlePublicationType,
