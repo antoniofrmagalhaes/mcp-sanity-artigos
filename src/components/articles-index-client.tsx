@@ -282,7 +282,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                   </h2>
                 </div>
 
-                <div className="card-surface-warm card-shadow-md inline-flex w-auto self-end p-1">
+                <div className="card-surface-document card-shadow-md inline-flex w-auto self-end p-1">
                   <button
                     type="button"
                     onClick={() => setViewMode("cards")}

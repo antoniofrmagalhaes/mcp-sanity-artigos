@@ -128,7 +128,7 @@ export default function MediaAppearancesList({ items }: MediaAppearancesListProp
 
   if (isEmpty) {
     return (
-      <div className="card-surface-warm card-shadow-md mt-12 flex min-h-[340px] items-center justify-center px-6 py-12 text-center sm:min-h-[380px] sm:px-8 lg:min-h-[408px] lg:px-12">
+      <div className="card-surface-document card-shadow-md mt-12 flex min-h-[340px] items-center justify-center px-6 py-12 text-center sm:min-h-[380px] sm:px-8 lg:min-h-[408px] lg:px-12">
         <div className="mx-auto max-w-[760px]">
           <h3 className="type-section-title text-[var(--color-noir)]">
             Nenhuma publicação foi encontrada.

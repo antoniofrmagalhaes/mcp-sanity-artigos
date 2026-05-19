@@ -57,7 +57,7 @@ export default function NotFound() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="card-surface-warm-interactive group block px-5 py-5 text-[var(--color-noir)]"
+                  className="card-surface-document-interactive group block px-5 py-5 text-[var(--color-noir)]"
                 >
                   <span className="flex items-start justify-between gap-4">
                     <span>
