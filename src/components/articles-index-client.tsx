@@ -337,7 +337,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                   ))}
                 </div>
               ) : isEmpty || error ? (
-                <div className="card-surface-warm card-shadow-md mt-18 px-6 pb-12 pt-16 text-center">
+                <div className="card-surface-document card-shadow-md mt-18 px-6 pb-12 pt-16 text-center">
                   <p className="type-section-title text-[var(--color-noir)] [--type-section-title-line-height:1.05] [--type-section-title-size:clamp(1.75rem,5vw,2.125rem)]">
                     Nenhum artigo encontrado.
                   </p>
@@ -490,7 +490,7 @@ export default function ArticlesIndexClient({ initialData }: Readonly<ArticlesIn
                   ))}
                 </div>
               ) : isEmpty || error ? (
-                <div className="card-surface-warm card-shadow-md mt-18 px-6 pb-12 pt-16 text-center">
+                <div className="card-surface-document card-shadow-md mt-18 px-6 pb-12 pt-16 text-center">
                   <p className="type-section-title text-[var(--color-noir)] [--type-section-title-line-height:1.05] [--type-section-title-size:clamp(1.75rem,5vw,2.125rem)]">
                     Nenhum artigo encontrado.
                   </p>
