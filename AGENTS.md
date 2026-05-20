@@ -1,61 +1,64 @@
-## Context Loading Policy
+# AGENTS.md
 
-Use on-demand reading only. Do not preload documentation unless the task scope requires it.
+## Missao
 
-```yaml
-read_nextjs_docs: false
-read_style_guideline: false
-read_docs_index: false
-read_project_structure_guideline: false
-read_domain_guideline: false
-read_runbook: false
-read_skill_docs: false
-read_report_docs: false
+Este repositorio contem apenas o MCP Sanity usado para publicar artigos no Sanity via stdio.
+
+O agente deve atuar somente no fluxo de publicacao de artigos. Nao implemente site, UI, rotas, GitHub, Jira, Confluence ou qualquer automacao fora de `mcp/`.
+
+## Escopo Permitido
+
+- Receber um documento Word (`.docx`) com o conteudo do artigo.
+- Extrair e estruturar o artigo em JSON compativel com `sanity.articles.seed`.
+- Validar campos obrigatorios antes de publicar.
+- Publicar no Sanity por stdio usando o MCP local `mcp/sanity/server.mjs`.
+- Usar token apenas via variaveis de ambiente ou arquivo `.env` local.
+- Consultar documentos publicados quando necessario para conferir resultado.
+
+## Variaveis Necessarias
+
+Configure no ambiente ou em `mcp/.env`:
+
+```env
+NEXT_PUBLIC_SANITY_PROJECT_ID=
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2025-03-01
+SANITY_API_TOKEN=
 ```
 
-### Flip Rules
+## Fluxo Obrigatorio Para Artigos
 
-- `read_nextjs_docs: true` when the task changes Next.js code, routing, file structure, server/client boundaries, or framework-specific APIs.
-- `read_style_guideline: true` when the task creates, edits, or reviews visual UI work.
-- `read_docs_index: true` when the task is documentation-related and you need navigation across `docs/`.
-- `read_project_structure_guideline: true` when the task creates, moves, reviews, or reorganizes project folders/files, or when placement ownership is unclear.
-- `read_domain_guideline: true` when the task touches domain organization, `src/domains/`, or cross-domain import boundaries.
-- `read_runbook: true` when the task is an execution flow that should follow a repeatable operational sequence.
-- `read_skill_docs: true` when the task depends on a documented skill workflow such as planning, reporting, GitHub, or Jira operations.
-- `read_report_docs: true` when the task is to assess, compare, or extend an existing report.
+1. Ler o documento Word fornecido pelo piloto.
+2. Converter o conteudo para o formato esperado pelo seed de artigos.
+3. Salvar o JSON temporario dentro de `mcp/sanity/seeds/`.
+4. Chamar a tool `sanity.articles.seed` com `seedFile` apontando para esse JSON.
+5. Conferir a publicacao com `sanity.document.query` ou `sanity.document.get`.
+6. Informar somente o resultado operacional da publicacao.
 
-### Reading Discipline
+## Regras De Publicacao
 
-- Start with the smallest document set that satisfies the current scope.
-- Read only the relevant guide or skill for the task at hand.
-- Do not open unrelated docs just because they exist.
-- Expand context only if a blocker appears.
+- Nunca publicar sem `SANITY_API_TOKEN`.
+- Nunca expor token em logs, respostas ou arquivos versionados.
+- Nao usar `build`.
+- Nao criar integracoes com GitHub, Jira ou Confluence.
+- Nao alterar arquivos fora de `mcp/` e `AGENTS.md`.
+- Se o Word estiver ambiguo ou incompleto, pedir os campos faltantes antes de publicar.
+- Se houver imagem de capa, usar caminho local referenciado no JSON e habilitar upload de imagens.
 
-## Next.js Rule
+## Campos Minimos Do Artigo
 
-This is not the Next.js you know. When `read_nextjs_docs: true`, read only the relevant guide in `node_modules/next/dist/docs/` for the exact API or convention being changed. Do not scan the full documentation tree.
+O JSON deve conter uma lista de artigos. Cada item precisa incluir:
 
-## Visual Work Rule
+- `slug`
+- `title`
+- `taxonomy.primaryTopic`
+- `publication.publishedAt`
+- `seo.excerpt`
+- `author.name`
+- `author.description`
+- `frontMatter.abstract`
+- `frontMatter.titleNote`
+- `frontMatter.lead`
+- `sections`
 
-If the task involves UI visuals, set `read_style_guideline: true` and load [`docs/guidelines/style-guideline/GUIDELINE.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/style-guideline/GUIDELINE.md) before editing the interface.
-
-## Documentation Work Rule
-
-If the task is documentation work, set `read_docs_index: true` first and then load only the specific doc area needed for the request.
-
-## Project Structure Rule
-
-If the task changes or evaluates folder/file placement, set `read_project_structure_guideline: true` and load [`docs/guidelines/project-structure/GUIDELINE.md`](/home/antonio/dev/projetos/aeon/site-nathalia-adv/docs/guidelines/project-structure/GUIDELINE.md) before editing structure.
-
-## Commit Rule
-
-Sempre que terminar uma implementação, crie um commit com as alterações realizadas antes de encerrar o trabalho.
-
-## Final Response Rule
-
-Ao concluir uma implementação, não explique o que foi feito. Retorne apenas a mensagem de commit no formato:
-`Commit criado: <hash> - <mensagem>`
-
-## Build Rule
-
-Em hipótese alguma rode `build` sem que o piloto peça explicitamente.
+Use os arquivos em `mcp/sanity/seeds/` como exemplos de shape.

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createClient } from "next-sanity";
+import { createClient } from "@sanity/client";
 
 import { errorResult, jsonResult } from "../_shared/result.mjs";
 import { findRepoRoot, readDotEnv, readEnv } from "../_shared/dotenv.mjs";
@@ -12,29 +12,6 @@ export const serverInfo = { name: "sanity-mcp", version: "0.1.0" };
 const USER_AGENT = `${serverInfo.name}/${serverInfo.version}`;
 
 export const tools = [
-  {
-    name: "sanity.media.seed",
-    description:
-      "Faz seed da colecao de imprensa no Sanity usando o arquivo local mcp/sanity/seeds/media-appearances.json.",
-    inputSchema: {
-      type: "object",
-      additionalProperties: false,
-      properties: {
-        replaceExisting: {
-          type: "boolean",
-          description: "Se true, usa IDs estaveis com createOrReplace (default: true).",
-        },
-        uploadImages: {
-          type: "boolean",
-          description: "Se true, faz upload/reuso das thumbnails locais (default: true).",
-        },
-        seedFile: {
-          type: "string",
-          description: "Caminho alternativo para o arquivo de seed JSON, relativo ao repo root.",
-        },
-      },
-    },
-  },
   {
     name: "sanity.articles.seed",
     description:
@@ -110,7 +87,6 @@ export const tools = [
 
 export async function callTool(name, args) {
   try {
-    if (name === "sanity.media.seed") return await seedMediaAppearances(args);
     if (name === "sanity.articles.seed") return await seedArticles(args);
     if (name === "sanity.articles.delete") return await deleteArticles(args);
     if (name === "sanity.document.query") return await queryDocuments(args);
@@ -379,23 +355,6 @@ async function uploadImageAsset({ apiBaseUrl, dataset, token, absolutePath, clie
   return { assetId: uploaded._id, reused: false, filename };
 }
 
-function normalizeSeedItem(raw, index) {
-  const id = typeof raw?.id === "string" ? raw.id : `media-appearance-${index + 1}`;
-  const category = raw?.category === "video" ? "video" : "news";
-
-  return {
-    id,
-    category,
-    title: requireString(raw?.title, `items[${index}].title`),
-    description: requireString(raw?.description, `items[${index}].description`),
-    source: requireString(raw?.source, `items[${index}].source`),
-    href: requireString(raw?.href, `items[${index}].href`),
-    ctaLabel: requireString(raw?.ctaLabel, `items[${index}].ctaLabel`),
-    thumbnailPath: requireString(raw?.thumbnailPath, `items[${index}].thumbnailPath`),
-    publishedAt: requireString(raw?.publishedAt, `items[${index}].publishedAt`),
-  };
-}
-
 function normalizeArticleSeedItem(raw, index) {
   const slug = requireString(raw?.slug, `items[${index}].slug`);
   if (!raw?.author || typeof raw.author !== "object") {
@@ -560,102 +519,6 @@ function normalizeArticleSeedItem(raw, index) {
     footnotes: Array.isArray(raw?.footnotes) ? raw.footnotes : [],
     references,
   };
-}
-
-async function seedMediaAppearances(args) {
-  const { repoRoot, projectId, apiVersion, apiBaseUrl, dataset, token } = getSanityConfig();
-  const writeToken = requireSanityToken(token);
-  const client = getSanityClient({ projectId, dataset, apiVersion, token: writeToken });
-  const replaceExisting = args?.replaceExisting !== false;
-  const uploadImages = args?.uploadImages !== false;
-  const seedFileRelative =
-    typeof args?.seedFile === "string" && args.seedFile.trim()
-      ? args.seedFile.trim()
-      : "mcp/sanity/seeds/media-appearances.json";
-  const seedFile = path.resolve(repoRoot, seedFileRelative);
-
-  if (!fs.existsSync(seedFile)) {
-    throw new Error(`Seed file not found: ${seedFileRelative}`);
-  }
-
-  const rawItems = readJsonFile(seedFile);
-  if (!Array.isArray(rawItems) || rawItems.length === 0) {
-    throw new Error("Seed file must contain a non-empty array");
-  }
-
-  const items = rawItems.map((item, index) => normalizeSeedItem(item, index));
-
-  const uploadedAssets = [];
-  const mutations = [];
-
-  for (const item of items) {
-    let thumbnail;
-
-    if (uploadImages) {
-      const absolutePath = path.resolve(repoRoot, item.thumbnailPath);
-      if (!fs.existsSync(absolutePath)) {
-        throw new Error(`Thumbnail not found: ${item.thumbnailPath}`);
-      }
-
-      const uploaded = await uploadImageAsset({
-        apiBaseUrl,
-        dataset,
-        token: writeToken,
-        absolutePath,
-        client,
-      });
-
-      uploadedAssets.push({
-        filename: uploaded.filename,
-        assetId: uploaded.assetId,
-        reused: uploaded.reused,
-      });
-
-      thumbnail = {
-        _type: "image",
-        asset: {
-          _type: "reference",
-          _ref: uploaded.assetId,
-        },
-      };
-    }
-
-    const document = {
-      _id: item.id,
-      _type: "mediaAppearance",
-      title: item.title,
-      category: item.category,
-      description: item.description,
-      source: item.source,
-      href: item.href,
-      ctaLabel: item.ctaLabel,
-      publishedAt: item.publishedAt,
-      ...(thumbnail ? { thumbnail } : {}),
-    };
-
-    mutations.push(
-      replaceExisting ? { createOrReplace: document } : { createIfNotExists: document },
-    );
-  }
-
-  const result = await sanityRequest({
-    method: "POST",
-    apiBaseUrl,
-    apiPath: `/data/mutate/${dataset}`,
-    token: writeToken,
-    json: { mutations },
-  });
-
-  return jsonResult({
-    ok: true,
-    seeded: items.length,
-    replaceExisting,
-    uploadImages,
-    seedFile: seedFileRelative,
-    transactionId: result?.transactionId,
-    documentIds: items.map((item) => item.id),
-    assets: uploadedAssets,
-  });
 }
 
 async function seedArticles(args) {

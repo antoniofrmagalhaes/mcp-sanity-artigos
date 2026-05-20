@@ -1,21 +1,22 @@
 [
   {
-    "tool": "sanity.media.seed",
+    "tool": "sanity.articles.seed",
     "arguments": {
       "replaceExisting": true,
-      "uploadImages": true
+      "uploadImages": true,
+      "seedFile": "mcp/sanity/seeds/articles-hybrid.json"
     }
   },
   {
     "tool": "sanity.document.query",
     "arguments": {
-      "query": "*[_type == \"mediaAppearance\"] | order(publishedAt desc)[0...5]{_id,title,source,category}"
+      "query": "*[_type == \"article\"] | order(publication.publishedAt desc)[0...5]{_id,title,slug,publication}"
     }
   },
   {
     "tool": "sanity.document.get",
     "arguments": {
-      "id": "media-appearance-1"
+      "id": "article-exemplo"
     }
   }
 ]

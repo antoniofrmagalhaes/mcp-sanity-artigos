@@ -3,7 +3,7 @@
     "content": [
       {
         "type": "text",
-        "text": "{\n  \"ok\": true,\n  \"seeded\": 10,\n  \"replaceExisting\": true,\n  \"uploadImages\": true,\n  \"seedFile\": \"mcp/sanity/seeds/media-appearances.json\",\n  \"transactionId\": \"abc123\",\n  \"documentIds\": [\n    \"media-appearance-1\",\n    \"media-appearance-2\"\n  ],\n  \"assets\": [\n    {\n      \"filename\": \"imp1.png\",\n      \"assetId\": \"image-asset-id\",\n      \"reused\": true\n    }\n  ]\n}"
+        "text": "{\n  \"ok\": true,\n  \"seeded\": 1,\n  \"replaceExisting\": true,\n  \"uploadImages\": true,\n  \"seedFile\": \"mcp/sanity/seeds/articles-hybrid.json\",\n  \"transactionId\": \"abc123\",\n  \"documentIds\": [\n    \"article-exemplo\"\n  ],\n  \"wordCounts\": [\n    {\n      \"id\": \"article-exemplo\",\n      \"slug\": \"artigo-exemplo\",\n      \"words\": 1200\n    }\n  ],\n  \"assets\": []\n}"
       }
     ]
   },
@@ -11,7 +11,7 @@
     "content": [
       {
         "type": "text",
-        "text": "{\n  \"ok\": true,\n  \"ms\": 7,\n  \"result\": [\n    {\n      \"_id\": \"media-appearance-1\",\n      \"title\": \"Como organizar decisões patrimoniais antes de um inventário\",\n      \"source\": \"Jornal Online Exemplo\",\n      \"category\": \"news\"\n    }\n  ]\n}"
+        "text": "{\n  \"ok\": true,\n  \"ms\": 7,\n  \"result\": [\n    {\n      \"_id\": \"article-exemplo\",\n      \"title\": \"Artigo exemplo\",\n      \"slug\": {\n        \"current\": \"artigo-exemplo\"\n      }\n    }\n  ]\n}"
       }
     ]
   },
